@@ -17,11 +17,11 @@ P = [  # name, note, x, y, w, h, kind
  ("U1","ESP32-S3",35.8+0.7,13.5,18,25.5,"proc"), ("D6","",43.5,39.9,4,3.5,"proc"), ("J5","USB-C",40.5,44.3,10,7.3,"conn"),
  ("RGB","",58.5,13.5,6,6,"ui"), ("PWR","",66,13.5,4.5,2.4,"ui"), ("CAN","",66,17.1,4.5,2.4,"ui"),
  ("S1","boot",58.5,21.5,5.5,6,"ui"), ("S2","reset",65,21.5,5.5,6,"ui"), ("SW1","address",58.5,29.5,12,9.5,"ui"),
- ("U4","CAN",8.2,75.4,9,7,"proc"), ("JP1","",8.2,83.3,5.6,3,"conn"), ("R1","",14.4,83.3,3.4,3,"proc"), ("D5","",8.2,87.2,4.5,7,"proc"), ("D9","",13.3,87.2,4.5,7,"proc"),
- # power, under the drivers: trunk power enters at the bottom right, USB power at the top right
- ("F1","fuse",24.7,66.7,10.5,6,"power"), ("D2","",16.2,67.6,7,4.2,"power"), ("D1","",10.7,66.45,3,6.5,"power"), ("C1","bulk",8.2,56.3,8,8,"power"), ("D3","",17.2,57.05,3,6.5,"power"),
- ("D8","",30.7,46.75,4.5,2.5,"power"), ("F2","",23.7,46,6,4,"power"), ("C3","",21.2,51,3.4,2.2,"power"), ("D4","",17.2,45.7,3,6.5,"power"),
- ("U2","3.3 V",22,57.2,5.4,5,"power"), ("C2","",22,62.6,5.4,3.8,"power"), ("L1","coil",28.9,56.9,6,5.6,"power"), ("C4","",29.1,52,5.6,3.7,"power"), ("D7","",25.6,51.4,2.6,4.8,"power"),
+ ("U4","CAN",20.2,75.4,9,7,"proc"), ("JP1","",20.2,83.3,5.6,3,"conn"), ("R1","",26.4,83.3,3.4,3,"proc"), ("D5","",20.2,87.2,4.5,7,"proc"), ("D9","",25.3,87.2,4.5,7,"proc"),
+ # power, under the drivers: trunk power enters at the bottom left, USB power at the top right
+ ("F1","fuse",8.2,66.7,10.5,6,"power"), ("D2","",20.2,67.6,7,4.2,"power"), ("D1","",29.7,66.45,3,6.5,"power"), ("C1","bulk",27.2,56.3,8,8,"power"), ("D3","",23.2,57.05,3,6.5,"power"),
+ ("D8","",30.7,46.75,4.5,2.5,"power"), ("F2","",26.4,45,4,6,"power"), ("C3","",18.8,51,3.4,2.2,"power"), ("D4","",23.2,45.7,3,6.5,"power"),
+ ("U2","3.3 V",16,57.2,5.4,5,"power"), ("C2","",16,62.6,5.4,3.8,"power"), ("L1","coil",8.5,56.9,6,5.6,"power"), ("C4","",8.7,52,5.6,3.7,"power"), ("D7","",15.2,51.4,2.6,4.8,"power"),
 ]
 for i, n in enumerate(("master", "OUT1", "OUT2", "OUT3", "OUT4")):
     x = 8.2 + 5.42*i
@@ -46,12 +46,12 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*S+300} {H*S+230}"
      f'<rect x="{X(0)}" y="{Y(0)}" width="{W*S}" height="{H*S}" rx="6" fill="#f1f1ee" stroke="#333" stroke-width="2"/>',
      f'<rect x="{X(UX0)}" y="{Y(UY0)}" width="{(UX1-UX0)*S}" height="{(UY1-UY0)*S}" fill="#fff" stroke="#999" stroke-dasharray="6 5"/>']
 ZONES = [("",7.7,2.5,27.8,54.9,"out"), ("",35.3,75.7,37,29.2,"inp"), ("",35.3,12.7,21,39.4,"proc"), ("",57.7,12.7,13.6,27,"ui"), ("",57.7,40.7,13.6,12.5,"out"),
-         ("",7.7,74.8,10.7,30.2,"proc"), ("",7.7,44.7,28,28.8,"power")]
+         ("",19.7,74.8,10.7,19.7,"proc"), ("",7.7,44.7,28,28.8,"power")]
 for _, x, y, w, h, k in ZONES[2:]:
     o.append(f'<rect x="{X(x)}" y="{Y(y)}" width="{w*S}" height="{h*S}" rx="6" fill="{C[k]}" fill-opacity="0.3"/>')
 at = {p[0]: (p[2]+p[4]/2, p[3]+p[5]/2) for p in P}
 o.append('<defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c2410c"/></marker></defs>')
-for line in ([(26.5, 95), (26.5, 69.7), (12.2, 69.7), (12.2, 60), (31.9, 60), (31.9, 55.7)], [(40.5, 48), (18.7, 48), (18.7, 54.6), (23.4, 54.6), (23.4, 57.2)]):
+for line in ([(11.5, 95), (11.5, 69.7), (31.2, 69.7), (31.2, 60), (11.5, 60), (11.5, 55.7)], [(40.5, 48), (24.7, 48), (24.7, 54.6), (20, 54.6), (20, 57.2)]):
     o.append('<polyline points="' + " ".join(f"{X(a):.0f},{Y(b):.0f}" for a, b in line) + '" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#a)"/>')
 for n, t, x, y, w, h, k in P:
     o.append(f'<rect x="{X(x)}" y="{Y(y)}" width="{w*S}" height="{h*S}" rx="3" fill="{C[k]}" stroke="#555"/>')

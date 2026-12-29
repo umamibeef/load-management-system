@@ -328,13 +328,13 @@ Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everyth
 
 - The outputs are at the top left, with their transistors directly below J2 and their driver parts below those.
 - The inputs are at the bottom right. Their resistors, isolators and lights follow in rows above J3. The wetting supply’s fuse, F3, sits between J1 and J3.
-- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up from J1 through the fuse, surge clamp and polarity diode, then turns right through the bulk capacitor and D3 to the 3.3 V converter. USB power comes straight across from the USB socket through its clamp, its fuse and D4.
+- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp and polarity diode, and back left through the bulk capacitor and D3 to the 3.3 V converter by the left edge. USB power comes straight across from the USB socket through its clamp, its fuse and D4.
 - **Keep signals away from the converter:** No signal trace runs through or under the power rectangle, on either layer, and the 0 V copper beneath it stays unbroken. The inputs have a clear path straight up to the processor, and the CAN signals pass below the rectangle. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
 - The display and metering connectors are at the top right, directly above the processor. The lights, the two buttons, the address switch, the watchdog and the expander are in one column beside it.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
 - The usable area comes from Phoenix’s catalogue figures; see the carrier entry in the open questions.
 - USB-C is directly below the processor, with its protection chip between the two. It is an upright socket facing the lid, so the cable plugs in from the front.
-- Everything on the CAN lines is lined up behind the trunk connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip.
+- J1’s power pins are on its left and its CAN pins on its right, so power goes up the left edge and the CAN parts sit toward the middle. They are lined up behind the connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip.
 - The layout borrows from two Adafruit open designs, the [Metro ESP32-S3](https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB) and the [RP2040 CAN Bus Feather](https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB). Protection and termination sit right behind their connector, power parts follow the order the current flows, each regulator has its capacitors against it, and BOOT and RESET sit side by side. As on their boards, print a label at every terminal, button and light.
 
 ## Metering add-in board
