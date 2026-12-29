@@ -116,7 +116,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R18 | Works with Wi-Fi and Bluetooth switched off | Must | Full verification run with the radio disabled |
 | R19 | The board and firmware are identical in every remote box; only the address and the number of circuits fitted differ | Must | Two boards swapped between boxes with only the address changed |
 | R20 | Works on a trunk up to 150 m long with up to 4 remote boxes, on 14 AWG power conductors. At least 20 V at J1 of the farthest box. | Must | Voltage drop by calculation. On the bench, 4 boards at full load through a resistance equal to 150 m of 14 AWG, with the supply at 22.8 V. CAN traffic error-free over 150 m of the actual cable. |
-| R21 | Repairable with a soldering iron. Every part on the main board is through-hole. The processor is on a plug-in card, integrated circuits are DIP packages soldered directly to the board, without sockets, and terminals and the fuse unplug. The card is the only place surface-mount parts are allowed. | Must | Parts list review. On a test board, replace the processor card, one DIP chip and one output transistor using a soldering iron and hand tools, without damaging the board. |
+| R21 | Repairable with ordinary soldering tools. Through-hole parts are preferred. Surface-mount parts are allowed if every connection that must be soldered is visible at the part’s edge, the pin pitch is 0.95 mm or more, and resistors and capacitors are 1206 or larger. No chip sockets. Terminals and the fuse unplug. | Must | Parts list review. On a test board, replace the processor module, one DIP chip and one output transistor without damaging the board. |
 
 ## Trunk length and voltage
 
@@ -273,7 +273,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 
 | Block | Approach | Candidate | Checked |
 | --- | --- | --- | --- |
-| Controller | Module on a small plug-in card, on two 20-way 2.54 mm headers, with its decoupling and USB protection | [ESP32-S3-WROOM-1-N8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | Variants without PSRAM are rated -40 to 85 C. The R8 and R16V variants are only rated to 65 C, so avoid them. |
+| Controller | Module soldered directly to the board by its 1.27 mm edge pads. Espressif says the pad underneath need not be soldered, so leave it open to keep the module removable | [ESP32-S3-WROOM-1-N8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | Variants without PSRAM are rated -40 to 85 C. The R8 and R16V variants are only rated to 65 C, so avoid them. |
 | CAN | 5 V transceiver with a 3.3 V logic pin, soldered DIP-8 | Microchip MCP2562FD-E/P | Bus pins rated +/-58 V, logic pin 1.8 to 5.5 V |
 | 5 V rail | Three-pin switching converter module | [RECOM R-78HB5.0-0.5](https://recom-power.com/pdf/Innoline/R-78HB-0.5.pdf) | 9 to 72 V in, 0.5 A, -40 to 85 C with derating, SIP-3 |
 | 3.3 V rail | Linear regulator from 5 V. Radio off, so no radio peaks. | Microchip MCP1825S-3302E/AB | 0.5 A, 6 V maximum input, junction -40 to 125 C, TO-220-3 |
@@ -285,7 +285,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a part rated 0.5 W or more. Filter on the collector, pull-up to 3.3 V. | Vishay SFH620A-3, soldered DIP-4 | -55 to 100 C, AC input |
 | Display port | Direct 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin, transistor for the backlight | [Newhaven NHD-C0420AZ-FSW-FBW-3V3](https://newhavendisplay.com/content/specs/NHD-C0420AZ-FSW-FBW-3V3.pdf) on a lid adapter | 3.0 to 3.6 V, 2.5 mA maximum plus a 60 mA typical backlight, I2C address 0x3C to 0x3F, -20 to +70 C operating, -30 to +80 C storage |
 | Temperature | One-wire sensor on its own pin, away from the display bus | DS18B20+ | TO-92. Data sheet not read. |
-| USB | Through-hole USB-C receptacle on the main board, 5.1 k resistors on both CC pins. The protection array is on the processor card. Bus power is diode-ORed into the 5 V rail. | [GCT USB4085-GF-A](https://gct.co/files/specs/usb4085-spec.pdf), USBLC6-2SC6 | USB4085: -40 to 85 C. USB data is on GPIO19 and GPIO20 of the module. |
+| USB | Through-hole USB-C receptacle on the main board, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. Bus power is diode-ORed into the 5 V rail. | [GCT USB4085-GF-A](https://gct.co/files/specs/usb4085-spec.pdf), USBLC6-2SC6 | USB4085: -40 to 85 C. USB data is on GPIO19 and GPIO20 of the module. |
 | Address | 4-position switch read through an I2C expander, which also drives the backlight and display reset. An address that cannot be read keeps every output off. | Microchip MCP23008-E/P, soldered DIP-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. J7 repeats it for the door. | Kingbright WP154A4SUREQBFZGC | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper |  |  |
@@ -323,7 +323,7 @@ The board has no enclosure. It snaps into an open DIN-rail carrier and sits on t
 - **Carrier:** Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, an open carrier that clips to the rail and holds a bare board. The same range’s 72 mm kit is listed at -40 to +105 C and UL 94 V0.
 - **Board outline:** 108 x 80 mm, with the 80 mm along the rail, two layers. The exact size and edge clearances come from measuring the carrier; see the open questions.
 - **Terminals:** J1 (trunk) on the bottom edge, toward the M12 receptacle in the bottom wall. J2 (outputs) on the top edge, toward the interface relays’ coil terminals. J3 (inputs) and J4 (display) on the edge facing away from the contactors.
-- **Antenna:** The radio is off, so antenna placement does not matter. The processor card can sit anywhere with room above it to unplug.
+- **Antenna:** The radio is off, so antenna placement does not matter. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
 In a single-circuit box, the level rail carries the bond terminal, contactor, coil fuse, override switch, partition, interface relay, this board and one end bracket: about 190 of the 254 mm available in the Bud NBF-32218. A box with more circuits needs a longer rail and a larger enclosure, which is not laid out yet.
@@ -372,7 +372,7 @@ Power metering is a separate, optional board. The controller carries only an exp
 2. Pull symbols and footprints for the checked parts, and confirm each “not looked up” part against its data sheet as it is placed.
 3. Simulate the heartbeat detector in ngspice. Done: see `sim/heartbeat.py`. Run it again if any value or part changes.
 4. Set net classes for 24 V, the CAN pair and the feedback input clearance before routing.
-5. Draw the outline and terminal positions from the carrier drawing, then place the processor card with room to unplug it.
+5. Draw the outline and terminal positions from the carrier drawing, then place the processor module with room for an iron at its edge pads.
 6. Run the electrical and design rule checks, then export fabrication files with a parts list and placement file for assembly.
 
 ## Sources

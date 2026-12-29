@@ -1,7 +1,6 @@
 Block,Qty,Part,Package,Unplugs,Key ratings,Alternate,Status
-Processor card,1,Espressif ESP32-S3-WROOM-1-N8,SMD module on plug-in card,Card plugs in,-40 to 85 C; no PSRAM,WROOM-1U-N8 with external antenna,Rating from data sheet; in stock at LCSC
-Processor card,1,ST USBLC6-2SC6,SOT-23-6 on plug-in card,Card plugs in,USB ESD protection,Several second sources,In stock at LCSC
-Processor card,2,2.54 mm pin header and socket 1x20,Through hole,,,Any,Generic
+Processor,1,Espressif ESP32-S3-WROOM-1-N8,SMD module with 1.27 mm edge pads,No,-40 to 85 C; no PSRAM,WROOM-1U-N8 with external antenna,Rating from data sheet; in stock at LCSC
+USB,1,ST USBLC6-2SC6,SOT-23-6 with 0.95 mm pitch,No,USB ESD protection,Several second sources,In stock at LCSC
 5 V supply,1,RECOM R-78HB5.0-0.5,SIP-3,No,9 to 72 V in; 0.5 A; -40 to 85 C with derating,None confirmed,Active; in stock at DigiKey and Mouser
 3.3 V supply,1,Microchip MCP1825S-3302E/AB,TO-220-3,No,6 V in max; 0.5 A; -40 to 125 C junction,To find,Rating from data sheet; TO-220 stock not checked
 CAN,1,Microchip MCP2562FD-E/P,DIP-8,No,Bus pins +/-58 V; -40 to 125 C,Microchip MCP2562-E/P,Rating from data sheet; in stock at Newark
