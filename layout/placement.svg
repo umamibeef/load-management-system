@@ -7,10 +7,10 @@
 <rect x="669.3000000000001" y="184.3" width="122.39999999999999" height="243" rx="6" fill="#f5ebb0" fill-opacity="0.3"/>
 <rect x="669.3000000000001" y="436.3" width="122.39999999999999" height="112.5" rx="6" fill="#f3c3bd" fill-opacity="0.3"/>
 <rect x="327.29999999999995" y="743.1999999999999" width="96.3" height="177.29999999999998" rx="6" fill="#c9d7f0" fill-opacity="0.3"/>
-<rect x="219.3" y="472.3" width="252" height="259.2" rx="6" fill="#f6d9b8" fill-opacity="0.3"/>
+<rect x="219.3" y="439" width="252" height="292.5" rx="6" fill="#f6d9b8" fill-opacity="0.3"/>
 <defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c2410c"/></marker></defs>
-<polyline points="254,925 254,697 431,697 431,610 254,610 254,571" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#a)"/>
-<polyline points="514,502 372,502 372,561 330,561 330,585" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#a)"/>
+<polyline points="251,925 251,697 431,697 431,583 251,583 251,546" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#a)"/>
+<polyline points="514,480 338,480 338,534 316,534 316,560" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#a)"/>
 <rect x="223.8" y="97" width="189" height="85.5" rx="3" fill="#cfe3d4" stroke="#555"/>
 <text x="318.29999999999995" y="136.75" text-anchor="middle" font-size="15.0" font-weight="bold">J2</text>
 <text x="318.29999999999995" y="152.75" text-anchor="middle" font-size="13.0">outputs</text>
@@ -84,55 +84,55 @@
 <rect x="223.8" y="670.3000000000001" width="94.5" height="54" rx="3" fill="#f6d9b8" stroke="#555"/>
 <text x="271.05" y="694.3000000000001" text-anchor="middle" font-size="15.0" font-weight="bold">F1</text>
 <text x="271.05" y="710.3000000000001" text-anchor="middle" font-size="13.0">fuse</text>
-<rect x="331.79999999999995" y="678.4" width="63" height="37.800000000000004" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="363.29999999999995" y="701.3" text-anchor="middle" font-size="12.0" font-weight="bold">D2</text>
+<rect x="337.20000000000005" y="678.4" width="63" height="37.800000000000004" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="368.70000000000005" y="701.3" text-anchor="middle" font-size="12.0" font-weight="bold">D2</text>
 <rect x="417.3" y="668.0500000000001" width="27" height="58.5" rx="3" fill="#f6d9b8" stroke="#555"/>
 <text x="430.8" y="701.3000000000001" text-anchor="middle" font-size="12.0" font-weight="bold">D1</text>
-<rect x="394.79999999999995" y="576.7" width="72" height="72" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="430.8" y="609.6999999999999" text-anchor="middle" font-size="15.0" font-weight="bold">C1</text>
-<text x="430.8" y="625.6999999999999" text-anchor="middle" font-size="13.0">bulk</text>
-<rect x="358.79999999999995" y="583.4499999999999" width="27" height="58.5" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="372.29999999999995" y="616.6999999999999" text-anchor="middle" font-size="12.0" font-weight="bold">D3</text>
-<rect x="426.3" y="490.75" width="40.5" height="22.5" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="446.55" y="506.0" text-anchor="middle" font-size="12.0" font-weight="bold">D8</text>
-<rect x="387.6" y="475" width="36" height="54" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="405.6" y="506.0" text-anchor="middle" font-size="12.0" font-weight="bold">F2</text>
-<rect x="319.20000000000005" y="529" width="30.599999999999998" height="19.8" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="334.5" y="542.9000000000001" text-anchor="middle" font-size="12.0" font-weight="bold">C3</text>
-<rect x="358.79999999999995" y="481.3" width="27" height="58.5" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="372.29999999999995" y="514.55" text-anchor="middle" font-size="12.0" font-weight="bold">D4</text>
-<rect x="294" y="584.8000000000001" width="48.6" height="45" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="318.29999999999995" y="604.3000000000001" text-anchor="middle" font-size="15.0" font-weight="bold">U2</text>
-<text x="318.29999999999995" y="620.3000000000001" text-anchor="middle" font-size="13.0">3.3 V</text>
-<rect x="294" y="633.4" width="48.6" height="34.199999999999996" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="318.29999999999995" y="654.5" text-anchor="middle" font-size="12.0" font-weight="bold">C2</text>
-<rect x="226.5" y="582.1" width="54" height="50.4" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="253.5" y="604.3" text-anchor="middle" font-size="15.0" font-weight="bold">L1</text>
-<text x="253.5" y="620.3" text-anchor="middle" font-size="13.0">coil</text>
-<rect x="228.3" y="538" width="50.4" height="33.300000000000004" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="253.5" y="558.6500000000001" text-anchor="middle" font-size="12.0" font-weight="bold">C4</text>
-<rect x="286.79999999999995" y="532.5999999999999" width="23.400000000000002" height="43.199999999999996" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="298.5" y="558.2" text-anchor="middle" font-size="12.0" font-weight="bold">D7</text>
+<rect x="394.79999999999995" y="547" width="72" height="72" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="430.8" y="580.0" text-anchor="middle" font-size="15.0" font-weight="bold">C1</text>
+<text x="430.8" y="596.0" text-anchor="middle" font-size="13.0">bulk</text>
+<rect x="355.20000000000005" y="553.75" width="27" height="58.5" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="368.70000000000005" y="587.0" text-anchor="middle" font-size="12.0" font-weight="bold">D3</text>
+<rect x="426.3" y="468.25" width="40.5" height="22.5" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="446.55" y="483.5" text-anchor="middle" font-size="12.0" font-weight="bold">D8</text>
+<rect x="364.20000000000005" y="461.5" width="54" height="36" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="391.20000000000005" y="483.5" text-anchor="middle" font-size="12.0" font-weight="bold">F2</text>
+<rect x="375.9" y="507.40000000000003" width="30.599999999999998" height="19.8" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="391.20000000000005" y="521.3" text-anchor="middle" font-size="12.0" font-weight="bold">C3</text>
+<rect x="324.6" y="450.25" width="27" height="58.5" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="338.1" y="483.5" text-anchor="middle" font-size="12.0" font-weight="bold">D4</text>
+<rect x="292.20000000000005" y="560.5" width="48.6" height="45" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="316.5" y="580.0" text-anchor="middle" font-size="15.0" font-weight="bold">U2</text>
+<text x="316.5" y="596.0" text-anchor="middle" font-size="13.0">3.3 V</text>
+<rect x="292.20000000000005" y="615.4" width="48.6" height="34.199999999999996" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="316.5" y="636.5" text-anchor="middle" font-size="12.0" font-weight="bold">C2</text>
+<rect x="223.8" y="557.8" width="54" height="50.4" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="250.8" y="580.0" text-anchor="middle" font-size="15.0" font-weight="bold">L1</text>
+<text x="250.8" y="596.0" text-anchor="middle" font-size="13.0">coil</text>
+<rect x="225.60000000000002" y="512.8" width="50.4" height="33.300000000000004" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="250.8" y="533.45" text-anchor="middle" font-size="12.0" font-weight="bold">C4</text>
+<rect x="229.2" y="477.7" width="43.199999999999996" height="23.400000000000002" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="250.8" y="493.4" text-anchor="middle" font-size="12.0" font-weight="bold">D7</text>
 <rect x="223.8" y="191.5" width="45" height="39.6" rx="3" fill="#f3c3bd" stroke="#555"/>
 <text x="246.3" y="215.29999999999998" text-anchor="middle" font-size="12.0" font-weight="bold">Q1</text>
-<rect x="223.8" y="238.29999999999998" width="45" height="225" rx="3" fill="#f3c3bd" stroke="#555"/>
-<text x="246.3" y="354.8" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
+<rect x="223.8" y="238.29999999999998" width="45" height="153" rx="3" fill="#f3c3bd" stroke="#555"/>
+<text x="246.3" y="318.79999999999995" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
 <rect x="272.58" y="191.5" width="45" height="39.6" rx="3" fill="#f3c3bd" stroke="#555"/>
 <text x="295.08" y="215.29999999999998" text-anchor="middle" font-size="12.0" font-weight="bold">Q2</text>
-<rect x="272.58" y="238.29999999999998" width="45" height="225" rx="3" fill="#f3c3bd" stroke="#555"/>
-<text x="295.08" y="354.8" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
+<rect x="272.58" y="238.29999999999998" width="45" height="153" rx="3" fill="#f3c3bd" stroke="#555"/>
+<text x="295.08" y="318.79999999999995" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
 <rect x="321.36" y="191.5" width="45" height="39.6" rx="3" fill="#f3c3bd" stroke="#555"/>
 <text x="343.86" y="215.29999999999998" text-anchor="middle" font-size="12.0" font-weight="bold">Q3</text>
-<rect x="321.36" y="238.29999999999998" width="45" height="225" rx="3" fill="#f3c3bd" stroke="#555"/>
-<text x="343.86" y="354.8" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
+<rect x="321.36" y="238.29999999999998" width="45" height="153" rx="3" fill="#f3c3bd" stroke="#555"/>
+<text x="343.86" y="318.79999999999995" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
 <rect x="370.14" y="191.5" width="45" height="39.6" rx="3" fill="#f3c3bd" stroke="#555"/>
 <text x="392.64" y="215.29999999999998" text-anchor="middle" font-size="12.0" font-weight="bold">Q4</text>
-<rect x="370.14" y="238.29999999999998" width="45" height="225" rx="3" fill="#f3c3bd" stroke="#555"/>
-<text x="392.64" y="354.8" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
+<rect x="370.14" y="238.29999999999998" width="45" height="153" rx="3" fill="#f3c3bd" stroke="#555"/>
+<text x="392.64" y="318.79999999999995" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
 <rect x="418.92" y="191.5" width="45" height="39.6" rx="3" fill="#f3c3bd" stroke="#555"/>
 <text x="441.41999999999996" y="215.29999999999998" text-anchor="middle" font-size="12.0" font-weight="bold">Q5</text>
-<rect x="418.92" y="238.29999999999998" width="45" height="225" rx="3" fill="#f3c3bd" stroke="#555"/>
-<text x="441.41999999999996" y="354.8" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
+<rect x="418.92" y="238.29999999999998" width="45" height="153" rx="3" fill="#f3c3bd" stroke="#555"/>
+<text x="441.41999999999996" y="318.79999999999995" text-anchor="middle" font-size="11.2" font-weight="bold">driver</text>
 <rect x="150" y="1059.5" width="14" height="14" fill="#cfe3d4" stroke="#555"/><text x="169" y="1071.5" font-size="13">Connectors</text>
 <rect x="256.0" y="1059.5" width="14" height="14" fill="#f6d9b8" stroke="#555"/><text x="275.0" y="1071.5" font-size="13">Power</text>
 <rect x="326.0" y="1059.5" width="14" height="14" fill="#f3c3bd" stroke="#555"/><text x="345.0" y="1071.5" font-size="13">Outputs, fail-safe</text>

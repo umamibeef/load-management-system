@@ -18,7 +18,7 @@ Output switches,5,MMBT5401 (four current limits and the CAN LED),SOT-23,No,150 V
 Watchdog,1,Nexperia 74HC123D,SOIC-16,No,-40 to 125 C,TI CD74HC123M96,About 15000 at LCSC
 Watchdog,2,Samsung CL31B105KBHNNNE 1 uF 50 V X7R 10 percent,1206,No,-55 to 125 C for X7R,Any,About 828000 at LCSC
 Inputs,8,Lite-On LTV-354T-A,SOP-4 with 2.54 mm pitch,No,AC input; 3.75 kV; -55 to 110 C,Everlight EL354N,About 412000 at LCSC
-Inputs,8,Yageo RC1210FR-073K3L 3.3 k 0.5 W,1210,No,-55 to 155 C,Any 0.5 W,About 1700 at LCSC
+Inputs and master switch,9,Yageo RC1210FR-073K3L 3.3 k 0.5 W,1210,No,-55 to 155 C,Any 0.5 W,About 1700 at LCSC
 Expander,2,Microchip MCP23008-E/SO (one on the board and one on the display adapter),SOIC-18,No,-40 to 125 C; 25 mA per pin,To find,Rating from data sheet; in stock at LCSC
 Status LED,1,GL5050RGB01-A,5 x 5 mm RGB common cathode,No,-40 to 85 C,Any 5050 with separate pins,About 20000 at LCSC
 Lid,1,Newhaven NHD-0420AZ-FSW-GBW-33V3 20x4 LCD,2.54 mm pin row,Soldered to adapter,3.3 V; -20 to 70 C,NHD-0420H1Z-FSW-GBW-33V3,Active; about 1600 at DigiKey on an undated listing
@@ -35,9 +35,10 @@ J6,1,Molex 22-23-2061 6-way locking header (metering),2.54 mm,Plug,-40 to 80 C,A
 Buttons,2,C&K PTS645SK43SMTR92LFS (BOOT and RESET),6 x 6 mm gull wing,No,-40 to 85 C,Any 6 mm,In stock at LCSC
 Termination,1,PZ254V-11-02P 2-pin header with jumper cap,2.54 mm,Jumper,-40 to 105 C,Any,In stock at LCSC
 CAN protection,2,SMBJ33CA suppressor,SMB; two large end pads,No,33 V standoff; 53.3 V clamp at 11.3 A,SMBJ33CA from others,Over 200000 at LCSC across makers
-Indicator LEDs,2,SZYY1206G green (power and CAN),1206,No,-40 to 85 C,Any,In stock at LCSC
-Indicator LEDs,12,SZYY1206G green (outputs and inputs),1206,No,-40 to 85 C,Any,In stock at LCSC
-Small parts,1,Set of 1 percent resistors 0.25 W and 100 nF and 10 uF 50 V X7R capacitors,1206 (10 uF is 1210),No,,Any,Values set in the schematic
+Indicator LEDs,2,XL-2012SYGC yellow-green (power and CAN),0805,No,-40 to 85 C,SZYY0805YG,About 230000 at LCSC
+Indicator LEDs,12,XL-2012SYGC yellow-green (outputs and inputs),0805,No,-40 to 85 C,SZYY0805YG,About 230000 at LCSC
+Termination,1,120 ohm 1 percent 0.25 W resistor,1206,No,-55 to 155 C,Any,Common part
+Small parts,1,Set of 1 percent resistors 0.125 W and 100 nF and 10 uF 50 V X7R capacitors,0805 (10 uF is 1210),No,,Any,Values set in the schematic; hottest 0805 resistor is 72 mW
 Lid,1,Display adapter board,Our own small board,Crimped plug,,,NOT DESIGNED YET; all its parts are chosen
 Lid,1,Bourns 3362P-1-103LF 10 k trimmer (contrast),Through hole,No,,Any 10 k,Stock not checked
 Lid,4,APEM IR series 16 mm IP67 momentary button,Panel mount,Wires,-40 to 85 C; gold-plated contacts,APEM IP series,EXACT PART NOT PICKED
