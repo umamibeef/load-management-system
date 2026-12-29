@@ -107,7 +107,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R9 | I2C port at 3.3 V for the 20 x 4 display on the lid, cable up to 0.5 m, 100 kHz | Must | Display runs for 24 hours on a 0.5 m cable with no corrupted characters |
 | R10 | Node address set by a 4-position switch | Should | All 16 settings read correctly |
 | R11 | USB-C for programming and logs, with BOOT and RESET buttons. The board can be programmed from USB alone, without 24 V. | Must | Firmware uploaded with only USB connected |
-| R12 | LEDs for power, heartbeat, CAN activity, each output and each input | Should | Visual check |
+| R12 | LEDs for power, heartbeat, CAN activity, each output and each input, plus one RGB status LED that sums up the state of the box | Should | Visual check, with each RGB state forced in turn |
 | R13 | Every part rated -40 to +85 C or wider. An on-board temperature sensor reports box temperature. | Must | Parts list reviewed line by line against data sheets. A soak in a household freezer as a practical check. |
 | R14 | Every part used at no more than 80 percent of its rated operating voltage and 60 percent of its rated current and power. Surge clamps are exempt from the voltage figure. | Should | Parts list reviewed against the schematic’s worst case |
 | R15 | Open board on a DIN-rail carrier, no enclosure. No more than 100 mm along the rail. | Must | Fitted on the rail in the box, and checked in the box model |
@@ -116,6 +116,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R18 | Works with Wi-Fi and Bluetooth switched off | Must | Full verification run with the radio disabled |
 | R19 | The board and firmware are identical in every remote box; only the address and the number of circuits fitted differ | Must | Two boards swapped between boxes with only the address changed |
 | R20 | Works on a trunk up to 150 m long with up to 4 remote boxes, on 14 AWG power conductors. At least 20 V at J1 of the farthest box. | Must | Voltage drop by calculation. On the bench, 4 boards at full load through a resistance equal to 150 m of 14 AWG, with the supply at 22.8 V. CAN traffic error-free over 150 m of the actual cable. |
+| R21 | Repairable with a soldering iron. Every part on the main board is through-hole. The processor is on a plug-in card, integrated circuits in DIP packages are socketed, and terminals and the fuse unplug. The card is the only place surface-mount parts are allowed. | Must | Parts list review. On a test board, replace the processor card, one socketed chip and one output transistor using hand tools. |
 
 ## Trunk length and voltage
 
@@ -132,7 +133,7 @@ The table gives the longest one-way trunk that meets this in the worst case: the
 | 8 | 30 m | 45 m | 75 m | 125 m |
 
 - The gauge is that of the +24 V and 0 V conductors. The base station’s own load is not on the trunk.
-- J1 accepts wire up to 16 AWG, so a heavier trunk needs a short 16 AWG tail at each box.
+- J1’s 5.08 mm plug accepts 24 to 12 AWG, so the trunk wire lands on it directly.
 - If a run is too long for the table, use heavier wire or feed the 24 V from a point nearer the middle of the trunk.
 
 ## Safety and certification constraints
@@ -151,14 +152,15 @@ These set what the circuit has to make possible; the firmware itself is a separa
 
 1. **Start-up:** Every output stays off until a self-test passes, the control loop is running, the heartbeat is toggling, and a valid permit message has arrived from the base station. The self-test confirms that the master rail is off before the heartbeat starts.
 2. **Permit timeout:** The base station broadcasts a permit once a second, with a separate flag for each circuit. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again.
-3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. A stall of more than 10 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
+3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. A stall of more than 17 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
 4. **Feedback check:** The firmware compares each feedback input with its command for that circuit. The feedback contact is normally closed, so the input is on when the contactor is open. Input off while commanded open means a welded contactor, a welded interface relay, the override switch in use, or a broken feedback wire. Input on while commanded closed means the contactor did not pull in, usually a lost coil supply. Both are reported on CAN and the display.
 5. **Buttons:** IN5 to IN8 are one button each for circuits 1 to 4. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base station within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart.
 6. **Address:** The node address is read from the switch at start-up.
 7. **Temperature:** The box temperature is reported on CAN, with warning thresholds at or inside the contactors’ limits of -25 and +55 C.
 8. **Display:** A blank, missing or faulty display, or a stuck display bus, never delays or changes the switching of a circuit. The display recovers by itself when it warms up.
-9. **Master switch test:** With every output commanded off, the firmware stops the heartbeat with the pin high, confirms the master rail drops within 100 ms, then resumes. Stopping high matters, because only that shows a shorted coupling capacitor. If it does not drop, the firmware reports the fault and keeps every output off. The time since the last passed test is reported on CAN.
-10. **Resets:** The task watchdog and brown-out detector are enabled, and the reset reason is reported after every restart.
+9. **RGB status LED:** Flashing red is a fault, slow-flashing blue is no permit from the base station, steady yellow is a circuit forced on or off, and steady green is all circuits in automatic with no fault. The first that applies wins. Off means no power or no running firmware. The flashing makes the states readable without telling the colours apart. J7 can carry a second LED to the door.
+10. **Master switch test:** With every output commanded off, the firmware stops the heartbeat with the pin high, confirms the master rail drops within 100 ms, then resumes. Stopping high matters, because only that shows a shorted coupling capacitor. If it does not drop, the firmware reports the fault and keeps every output off. The time since the last passed test is reported on CAN.
+11. **Resets:** The task watchdog and brown-out detector are enabled, and the reset reason is reported after every restart.
 
 ## Risks
 
@@ -189,8 +191,8 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 
 ## Open questions
 
-- [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V, and an SMBJ28A suppressor clamps at 45.4 V at its 13.3 A peak rating, below the channel switch’s 48 V limit. The margin is small, so check the clamp against the expected surge current before layout.
-- [x] **Master switch and four channels:** One TPS281C30 as the master and one four-channel TPS4H160-Q1, version A. Two different parts make it less likely that one surge shorts both.
+- [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. A P6KE33CA suppressor clamps at 45.7 V at its 13.1 A peak rating. The output transistors, input diode and 5 V converter are all rated 72 V or more, so the margin is wide.
+- [x] **Master switch and four channels:** Five TIP32C transistors, one as the master and one per channel, each channel with its own current limit. These replace the protected switch chips chosen earlier, which came in packages that are hard to replace by hand.
 - [x] **Feedback contact:** Use the normally closed contact of ABB’s EH04-11N add-on block, so a broken wire shows as a fault. ABB’s catalogue lists it for every ESB..N contactor from ESB16 to ESB100, with a minimum load of 17 V and 5 mA, which R8 meets. ABB’s catalogue does not call it a mirror contact, so weld detection is treated as likely but not guaranteed. No safety function depends on it, because the board cannot open a welded contactor in any case.
 - [x] **Derating rule:** 80 percent for operating voltage, 60 percent for current and power.
 - [x] **Lowest trunk voltage:** At least 20 V at the farthest box, with worst-case wire lengths in the trunk length and voltage section. The headline figure is 150 m with 4 boxes on 14 AWG.
@@ -200,7 +202,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 - [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** The switch stays.
 - [x] **RS-485 footprint:** Left out.
-- [ ] **Carrier dimensions:** The carrier is Phoenix Contact 1310926, UM-PRO-KIT-B72-L80-7035. Its listing gives a 72 x 80 mm board, 1.4 to 1.8 mm thick, and 83.8 x 92.3 mm on the rail. It also lists only 4300 mm² of board surface, so part of the board may be unusable. Buy one kit and measure the board fit and edge clearances before fixing the outline.
+- [ ] **Carrier dimensions:** Through-hole parts need more room than 72 x 80 mm, so the carrier is Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, for a 108 x 80 mm board. Listings give 83.8 mm along the rail, which meets R15, and 127.8 mm across it. Confirm the box has that height free, then buy one kit and measure the board fit and edge clearances before fixing the outline.
 
 ## Proposed design
 
@@ -259,29 +261,33 @@ J1 follows the M12 receptacle’s pin numbers, so its five leads land in order.
 |  |  | 5 | Display reset |
 |  |  | 6 | Backlight, switched |
 | J5 USB | USB-C receptacle |  | Programming and logs |
+| J7 Door LED | 4-position header | 1 to 4 | Red, green, blue, 0 V. Optional. |
 
 Each contact wires between J3 pin 1 and its input. The shield’s drain lead is grounded at the base station only, so J1 pin 1 is just a safe place to park it.
 
 ## Circuit blocks and candidate parts
 
+The full parts list, with alternates and what is still unchecked, is in `parts.csv`.
+
 Ratings in the “Checked” column come from the maker’s page or data sheet, linked under Sources. Everything else is a starting suggestion to check in the data sheet before it goes in the schematic.
 
 | Block | Approach | Candidate | Checked |
 | --- | --- | --- | --- |
-| Controller | Module with its radio approvals already done | [ESP32-S3-WROOM-1-N8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | Variants without PSRAM are rated -40 to 85 C. The R8 and R16V variants are only rated to 65 C, so avoid them. |
-| CAN | 5 V transceiver with a 3.3 V logic pin | [TI TCAN1042HV](https://www.ti.com/product/TCAN1042HV) | Bus fault protection to +/-70 V, common-mode range +/-30 V, junction -55 to 150 C, SOIC-8 |
-| 5 V rail | Wide-input buck converter | [TI LMR36506](https://www.ti.com/product/LMR36506), fixed 5 V | 3 to 65 V in, 0.6 A, transients to 70 V, junction -40 to 150 C. It is a 2 x 2 mm leadless package; TI lists the LMR51606 as a SOT-23 sibling, which is easier to inspect. |
-| 3.3 V rail | Linear regulator from 5 V, 600 mA or more for radio peaks | AP2112K-3.3 or similar | Not looked up |
-| Input protection | Fuse, series diode for reverse polarity, transient suppressor, 50 V bulk capacitor | 1 A fuse, Schottky diode, SMBJ28A suppressor | SMBJ28A: 28 V standoff, 31.1 V minimum breakdown, 45.4 V clamp at 13.3 A. Fuse and diode not looked up. |
-| Master switch | One protected high-side switch feeding all four channels, enabled only by the heartbeat detector | [TI TPS281C30A](https://www.ti.com/product/TPS281C30) | 6 to 36 V operating, 64 V absolute maximum, current limit adjustable from 1 A, -40 to 125 C. The latest data sheet lists only the 5 x 5 mm QFN. |
-| Output switches | One four-channel protected high-side switch, current limited to 0.25 to 0.5 A per channel | [TI TPS4H160-Q1](https://www.ti.com/product/TPS4H160-Q1), version A | 4 to 40 V operating, 48 V for transients under 400 ms, open-drain status output per channel, -40 to 125 C ambient, 28-pin HTSSOP |
+| Controller | Module on a small plug-in card, on two 20-way 2.54 mm headers, with its decoupling and USB protection | [ESP32-S3-WROOM-1-N8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | Variants without PSRAM are rated -40 to 85 C. The R8 and R16V variants are only rated to 65 C, so avoid them. |
+| CAN | 5 V transceiver with a 3.3 V logic pin, socketed DIP-8 | Microchip MCP2562FD-E/P | Bus pins rated +/-58 V, logic pin 1.8 to 5.5 V |
+| 5 V rail | Three-pin switching converter module | [RECOM R-78HB5.0-0.5](https://recom-power.com/pdf/Innoline/R-78HB-0.5.pdf) | 9 to 72 V in, 0.5 A, -40 to 85 C with derating, SIP-3 |
+| 3.3 V rail | Linear regulator from 5 V. Radio off, so no radio peaks. | Microchip MCP1825S-3302E/AB | 0.5 A, 6 V maximum input, junction -40 to 125 C, TO-220-3 |
+| Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | 1 A slow 5 x 20 mm fuse, P6KE33CA, SB1100 | P6KE33CA: 28.2 V standoff, 45.7 V clamp at 13.1 A, works in both directions. SB1100: 100 V, 1 A. |
+| Master switch | One PNP transistor feeding all four channels, turned on only by the heartbeat detector through a 2N5551 | TIP32C | 100 V, 3 A, -65 to 150 C, TO-220 |
+| Output switches | Per channel: a PNP transistor, a 22 ohm sense resistor and a 2N5401 that limit the current, and a 2N5551 driver. A 100 k and 10 k divider lets the firmware read each output’s voltage. | TIP32C, 2N5401, 2N5551 | Simulated in `sim/output_stage.py`: a shorted output is held to 27 to 36 mA indefinitely, at about 1 W. With 20 V at J1 the relay gets 19.1 V. |
 | Load | Interface relay coil | [Phoenix PLC-RSC-24DC/21](https://www.phoenixcontact.com/product/2966171) | 9 mA typical at 24 V, input range 18.5 to 33.6 V, built-in freewheeling diode, 4 kV test voltage between coil and contact |
-| Heartbeat detector | Capacitor-coupled diode pump. A square wave on the heartbeat pin charges a small reservoir; a bleed resistor empties it when the toggling stops. A Schmitt buffer turns the reservoir voltage into the master switch’s enable. | 220 ohm in series with the pin, two 2.2 uF X7R in series as the coupling capacitor, BAT54S, 1.5 uF X7R reservoir, two 43 k 1 percent bleed resistors in parallel, 74LVC1G17 | Simulated in `sim/heartbeat.py` over 192 worst-case corners from -40 to 85 C: drop-out within 96 ms with the pin stuck high and 55 ms stuck low, including 5 ms for the switches. Rides through a 10 ms stall. No single part failure keeps the outputs on. |
-| Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a part rated 0.5 W or more. Filter on the collector, pull-up to 3.3 V. | TLP290 or LTV-354T class | Not looked up |
+| Heartbeat detector | Capacitor-coupled diode pump. A square wave on the heartbeat pin charges a small reservoir; a bleed resistor empties it when the toggling stops. A comparator turns the reservoir voltage into the master switch’s enable. Its second half inverts the signal. | 220 ohm in series with the pin, two 2.2 uF X7R in series as the coupling capacitor, two BAT85, one 2.2 uF X7R reservoir, two 43 k 1 percent bleed resistors in parallel, LM2903P with a 10 k, 10 k and 22 k 1 percent threshold divider on 3.3 V | Simulated in `sim/heartbeat.py` over 192 worst-case corners from -40 to 85 C: drop-out within 74 ms with the pin stuck high and 49 ms stuck low, including 5 ms for the switches. Rides through a 17 ms stall. No single failure among the pump’s parts keeps the outputs on. |
+| Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a part rated 0.5 W or more. Filter on the collector, pull-up to 3.3 V. | Vishay SFH620A-3, socketed DIP-4 | -55 to 100 C, AC input |
 | Display port | Direct 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin, transistor for the backlight | [Newhaven NHD-C0420AZ-FSW-FBW-3V3](https://newhavendisplay.com/content/specs/NHD-C0420AZ-FSW-FBW-3V3.pdf) on a lid adapter | 3.0 to 3.6 V, 2.5 mA maximum plus a 60 mA typical backlight, I2C address 0x3C to 0x3F, -20 to +70 C operating, -30 to +80 C storage |
-| Temperature | I2C sensor on the 3.3 V side | TMP102 class | Not looked up |
-| USB | USB-C receptacle, 5.1 k resistors on both CC pins, protection array. Bus power is diode-ORed into the 5 V rail. | USBLC6-2 | USB data is on GPIO19 and GPIO20 of the module |
-| Address | 4-position switch read through an I2C expander, which also switches the backlight. An address that cannot be read keeps every output off. | TCA9534 class | Not looked up |
+| Temperature | One-wire sensor on its own pin, away from the display bus | DS18B20+ | TO-92. Data sheet not read. |
+| USB | Through-hole USB-C receptacle on the main board, 5.1 k resistors on both CC pins. The protection array is on the processor card. Bus power is diode-ORed into the 5 V rail. | [GCT USB4085-GF-A](https://gct.co/files/specs/usb4085-spec.pdf), USBLC6-2SC6 | USB4085: -40 to 85 C. USB data is on GPIO19 and GPIO20 of the module. |
+| Address | 4-position switch read through an I2C expander, which also drives the backlight and display reset. An address that cannot be read keeps every output off. | Microchip MCP23008-E/P, socketed DIP-18 | -40 to 125 C, 25 mA per pin |
+| Status LED | 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. J7 repeats it for the door. | Kingbright WP154A4SUREQBFZGC | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper |  |  |
 
 **How the fail-safe works:** Each output passes through two switches in series. The master switch feeds all four channels and is enabled only while the heartbeat detector’s reservoir is charged. Each channel switch is enabled by its own command pin. A heartbeat pin stuck high or stuck low passes no current through the coupling capacitor, so the reservoir drains, the master switch opens and every output drops. A channel switch that fails shorted is still cut off by the master switch. A master switch that fails shorted leaves each channel under command, and the firmware finds it at start-up by reading the master rail before the heartbeat starts. The heartbeat must be toggled by the control loop itself. A hardware PWM channel would keep running after a crash and defeat the purpose.
@@ -294,16 +300,16 @@ This is a proposed allocation for the ESP32-S3-WROOM-1-N8. It avoids the four st
 | --- | --- | --- | --- |
 | CAN transmit | GPIO17 | Out | The CAN controller can be routed to any pin |
 | CAN receive | GPIO18 | In |  |
-| I2C data | GPIO8 | Both | Display, temperature sensor and expander |
+| I2C data | GPIO8 | Both | Display and expander |
 | I2C clock | GPIO9 | Out |  |
 | Heartbeat | GPIO10 | Out | Feeds the pump; toggled by the control loop |
 | OUT1 to OUT4 command | GPIO11, 12, 13, 14 | Out | Pull-down on each |
-| Output fault 1 to 4 | GPIO21, 40, 41, 42 | In | One open-drain status per channel, pull-ups to 3.3 V |
-| Master rail sense | GPIO1 | In | Divider from the master rail, read at start-up and while running |
-| IN1 to IN4 | GPIO4, 5, 6, 7 | In | Contactor feedback, low when the normally closed contact is closed, meaning the contactor is open |
-| IN5 to IN8 | GPIO15, 16, 38, 39 | In | Door buttons |
-| Display reset | GPIO47 | Out | The address switch and backlight are on the I2C expander |
-| Status LEDs | GPIO2, GPIO48 | Out | Heartbeat and CAN activity |
+| Output voltage 1 to 4 | GPIO2, 4, 5, 6 | Analog in | Low while commanded on means a short or overload. High while commanded off means a shorted switch. |
+| Master rail sense | GPIO1 | Analog in | Divider from the master rail, read at start-up and while running |
+| IN1 to IN4 | GPIO7, 15, 16, 21 | In | Contactor feedback, low when the normally closed contact is closed, meaning the contactor is open |
+| IN5 to IN8 | GPIO38, 39, 40, 41 | In | Door buttons |
+| Temperature | GPIO42 | Both | One-wire |
+| RGB status LED | GPIO37, 47, 48 | Out | Red, green, blue. The heartbeat and CAN LEDs are driven by hardware. |
 | USB | GPIO19, GPIO20 |  | D- and D+ |
 | BOOT button | GPIO0 | In | Strapping pin, pull-up |
 | Console | GPIO43, GPIO44 |  | To test pads only |
@@ -314,10 +320,10 @@ GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because 
 
 The board has no enclosure. It snaps into an open DIN-rail carrier and sits on the level rail beside the interface relay.
 
-- **Carrier:** Phoenix Contact 1310926, UM-PRO-KIT-B72-L80-7035, an open carrier that clips to the rail and holds a bare board. It is rated -40 to +105 C and UL 94 V0. These figures are from Phoenix’s listing as shown in search results.
-- **Board outline:** 72 x 80 mm, two layers. The exact size and edge clearances come from measuring the carrier; see the open questions.
+- **Carrier:** Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, an open carrier that clips to the rail and holds a bare board. The same range’s 72 mm kit is listed at -40 to +105 C and UL 94 V0.
+- **Board outline:** 108 x 80 mm, with the 80 mm along the rail, two layers. The exact size and edge clearances come from measuring the carrier; see the open questions.
 - **Terminals:** J1 (trunk) on the bottom edge, toward the M12 receptacle in the bottom wall. J2 (outputs) on the top edge, toward the interface relays’ coil terminals. J3 (inputs) and J4 (display) on the edge facing away from the contactors.
-- **Antenna:** The module’s antenna overhangs the board edge farthest from the contactors, with no copper under it.
+- **Antenna:** The radio is off, so antenna placement does not matter. The processor card can sit anywhere with room above it to unplug.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
 In a single-circuit box, the level rail carries the bond terminal, contactor, coil fuse, override switch, partition, interface relay, this board and one end bracket: about 190 of the 254 mm available in the Bud NBF-32218. A box with more circuits needs a longer rail and a larger enclosure, which is not laid out yet.
@@ -347,7 +353,7 @@ Power metering is a separate, optional board. The controller carries only an exp
 | 4 | SCL | GPIO9 |
 | 5 | IRQ | GPIO35 \[to confirm free on the N8 module\] |
 | 6 | RESET | GPIO36 \[to confirm\] |
-| 7 | Spare | GPIO37 \[to confirm\] |
+| 7 | Not used |  |
 | 8 | 0 V |  |
 
 **Sensor connector on the add-in:** one pluggable terminal with seven two-wire inputs, six current and one voltage. Each input has a series resistor, a clamp and a resistor-capacitor filter.
@@ -366,21 +372,20 @@ Power metering is a separate, optional board. The controller carries only an exp
 2. Pull symbols and footprints for the checked parts, and confirm each “not looked up” part against its data sheet as it is placed.
 3. Simulate the heartbeat detector in ngspice. Done: see `sim/heartbeat.py`. Run it again if any value or part changes.
 4. Set net classes for 24 V, the CAN pair and the feedback input clearance before routing.
-5. Draw the outline and terminal positions from the carrier drawing, then place the module with its antenna clear.
+5. Draw the outline and terminal positions from the carrier drawing, then place the processor card with room to unplug it.
 6. Run the electrical and design rule checks, then export fabrication files with a parts list and placement file for assembly.
 
 ## Sources
 
 - [ESP32-S3-WROOM-1 data sheet, Espressif](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
-- [TCAN1042HV product page, Texas Instruments](https://www.ti.com/product/TCAN1042HV)
-- [LMR36506 product page, Texas Instruments](https://www.ti.com/product/LMR36506)
-- [TPS281C30 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/tps281c30.pdf)
-- [TPS4H160-Q1 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/tps4h160-q1.pdf)
-- [SMBJ suppressor table, Semtech](https://mouser.com/datasheet/2/761/Semtech_SMBJxxA-3572231.pdf)
+- [P6KE suppressor data sheet, Vishay](https://www.vishay.com/docs/88369/p6ke.pdf)
+- [TIP32C data sheet, onsemi](https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf)
+- [SFH620A data sheet, Vishay](https://www.vishay.com/docs/83675/sfh620a.pdf)
+- [LM2903 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/lm2903.pdf)
 - [NHD-C0420AZ-FSW-FBW-3V3 data sheet, Newhaven](https://newhavendisplay.com/content/specs/NHD-C0420AZ-FSW-FBW-3V3.pdf)
 - [ESB..N installation contactor catalogue, ABB](https://new.abb.com/docs/librariesprovider22/default-document-library/2cdc103051c0201_en_i_catalog_installation_contactors.pdf?sfvrsn=9dc5c60a_0)
 - [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)
 - [UM-PRO extruded profile housings, Phoenix Contact](https://www.phoenixcontact.com/en-us/products/electronics-housings/um-pro-extruded-profile-housings)
 - [DeviceNet M12 receptacle data sheet, Lumberg](https://www.mouser.com/datasheet/2/46/DN0936DMC151-1314797.pdf)
 
-The two switch data sheets, the display data sheet and the ABB catalogue were checked directly for the ratings quoted here. The rest were read as search results and product-page extracts.
+The data sheets for the parts in the “Checked” column, the display and the ABB catalogue were checked directly, except where a row says otherwise. The rest were read as search results and product-page extracts.

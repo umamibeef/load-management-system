@@ -1,24 +1,35 @@
 #!/usr/bin/env python3
 """Worst-case simulation of the heartbeat detector (needs ngspice).
 
-GPIO --Rs--C1--+--D2-->|--+-- reservoir --> 74LVC1G17 --> master switch enable
+GPIO --Rs--C1--+--D2-->|--+-- reservoir --> LM2903N --> master switch
                D1 to 0 V  Cres || Rb to 0 V
 
-Schmitt limits are from the SN74LVC1G17 data sheet at 3 V, moved to the
-pessimistic end for a 3.2 to 3.4 V rail. The diode model approximates a BAT54S.
+The comparator's thresholds come from a 1 % divider on the 3.3 V rail: 10 k to
+3.3 V, 10 k to 0 V, 22 k feedback, 2.2 k pull-up. They follow the rail. The diode
+model approximates a BAT85.
 """
 import itertools, math, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 # C1 is two 2.2 uF in series and Rb is two 43 k in parallel, so that no single
 # shorted capacitor or open resistor defeats the drop-out.
-RS, C1, CRES, RB = 220, 1.1e-6, 1.5e-6, 21.5e3
+RS, C1, CRES, RB = 220, 1.1e-6, 2.2e-6, 21.5e3
 if len(sys.argv) == 5:      # try other values: Rs C1 Cres Rb
     RS, C1, CRES, RB = map(float, sys.argv[1:])
 PASS = 1e-3                 # control loop pass: the pin toggles once per pass
 CTOL, RTOL = 0.25, 0.01     # X7R: 10 % tolerance plus 15 % temperature; 1 % resistor
-ILEAK = 5e-6                # Schmitt input leakage limit, either direction
-VTN_MIN, VTN_MAX, VTP_MIN, VTP_MAX = 0.89, 1.41, 1.48, 2.14
+ILEAK = 0.5e-6              # comparator bias limit is 0.25 uA; doubled for board leakage
+
+def thresholds(vdd):
+    """(falling min, falling max, rising max) over 1 % resistors, 15 mV offset, output low 0 to 0.4 V"""
+    fall, rise = [], []
+    for t, b, f in itertools.product((0.99, 1.01), repeat=3):
+        gt, gb, gf = 1/(10e3*t), 1/(10e3*b), 1/(22e3*f)
+        fall += [(vdd*gt + vol*gf)/(gt+gb+gf) for vol in (0, 0.4)]
+        gf = 1/(22e3*f + 2.2e3)
+        rise.append(vdd*(gt+gf)/(gt+gb+gf))
+    return min(fall) - 0.015, max(fall) + 0.015, max(rise) + 0.015
+
 STOP, END = 0.4, 0.9
 LIMIT, SWITCH = 100, 5      # ms: R5, and an allowance for the switches to turn off
 
@@ -50,12 +61,13 @@ wrdata OUT v(r)
         assert path, out.stderr + out.stdout
         w = [tuple(map(float, l.split()[:2])) for l in open(path) if l.strip()]
     assert w[-1][0] > END * 0.99, "simulation stopped early"
+    vtn_min, vtn_max, vtp_max = thresholds(vdd)
     before = min(v for t, v in w if STOP - 0.05 < t < STOP)
     def fall(th):
         """ms after the stop when the reservoir goes below th for good"""
         above = [t for t, v in w if t >= STOP and v > th]
         return (above[-1] - STOP) * 1e3 if above else 0.0
-    return dict(before=before, drop=fall(VTN_MIN), hold=fall(VTN_MAX), final=w[-1][1])
+    return dict(before=before, drop=fall(vtn_min), hold=fall(vtn_max), on=w[-1][1] > vtn_min, margin=before - vtp_max)
 
 def corners(tpass):
     keys = itertools.product((1-CTOL, 1+CTOL), (1-CTOL, 1+CTOL), (1-RTOL, 1+RTOL), (3.2, 3.4), (-40, 25, 85), (-ILEAK, ILEAK), (0, 1))
@@ -71,8 +83,8 @@ def check(name, passed, text):
 for tpass in (PASS,):
     res = corners(tpass)
     print(f"\n{len(res)} corner runs, loop pass {tpass*1e3:.0f} ms")
-    lo = min(r["before"] for _, r in res)
-    check("turns on", lo > VTP_MAX, f"lowest reservoir while toggling {lo:.2f} V, needs {VTP_MAX}")
+    m = min(r["margin"] for _, r in res)
+    check("turns on", m > 0.1, f"reservoir clears the turn-on threshold by at least {m:.2f} V")
     for s, n in ((0, "low"), (1, "high")):
         d = max(r["drop"] for j, r in res if j["stuck"] == s)
         check(f"stuck {n}", d + SWITCH <= LIMIT, f"slowest drop-out {d:.1f} ms + {SWITCH} ms for the switches, limit {LIMIT}")
@@ -84,7 +96,7 @@ FAULTS = {"none": {}, "one C1 shorted": dict(c1=2*C1), "one Rb open": dict(rb=2*
           "(both C1 shorted)": dict(short_c1=True), "(both Rb open)": dict(rb=1e9)}
 for name, kw in FAULTS.items():
     rs = [run(stuck=s, **kw) for s in (1, 0)]
-    off = all(r["final"] < VTN_MIN for r in rs)
+    off = not any(r["on"] for r in rs)
     if not name.startswith("("): ok &= off
-    print(f"  {name:18} " + " / ".join("STAYS ON" if r["final"] > VTN_MIN else f"off {r['drop']:.0f} ms" for r in rs))
+    print(f"  {name:18} " + " / ".join("STAYS ON" if r["on"] else f"off {r['drop']:.0f} ms" for r in rs))
 print("\nALL CHECKS PASS" if ok else "\nCHECKS FAILED"); raise SystemExit(not ok)
