@@ -22,7 +22,7 @@ P = [  # name, note, x, y, w, h, kind
  ("J5","USB-C",71.5,86,8.5,9,"conn"),
 ]
 for i, n in enumerate(("master", "OUT1", "OUT2", "OUT3", "OUT4")):
-    P += [(f"Q{i+1}", n, 8.5 + 12.7*i, 17, 10.5, 5, "out"), ("drive", n, 8 + 12.7*i, 23.3, 12, 12, "out")]
+    P += [(f"Q{i+1}", n, 8.5 + 12.7*i, 17, 10.5, 5, "out"), ("control", n, 8 + 12.7*i, 23.3, 12, 12, "out")]
 
 bad = 0
 for i, a in enumerate(P):
