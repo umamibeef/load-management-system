@@ -116,7 +116,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R18 | Works with Wi-Fi and Bluetooth switched off | Must | Full verification run with the radio disabled |
 | R19 | The board and firmware are identical in every remote box; only the address and the number of circuits fitted differ | Must | Two boards swapped between boxes with only the address changed |
 | R20 | Works on a trunk up to 150 m long with up to 4 remote boxes, on 14 AWG power conductors. At least 20 V at J1 of the farthest box. | Must | Voltage drop by calculation. On the bench, 4 boards at full load through a resistance equal to 150 m of 14 AWG, with the supply at 22.8 V. CAN traffic error-free over 150 m of the actual cable. |
-| R21 | Repairable with ordinary soldering tools. Through-hole parts are preferred. Surface-mount parts are allowed if every connection that must be soldered is visible at the part’s edge, the pin pitch is 0.95 mm or more, and resistors and capacitors are 1206 or larger. No chip sockets. Terminals and the fuse unplug. | Must | Parts list review. On a test board, replace the processor module, one DIP chip and one output transistor without damaging the board. |
+| R21 | Repairable with ordinary soldering tools. Through-hole parts are preferred. Surface-mount parts are allowed if every connection that must be soldered is visible at the part’s edge, the pin pitch is 0.95 mm or more, and resistors and capacitors are 1206 or larger. No chip sockets. Terminals and the fuse unplug. | Must | Parts list review. On a test board, replace the processor module, one chip and one output transistor without damaging the board. |
 
 ## Trunk length and voltage
 
@@ -202,6 +202,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 - [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** The switch stays.
 - [x] **RS-485 footprint:** Left out.
+- [ ] **Input clearance:** The 5 mm rule for IN1 to IN4 cannot be met at J3 itself, where 5.08 mm terminals leave only about 3 mm between neighbouring pads. Decide whether to leave empty positions between them or to apply the rule only between the inputs and the rest of the board.
 - [ ] **Carrier dimensions:** Through-hole parts need more room than 72 x 80 mm, so the carrier is Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, for a 108 x 80 mm board. Listings give 83.8 mm along the rail, which meets R15, and 127.8 mm across it. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 25 mm above and below a centred carrier. Buy one kit and measure the board fit and edge clearances before fixing the outline.
 
 ## Proposed design
@@ -274,19 +275,19 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Block | Approach | Candidate | Checked |
 | --- | --- | --- | --- |
 | Controller | Module soldered directly to the board by its 1.27 mm edge pads. Espressif says the pad underneath need not be soldered, so leave it open to keep the module removable | [ESP32-S3-WROOM-1-N8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | Variants without PSRAM are rated -40 to 85 C. The R8 and R16V variants are only rated to 65 C, so avoid them. |
-| CAN | 5 V transceiver with a 3.3 V logic pin, soldered DIP-8 | Microchip MCP2562FD-E/P | Bus pins rated +/-58 V, logic pin 1.8 to 5.5 V |
+| CAN | 5 V transceiver with a 3.3 V logic pin, SOIC-8 | Microchip MCP2562FD-E/SN | Bus pins rated +/-58 V, logic pin 1.8 to 5.5 V |
 | 5 V rail | Three-pin switching converter module | [RECOM R-78HB5.0-0.5](https://recom-power.com/pdf/Innoline/R-78HB-0.5.pdf) | 9 to 72 V in, 0.5 A, -40 to 85 C with derating, SIP-3 |
 | 3.3 V rail | Linear regulator from 5 V. Radio off, so no radio peaks. | Microchip MCP1825S-3302E/AB | 0.5 A, 6 V maximum input, junction -40 to 125 C, TO-220-3 |
 | Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | 1 A slow 5 x 20 mm fuse, P6KE33CA, SB1100 | P6KE33CA: 28.2 V standoff, 45.7 V clamp at 13.1 A, works in both directions. SB1100: 100 V, 1 A. |
 | Master switch | One PNP transistor feeding all four channels, turned on only by the heartbeat detector through a 2N5551 | TIP32C | 100 V, 3 A, -65 to 150 C, TO-220 |
 | Output switches | Per channel: a PNP transistor, a 22 ohm sense resistor and a 2N5401 that limit the current, and a 2N5551 driver. A 100 k and 10 k divider lets the firmware read each output’s voltage. | TIP32C, 2N5401, 2N5551 | Simulated in `sim/output_stage.py`: a shorted output is held to 27 to 36 mA indefinitely, at about 1 W. With 20 V at J1 the relay gets 19.1 V. |
 | Load | Interface relay coil | [Phoenix PLC-RSC-24DC/21](https://www.phoenixcontact.com/product/2966171) | 9 mA typical at 24 V, input range 18.5 to 33.6 V, built-in freewheeling diode, 4 kV test voltage between coil and contact |
-| Heartbeat detector | Capacitor-coupled diode pump. A square wave on the heartbeat pin charges a small reservoir; a bleed resistor empties it when the toggling stops. A comparator turns the reservoir voltage into the master switch’s enable. Its second half inverts the signal. | 220 ohm in series with the pin, two 2.2 uF X7R in series as the coupling capacitor, two BAT85, one 2.2 uF X7R reservoir, two 43 k 1 percent bleed resistors in parallel, LM2903P with a 10 k, 10 k and 22 k 1 percent threshold divider on 3.3 V | Simulated in `sim/heartbeat.py` over 192 worst-case corners from -40 to 85 C: drop-out within 74 ms with the pin stuck high and 49 ms stuck low, including 5 ms for the switches. Rides through a 17 ms stall. No single failure among the pump’s parts keeps the outputs on. |
+| Heartbeat detector | Capacitor-coupled diode pump. A square wave on the heartbeat pin charges a small reservoir; a bleed resistor empties it when the toggling stops. A comparator turns the reservoir voltage into the master switch’s enable. Its second half inverts the signal. | 220 ohm in series with the pin, two 2.2 uF X7R in series as the coupling capacitor, two BAT85, one 2.2 uF X7R reservoir, two 43 k 1 percent bleed resistors in parallel, LM2903 in SOIC-8 with a 10 k, 10 k and 22 k 1 percent threshold divider on 3.3 V | Simulated in `sim/heartbeat.py` over 192 worst-case corners from -40 to 85 C: drop-out within 74 ms with the pin stuck high and 49 ms stuck low, including 5 ms for the switches. Rides through a 17 ms stall. No single failure among the pump’s parts keeps the outputs on. |
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a part rated 0.5 W or more. Filter on the collector, pull-up to 3.3 V. | Vishay SFH620A-3, soldered DIP-4 | -55 to 100 C, AC input |
 | Display port | Direct 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin, transistor for the backlight | [Newhaven NHD-C0420AZ-FSW-FBW-3V3](https://newhavendisplay.com/content/specs/NHD-C0420AZ-FSW-FBW-3V3.pdf) on a lid adapter | 3.0 to 3.6 V, 2.5 mA maximum plus a 60 mA typical backlight, I2C address 0x3C to 0x3F, -20 to +70 C operating, -30 to +80 C storage |
 | Temperature | One-wire sensor on its own pin, away from the display bus | DS18B20+ | TO-92. Data sheet not read. |
 | USB | Through-hole USB-C receptacle on the main board, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. Bus power is diode-ORed into the 5 V rail. | [GCT USB4085-GF-A](https://gct.co/files/specs/usb4085-spec.pdf), USBLC6-2SC6 | USB4085: -40 to 85 C. USB data is on GPIO19 and GPIO20 of the module. |
-| Address | 4-position switch read through an I2C expander, which also drives the backlight and display reset. An address that cannot be read keeps every output off. | Microchip MCP23008-E/P, soldered DIP-18 | -40 to 125 C, 25 mA per pin |
+| Address | 4-position switch read through an I2C expander, which also drives the backlight and display reset. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. J7 repeats it for the door. | Kingbright WP154A4SUREQBFZGC | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper |  |  |
 
@@ -327,6 +328,19 @@ The board has no enclosure. It snaps into an open DIN-rail carrier and sits on t
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
 In a single-circuit box, the level rail carries the bond terminal, contactor, coil fuse, override switch, partition, interface relay, this board and one end bracket: about 190 of the 254 mm available in the Bud NBF-32218. A box with more circuits needs a longer rail and a larger enclosure, which is not laid out yet.
+
+## Rough placement
+
+![Rough placement of the parts on the 80 x 108 mm board, to scale](images/placement.png)
+
+Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 77 percent of the area estimated to be clear of the carrier. That is dense, so the final layout may need more surface-mount parts.
+
+- Outputs, their transistors and the heartbeat circuit are grouped at the top, close to the interface relays’ wiring.
+- The line-side wiring of the inputs stays on the right edge, with the isolators between it and the processor.
+- The trunk, fuse and power conversion are at the bottom.
+- The CAN chip, comparator and expander are in SOIC packages, and small resistors and capacitors are 1206, to make room.
+- The clear area is estimated from the board areas in Phoenix’s listings: about 2.5 mm lost along the top and bottom, and 8 mm at each end. Measure it on a real kit.
+- J5 is drawn at the right edge, inside the 8 mm end strip. Check that the carrier’s end piece leaves the USB opening clear.
 
 ## Metering add-in board
 
