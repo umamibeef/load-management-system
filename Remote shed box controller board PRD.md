@@ -329,6 +329,7 @@ Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everyth
 - The outputs are at the top left, with their transistors directly below J2 and the watchdog below those.
 - The inputs are at the bottom right. Their resistors, isolators and lights follow in rows above J3. The wetting supply’s fuse, F3, sits between J1 and J3.
 - All the power parts are in one rectangle across the middle, above the trunk connector. Trunk power runs left to right through the fuse, surge clamp, polarity diode, bulk capacitor and D3. USB power runs left to right in the row above it. Both end at the 3.3 V converter on the right.
+- **Keep signals away from the converter:** No signal trace runs through or under the power rectangle, on either layer, and the 0 V copper beneath it stays unbroken. The noisy part is the short connection between U2 and L1 at its right end, so keep that as small as possible. The eight input signals go around the left end of the rectangle, about 40 mm from it, crossing only the steady 24 V feed from J1. The display and metering traces stay at the top of the board and never come near it.
 - The display and metering connectors are at the top right, directly above the processor. The lights, the two buttons and the address switch are in one column beside it.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
 - The usable area comes from Phoenix’s catalogue figures; see the carrier entry in the open questions.
