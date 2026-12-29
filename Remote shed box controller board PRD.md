@@ -106,7 +106,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R8 | Eight isolated inputs for dry contacts, wetted from the board’s 24 V with at least 5 mA whenever J1 is at 20 V or more, with about 10 ms of hardware filtering. IN1 to IN4 are the contactor feedbacks, from normally closed auxiliary contacts. IN5 to IN8 are the door buttons, one per circuit. | Must | Each contact closed and opened across R1’s range. Wetting current measured. |
 | R9 | I2C port at 3.3 V for the 20 x 4 display on the lid, cable up to 0.5 m, 100 kHz | Must | Display runs for 24 hours on a 0.5 m cable with no corrupted characters |
 | R10 | Node address set by a 4-position switch | Should | All 16 settings read correctly |
-| R11 | USB-C for programming and logs, with BOOT and RESET buttons. The board can be programmed from USB alone, without 24 V. | Must | Firmware uploaded with only USB connected |
+| R11 | USB-C for programming and logs, with BOOT and RESET buttons. The board can be programmed from USB alone, without 24 V. USB and trunk power can be connected at the same time. | Must | Firmware uploaded with only USB connected, then with both. No current flows back into the USB port or the trunk. |
 | R12 | LEDs for power, heartbeat, CAN activity, each output and each input, plus one RGB status LED that sums up the state of the box | Should | Visual check, with each RGB state forced in turn |
 | R13 | Every part rated -40 to +85 C or wider. An on-board temperature sensor reports box temperature. | Must | Parts list reviewed line by line against data sheets. A soak in a household freezer as a practical check. |
 | R14 | Every part used at no more than 80 percent of its rated operating voltage and 60 percent of its rated current and power. Surge clamps are exempt from the voltage figure. | Should | Parts list reviewed against the schematic’s worst case |
@@ -286,10 +286,11 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Display port | 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and a 2N3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
 | Temperature | One-wire sensor on its own pin, away from the display bus | DS18B20+ | TO-92. Data sheet not read. |
-| USB | Upright through-hole USB-C receptacle facing the lid, next to J1, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. Bus power is diode-ORed into the 5 V rail. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -40 to 85 C per LCSC’s listing. Check the pinout and footprint against its drawing. USB data is on GPIO19 and GPIO20 of the module. |
+| USB | Upright through-hole USB-C receptacle facing the lid, next to J1, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 and D4 feed the 3.3 V regulator from whichever 5 V source is higher and stop either from feeding back into the other. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -40 to 85 C per LCSC’s listing. Check the pinout and footprint against its drawing. USB data is on GPIO19 and GPIO20 of the module. |
 | Address | 4-position switch read through an I2C expander. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. J7 repeats it for the door. | Kingbright WP154A4SUREQBFZGC | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
-| Termination | 120 ohm across the CAN pair through a 2-pin jumper |  |  |
+| Termination | 120 ohm across the CAN pair through a 2-pin jumper, next to J1 |  |  |
+| CAN protection | Two-line surge protector at J1. Its 36 V standoff is above the trunk’s 28 V, so a trunk wire touching a CAN line does not make it conduct. | Nexperia PESD2CANFD36LT-QR, SOT-23 | 36 V standoff per LCSC’s listing. Check that its clamp voltage stays inside the CAN chip’s +/-58 V. |
 
 **How the fail-safe works:** Each output passes through two switches in series. The master switch feeds all four channels and is enabled only while the heartbeat detector’s reservoir is charged. Each channel switch is enabled by its own command pin. A heartbeat pin stuck high or stuck low passes no current through the coupling capacitor, so the reservoir drains, the master switch opens and every output drops. A channel switch that fails shorted is still cut off by the master switch. A master switch that fails shorted leaves each channel under command, and the firmware finds it at start-up by reading the master rail before the heartbeat starts. The heartbeat must be toggled by the control loop itself. A hardware PWM channel would keep running after a crash and defeat the purpose.
 
@@ -331,16 +332,18 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ## Rough placement
 
-![Rough placement of the parts on the 80 x 108 mm board, to scale](images/placement.png)
+![Rough placement of the parts on the 80 x 107.5 mm board, to scale](images/placement.png)
 
-Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 76 percent of the usable area. That is dense, so the final layout may need more surface-mount parts.
+Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 77 percent of the usable area. That is dense, so the final layout may need more surface-mount parts.
 
 - Outputs, their transistors and the heartbeat circuit are grouped at the top, close to the interface relays’ wiring.
 - The line-side wiring of the inputs stays on the right edge, with the isolators between it and the processor.
 - All the power parts are in one rectangle in the bottom right corner, next to the trunk connector. Power runs right along the bottom row through the fuse, surge clamp and polarity diode, then left along the top row through the bulk capacitor, 5 V converter and 3.3 V regulator. USB power joins from the left through D4. The surge current stays in the corner, away from the processor.
 - The CAN chip, comparator and expander are in SOIC packages, and small resistors and capacitors are 1206, to make room.
-- The clear area is estimated from the board areas in Phoenix’s listings: about 2.5 mm lost along the top and bottom, and 8 mm at each end. Measure it on a real kit.
-- USB-C is just below the processor and next to the trunk connector. It is an upright socket facing the lid, so the cable plugs in from the front and nothing at the board’s edges can block it.
+- The usable area comes from Phoenix’s catalogue figures; see the carrier entry in the open questions.
+- USB-C is directly below the processor, with its protection chip between the two. It is an upright socket facing the lid, so the cable plugs in from the front.
+- Everything on the CAN lines is lined up behind the trunk connector: surge protection and the 120 ohm resistor with its jumper first, then the CAN chip.
+- The layout borrows from two Adafruit open designs, the [Metro ESP32-S3](https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB) and the [RP2040 CAN Bus Feather](https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB). Protection and termination sit right behind their connector, power parts follow the order the current flows, each regulator has its capacitors against it, and BOOT and RESET sit side by side. As on their boards, print a label at every terminal, button and light.
 
 ## Metering add-in board
 
