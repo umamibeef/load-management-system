@@ -55,7 +55,7 @@ for n, t, x, y, w, h, k in P:
         o.append(f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="{min(12, fs):.1f}" font-weight="bold">{lab}</text>')
 for yy, a, b in ((Y(H/2), "Interface relays", "this side"),):
     o.append(f'<text x="{X(0)-75}" y="{yy}" text-anchor="middle" font-size="14">{a}</text><text x="{X(0)-75}" y="{yy+18}" text-anchor="middle" font-size="14">{b}</text>')
-    o.append(f'<text x="{X(W)+75}" y="{yy}" text-anchor="middle" font-size="14">Door wiring</text><text x="{X(W)+75}" y="{yy+18}" text-anchor="middle" font-size="14">this side</text>')
+    o.append(f'<text x="{X(W)+76}" y="{yy}" text-anchor="middle" font-size="13">Lid buttons and</text><text x="{X(W)+76}" y="{yy+18}" text-anchor="middle" font-size="13">contactor feedback</text>')
 lx = X(0)
 for k, t in (("conn","Connectors"),("power","Power"),("out","Outputs, fail-safe"),("proc","Processor, CAN"),("inp","Isolated inputs"),("ui","Lights, buttons")):
     o.append(f'<rect x="{lx}" y="{Y(H)+22}" width="14" height="14" fill="{C[k]}" stroke="#555"/><text x="{lx+19}" y="{Y(H)+34}" font-size="13">{t}</text>'); lx += 34 + 7.2*len(t)

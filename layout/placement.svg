@@ -118,7 +118,7 @@
 <text x="733.1999999999999" y="330.7" text-anchor="middle" font-size="15.0" font-weight="bold">drive</text>
 <text x="733.1999999999999" y="346.7" text-anchor="middle" font-size="13.0">OUT4</text>
 <text x="75" y="556.0" text-anchor="middle" font-size="14">Interface relays</text><text x="75" y="574.0" text-anchor="middle" font-size="14">this side</text>
-<text x="945" y="556.0" text-anchor="middle" font-size="14">Door wiring</text><text x="945" y="574.0" text-anchor="middle" font-size="14">this side</text>
+<text x="946" y="556.0" text-anchor="middle" font-size="13">Lid buttons and</text><text x="946" y="574.0" text-anchor="middle" font-size="13">contactor feedback</text>
 <rect x="150" y="1064" width="14" height="14" fill="#cfe3d4" stroke="#555"/><text x="169" y="1076" font-size="13">Connectors</text>
 <rect x="256.0" y="1064" width="14" height="14" fill="#f6d9b8" stroke="#555"/><text x="275.0" y="1076" font-size="13">Power</text>
 <rect x="326.0" y="1064" width="14" height="14" fill="#f3c3bd" stroke="#555"/><text x="345.0" y="1076" font-size="13">Outputs, fail-safe</text>
