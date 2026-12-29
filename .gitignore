@@ -1,4 +1,7 @@
+__pycache__/
 .DS_Store
-*.raw
 *-backups/
+*.kicad_prl
+*.raw
+~*.lck
 fp-info-cache

@@ -25,8 +25,10 @@
 <rect x="472.2" y="97" width="99" height="58.5" rx="3" fill="#cfe3d4" stroke="#555"/>
 <text x="521.7" y="123.25" text-anchor="middle" font-size="15.0" font-weight="bold">J4</text>
 <text x="521.7" y="139.25" text-anchor="middle" font-size="13.0">display</text>
-<rect x="584.7" y="108.25" width="54" height="36" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="611.7" y="130.25" text-anchor="middle" font-size="12.0" font-weight="bold">F4</text>
+<rect x="584.7" y="98.8" width="54" height="36" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="611.7" y="120.80000000000001" text-anchor="middle" font-size="12.0" font-weight="bold">F4</text>
+<rect x="593.7" y="142" width="36" height="31.5" rx="3" fill="#c9d7f0" stroke="#555"/>
+<text x="611.7" y="161.75" text-anchor="middle" font-size="12.0" font-weight="bold">D10</text>
 <rect x="652.2" y="97" width="144" height="58.5" rx="3" fill="#cfe3d4" stroke="#555"/>
 <text x="724.1999999999999" y="123.25" text-anchor="middle" font-size="15.0" font-weight="bold">J6</text>
 <text x="724.1999999999999" y="139.25" text-anchor="middle" font-size="13.0">metering</text>
@@ -139,4 +141,4 @@
 <rect x="489.6" y="1059.5" width="14" height="14" fill="#c9d7f0" stroke="#555"/><text x="508.6" y="1071.5" font-size="13">Processor, CAN</text>
 <rect x="624.4000000000001" y="1059.5" width="14" height="14" fill="#e3d3ee" stroke="#555"/><text x="643.4000000000001" y="1071.5" font-size="13">Isolated inputs</text>
 <rect x="766.4000000000001" y="1059.5" width="14" height="14" fill="#f5ebb0" stroke="#555"/><text x="785.4000000000001" y="1071.5" font-size="13">Lights, buttons</text>
-<text x="150" y="1103.5" font-size="13">Dashed line: usable area, from Phoenix’s catalogue figures for this carrier. The rail runs left to right behind the board.</text><text x="150" y="1123.5" font-size="13">Orange: trunk power through F1, D2, D1, C1 and D3 to the 3.3 V converter U2 and coil L1. USB power joins through D8, F2 and D4.</text><text x="150" y="1143.5" font-size="13">C2 to C4: converter capacitors. JP1, R1: 120 ohm termination. Driver: small parts for each output. F3, F4: resettable fuses.</text><text x="150" y="1163.5" font-size="13">D5, D9: CAN surge clamps. D6: USB protection. C5, C6: watchdog timing. D7, D8: over-voltage clamps.</text></svg>
+<text x="150" y="1103.5" font-size="13">Dashed line: usable area, from Phoenix’s catalogue figures for this carrier. The rail runs left to right behind the board.</text><text x="150" y="1123.5" font-size="13">Orange: trunk power through F1, D2, D1, C1 and D3 to the 3.3 V converter U2 and coil L1. USB power joins through D8, F2 and D4.</text><text x="150" y="1143.5" font-size="13">C2 to C4: converter capacitors. JP1, R1: 120 ohm termination. Driver: small parts for each output. F3, F4: resettable fuses.</text><text x="150" y="1163.5" font-size="13">D5, D9: CAN surge clamps. D6, D10: USB and display protection. C5, C6: watchdog timing. D7, D8: over-voltage clamps.</text></svg>

@@ -11,7 +11,7 @@ C = dict(conn="#cfe3d4", power="#f6d9b8", out="#f3c3bd", proc="#c9d7f0", inp="#e
 P = [  # name, note, x, y, w, h, kind
  # top edge: outputs, display, metering. bottom edge: trunk, inputs
  ("J2","outputs",8.2,3,21,9.5,"conn"), ("F3","",30.5,96.75,4,6,"inp"), ("J3","inputs",35.8,95,36,9.5,"conn"),
- ("J1","trunk",8.2,95,21,9.5,"conn"), ("J4","display",35.8,3,11,6.5,"conn"), ("F4","",48.3,4.25,6,4,"power"), ("J6","metering",55.8,3,16,6.5,"conn"),
+ ("J1","trunk",8.2,95,21,9.5,"conn"), ("J4","display",35.8,3,11,6.5,"conn"), ("F4","",48.3,3.2,6,4,"power"), ("D10","",49.3,8,4,3.5,"proc"), ("J6","metering",55.8,3,16,6.5,"conn"),
  ("Input resistors","",35.8,90.4,36,3.8,"inp"), ("U7-14","8 isolators",35.8,81.8,36,8,"inp"), ("Filters and lights","",35.8,76.2,36,5,"inp"),
  ("U5","watchdog",58.5,41.5,12,7.5,"out"), ("C5","",58.5,50,5.5,2.4,"out"), ("C6","",65,50,5.5,2.4,"out"), ("U6","expander",58.2,54.6,13,11,"proc"),
  ("U1","ESP32-S3",35.8+0.7,13.5,18,25.5,"proc"), ("D6","",43.5,39.9,4,3.5,"proc"), ("J5","USB-C",40.5,44.3,10,7.3,"conn"),
@@ -70,6 +70,6 @@ for k, t in (("conn","Connectors"),("power","Power"),("out","Outputs, fail-safe"
 o.append(f'<text x="{X(0)}" y="{Y(H)+66}" font-size="13">Dashed line: usable area, from Phoenix’s catalogue figures for this carrier. The rail runs left to right behind the board.</text>'
          f'<text x="{X(0)}" y="{Y(H)+86}" font-size="13">Orange: trunk power through F1, D2, D1, C1 and D3 to the 3.3 V converter U2 and coil L1. USB power joins through D8, F2 and D4.</text>'
          f'<text x="{X(0)}" y="{Y(H)+106}" font-size="13">C2 to C4: converter capacitors. JP1, R1: 120 ohm termination. Driver: small parts for each output. F3, F4: resettable fuses.</text>'
-         f'<text x="{X(0)}" y="{Y(H)+126}" font-size="13">D5, D9: CAN surge clamps. D6: USB protection. C5, C6: watchdog timing. D7, D8: over-voltage clamps.</text></svg>')
+         f'<text x="{X(0)}" y="{Y(H)+126}" font-size="13">D5, D9: CAN surge clamps. D6, D10: USB and display protection. C5, C6: watchdog timing. D7, D8: over-voltage clamps.</text></svg>')
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "placement.svg"), "w").write("\n".join(o))
 raise SystemExit(bool(bad))

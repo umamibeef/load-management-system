@@ -59,7 +59,7 @@ One board handles up to four of these circuits in one box, in any mix. Each circ
 1. Every contactor opens on any fault, loss of power, loss of communication or controller failure, and hardware enforces it.
 2. One board controls one to four circuits, each independently.
 3. All of the box’s 24 V electronics sit on one board, in no more than 100 mm of rail.
-4. The box works unheated outdoors, mounted out of direct sun, with the air inside it from -25 to +55 C. The contactors set both limits. Every part on the board is rated wider, -40 to +85 C, except the pin headers at +80 C.
+4. The box works unheated outdoors, mounted out of direct sun, with the air inside it from -25 to +55 C. The contactors set both limits. Every part on the board is rated wider, -40 to +85 C, except the pin headers at +80 C and the USB socket at -30 to +80 C.
 5. The board stays on the Class 2 side, so the box remains certifiable if a field evaluation is ever needed.
 6. One board design and one firmware image serve every remote box, from a 120 V, 15 A circuit to a 240 V, 60 A one.
 7. Each box can be operated and read locally: buttons on the door, status on the lid display. The display may stop working below -20 C; everything else keeps working.
@@ -108,7 +108,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R10 | Node address set by a 4-position switch | Should | All 16 settings read correctly |
 | R11 | USB-C for programming and logs, with BOOT and RESET buttons. The board can be programmed from USB alone, without 24 V. USB and trunk power can be connected at the same time. | Must | Firmware uploaded with only USB connected, then with both. No current flows back into the USB port or the trunk. |
 | R12 | LEDs for power, CAN activity, each output and each input, plus one RGB status LED that sums up the state of the box | Should | Visual check, with each RGB state forced in turn |
-| R13 | Every part rated -40 to +85 C or wider, except the pin headers, which are rated to +80 C. The processor’s built-in sensor gives an estimate of box temperature. | Must | Parts list reviewed line by line against data sheets. A soak in a household freezer as a practical check. Reported temperature compared with a thermometer in the box after an hour of running. |
+| R13 | Every part rated -40 to +85 C or wider, except the pin headers, which are rated to +80 C, and the USB socket, which is rated -30 to +80 C and is only used at the bench. The processor’s built-in sensor gives an estimate of box temperature. | Must | Parts list reviewed line by line against data sheets. A soak in a household freezer as a practical check. Reported temperature compared with a thermometer in the box after an hour of running. |
 | R14 | Every part used at no more than 80 percent of its rated operating voltage and 60 percent of its rated current and power. Surge clamps are exempt from the voltage figure. | Should | Parts list reviewed against the schematic’s worst case |
 | R15 | Open board on a DIN-rail carrier, no enclosure. No more than 100 mm along the rail. | Must | Fitted on the rail in the box, and checked in the box model |
 | R16 | Field wiring on pluggable screw terminals that accept 22 to 16 AWG | Must | Both wire sizes terminated and pull-tested by hand |
@@ -116,7 +116,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R18 | Works with Wi-Fi and Bluetooth switched off | Must | Full verification run with the radio disabled |
 | R19 | The board and firmware are identical in every remote box; only the address and the number of circuits fitted differ | Must | Two boards swapped between boxes with only the address changed |
 | R20 | Works on a trunk up to 150 m long with up to 4 remote boxes, on 14 AWG power conductors. At least 20 V at J1 of the farthest box. | Must | Voltage drop by calculation. On the bench, 4 boards at full load through a resistance equal to 150 m of 14 AWG, with the supply at 22.8 V. CAN traffic error-free over 150 m of the actual cable. |
-| R21 | Repairable with ordinary soldering tools. Parts are surface-mount to keep the board compact, except connectors, which are through-hole for strength, and parts with no smaller surface-mount version. Every connection that must be soldered is visible at the part’s edge, the pin pitch is 0.95 mm or more, and nothing is smaller than 0805 or SOT-23. No chip sockets. Terminals and the fuse unplug. No ribbon cables anywhere in the box. | Must | Parts list review. On a test board, replace the processor module, one chip and one output transistor without damaging the board. |
+| R21 | Repairable with ordinary soldering tools. Parts are surface-mount to keep the board compact, except connectors, which are through-hole for strength, and parts with no smaller surface-mount version. Every connection that must be soldered is visible at the part’s edge, the pin pitch is 0.95 mm or more (0.9 mm on the USB socket), and nothing is smaller than 0805 or SOT-23. No chip sockets. Terminals and the fuse unplug. No ribbon cables anywhere in the box. | Must | Parts list review. On a test board, replace the processor module, one chip and one output transistor without damaging the board. |
 
 ## Trunk length and voltage
 
@@ -264,7 +264,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Block | Approach | Candidate | Checked |
 | --- | --- | --- | --- |
 | Controller | Module soldered directly to the board by its 1.27 mm edge pads. Espressif says the pad underneath need not be soldered, so leave it open to keep the module removable | [ESP32-S3-WROOM-1-N8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | Variants without PSRAM are rated -40 to 85 C. The R8 and R16V variants are only rated to 65 C, so avoid them. |
-| CAN | 3.3 V transceiver, SOIC-8. Its standby pin is tied low. | [TI TCAN3414DR](https://www.ti.com/lit/ds/symlink/tcan3414.pdf) | 3.0 to 3.6 V supply, bus pins rated +/-58 V |
+| CAN | 3.3 V transceiver, SOIC-8. Its standby and shutdown pins are both tied low; a high level on either one stops it. | [TI TCAN3414DR](https://www.ti.com/lit/ds/symlink/tcan3414.pdf) | 3.0 to 3.6 V supply, bus pins rated +/-58 V |
 | 3.3 V supply | The only regulator on the board. A switching converter makes 3.3 V straight from the trunk or from USB. 33 uH coil (SMNR5040-330MT), 2.2 uF 100 V input and two 22 uF output capacitors, 31.6 k and 10 k 1 percent feedback resistors. | [TI LMR51606XFDBVR](https://www.ti.com/lit/ds/symlink/lmr51606.pdf), SOT-23-6 | 4 to 65 V in, 70 V absolute maximum, 0.6 A, junction -40 to 150 C |
 | 3.3 V over-voltage clamp | An SMF5.0A across the 3.3 V rail. If the converter fails shorted, it holds the rail down until the trunk fuse blows. Without it, 24 V would reach the processor and watchdog. | SMF5.0A, SOD-123FL | Starts to conduct at 6.4 V, so the board may still be damaged. It is there to protect R6. Test this fault on a spare board. |
 | Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | Littelfuse 0154001.DRT 1 A slow fuse and holder, SMBJ28CA, SS110 | SMBJ28CA: 28 V standoff, 45.4 V clamp at 13.3 A, works in both directions. SS110: 100 V, 1 A. Both are surface-mount with two large end pads. |
@@ -275,7 +275,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a 0.5 W part in 1210. Filter on the collector, pull-up to 3.3 V. The input’s light is on this side too, because in series with the contact it would cut the current below 5 mA. | Lite-On LTV-354T-A, SOP-4 with 2.54 mm pitch | -55 to 110 C, AC input, 3.75 kV, per LCSC’s listing |
 | Display port | 3.3 V I2C on its own bus, shared only with the metering header, so a bad display cable cannot affect the address switch. Pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and an MMBT3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
-| USB | Upright through-hole USB-C receptacle facing the lid, below the processor, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -40 to 85 C per LCSC’s listing. Check the pinout and footprint against its drawing. USB data is on GPIO19 and GPIO20 of the module. |
+| USB | Upright through-hole USB-C receptacle facing the lid, below the processor, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -30 to 80 C per its drawing. Pinout and footprint made from the drawing and checked. USB data is on GPIO19 and GPIO20 of the module. |
 | Address | 4-position switch read through an I2C expander, on a bus that never leaves the board. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | Surface-mount 5 x 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. | GL5050RGB01-A | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper, next to J1 |  |  |
@@ -306,7 +306,7 @@ This is a proposed allocation for the ESP32-S3-WROOM-1-N8. It avoids the four st
 | BOOT button | GPIO0 | In | Strapping pin, pull-up |
 | Console | GPIO43, GPIO44 |  | To test pads only |
 
-GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because debugging runs over USB. The transceiver’s standby pin is tied low.
+GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because debugging runs over USB. The transceiver’s standby and shutdown pins are tied low.
 
 ## Mechanical
 
@@ -324,7 +324,7 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ![Rough placement of the parts on the 80 x 107.5 mm board, to scale](images/placement.png)
 
-Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 56 percent of the usable area.
+Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 57 percent of the usable area.
 
 - The outputs are at the top left, with their transistors directly below J2 and their driver parts below those.
 - The inputs are at the bottom right. Their resistors, isolators and lights follow in rows above J3. The wetting supply’s fuse, F3, sits between J1 and J3.
@@ -373,7 +373,17 @@ Power metering is a separate, optional board. The controller carries only an exp
 - Where the voltage sensor mounts in the line-voltage compartment, and its fused tap. It has flying leads and no rail mount.
 - Filter and clamp values, taken from the chip maker’s reference design.
 
+## Schematic
+
+The schematic is a KiCad 10 project in `hardware/`: open `shed-controller.kicad_pro`. `hardware/shed-controller.pdf` is a printout. There is one sheet each for power, processor and USB, CAN, outputs, watchdog, inputs, and address with display and metering.
+
+- Every part comes from the project’s own library, `shedbox`, which holds its symbol, footprint and maker’s part number.
+- `hardware/make_schematic.py` wrote the files. It checks that KiCad reads the same connections that were intended, and that every pin has a matching pad. Stop running it once the schematic is edited by hand, because it overwrites.
+- KiCad’s electrical rule check passes with no errors or warnings.
+
 ## First steps in KiCad
+
+Steps 1 and 2 are done.
 
 1. Create the project with one hierarchical sheet per block: power, controller, CAN, output and heartbeat, inputs, display and USB.
 2. Pull symbols and footprints for the checked parts, and confirm each “not looked up” part against its data sheet as it is placed.

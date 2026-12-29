@@ -1,6 +1,6 @@
 Block,Qty,Part,Package,Unplugs,Key ratings,Alternate,Status
 Processor,1,Espressif ESP32-S3-WROOM-1-N8,SMD module with 1.27 mm edge pads,No,-40 to 85 C; no PSRAM,WROOM-1U-N8 with external antenna,Rating from data sheet; in stock at LCSC
-USB,1,ST USBLC6-2SC6,SOT-23-6 with 0.95 mm pitch,No,USB ESD protection,Several second sources,In stock at LCSC
+USB and display,2,ST USBLC6-2SC6,SOT-23-6 with 0.95 mm pitch,No,USB ESD protection,Several second sources,In stock at LCSC
 3.3 V supply,1,TI LMR51606XFDBVR converter,SOT-23-6 with 0.95 mm pitch,No,4 to 65 V in; 0.6 A; -40 to 150 C junction,LMR51610XDBVR,About 900 at LCSC
 3.3 V supply,1,SMNR5040-330MT 33 uH shielded coil,5 x 5 mm,No,1.1 A,Any 33 uH 1 A,About 9800 at LCSC
 3.3 V supply,1,Murata GRM32ER72A225KA35L 2.2 uF 100 V X7R,1210,No,100 V,Any,About 32000 at LCSC
@@ -20,9 +20,9 @@ Watchdog,2,Samsung CL31B105KBHNNNE 1 uF 50 V X7R 10 percent,1206,No,-55 to 125 C
 Inputs,8,Lite-On LTV-354T-A,SOP-4 with 2.54 mm pitch,No,AC input; 3.75 kV; -55 to 110 C,Everlight EL354N,About 412000 at LCSC
 Inputs and master switch,9,Yageo RC1210FR-073K3L 3.3 k 0.5 W,1210,No,-55 to 155 C,Any 0.5 W,About 1700 at LCSC
 Expander,2,Microchip MCP23008-E/SO (one on the board and one on the display adapter),SOIC-18,No,-40 to 125 C; 25 mA per pin,To find,Rating from data sheet; in stock at LCSC
-Status LED,1,GL5050RGB01-A,5 x 5 mm RGB common cathode,No,-40 to 85 C,Any 5050 with separate pins,About 20000 at LCSC
+Status LED,1,GL5050RGB01-A,5 x 5 mm RGB common cathode,No,-40 to 85 C,Any 5050 with separate pins,LCSC C51933351; pin numbering is not standard so it has its own footprint
 Lid,1,Newhaven NHD-0420AZ-FSW-GBW-33V3 20x4 LCD,2.54 mm pin row,Soldered to adapter,3.3 V; -20 to 70 C,NHD-0420H1Z-FSW-GBW-33V3,Active; about 1600 at DigiKey on an undated listing
-USB,1,TYPE-C 16PLC-H10.0 upright socket (LCSC C3151747),USB-C through hole 10 mm tall,No,-40 to 85 C,GCT USB4085-GF-A if it moves back to an edge,About 48000 at LCSC; ratings from the listing; drawing not checked
+USB,1,TYPE-C 16PLC-H10.0 upright socket (LCSC C3151747),USB-C through hole 10 mm tall,No,-30 to 80 C,GCT USB4085-GF-A if it moves back to an edge,About 48000 at LCSC; pinout and footprint checked against the drawing
 Address,1,DSIC04LSGET 4-position DIP switch,Surface mount with 2.54 mm pitch,No,-40 to 85 C,Any,In stock at LCSC; one listing says -30 C
 J1 and J2,2,Phoenix 1803455 vertical header with 1803604 plug,3.81 mm 5-way,Plugs,30 to 14 AWG; 8 A,Any 3.81 mm MCV type,Sold by several distributors; stock not checked; add coding pins
 J3,1,Phoenix 1803497 vertical header with 1803646 plug,3.81 mm 9-way,Plugs,30 to 14 AWG; 8 A,WJ15EDGVC-3.81-09P,Sold by several distributors; stock not checked

@@ -1,0 +1,1684 @@
+(kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "61d02fe6-1d3c-50d6-b64c-a65aed416a10") (paper "A4")
+(title_block (title "CAN") (date "2026-12-29") (rev "0.1") (comment 1 "24 V DC Class 2. Not built or tested."))
+(lib_symbols
+(symbol "shedbox:+3V3"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+3V3_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+3V3_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:C_0805"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0805_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_0805_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:C_10u"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u 50V X7R"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "shedbox:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_10u_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_10u_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:Jumper_120R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "JP"
+			(at 0 2.794 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fit to terminate"
+			(at 0 -2.286 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:PinHeader_1x02_P2.54mm_Vertical"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper, 2-pole, open"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Jumper SPST"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PZ254V-11-02P" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "Jumper_120R_0_0"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_120R_0_1"
+			(arc
+				(start -1.524 1.27)
+				(mid 0 1.778)
+				(end 1.524 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_120R_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:LED_YG"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "yellow-green"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-2012SYGC" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C965816" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "LED_YG_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_YG_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:MMBT5401"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MMBT5401"
+			(at 5.08 -1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "shedbox:SOT-23_Handsoldering"
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "PNP transistor, base/emitter/collector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "PNP"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=B 2=E 3=C"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "BJT"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMBT5401" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "MMBT5401_0_1"
+			(polyline
+				(pts
+					(xy -2.54 0) (xy 0.635 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 1.905) (xy 0.635 -1.905)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 0.635) (xy 2.54 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 -0.635) (xy 2.54 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.27 0)
+				(radius 2.8194)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 -1.778) (xy 1.778 -2.286) (xy 1.27 -1.27) (xy 2.286 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "MMBT5401_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "E"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:R_0805"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0805_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_0805_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:R_1206"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_1206_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1206_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:SMBJ33CA"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SMBJ33CA"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:D_SMB_Handsoldering"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bidirectional transient-voltage-suppression diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode TVS thyrector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SMBJ33CA" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "SMBJ33CA_0_1"
+			(polyline
+				(pts
+					(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SMBJ33CA_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:TCAN3414DR" (exclude_from_sim no) (in_bom yes) (on_board yes)
+		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "TCAN3414DR" (at 7.62 8.89 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "shedbox:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "TCAN3414DR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "TCAN3414DR_0_1" (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background))))
+		(symbol "TCAN3414DR_1_1"
+			(pin input line (at -10.16 5.08 0) (length 2.54) (name "TXD" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+			(pin output line (at -10.16 0 0) (length 2.54) (name "RXD" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+			(pin input line (at -10.16 -5.08 0) (length 2.54) (name "STB" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+			(pin input line (at -10.16 -2.54 0) (length 2.54) (name "SHDN" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+			(pin power_in line (at 0 10.16 270) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+			(pin power_in line (at 0 -10.16 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+			(pin bidirectional line (at 10.16 2.54 180) (length 2.54) (name "CANH" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+			(pin bidirectional line (at 10.16 -2.54 180) (length 2.54) (name "CANL" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))))
+)
+(wire (pts (xy 68.58 60.96) (xy 66.04 60.96)) (stroke (width 0) (type default)) (uuid "fe3cfa8a-6097-5693-b701-fae2992f0a02"))
+(wire (pts (xy 68.58 66.04) (xy 66.04 66.04)) (stroke (width 0) (type default)) (uuid "01e9e2d5-b2ee-526e-b297-98a685f71725"))
+(wire (pts (xy 68.58 68.58) (xy 63.5 68.58)) (stroke (width 0) (type default)) (uuid "3548286b-8ea1-5ad9-92f1-b0c4f3cf4e10"))
+(wire (pts (xy 63.5 68.58) (xy 63.5 76.2)) (stroke (width 0) (type default)) (uuid "de972622-fcba-5902-a26d-0fedc7183c96"))
+(wire (pts (xy 68.58 71.12) (xy 63.5 71.12)) (stroke (width 0) (type default)) (uuid "b2d1660f-98aa-5f1e-ae21-1117c3115372"))
+(wire (pts (xy 88.9 63.5) (xy 165.1 63.5)) (stroke (width 0) (type default)) (uuid "a57d249f-cd6d-5fe1-85f5-1abd15572544"))
+(wire (pts (xy 88.9 68.58) (xy 165.1 68.58)) (stroke (width 0) (type default)) (uuid "64d68297-4e4b-576d-9d21-d07379510fb9"))
+(wire (pts (xy 104.14 50.8) (xy 101.6 50.8)) (stroke (width 0) (type default)) (uuid "0be0c053-7240-5d46-88cb-d9c82daa9c30"))
+(wire (pts (xy 101.6 50.8) (xy 101.6 63.5)) (stroke (width 0) (type default)) (uuid "a4f42b1b-afc2-5c73-8bea-a8bebe0cf0de"))
+(wire (pts (xy 114.3 50.8) (xy 124.46 50.8)) (stroke (width 0) (type default)) (uuid "8e0eacbd-d647-54fb-b255-e09b214f087e"))
+(wire (pts (xy 124.46 50.8) (xy 124.46 53.34)) (stroke (width 0) (type default)) (uuid "bf152087-d9ee-5118-9219-ce1c6d9f9c0e"))
+(wire (pts (xy 124.46 60.96) (xy 124.46 68.58)) (stroke (width 0) (type default)) (uuid "a5aa76b3-a93e-58bc-bb12-746532114545"))
+(wire (pts (xy 137.16 63.5) (xy 137.16 72.39)) (stroke (width 0) (type default)) (uuid "3da324cd-5bf2-5ebd-afa3-39460ed3e762"))
+(wire (pts (xy 152.4 68.58) (xy 152.4 72.39)) (stroke (width 0) (type default)) (uuid "b9f536dd-9ebc-5357-9f05-7193637550be"))
+(wire (pts (xy 35.56 132.08) (xy 33.02 132.08)) (stroke (width 0) (type default)) (uuid "6852fca4-55b6-50de-8770-5c85e2e8d519"))
+(wire (pts (xy 43.18 132.08) (xy 48.26 132.08)) (stroke (width 0) (type default)) (uuid "f104ed93-a860-5bf2-a2cc-c04ea43774c2"))
+(wire (pts (xy 55.88 137.16) (xy 55.88 139.7)) (stroke (width 0) (type default)) (uuid "f7bb5410-dd2a-5d16-b8f5-6d443f939ef6"))
+(wire (pts (xy 55.88 147.32) (xy 55.88 148.59)) (stroke (width 0) (type default)) (uuid "c3f09b8f-af7d-5827-bfe0-24c4d0ee106c"))
+(junction (at 63.5 71.12) (diameter 0) (color 0 0 0 0) (uuid "87cb7e28-e613-53bb-a1d1-6eb937923021"))
+(junction (at 101.6 63.5) (diameter 0) (color 0 0 0 0) (uuid "b2d5412f-0f03-514c-bacc-246c3cb00b59"))
+(junction (at 124.46 68.58) (diameter 0) (color 0 0 0 0) (uuid "328791e9-e9cf-5708-85be-d994b96f859f"))
+(junction (at 137.16 63.5) (diameter 0) (color 0 0 0 0) (uuid "393caee5-4c07-5099-8698-6f8107e6dee6"))
+(junction (at 152.4 68.58) (diameter 0) (color 0 0 0 0) (uuid "ee2cc4b7-8341-5f68-958d-f878f6343d87"))
+(text "CAN TRUNK: surge clamps at the connector, termination only on the last box." (exclude_from_sim no) (at 17.780 20.320 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "94ad38e7-6ac4-5408-a9d4-2f8f6213c197"))
+(global_label "CAN_TX" (shape passive) (at 66.04 60.96 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6b041659-012d-5987-a1d1-9c5594f75002") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CAN_RX" (shape passive) (at 66.04 66.04 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ef37dfe5-5818-53c7-bd33-fc4ab0ce8e85") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:+3V3") (at 78.74 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c2c16513-3c7e-5203-b0c0-be7534d6ca41") (property "Reference" "#PWR045" (at 78.74 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 78.74 50.800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 78.74 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 78.74 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3c5889aa-78c9-54cf-b04e-8df276e0fd41")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR045") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 78.74 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "31ce58a2-cd84-55f8-91c8-95f773bdc4be") (property "Reference" "#PWR046" (at 78.74 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 78.74 81.280 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 78.74 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 78.74 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "df115cf9-cd7c-5069-bb9c-a251f866d0e9")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR046") (unit 1)))))
+(symbol (lib_id "shedbox:TCAN3414DR") (at 78.74 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ba9b123f-f617-53e6-be58-921a4f6d23f6") (property "Reference" "U4" (at 85.090 51.816 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "TCAN3414DR" (at 85.090 54.102 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SOIC-8_3.9x4.9mm_P1.27mm" (at 78.740 66.040 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 78.740 66.040 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "TCAN3414DR" (at 78.740 66.040 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "97965bd6-3d10-5ee0-929a-b5e5107c15de"))(pin "4" (uuid "936e2066-aa09-5b44-ab7f-1e56c09a144b"))(pin "8" (uuid "b73cf8e5-1025-56b0-af2f-c4f315063f78"))(pin "5" (uuid "5a01f8ae-aa32-5d8a-a5dc-867383c2db72"))(pin "3" (uuid "4ba795a4-35dd-5055-9025-09cf23225568"))(pin "2" (uuid "280492af-b657-518a-933f-282904eea951"))(pin "7" (uuid "6b14690e-ac39-5c0b-9d78-bfce34ec81b3"))(pin "6" (uuid "efa9ae6a-fbb2-5fa3-9e29-ae7eba572e1a"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "U4") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 63.5 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "81f513ff-4ab6-5ce1-ad3d-a3fe5f712fad") (property "Reference" "#PWR047" (at 63.5 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 63.5 81.280 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 63.5 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 63.5 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "60287c98-71a5-5b69-9dba-f2cc4927f208")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR047") (unit 1)))))
+(global_label "CANH" (shape passive) (at 165.1 63.5 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e07c33a1-2fd5-5888-acfb-0a4a322d6fca") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CANL" (shape passive) (at 165.1 68.58 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a03bfb09-fca3-5027-9bf4-edf7e48dfcc6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:Jumper_120R") (at 109.22 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "962afc37-6a4a-5c89-a458-00344e0d2a1f") (property "Reference" "JP1" (at 104.140 44.196 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Fit to terminate" (at 104.140 46.482 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:PinHeader_1x02_P2.54mm_Vertical" (at 109.220 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 109.220 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "PZ254V-11-02P" (at 109.220 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "08924c15-1d02-512e-816f-46e1405f931f"))(pin "2" (uuid "c70752a1-6ebd-5b15-9f09-2f722694265e"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "JP1") (unit 1)))))
+(symbol (lib_id "shedbox:R_1206") (at 124.46 57.15 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3bcba39e-2989-5f5b-af3b-c6ee4624e7fb") (property "Reference" "R1" (at 127.000 55.880 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "120 0.25W" (at 127.000 58.420 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder" (at 124.460 57.150 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 124.460 57.150 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "d491feeb-eee5-5cf0-9b1f-e86f1353a11d"))(pin "2" (uuid "d623acd8-a45a-549a-8abc-638d8404664a"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "R1") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 137.16 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac9bcc24-95d5-58af-be24-b0d2623f08d8") (property "Reference" "#PWR048" (at 137.16 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 137.16 85.090 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 137.16 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 137.16 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a737ce2a-aa6c-5375-a0c2-4bc72c195d95")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR048") (unit 1)))))
+(symbol (lib_id "shedbox:SMBJ33CA") (at 137.16 76.2 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b4050bab-91f3-572b-b2eb-33badfecc34f") (property "Reference" "D5" (at 139.700 74.930 90) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "SMBJ33CA" (at 139.700 77.470 90) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:D_SMB_Handsoldering" (at 137.160 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 137.160 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "SMBJ33CA" (at 137.160 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a4054369-ca36-5523-9fd8-3c3e13fc01e1"))(pin "2" (uuid "955fe96f-21f6-5fda-a9aa-0c5d15d702a9"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "D5") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 152.4 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d89d7564-38cf-5ada-91be-5858e300794a") (property "Reference" "#PWR049" (at 152.4 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 152.4 85.090 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 152.4 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 152.4 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f6442315-9fb4-5120-945a-f4a021f5279a")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR049") (unit 1)))))
+(symbol (lib_id "shedbox:SMBJ33CA") (at 152.4 76.2 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a673d242-73f9-5d6f-9a52-091d26f0b659") (property "Reference" "D9" (at 154.940 74.930 90) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "SMBJ33CA" (at 154.940 77.470 90) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:D_SMB_Handsoldering" (at 152.400 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 152.400 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "SMBJ33CA" (at 152.400 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a11d0e39-5a94-5655-bb91-f746d3c8bf7f"))(pin "2" (uuid "19215a97-fd2a-546e-ab2c-79b182907a00"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "D9") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 33.02 41.91 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9c064277-2d59-57f9-8138-5e4aa9694ef7") (property "Reference" "#PWR050" (at 33.02 41.91 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 33.02 36.830 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 33.02 41.91 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 33.02 41.91 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d4e7b519-273f-5869-ba03-ea2f43b6b9df")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR050") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 33.02 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ad3fa5f7-1a24-5b03-be9d-433be5948393") (property "Reference" "#PWR051" (at 33.02 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 33.02 54.610 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 33.02 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 33.02 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5fbaff67-2bcd-57a8-b172-524374a32378")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR051") (unit 1)))))
+(symbol (lib_id "shedbox:C_10u") (at 33.02 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "94e990aa-bb0d-57c6-8a7a-d740fe7cf322") (property "Reference" "C14" (at 35.560 44.450 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10u" (at 35.560 46.990 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder" (at 33.020 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 33.020 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "3d48988c-619e-518b-a186-beba5a1374b6"))(pin "2" (uuid "c2563b79-cd1a-5238-ac24-759961adaa8a"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "C14") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 50.8 41.91 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e734f644-cdcf-5b63-bd1a-fd1603883575") (property "Reference" "#PWR052" (at 50.8 41.91 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 50.8 36.830 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 50.8 41.91 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 50.8 41.91 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "2fc17727-74b7-5cb9-81ff-bb79e77f106c")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR052") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 50.8 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a0db805d-47f5-5b3b-8ba1-443c1b3376db") (property "Reference" "#PWR053" (at 50.8 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 50.8 54.610 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 50.8 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 50.8 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b707855c-1547-5c12-892c-137ccd36aac6")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR053") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 50.8 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8cfbd603-d3c8-5c77-b335-62886078a8c1") (property "Reference" "C15" (at 53.340 44.450 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100n" (at 53.340 46.990 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 50.800 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 50.800 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "941c95d7-b02f-5da3-987d-30fcae9f94c9"))(pin "2" (uuid "bd3f713f-5e0e-55a2-8b72-34172e6c072f"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "C15") (unit 1)))))
+(text "CAN LIGHT: on while anyone is talking" (exclude_from_sim no) (at 17.780 106.680 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "528001ea-834e-5fd4-adb9-402d37b7ccef"))
+(symbol (lib_id "shedbox:+3V3") (at 55.88 127.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9bb6bd31-1ac3-53a7-b8ba-ae6099444003") (property "Reference" "#PWR054" (at 55.88 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 55.88 121.920 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 55.88 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 55.88 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "14367e1e-66b4-5025-a68d-3d14744bacd5")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR054") (unit 1)))))
+(symbol (lib_id "shedbox:MMBT5401") (at 53.34 132.08 0) (mirror x) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "832fee28-3402-56d2-a75e-a9e703dd6669") (property "Reference" "Q6" (at 58.540 130.810 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "MMBT5401" (at 58.540 133.350 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SOT-23_Handsoldering" (at 53.340 132.080 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 53.340 132.080 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "MMBT5401" (at 53.340 132.080 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "e55aa0ac-c359-50d8-bc87-273ec1a81d44"))(pin "2" (uuid "38958444-d089-5636-a7d5-521ee422f794"))(pin "3" (uuid "6e358e89-7f0d-52ef-b024-e69a63ded74f"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "Q6") (unit 1)))))
+(global_label "CAN_RX" (shape passive) (at 33.02 132.08 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "321b8579-0544-5612-9e9c-eb33aaf7e14c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_0805") (at 39.37 132.08 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "de3d5726-063d-5b0b-a2f5-d9b0c88c617e") (property "Reference" "R13" (at 39.370 128.680 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 39.370 135.480 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 39.370 132.080 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 39.370 132.080 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "5dc94cb7-a98b-5bba-ae7a-3fe844e11442"))(pin "2" (uuid "c4eeeddb-d6ae-546f-b33c-f8013b8ae28c"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "R13") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 55.88 143.51 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "62736169-b4de-5446-b9ba-96942b8de0a0") (property "Reference" "R14" (at 58.420 142.240 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1k" (at 58.420 144.780 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 55.880 143.510 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 55.880 143.510 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a564563e-ccde-5f59-a87e-42a494bd8d99"))(pin "2" (uuid "dd0a43ab-7c52-5c27-87b6-c13cf335f0ac"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "R14") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 55.88 156.21 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ca34f808-8316-5c24-9daf-5baeb1500b1c") (property "Reference" "#PWR055" (at 55.88 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 55.88 161.290 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 55.88 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 55.88 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4e508d65-772e-594f-bc72-848b8eb0e83e")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR055") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 55.88 152.4 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "858d0a88-7090-567d-bb3d-454b292e3f48") (property "Reference" "LED3" (at 58.420 151.130 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "CAN" (at 58.420 153.670 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 55.880 152.400 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 55.880 152.400 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 55.880 152.400 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 55.880 152.400 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "d41af4e4-18aa-5446-a11b-d53f2ec21ef2"))(pin "2" (uuid "462b082d-c5f3-5f67-815c-20c36472fa10"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "LED3") (unit 1)))))
+)

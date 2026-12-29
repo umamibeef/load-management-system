@@ -1,0 +1,2424 @@
+(kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "a3bf563e-6db4-5f29-9ebc-19177d94acdc") (paper "A3")
+(title_block (title "Inputs") (date "2026-12-29") (rev "0.1") (comment 1 "24 V DC Class 2. Not built or tested."))
+(lib_symbols
+(symbol "shedbox:+24V"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+24V"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+24V\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+24V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+24V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:+3V3"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+3V3_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+3V3_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:C_0805"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0805_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_0805_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:LED_YG"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "yellow-green"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "XL-2012SYGC" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C965816" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "LED_YG_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_YG_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:LTV-354T-A"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.334 4.826 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LTV-354T-A"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm"
+			(at -5.08 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "http://optoelectronics.liteon.com/upload/download/DS70-2001-004/S_110_LTV-354T%2020140520.pdf"
+			(at 0.635 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "AC/DC Optocoupler, Vce 35V, CTR 20%, SO-4"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "NPN AC DC Optocoupler"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SO*4.4x3.6mm*P2.54mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LTV-354T-A" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C10802" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "LTV-354T-A_0_1"
+			(rectangle
+				(start -5.08 3.81)
+				(end 5.08 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 2.54) (xy -1.27 2.54) (xy -1.27 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 0.635) (xy -2.54 0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -3.175 2.54)
+				(radius 0.127)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 0.635) (xy -3.81 -0.635) (xy -2.54 -0.635) (xy -3.175 0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 -0.635) (xy -3.175 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 -0.635) (xy -3.175 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center -3.175 -2.54)
+				(radius 0.127)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 -0.635) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -0.635) (xy -1.27 -2.54) (xy -5.08 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -0.635) (xy -1.905 0.635) (xy -0.635 0.635) (xy -1.27 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.127 0.508) (xy 1.397 0.508) (xy 1.016 0.381) (xy 1.016 0.635) (xy 1.397 0.508)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.127 -0.508) (xy 1.397 -0.508) (xy 1.016 -0.635) (xy 1.016 -0.381) (xy 1.397 -0.508)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.905) (xy 2.54 -1.905)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 0.635) (xy 4.445 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.048 -1.651) (xy 3.556 -1.143) (xy 4.064 -2.159) (xy 3.048 -1.651)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 2.54) (xy 5.08 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 -2.54) (xy 2.54 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 -2.54) (xy 5.08 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LTV-354T-A_1_1"
+			(pin passive line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:PTC_0A2"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "F"
+			(at -2.54 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.2A 60V"
+			(at 2.54 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"
+			(at 1.27 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*polyfuse* *PTC*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1812L020/60GR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "PTC_0A2_0_1"
+			(polyline
+				(pts
+					(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -0.762 2.54)
+				(end 0.762 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "PTC_0A2_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:Phoenix_9"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Phoenix 1803497"
+			(at 0 -12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:PhoenixContact_MCV_1,5_9-G-3.81_1x09_P3.81mm_Vertical"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic screw terminal, single row, 01x09, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "screw terminal"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TerminalBlock*:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1803497" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "Phoenix_9_1_1"
+			(rectangle
+				(start -1.27 11.43)
+				(end 1.27 -11.43)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 10.4902) (xy 0.3302 9.652)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 7.9502) (xy 0.3302 7.112)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 5.4102) (xy 0.3302 4.572)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 2.8702) (xy 0.3302 2.032)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 0.3302) (xy 0.3302 -0.508)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 -2.2098) (xy 0.3302 -3.048)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 -4.7498) (xy 0.3302 -5.588)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 -7.2898) (xy 0.3302 -8.128)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.5334 -9.8298) (xy 0.3302 -10.668)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 10.668) (xy 0.508 9.8298)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 8.128) (xy 0.508 7.2898)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 5.588) (xy 0.508 4.7498)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 3.048) (xy 0.508 2.2098)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 0.508) (xy 0.508 -0.3302)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 -2.032) (xy 0.508 -2.8702)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 -4.572) (xy 0.508 -5.4102)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 -7.112) (xy 0.508 -7.9502)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.3556 -9.652) (xy 0.508 -10.4902)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 10.16)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 7.62)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 5.08)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 2.54)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 -2.54)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 -5.08)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 -7.62)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 -10.16)
+				(radius 0.635)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 10.16 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 7.62 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -10.16 0)
+				(length 3.81)
+				(name "Pin_9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:R_0805"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0805_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_0805_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shedbox:R_3k3_1210"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3.3k 0.5W"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder"
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC1210FR-073K3L" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "R_3k3_1210_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_3k3_1210_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(wire (pts (xy 73.66 45.72) (xy 76.2 45.72)) (stroke (width 0) (type default)) (uuid "38e74b5b-3a65-5493-b214-66d5dc4fefce"))
+(wire (pts (xy 73.66 48.26) (xy 76.2 48.26)) (stroke (width 0) (type default)) (uuid "3e5549ba-1cf0-5657-975a-d71b95f811c2"))
+(wire (pts (xy 73.66 50.8) (xy 76.2 50.8)) (stroke (width 0) (type default)) (uuid "6ba3e5a6-35e4-5303-a55d-de49b5379a6f"))
+(wire (pts (xy 73.66 53.34) (xy 76.2 53.34)) (stroke (width 0) (type default)) (uuid "e983a6fa-3bb5-5124-a8bd-12881295e8a2"))
+(wire (pts (xy 73.66 55.88) (xy 76.2 55.88)) (stroke (width 0) (type default)) (uuid "4783eae2-7f00-5be7-811f-89a7386b3d62"))
+(wire (pts (xy 73.66 58.42) (xy 76.2 58.42)) (stroke (width 0) (type default)) (uuid "7bb2f85e-d759-5e9e-acf3-0f63b90127f2"))
+(wire (pts (xy 73.66 60.96) (xy 76.2 60.96)) (stroke (width 0) (type default)) (uuid "304cf45f-ec58-5f3b-93cc-1ed97c2db6ad"))
+(wire (pts (xy 73.66 63.5) (xy 76.2 63.5)) (stroke (width 0) (type default)) (uuid "1323430f-808b-5e04-b9fe-e881fe86d84d"))
+(wire (pts (xy 73.66 66.04) (xy 76.2 66.04)) (stroke (width 0) (type default)) (uuid "ccc8af4a-8c08-50fc-9ea2-46978b33c43f"))
+(wire (pts (xy 114.3 52.07) (xy 114.3 54.61)) (stroke (width 0) (type default)) (uuid "365f8689-e694-5f58-9ba6-5808271f41c9"))
+(wire (pts (xy 39.37 121.92) (xy 36.83 121.92)) (stroke (width 0) (type default)) (uuid "29523496-b876-59cc-b61f-c499e433393e"))
+(wire (pts (xy 46.99 121.92) (xy 53.34 121.92)) (stroke (width 0) (type default)) (uuid "e372d682-4560-54eb-82fc-2be07aa81f5c"))
+(wire (pts (xy 53.34 127.0) (xy 50.8 127.0)) (stroke (width 0) (type default)) (uuid "e1f45021-85fb-5d98-a112-06ca2c7725a6"))
+(wire (pts (xy 68.58 127.0) (xy 71.12 127.0)) (stroke (width 0) (type default)) (uuid "d8f279da-c37d-5128-a787-5eb91bba9d4f"))
+(wire (pts (xy 68.58 121.92) (xy 102.87 121.92)) (stroke (width 0) (type default)) (uuid "d1612e5e-4292-5512-bc5f-13b532254200"))
+(wire (pts (xy 76.2 119.38) (xy 76.2 121.92)) (stroke (width 0) (type default)) (uuid "9c6842ea-5c29-5855-8187-6ac0d4d5b19f"))
+(wire (pts (xy 91.44 110.49) (xy 91.44 111.76)) (stroke (width 0) (type default)) (uuid "e5bf1669-5e8c-587b-857f-cccbae1d110d"))
+(wire (pts (xy 91.44 119.38) (xy 91.44 121.92)) (stroke (width 0) (type default)) (uuid "c99ac308-8bc7-598e-9d4e-afc33f8fcd81"))
+(wire (pts (xy 110.49 121.92) (xy 121.92 121.92)) (stroke (width 0) (type default)) (uuid "1e21f6d3-36a5-50cb-9fb6-705982bbde69"))
+(wire (pts (xy 116.84 121.92) (xy 116.84 124.46)) (stroke (width 0) (type default)) (uuid "89b5faab-248d-5c1e-9e97-7529c8410a1f"))
+(wire (pts (xy 166.37 121.92) (xy 163.83 121.92)) (stroke (width 0) (type default)) (uuid "f1f95918-0cd5-5ecf-ae4b-9b67aec45001"))
+(wire (pts (xy 173.99 121.92) (xy 180.34 121.92)) (stroke (width 0) (type default)) (uuid "891a6660-5e7a-5ae9-8000-b5dc1adbeb04"))
+(wire (pts (xy 180.34 127.0) (xy 177.8 127.0)) (stroke (width 0) (type default)) (uuid "ebd30f03-d571-5844-bc1e-884bbbc9a14b"))
+(wire (pts (xy 195.58 127.0) (xy 198.12 127.0)) (stroke (width 0) (type default)) (uuid "567d770e-8b96-525b-acdd-7a5d8075522b"))
+(wire (pts (xy 195.58 121.92) (xy 229.87 121.92)) (stroke (width 0) (type default)) (uuid "00f82596-368b-5e48-a4e6-0de80b6e9fb2"))
+(wire (pts (xy 203.2 119.38) (xy 203.2 121.92)) (stroke (width 0) (type default)) (uuid "df6e8241-4da7-55e9-a0cd-ad73756dec2e"))
+(wire (pts (xy 218.44 110.49) (xy 218.44 111.76)) (stroke (width 0) (type default)) (uuid "44d45438-fa11-57a7-a2f0-3a68b62c50fa"))
+(wire (pts (xy 218.44 119.38) (xy 218.44 121.92)) (stroke (width 0) (type default)) (uuid "0cace9c3-fe8d-5572-b642-18cff5cf45a3"))
+(wire (pts (xy 237.49 121.92) (xy 248.92 121.92)) (stroke (width 0) (type default)) (uuid "f47a41c4-04da-5a66-9e8d-eb0459b2cf68"))
+(wire (pts (xy 243.84 121.92) (xy 243.84 124.46)) (stroke (width 0) (type default)) (uuid "ae52abe7-2b97-5a09-879c-64ade9ea41db"))
+(wire (pts (xy 293.37 121.92) (xy 290.83 121.92)) (stroke (width 0) (type default)) (uuid "95804b07-fd45-504a-8371-90cc9a7dfa1a"))
+(wire (pts (xy 300.99 121.92) (xy 307.34 121.92)) (stroke (width 0) (type default)) (uuid "57cb08a3-fc02-5ccf-a463-3a5e32710136"))
+(wire (pts (xy 307.34 127.0) (xy 304.8 127.0)) (stroke (width 0) (type default)) (uuid "ca14e43e-9dbb-56e4-84c1-d9b34e8f9178"))
+(wire (pts (xy 322.58 127.0) (xy 325.12 127.0)) (stroke (width 0) (type default)) (uuid "b9f76cba-2d9d-5c8e-af94-8118efaa2e00"))
+(wire (pts (xy 322.58 121.92) (xy 356.87 121.92)) (stroke (width 0) (type default)) (uuid "6d44b96b-1e48-5f05-887c-878c2ea7a565"))
+(wire (pts (xy 330.2 119.38) (xy 330.2 121.92)) (stroke (width 0) (type default)) (uuid "c6b8101e-9551-5f23-a28e-d3f7c5957fd0"))
+(wire (pts (xy 345.44 110.49) (xy 345.44 111.76)) (stroke (width 0) (type default)) (uuid "f6be67db-e0cd-5535-adc7-7c6d92f03f91"))
+(wire (pts (xy 345.44 119.38) (xy 345.44 121.92)) (stroke (width 0) (type default)) (uuid "7478631a-d9b0-5d28-a0f4-65823efb4e54"))
+(wire (pts (xy 364.49 121.92) (xy 375.92 121.92)) (stroke (width 0) (type default)) (uuid "a1b6d948-809b-505b-bcce-4e573e3e4bb6"))
+(wire (pts (xy 370.84 121.92) (xy 370.84 124.46)) (stroke (width 0) (type default)) (uuid "8642cb50-8fde-5a06-bda6-a69db962c931"))
+(wire (pts (xy 39.37 172.72) (xy 36.83 172.72)) (stroke (width 0) (type default)) (uuid "40b6b973-8542-5d70-9218-081706383fe7"))
+(wire (pts (xy 46.99 172.72) (xy 53.34 172.72)) (stroke (width 0) (type default)) (uuid "bdff9412-89c8-5260-acbc-5792c30d19c6"))
+(wire (pts (xy 53.34 177.8) (xy 50.8 177.8)) (stroke (width 0) (type default)) (uuid "23687bd2-ee40-503f-8cd4-9de2feb16b02"))
+(wire (pts (xy 68.58 177.8) (xy 71.12 177.8)) (stroke (width 0) (type default)) (uuid "5cb10bb8-775d-521e-a350-7ab2caf7da8b"))
+(wire (pts (xy 68.58 172.72) (xy 102.87 172.72)) (stroke (width 0) (type default)) (uuid "898670e7-a36a-5941-9e48-e8b78cf6e88a"))
+(wire (pts (xy 76.2 170.18) (xy 76.2 172.72)) (stroke (width 0) (type default)) (uuid "5c918398-5c66-5740-a2c7-22dd755fadd9"))
+(wire (pts (xy 91.44 161.29) (xy 91.44 162.56)) (stroke (width 0) (type default)) (uuid "abcac253-a7bf-51c6-bb53-6cd6953cf9a3"))
+(wire (pts (xy 91.44 170.18) (xy 91.44 172.72)) (stroke (width 0) (type default)) (uuid "a2398ace-abed-50d4-90fe-19e53097a53d"))
+(wire (pts (xy 110.49 172.72) (xy 121.92 172.72)) (stroke (width 0) (type default)) (uuid "4d35db40-026b-58ac-8385-11efc6c31191"))
+(wire (pts (xy 116.84 172.72) (xy 116.84 175.26)) (stroke (width 0) (type default)) (uuid "39d9e6f3-0f1d-587e-9ac8-80b6272fe7b9"))
+(wire (pts (xy 166.37 172.72) (xy 163.83 172.72)) (stroke (width 0) (type default)) (uuid "f68b58b6-8726-5e9f-b4e4-c49cf0b3e367"))
+(wire (pts (xy 173.99 172.72) (xy 180.34 172.72)) (stroke (width 0) (type default)) (uuid "f70aa76e-42f9-5b9a-a267-e170cb175a07"))
+(wire (pts (xy 180.34 177.8) (xy 177.8 177.8)) (stroke (width 0) (type default)) (uuid "9b6a3ee4-8076-5766-84ae-61bf3e259823"))
+(wire (pts (xy 195.58 177.8) (xy 198.12 177.8)) (stroke (width 0) (type default)) (uuid "70eedfc9-5157-51d8-9472-b9ecba6ad11b"))
+(wire (pts (xy 195.58 172.72) (xy 229.87 172.72)) (stroke (width 0) (type default)) (uuid "62c74ec9-5218-54f0-b058-528ab1eaa83f"))
+(wire (pts (xy 203.2 170.18) (xy 203.2 172.72)) (stroke (width 0) (type default)) (uuid "025bf38c-ad3f-50fc-9b47-1c6e6af40249"))
+(wire (pts (xy 218.44 161.29) (xy 218.44 162.56)) (stroke (width 0) (type default)) (uuid "2d8ee4e8-0d97-5eed-989f-d41ed54c3f7d"))
+(wire (pts (xy 218.44 170.18) (xy 218.44 172.72)) (stroke (width 0) (type default)) (uuid "deb24949-86b0-5600-90e1-5488fcb971c0"))
+(wire (pts (xy 237.49 172.72) (xy 248.92 172.72)) (stroke (width 0) (type default)) (uuid "65d92e14-2034-58b9-935f-7c5246d6ea8f"))
+(wire (pts (xy 243.84 172.72) (xy 243.84 175.26)) (stroke (width 0) (type default)) (uuid "7cb35adc-54fd-5984-be90-381d8f1d9635"))
+(wire (pts (xy 293.37 172.72) (xy 290.83 172.72)) (stroke (width 0) (type default)) (uuid "81d270e1-b33a-5dde-914b-9fb613e15966"))
+(wire (pts (xy 300.99 172.72) (xy 307.34 172.72)) (stroke (width 0) (type default)) (uuid "1f3a0678-c931-5fc8-9e4d-1d8c459da085"))
+(wire (pts (xy 307.34 177.8) (xy 304.8 177.8)) (stroke (width 0) (type default)) (uuid "d00da153-b409-520b-82b6-411ef11267b8"))
+(wire (pts (xy 322.58 177.8) (xy 325.12 177.8)) (stroke (width 0) (type default)) (uuid "c8c5516d-f904-5af4-a4fe-fcd83c3affb1"))
+(wire (pts (xy 322.58 172.72) (xy 356.87 172.72)) (stroke (width 0) (type default)) (uuid "292181f0-405e-5e0e-ac62-8d36ab61f12e"))
+(wire (pts (xy 330.2 170.18) (xy 330.2 172.72)) (stroke (width 0) (type default)) (uuid "f21e7e28-3891-52bf-a2e7-7a2c37d24b76"))
+(wire (pts (xy 345.44 161.29) (xy 345.44 162.56)) (stroke (width 0) (type default)) (uuid "25017890-2f97-520b-b7a6-82bb09e02a21"))
+(wire (pts (xy 345.44 170.18) (xy 345.44 172.72)) (stroke (width 0) (type default)) (uuid "f8580d16-9c49-557c-99c1-2e32f08d5186"))
+(wire (pts (xy 364.49 172.72) (xy 375.92 172.72)) (stroke (width 0) (type default)) (uuid "6cb03058-623b-5e88-8803-2e479ef8ae7c"))
+(wire (pts (xy 370.84 172.72) (xy 370.84 175.26)) (stroke (width 0) (type default)) (uuid "f9baf7d3-136d-5ada-93f2-ce986d7b233e"))
+(wire (pts (xy 39.37 223.52) (xy 36.83 223.52)) (stroke (width 0) (type default)) (uuid "295fcfef-1fee-58bd-b6a8-aacb5d7d52bd"))
+(wire (pts (xy 46.99 223.52) (xy 53.34 223.52)) (stroke (width 0) (type default)) (uuid "f6c59e02-9e39-5452-8060-3f9d205e3e20"))
+(wire (pts (xy 53.34 228.6) (xy 50.8 228.6)) (stroke (width 0) (type default)) (uuid "bf380e9a-ea07-5247-895a-bf7019d137a1"))
+(wire (pts (xy 68.58 228.6) (xy 71.12 228.6)) (stroke (width 0) (type default)) (uuid "e8640714-59c0-5152-8172-311abc819862"))
+(wire (pts (xy 68.58 223.52) (xy 102.87 223.52)) (stroke (width 0) (type default)) (uuid "33c4cf81-1825-5489-8b38-7363a9745be8"))
+(wire (pts (xy 76.2 220.98) (xy 76.2 223.52)) (stroke (width 0) (type default)) (uuid "36900bb7-26c0-5ae7-9a20-189d69b3e7d1"))
+(wire (pts (xy 91.44 212.09) (xy 91.44 213.36)) (stroke (width 0) (type default)) (uuid "48751a9b-cc31-59e7-97fc-18dc2d447213"))
+(wire (pts (xy 91.44 220.98) (xy 91.44 223.52)) (stroke (width 0) (type default)) (uuid "1010e8fb-a7aa-560b-9d64-5684cd24aaf1"))
+(wire (pts (xy 110.49 223.52) (xy 121.92 223.52)) (stroke (width 0) (type default)) (uuid "2f779d4b-dcfe-5d96-b895-dc9d30245540"))
+(wire (pts (xy 116.84 223.52) (xy 116.84 226.06)) (stroke (width 0) (type default)) (uuid "1227d1d2-c432-50d4-9824-13a205fdd8f4"))
+(wire (pts (xy 166.37 223.52) (xy 163.83 223.52)) (stroke (width 0) (type default)) (uuid "84ca58c0-cdc9-5396-8341-a35acdf9d369"))
+(wire (pts (xy 173.99 223.52) (xy 180.34 223.52)) (stroke (width 0) (type default)) (uuid "0d91ff57-dfc7-5568-98fa-59254d812558"))
+(wire (pts (xy 180.34 228.6) (xy 177.8 228.6)) (stroke (width 0) (type default)) (uuid "bce2d2c3-9dc9-5e7b-89c2-b14ba9bb5c26"))
+(wire (pts (xy 195.58 228.6) (xy 198.12 228.6)) (stroke (width 0) (type default)) (uuid "01ab9635-7762-5012-9b03-730ce14d2b24"))
+(wire (pts (xy 195.58 223.52) (xy 229.87 223.52)) (stroke (width 0) (type default)) (uuid "4d1f49b7-6cb4-571f-b884-fe39114d427f"))
+(wire (pts (xy 203.2 220.98) (xy 203.2 223.52)) (stroke (width 0) (type default)) (uuid "a5bba8c1-22df-577a-b182-7dd5c5a2bc82"))
+(wire (pts (xy 218.44 212.09) (xy 218.44 213.36)) (stroke (width 0) (type default)) (uuid "761ab94c-4a89-5530-8f3e-2ad0e75c7dfd"))
+(wire (pts (xy 218.44 220.98) (xy 218.44 223.52)) (stroke (width 0) (type default)) (uuid "fe89039a-c713-5f5d-8be6-97697771573d"))
+(wire (pts (xy 237.49 223.52) (xy 248.92 223.52)) (stroke (width 0) (type default)) (uuid "e04d2942-1cb5-53ef-9f28-5ab0bc043fed"))
+(wire (pts (xy 243.84 223.52) (xy 243.84 226.06)) (stroke (width 0) (type default)) (uuid "62b07da8-2d3c-5bd4-b852-91a043c3b092"))
+(junction (at 76.2 121.92) (diameter 0) (color 0 0 0 0) (uuid "fdfb560f-8441-5f10-89f6-101c8724b8ff"))
+(junction (at 91.44 121.92) (diameter 0) (color 0 0 0 0) (uuid "cb6f1981-bf68-553e-b44f-0cbb3cf4de4f"))
+(junction (at 116.84 121.92) (diameter 0) (color 0 0 0 0) (uuid "1bd6f3f3-37fc-5ee1-b97c-0fcef3337fef"))
+(junction (at 203.2 121.92) (diameter 0) (color 0 0 0 0) (uuid "b8bb8844-0c00-5c64-bf2c-4a59a6857566"))
+(junction (at 218.44 121.92) (diameter 0) (color 0 0 0 0) (uuid "4360d836-8f19-5ea2-adc4-2b632e48d169"))
+(junction (at 243.84 121.92) (diameter 0) (color 0 0 0 0) (uuid "6c5fc87f-56da-5741-872e-ea5b3d716113"))
+(junction (at 330.2 121.92) (diameter 0) (color 0 0 0 0) (uuid "fe78e9d8-4dd8-5086-b678-54259e186e1b"))
+(junction (at 345.44 121.92) (diameter 0) (color 0 0 0 0) (uuid "cb92145b-1db7-5b99-8bdb-dc59168b9daa"))
+(junction (at 370.84 121.92) (diameter 0) (color 0 0 0 0) (uuid "e4ad7c68-c6e0-5a5a-ad24-84650e0347d4"))
+(junction (at 76.2 172.72) (diameter 0) (color 0 0 0 0) (uuid "e2c2b38e-2031-5e6d-8e5c-b3a2d1aded6d"))
+(junction (at 91.44 172.72) (diameter 0) (color 0 0 0 0) (uuid "9227151b-9af4-5cae-8e36-5d07621d89e8"))
+(junction (at 116.84 172.72) (diameter 0) (color 0 0 0 0) (uuid "3e915f8d-9571-5cb5-b4c4-8fc53626b5c3"))
+(junction (at 203.2 172.72) (diameter 0) (color 0 0 0 0) (uuid "25b2d4a2-55ad-5853-b076-cc3ebe80c88f"))
+(junction (at 218.44 172.72) (diameter 0) (color 0 0 0 0) (uuid "352afbd1-b75b-5b60-b1a9-74b1d16dc075"))
+(junction (at 243.84 172.72) (diameter 0) (color 0 0 0 0) (uuid "348d1504-4dd1-5b94-a8aa-275682842093"))
+(junction (at 330.2 172.72) (diameter 0) (color 0 0 0 0) (uuid "cff20732-4b3c-5bca-838b-8d3925503222"))
+(junction (at 345.44 172.72) (diameter 0) (color 0 0 0 0) (uuid "6ccc67db-74ed-5070-a7c5-5719465c45a7"))
+(junction (at 370.84 172.72) (diameter 0) (color 0 0 0 0) (uuid "42f4a9b5-766c-5989-abe7-bb24810bfab2"))
+(junction (at 76.2 223.52) (diameter 0) (color 0 0 0 0) (uuid "ea3f493a-3353-5755-8568-bbbd7d3ae133"))
+(junction (at 91.44 223.52) (diameter 0) (color 0 0 0 0) (uuid "4ee2f52a-103f-5a9d-a782-89faabf26509"))
+(junction (at 116.84 223.52) (diameter 0) (color 0 0 0 0) (uuid "cac6e174-c911-5fa8-841a-034e535500c6"))
+(junction (at 203.2 223.52) (diameter 0) (color 0 0 0 0) (uuid "86898073-4234-537e-a3b7-665652dc62d9"))
+(junction (at 218.44 223.52) (diameter 0) (color 0 0 0 0) (uuid "f2d43154-a114-51f0-b739-23e05ca6931a"))
+(junction (at 243.84 223.52) (diameter 0) (color 0 0 0 0) (uuid "f3d31495-5597-596f-8731-f247bdf58023"))
+(text "INPUTS: each contact connects J3 pin 1 to its input. IN1 to IN4 contactor feedback, IN5 to IN8 lid buttons." (exclude_from_sim no) (at 17.780 20.320 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "3db39d9c-13f8-5605-8319-48a2e19b3572"))
+(global_label "WET_24V" (shape passive) (at 76.2 45.72 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bf79b582-503c-5669-b832-ab40f74cd906") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN1_WIRE" (shape passive) (at 76.2 48.26 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b2b1e3db-006f-59b1-8155-b0352b487acb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN2_WIRE" (shape passive) (at 76.2 50.8 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a0d4aa65-e616-5170-bf32-d7863922b934") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN3_WIRE" (shape passive) (at 76.2 53.34 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9f23dfe0-0430-58f0-891d-f815803c6d8b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN4_WIRE" (shape passive) (at 76.2 55.88 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5e4db698-8be2-5262-8cb6-6616228e4d3d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN5_WIRE" (shape passive) (at 76.2 58.42 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3d731a8b-c305-5b0b-887d-6f898c48da50") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN6_WIRE" (shape passive) (at 76.2 60.96 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "64b0e2ad-5a44-5ac2-9a9d-65e4a5cffbab") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN7_WIRE" (shape passive) (at 76.2 63.5 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "03bac8c2-9ff3-5751-870d-4d201f3523e9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN8_WIRE" (shape passive) (at 76.2 66.04 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0673c3a3-135e-54d4-834b-bace00bf1bde") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:Phoenix_9") (at 68.58 55.88 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fde495f6-39ad-571c-8ae5-a51b946cac43") (property "Reference" "J3" (at 63.500 39.624 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "Inputs" (at 63.500 41.910 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:PhoenixContact_MCV_1,5_9-G-3.81_1x09_P3.81mm_Vertical" (at 68.580 55.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 68.580 55.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "1803497" (at 68.580 55.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "d291b424-a19f-527b-a4c8-2f5bd1f04d68"))(pin "2" (uuid "ebc86ca2-7c6f-53fb-aa64-f181121df924"))(pin "3" (uuid "7edba5e6-e533-5d2c-b364-593846b95782"))(pin "4" (uuid "242ad219-8d6b-5d58-8af5-a808bec7e0e4"))(pin "5" (uuid "da84e1e8-0757-5d89-8f36-d8a88cf6d39d"))(pin "6" (uuid "87a31f82-0f73-513d-b8ea-ddc9a063aa7b"))(pin "7" (uuid "e478a46a-80dd-5159-bc2d-c14445b2ed69"))(pin "8" (uuid "e79e87af-fcd0-547d-86db-bd158e721fa1"))(pin "9" (uuid "7b821343-7144-5513-9405-0b0827ad35e6"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "J3") (unit 1)))))
+(symbol (lib_id "shedbox:+24V") (at 114.3 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac33b0e4-61c1-57bf-a26d-d2d5b011f2e1") (property "Reference" "#PWR092" (at 114.3 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+24V" (at 114.3 39.370 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 114.3 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 114.3 44.45 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "585ab68e-544d-595d-ae37-0c4e3b559110")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR092") (unit 1)))))
+(global_label "WET_24V" (shape passive) (at 114.3 54.61 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2ab630c5-7a55-5279-9f38-a87045c34db0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:PTC_0A2") (at 114.3 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4e19668f-5c46-5361-bd23-259741edd789") (property "Reference" "F3" (at 116.840 46.990 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "0.2A 60V" (at 116.840 49.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder" (at 114.300 48.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 114.300 48.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "1812L020/60GR" (at 114.300 48.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "32828009-d9c1-52ef-8d42-b88d76638b45"))(pin "2" (uuid "c131fec1-649b-569f-bb2d-b2120953c4ff"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "F3") (unit 1)))))
+(text "Low at the processor means the contact is closed. About 10 ms of filtering." (exclude_from_sim no) (at 17.780 81.280 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid "bb32078a-c092-59a8-afa7-c56fe6c4fc0a"))
+(text "IN1: contactor 1 feedback" (exclude_from_sim no) (at 22.860 93.980 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left top)) (uuid "97565c98-3bae-5c12-b59c-771790d388c3"))
+(global_label "IN1_WIRE" (shape passive) (at 36.83 121.92 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "62499d2f-bcc3-564a-bc43-6b870859d0ce") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_3k3_1210") (at 43.18 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "916fa126-4b27-5f3a-83c6-ef1f8f45e186") (property "Reference" "R56" (at 43.180 118.520 90) (effects (font (size 1.27 1.27))))(property "Value" "3.3k 0.5W" (at 43.180 125.320 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder" (at 43.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 43.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "RC1210FR-073K3L" (at 43.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "6d6aaa95-5101-5f6a-a638-4b3e3401a1df"))(pin "2" (uuid "84e21e1a-e918-5488-a036-051741ecd4a9"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R56") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 50.8 127.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4439be58-197f-5fe4-b47b-209dd70a9f28") (property "Reference" "#PWR093" (at 50.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 50.8 132.080 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 50.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 50.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "eca8b04f-36be-5a63-aa82-694afefc8ed7")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR093") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 71.12 127.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7c352391-c888-51d3-b2d7-b335ebd8278e") (property "Reference" "#PWR094" (at 71.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 71.12 132.080 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 71.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 71.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "054b2371-bac4-521e-9e19-d9c60e6b919b")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR094") (unit 1)))))
+(symbol (lib_id "shedbox:LTV-354T-A") (at 60.96 124.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fc2f7566-6435-585e-88b8-aade2dd573d2") (property "Reference" "U7" (at 55.880 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "LTV-354T-A" (at 55.880 116.586 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm" (at 60.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 60.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "LTV-354T-A" (at 60.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "LCSC" "C10802" (at 60.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "cb606476-3237-5944-9c26-baff09712f48"))(pin "2" (uuid "cad972db-ee1e-5bbb-916c-a6369aecd9ba"))(pin "3" (uuid "adb9ce17-00c4-5260-8bfb-9bf640bff584"))(pin "4" (uuid "5af027fb-8975-5662-90ce-ffbb700ead9d"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "U7") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 76.2 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9729b17a-9155-5225-ad3f-21e97f423aa3") (property "Reference" "#PWR095" (at 76.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 76.2 106.680 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 76.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 76.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "20faa34e-7642-5800-9c26-359f55dc3ca3")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR095") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 76.2 115.57 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e390c1a7-b2d2-561e-b9ca-f8f83b569398") (property "Reference" "R57" (at 78.740 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 78.740 116.840 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 76.200 115.570 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 76.200 115.570 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "2726cf26-bd1e-50ca-a8cd-6dfc21c33540"))(pin "2" (uuid "3544de2a-1c2d-55de-b0fd-e485d8315daa"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R57") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 91.44 102.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ef16e483-80c6-50fc-898c-2f1c28d81843") (property "Reference" "#PWR096" (at 91.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 91.44 97.790 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 91.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 91.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d21158cc-e48f-5e4a-8e34-7cdd038087ac")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR096") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 91.44 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7cdef056-d09b-547a-9125-b19f2e59c150") (property "Reference" "R58" (at 93.980 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "2.2k" (at 93.980 107.950 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 91.440 106.680 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 91.440 106.680 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "7487e2ce-c4e6-598a-a4fe-f06ef4d2a8de"))(pin "2" (uuid "e45ef56d-cc8e-5c3b-b3fa-5c9896add61e"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R58") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 91.44 115.57 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0e61023f-c105-533a-bf6c-9e01b041d775") (property "Reference" "LED8" (at 93.980 114.300 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "IN1" (at 93.980 116.840 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 91.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 91.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 91.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 91.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "1341b51a-3779-5be4-a455-dbd3094e108a"))(pin "2" (uuid "61bb81f3-1059-5db5-b4a6-d4cbce7bc14f"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "LED8") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 106.68 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "444a3490-a2f1-597c-9c5d-cdb877197688") (property "Reference" "R59" (at 106.680 118.520 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 106.680 125.320 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 106.680 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 106.680 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "bc6a82ad-5825-5de1-a509-051aa82fbc72"))(pin "2" (uuid "ae8858d6-0cb3-50df-b3e8-7502dcb56413"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R59") (unit 1)))))
+(global_label "IN1" (shape passive) (at 121.92 121.92 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f240f103-791f-58b2-8ef5-6a55607e7228") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:GND") (at 116.84 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0a458aed-e3c6-58e8-9ed8-a9f38d6890c9") (property "Reference" "#PWR097" (at 116.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 116.84 137.160 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 116.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 116.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "07fc6ead-b8bb-5044-8e0b-3ae333ccefec")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR097") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 116.84 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "48840977-f95b-5fa2-b3b0-f325eb7ae4be") (property "Reference" "C22" (at 119.380 127.000 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 119.380 129.540 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 116.840 128.270 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 116.840 128.270 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "c2d06bef-e870-5e59-a229-094c00e44a5e"))(pin "2" (uuid "b115ea5c-9eda-5fa9-aa92-34a4b146df8f"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "C22") (unit 1)))))
+(text "IN2: contactor 2 feedback" (exclude_from_sim no) (at 149.860 93.980 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left top)) (uuid "2f90ce2e-7bb5-583b-a0cd-554ca134c695"))
+(global_label "IN2_WIRE" (shape passive) (at 163.83 121.92 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a0519f7a-f2d9-53d3-bc3f-220235a8f14b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_3k3_1210") (at 170.18 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0110ace8-3de5-5742-8452-18a1758a94ce") (property "Reference" "R60" (at 170.180 118.520 90) (effects (font (size 1.27 1.27))))(property "Value" "3.3k 0.5W" (at 170.180 125.320 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder" (at 170.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 170.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "RC1210FR-073K3L" (at 170.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "de5f1705-1b71-50c6-b081-adacb8ccc9cd"))(pin "2" (uuid "a2bb323f-df99-5f0a-97a9-c9071dfd20f4"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R60") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 177.8 127.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4b774a43-b21a-50fb-80e4-c45e9f97a86d") (property "Reference" "#PWR098" (at 177.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 177.8 132.080 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 177.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 177.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "bf904729-3ed6-5bef-995b-680b8aa4c37c")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR098") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 198.12 127.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "068b6f1f-da5a-5976-b2c6-e8d74b2debb3") (property "Reference" "#PWR099" (at 198.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 198.12 132.080 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 198.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 198.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a6bbe3c0-e1a3-5c9e-9540-37952e9c87ba")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR099") (unit 1)))))
+(symbol (lib_id "shedbox:LTV-354T-A") (at 187.96 124.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2613aac1-26d2-52be-8814-741f25954386") (property "Reference" "U8" (at 182.880 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "LTV-354T-A" (at 182.880 116.586 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm" (at 187.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 187.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "LTV-354T-A" (at 187.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "LCSC" "C10802" (at 187.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "52c09619-82c2-50f1-93b9-8661e44d26ce"))(pin "2" (uuid "ee0596ba-0073-5aa2-b110-932a6a0d0d8d"))(pin "3" (uuid "efa799ad-14e2-5694-8f26-7b4972e64daf"))(pin "4" (uuid "39b41133-9b42-5644-9105-f8285a82f79c"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "U8") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 203.2 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "43a5da3d-ebc9-571a-9b4f-fdfdb5fe22ab") (property "Reference" "#PWR100" (at 203.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 203.2 106.680 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 203.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 203.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3bd4dd65-a723-5835-9ca8-fe2a3b4ea254")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR100") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 203.2 115.57 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "13e115d6-8e66-54f5-beac-65d089bc0d8e") (property "Reference" "R61" (at 205.740 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 205.740 116.840 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 203.200 115.570 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 203.200 115.570 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "0b732fa5-7c86-5436-8fea-40177a110a9c"))(pin "2" (uuid "1399a16f-f924-58e3-926d-df458923597a"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R61") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 218.44 102.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fa341b7d-8ad1-5746-b630-3e55642c92b4") (property "Reference" "#PWR101" (at 218.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 218.44 97.790 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 218.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 218.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "33b37a92-e971-5199-bb32-b0a8fcf0d59a")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR101") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 218.44 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d8c4629d-0886-5ae1-909f-75e5dcce471e") (property "Reference" "R62" (at 220.980 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "2.2k" (at 220.980 107.950 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 218.440 106.680 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 218.440 106.680 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "b0eb9d1f-0cac-595d-b7d9-06df67924eed"))(pin "2" (uuid "0b538d56-c4ff-5884-b19a-2403502778e7"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R62") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 218.44 115.57 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a3e24b39-b3b4-578e-9367-4029e624b8de") (property "Reference" "LED9" (at 220.980 114.300 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "IN2" (at 220.980 116.840 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 218.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 218.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 218.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 218.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "cb32ed19-732b-55e0-a78a-d11ef653bb6c"))(pin "2" (uuid "4d402df4-cbae-5368-b56b-1f78cf5d4300"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "LED9") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 233.68 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ba9ed4f7-91b5-5cab-9928-65dc1597a407") (property "Reference" "R63" (at 233.680 118.520 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 233.680 125.320 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 233.680 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 233.680 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "1f28755f-d69a-501a-8865-07d7240577f7"))(pin "2" (uuid "5947f941-3794-5225-91d4-bbc6b08aa414"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R63") (unit 1)))))
+(global_label "IN2" (shape passive) (at 248.92 121.92 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e47bb724-f6dd-5c74-a68c-cbd2be633a42") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:GND") (at 243.84 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "743beef5-eadc-5117-99a6-0c55c55a9179") (property "Reference" "#PWR102" (at 243.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 243.84 137.160 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 243.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 243.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9900dc9f-fb6f-58ea-a837-97cab8b808fb")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR102") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 243.84 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "67a6a2e8-ff9f-5b1c-bc78-a5de155f023e") (property "Reference" "C23" (at 246.380 127.000 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 246.380 129.540 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 243.840 128.270 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 243.840 128.270 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "2b1eabd6-18e2-5e76-9a60-ce14bcc0c12b"))(pin "2" (uuid "7b999368-c433-5e96-a888-76c7a42656a4"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "C23") (unit 1)))))
+(text "IN3: contactor 3 feedback" (exclude_from_sim no) (at 276.860 93.980 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left top)) (uuid "517c4129-1b6d-5649-abb9-9acc54af3a38"))
+(global_label "IN3_WIRE" (shape passive) (at 290.83 121.92 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0e2c9320-94d9-5e71-9d5c-cb822504c113") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_3k3_1210") (at 297.18 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a94e1d91-6a1b-5443-ac70-50121bbfeaac") (property "Reference" "R64" (at 297.180 118.520 90) (effects (font (size 1.27 1.27))))(property "Value" "3.3k 0.5W" (at 297.180 125.320 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder" (at 297.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 297.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "RC1210FR-073K3L" (at 297.180 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "6fb54dc4-6bbe-5e42-a452-097d52f5a8ea"))(pin "2" (uuid "df277d6b-3b2c-5d3a-9e8f-9d8fd59cdffc"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R64") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 304.8 127.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b1bd1850-13a0-57f7-a7bd-a5ae2967c1d9") (property "Reference" "#PWR103" (at 304.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 304.8 132.080 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 304.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 304.8 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "16f892d4-a2ef-5dec-89ab-80a33f84c0a6")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR103") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 325.12 127.0 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "27acdb80-94c3-57f1-b19c-253b4236591c") (property "Reference" "#PWR104" (at 325.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 325.12 132.080 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 325.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 325.12 127.0 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e7263bd2-2da5-5ad0-be8d-280e4e46e1d8")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR104") (unit 1)))))
+(symbol (lib_id "shedbox:LTV-354T-A") (at 314.96 124.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e927dcdd-13d9-5bae-ad55-e348edfef8c3") (property "Reference" "U9" (at 309.880 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "LTV-354T-A" (at 309.880 116.586 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm" (at 314.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 314.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "LTV-354T-A" (at 314.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "LCSC" "C10802" (at 314.960 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "b0705e40-f695-5261-bece-348c6516e030"))(pin "2" (uuid "a9ab546e-0f80-576f-a101-8597bf16e5c0"))(pin "3" (uuid "e187fae9-f2fb-5b73-bfd3-b5f0f0b36493"))(pin "4" (uuid "a2f1c515-08ab-552c-96a9-d59c208dca12"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "U9") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 330.2 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dd1fe907-c3f5-5d07-a80a-1087cac7de17") (property "Reference" "#PWR105" (at 330.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 330.2 106.680 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 330.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 330.2 111.76 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3f171f45-6ec3-5cea-9036-88549bbf6012")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR105") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 330.2 115.57 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "80f9697f-e42b-524e-b669-1285f34009bc") (property "Reference" "R65" (at 332.740 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 332.740 116.840 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 330.200 115.570 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 330.200 115.570 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "88765182-963d-5e84-b563-e5c0e7f0ca15"))(pin "2" (uuid "b6c129cc-c128-5c8c-ac90-530b79823c79"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R65") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 345.44 102.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5f73b4e3-3a1c-5cea-82a6-59702edffd21") (property "Reference" "#PWR106" (at 345.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 345.44 97.790 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 345.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 345.44 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d51970dd-be0f-5620-b625-3a8b027fe88a")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR106") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 345.44 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a2dc3090-9fe8-5721-a6bb-1478182ad6d4") (property "Reference" "R66" (at 347.980 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "2.2k" (at 347.980 107.950 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 345.440 106.680 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 345.440 106.680 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "800b5326-f714-5c20-ae8d-f4f7dc3cdf78"))(pin "2" (uuid "2fae5d33-d8cf-5b47-affb-c0662d9a0f82"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R66") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 345.44 115.57 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "507dacd3-beed-59f9-893f-11bf1f3315b4") (property "Reference" "LED10" (at 347.980 114.300 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "IN3" (at 347.980 116.840 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 345.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 345.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 345.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 345.440 115.570 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "cf261b55-44a3-5f6b-add4-04275045a020"))(pin "2" (uuid "f6191a9f-ee51-561c-b502-1b7abd821c81"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "LED10") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 360.68 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c4174b27-d04b-5bce-8376-79a2f83ca787") (property "Reference" "R67" (at 360.680 118.520 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 360.680 125.320 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 360.680 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 360.680 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "3bc3cdf1-69ed-57f5-9cf5-7a441c8646d0"))(pin "2" (uuid "13b4c83e-b2f7-5029-b4a5-cbdb527c375a"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R67") (unit 1)))))
+(global_label "IN3" (shape passive) (at 375.92 121.92 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4c6f5e97-0bb7-5ad8-9afe-2b381b30cd03") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:GND") (at 370.84 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0d127f6c-8987-5e19-a957-8946cefb361a") (property "Reference" "#PWR107" (at 370.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 370.84 137.160 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 370.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 370.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6bbb2756-167a-5f22-ab93-e1912a8a69b9")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR107") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 370.84 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "45d797f3-950e-5ab5-b431-72a08cce0170") (property "Reference" "C24" (at 373.380 127.000 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 373.380 129.540 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 370.840 128.270 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 370.840 128.270 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "fbc3014c-5a01-5b18-95c1-83080c057a71"))(pin "2" (uuid "f92ba2da-8c41-58e0-84d6-8c6d2ba41753"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "C24") (unit 1)))))
+(text "IN4: contactor 4 feedback" (exclude_from_sim no) (at 22.860 144.780 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left top)) (uuid "24a3742e-7230-59df-a1fe-166ae7e52b96"))
+(global_label "IN4_WIRE" (shape passive) (at 36.83 172.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dc884f54-017d-5836-b9ae-c207b7dad2b8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_3k3_1210") (at 43.18 172.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fcaf9b75-9faf-5d9a-8660-1142198226f5") (property "Reference" "R68" (at 43.180 169.320 90) (effects (font (size 1.27 1.27))))(property "Value" "3.3k 0.5W" (at 43.180 176.120 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder" (at 43.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 43.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "RC1210FR-073K3L" (at 43.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "fa0fefdf-2fc4-5a47-8712-d2706a800e0f"))(pin "2" (uuid "644d962b-e713-5af0-8c37-bd0d41912e87"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R68") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 50.8 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac9d4d1d-28e5-54d5-a0c8-7568ae2137c5") (property "Reference" "#PWR108" (at 50.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 50.8 182.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 50.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 50.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d720ed95-cfd7-5f7f-8a1d-d7b5ec111b0c")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR108") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 71.12 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e3406e3e-cb0a-5499-a9a6-668713b43f7f") (property "Reference" "#PWR109" (at 71.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 71.12 182.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 71.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 71.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "405077d1-4af9-52ab-8cff-626b97dd5a7f")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR109") (unit 1)))))
+(symbol (lib_id "shedbox:LTV-354T-A") (at 60.96 175.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9cd8f0c5-1cb9-5366-8228-6af8f59b321b") (property "Reference" "U10" (at 55.880 165.100 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "LTV-354T-A" (at 55.880 167.386 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm" (at 60.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 60.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "LTV-354T-A" (at 60.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "LCSC" "C10802" (at 60.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "d24b1fd6-7864-526e-ba78-2935e68a5ffb"))(pin "2" (uuid "5580463c-e86e-5718-8e4a-dc0a9b4062ed"))(pin "3" (uuid "081be57c-b1df-5ad1-b3ec-71d44a743991"))(pin "4" (uuid "0718dfda-67bd-5405-ae2d-18435c190e71"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "U10") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 76.2 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "208bee6f-37b1-56a8-bde6-88825d7bfae5") (property "Reference" "#PWR110" (at 76.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 76.2 157.480 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 76.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 76.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ae1ea796-1521-5eec-84c8-25fe7f3b67d4")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR110") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 76.2 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "91c2bf88-2c53-5ad0-919e-7eca1ba0d673") (property "Reference" "R69" (at 78.740 165.100 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 78.740 167.640 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 76.200 166.370 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 76.200 166.370 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "4eef716f-3cf2-5da0-a90e-a5eb41df0341"))(pin "2" (uuid "b151352e-e7a3-5dc5-a869-fa06c44b00d6"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R69") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 91.44 153.67 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "788ff0a7-a058-577b-88b8-323f6d2fbf08") (property "Reference" "#PWR111" (at 91.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 91.44 148.590 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 91.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 91.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "12062513-ee6b-556c-9bda-df0ec12f1027")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR111") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 91.44 157.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f78418fd-e821-5a56-befb-9610833381a1") (property "Reference" "R70" (at 93.980 156.210 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "2.2k" (at 93.980 158.750 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 91.440 157.480 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 91.440 157.480 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "9059747b-1a6d-5f06-a600-d320fcaa6e85"))(pin "2" (uuid "0c8f413a-637b-52f9-b6bc-86a74de84340"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R70") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 91.44 166.37 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5e8b71ee-cb38-57f3-b5f8-85b14cdb0d30") (property "Reference" "LED11" (at 93.980 165.100 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "IN4" (at 93.980 167.640 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 91.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 91.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 91.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 91.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "c88a1219-b4df-5886-905d-8959de3ca73e"))(pin "2" (uuid "b4b9413f-c02d-5c0a-aa4e-2553798b1ccf"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "LED11") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 106.68 172.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bf4e2d62-4327-53a0-bdc5-8868699013ef") (property "Reference" "R71" (at 106.680 169.320 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 106.680 176.120 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 106.680 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 106.680 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "583e669f-de42-5009-b3b3-59bf39caa305"))(pin "2" (uuid "7554c24e-ddfc-52df-b99b-9da51310289c"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R71") (unit 1)))))
+(global_label "IN4" (shape passive) (at 121.92 172.72 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1a100ab8-dd37-5d00-9818-d62619744235") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:GND") (at 116.84 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2c26adc3-408b-530d-bafb-e8a578ffcaea") (property "Reference" "#PWR112" (at 116.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 116.84 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 116.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 116.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "dc4c7be2-2c87-5dbf-ba10-819df2240e57")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR112") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 116.84 179.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6f73ef4a-b0e0-5747-bb64-b436c219c1db") (property "Reference" "C25" (at 119.380 177.800 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 119.380 180.340 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 116.840 179.070 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 116.840 179.070 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "231aac88-abb1-5beb-bae6-075096ee426d"))(pin "2" (uuid "6a8caae6-3e9b-5d7d-8d7e-bf36f8b52e81"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "C25") (unit 1)))))
+(text "IN5: button 1" (exclude_from_sim no) (at 149.860 144.780 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left top)) (uuid "31f99566-62d6-5195-8423-589ce7de478c"))
+(global_label "IN5_WIRE" (shape passive) (at 163.83 172.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "07022daa-741e-59ff-92a6-3fa3a7d93fb7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_3k3_1210") (at 170.18 172.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "417e5c60-c626-549f-9a79-b54cd06d45ea") (property "Reference" "R72" (at 170.180 169.320 90) (effects (font (size 1.27 1.27))))(property "Value" "3.3k 0.5W" (at 170.180 176.120 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder" (at 170.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 170.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "RC1210FR-073K3L" (at 170.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "fbec89d8-5195-56d8-92d5-89d4ce4b22c4"))(pin "2" (uuid "6ed90986-89d3-5c53-a79b-0d4c475936a5"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R72") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 177.8 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "78b13220-d579-55f3-9e6b-3418efa5e59b") (property "Reference" "#PWR113" (at 177.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 177.8 182.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 177.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 177.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d3564123-7846-5310-a267-103fd46a76b2")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR113") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 198.12 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c4fad930-df6a-5255-9f08-322ab18f50cf") (property "Reference" "#PWR114" (at 198.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 198.12 182.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 198.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 198.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cde4a802-42f0-59ef-99ed-b07f0ab4fe0f")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR114") (unit 1)))))
+(symbol (lib_id "shedbox:LTV-354T-A") (at 187.96 175.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bfd71d36-51e9-5149-b220-757a09cbe539") (property "Reference" "U11" (at 182.880 165.100 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "LTV-354T-A" (at 182.880 167.386 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm" (at 187.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 187.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "LTV-354T-A" (at 187.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "LCSC" "C10802" (at 187.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "3961355d-7f4b-55f3-988b-ab7e0c4a3c88"))(pin "2" (uuid "fb545d47-156c-5935-8d0c-f34b9438b0c8"))(pin "3" (uuid "72935e83-ae18-50fe-b791-8e6cd33f0442"))(pin "4" (uuid "c4cf8b36-b1d6-5e3b-99cc-5f8417316ace"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "U11") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 203.2 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "06363597-7746-5693-ad36-3ee6827be8d3") (property "Reference" "#PWR115" (at 203.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 203.2 157.480 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 203.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 203.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4f15351f-50f0-5898-a4ea-c49b7090ad60")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR115") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 203.2 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c9c7c3da-9b32-5b1a-bae7-2cc6e59fb071") (property "Reference" "R73" (at 205.740 165.100 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 205.740 167.640 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 203.200 166.370 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 203.200 166.370 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "e1812768-8a41-5aac-9fe5-5dd2b969e92c"))(pin "2" (uuid "4b4d1a94-f5a9-5cfa-9d0e-54ace76e8212"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R73") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 218.44 153.67 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5123695e-a8e4-50c3-9d2f-9fbd65bf26c7") (property "Reference" "#PWR116" (at 218.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 218.44 148.590 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 218.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 218.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "43c144cc-5325-53b8-9fe4-5e4ca7058d6e")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR116") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 218.44 157.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c9e18aba-8602-5482-9448-0a878c311df0") (property "Reference" "R74" (at 220.980 156.210 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "2.2k" (at 220.980 158.750 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 218.440 157.480 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 218.440 157.480 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "c7767ab7-1d21-5a28-8814-00f6a58ad10c"))(pin "2" (uuid "d2e6492f-78b7-5bee-9831-d6a860c69745"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R74") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 218.44 166.37 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e4cf2e3a-f99c-5527-aefd-f7857579783b") (property "Reference" "LED12" (at 220.980 165.100 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "IN5" (at 220.980 167.640 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 218.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 218.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 218.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 218.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "7e246ab3-e9e8-5ad8-a6df-593a5693e93e"))(pin "2" (uuid "1a3ed478-07d5-5e42-8f5a-e72aa1a5489b"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "LED12") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 233.68 172.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e2ade574-5912-5737-a8ee-5ee428f7c652") (property "Reference" "R75" (at 233.680 169.320 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 233.680 176.120 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 233.680 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 233.680 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "e5b3b17d-0e09-5bb1-8ebb-67d435af8ceb"))(pin "2" (uuid "5417544e-0729-514e-bebc-48de9171c302"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R75") (unit 1)))))
+(global_label "IN5" (shape passive) (at 248.92 172.72 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "63c9c8d7-9ae0-554f-a35e-f94015eedad4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:GND") (at 243.84 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "55421922-0b9c-5367-97a3-026f1718c2cd") (property "Reference" "#PWR117" (at 243.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 243.84 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 243.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 243.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "93d9e743-3fe3-5887-8c1e-c66808b4b8ed")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR117") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 243.84 179.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6fd16264-cfdf-5dc2-9ade-52c35ba4aa3d") (property "Reference" "C26" (at 246.380 177.800 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 246.380 180.340 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 243.840 179.070 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 243.840 179.070 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "4a1d494b-160b-56d7-b936-1302d34695fa"))(pin "2" (uuid "448322f3-ef6a-550c-94c9-6aa9d2165ba5"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "C26") (unit 1)))))
+(text "IN6: button 2" (exclude_from_sim no) (at 276.860 144.780 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left top)) (uuid "21ac676d-0e24-5f03-b2a8-d3f46e9841f9"))
+(global_label "IN6_WIRE" (shape passive) (at 290.83 172.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "1cd51c6c-33f0-5743-a98d-ad80c517a4f6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_3k3_1210") (at 297.18 172.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6379f9e9-7e3b-586a-af3d-b72edab5698f") (property "Reference" "R76" (at 297.180 169.320 90) (effects (font (size 1.27 1.27))))(property "Value" "3.3k 0.5W" (at 297.180 176.120 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder" (at 297.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 297.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "RC1210FR-073K3L" (at 297.180 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "42a938e5-ddf7-52fd-a6a8-dcf5cf30e471"))(pin "2" (uuid "d2cb65f0-f598-51c1-b586-d10ef2cae89e"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R76") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 304.8 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3b14d028-39be-504b-942a-10f8195157f3") (property "Reference" "#PWR118" (at 304.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 304.8 182.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 304.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 304.8 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "7f87af26-90af-5f51-9989-981a20bba65c")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR118") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 325.12 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "74f5c3c1-10a7-5c71-947c-67fbff431cf7") (property "Reference" "#PWR119" (at 325.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 325.12 182.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 325.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 325.12 177.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cae0ee6b-dc9b-561f-a523-e7252b86aabe")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR119") (unit 1)))))
+(symbol (lib_id "shedbox:LTV-354T-A") (at 314.96 175.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2c301865-e137-551f-80d6-30fd1e4ce1d4") (property "Reference" "U12" (at 309.880 165.100 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "LTV-354T-A" (at 309.880 167.386 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm" (at 314.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 314.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "LTV-354T-A" (at 314.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "LCSC" "C10802" (at 314.960 175.260 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "3d8be270-2f38-518b-97e0-3b021bd9356b"))(pin "2" (uuid "bf8d0c75-37b6-56e3-98ba-d8d5295c9367"))(pin "3" (uuid "54fb4c57-4a56-592d-a246-df5190822e2e"))(pin "4" (uuid "82afa207-35ba-50b5-a801-d05ff3aaacc4"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "U12") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 330.2 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b40a2846-b713-52bd-8001-2cfa5dbe3ae2") (property "Reference" "#PWR120" (at 330.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 330.2 157.480 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 330.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 330.2 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9b03816f-0545-5453-aefa-decf7d86f3ef")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR120") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 330.2 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2e14c044-61ed-5fb6-9324-610c49549088") (property "Reference" "R77" (at 332.740 165.100 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 332.740 167.640 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 330.200 166.370 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 330.200 166.370 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "61f30636-4d38-5742-8833-8cf3a492ff64"))(pin "2" (uuid "c9ca0286-0217-5f4e-a90d-5697e75c831f"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R77") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 345.44 153.67 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "85b5335c-28c4-522f-a7dc-61058e377cbc") (property "Reference" "#PWR121" (at 345.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 345.44 148.590 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 345.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 345.44 153.67 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "dc89e1a3-99b9-527f-9552-06c4f8969151")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR121") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 345.44 157.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a5d26a8e-3d44-5a2c-affc-179dd68be4bb") (property "Reference" "R78" (at 347.980 156.210 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "2.2k" (at 347.980 158.750 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 345.440 157.480 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 345.440 157.480 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "06409ac6-8d9b-5f29-a8fd-09cbe3a3f0d8"))(pin "2" (uuid "82f14639-379f-51e4-a3cb-c05a13a32c42"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R78") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 345.44 166.37 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2f2082f3-9065-59a6-80df-0431b859264b") (property "Reference" "LED13" (at 347.980 165.100 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "IN6" (at 347.980 167.640 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 345.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 345.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 345.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 345.440 166.370 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "33c857ee-4ae0-543d-b0b9-323f1aadb3df"))(pin "2" (uuid "3ba1f3c5-3659-5e94-b588-85bd3c8311f6"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "LED13") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 360.68 172.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0fcc05e0-2ef2-5705-aecd-ddd142a646ed") (property "Reference" "R79" (at 360.680 169.320 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 360.680 176.120 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 360.680 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 360.680 172.720 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "f04f1802-207b-50e7-b5a6-16092286dd72"))(pin "2" (uuid "7def2ca4-df05-57bc-a320-d3a32eb2d49b"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R79") (unit 1)))))
+(global_label "IN6" (shape passive) (at 375.92 172.72 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5285544a-3f8a-5379-80b1-b647ec861c2c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:GND") (at 370.84 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "872ecc5a-d9a3-5183-b0dd-7e999483bf02") (property "Reference" "#PWR122" (at 370.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 370.84 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 370.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 370.84 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cea35588-d69b-517e-a99c-6e76261ea632")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR122") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 370.84 179.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "75a2ce9e-cc76-5654-b5e2-338cf13f8d1c") (property "Reference" "C27" (at 373.380 177.800 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 373.380 180.340 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 370.840 179.070 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 370.840 179.070 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "c9c2d569-cc8f-59a2-bf53-e5043c2bca5f"))(pin "2" (uuid "246d8ecd-f456-5dae-b7e5-f40c05d2898d"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "C27") (unit 1)))))
+(text "IN7: button 3" (exclude_from_sim no) (at 22.860 195.580 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left top)) (uuid "30b48795-f162-5738-89d1-2e6913e15da4"))
+(global_label "IN7_WIRE" (shape passive) (at 36.83 223.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "eefd5f96-3bef-52f8-8c03-0c1ba8049c59") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_3k3_1210") (at 43.18 223.52 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c4f0ad26-12be-5811-8c12-a526802eff45") (property "Reference" "R80" (at 43.180 220.120 90) (effects (font (size 1.27 1.27))))(property "Value" "3.3k 0.5W" (at 43.180 226.920 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder" (at 43.180 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 43.180 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "RC1210FR-073K3L" (at 43.180 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "d5f90968-a235-5674-937f-a667b04dd82f"))(pin "2" (uuid "6c7fa58e-20c2-5c8d-91d1-0314c39e999c"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R80") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 50.8 228.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0fbf5aa7-6918-5968-b750-925807a332da") (property "Reference" "#PWR123" (at 50.8 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 50.8 233.680 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 50.8 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 50.8 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6e24e1c4-2ee5-5ab7-8ac0-5e39b7c0d23a")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR123") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 71.12 228.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8ebbb046-2df6-5b8c-b4c6-5c066cee9bb4") (property "Reference" "#PWR124" (at 71.12 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 71.12 233.680 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 71.12 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 71.12 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6cf24790-054e-5bee-91b4-385828a57864")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR124") (unit 1)))))
+(symbol (lib_id "shedbox:LTV-354T-A") (at 60.96 226.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8978d038-0277-57f8-9ffd-e894a9efcfae") (property "Reference" "U13" (at 55.880 215.900 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "LTV-354T-A" (at 55.880 218.186 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm" (at 60.960 226.060 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 60.960 226.060 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "LTV-354T-A" (at 60.960 226.060 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "LCSC" "C10802" (at 60.960 226.060 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "65cd41a0-966e-539b-969c-b084a109806b"))(pin "2" (uuid "027053de-be88-5fe3-86fe-51147da2cb66"))(pin "3" (uuid "2eeaff69-e7c7-5648-9eb1-638b73c47c32"))(pin "4" (uuid "832f94d1-c2eb-5cbe-a54b-a1ffe680175c"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "U13") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 76.2 213.36 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7e7c44ed-f327-5710-9d29-d2375c53e725") (property "Reference" "#PWR125" (at 76.2 213.36 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 76.2 208.280 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 76.2 213.36 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 76.2 213.36 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a9074e9d-6db8-53f0-9c1b-aa57b2a62aae")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR125") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 76.2 217.17 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7383fdc6-e264-58c1-9d96-d9b4d3130b97") (property "Reference" "R81" (at 78.740 215.900 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 78.740 218.440 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 76.200 217.170 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 76.200 217.170 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a74f4413-f752-551c-ba10-3853da53371e"))(pin "2" (uuid "5e4b3eeb-ed52-5c3f-b083-eaa1c1fced2c"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R81") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 91.44 204.47 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cf6a7c78-9993-5a54-84c9-d5635672b064") (property "Reference" "#PWR126" (at 91.44 204.47 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 91.44 199.390 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 91.44 204.47 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 91.44 204.47 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "93e9019f-006e-589b-8e61-d1be58048e08")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR126") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 91.44 208.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "26e6c4f4-79c9-588d-98f6-9ddd50caa36f") (property "Reference" "R82" (at 93.980 207.010 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "2.2k" (at 93.980 209.550 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 91.440 208.280 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 91.440 208.280 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "9d106faf-f138-5828-91ba-5bbf756f22fc"))(pin "2" (uuid "e7fc6107-451d-5838-a154-742466bf44bb"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R82") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 91.44 217.17 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a6e72d50-4ee5-5635-b481-a7dddc5dee1d") (property "Reference" "LED14" (at 93.980 215.900 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "IN7" (at 93.980 218.440 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 91.440 217.170 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 91.440 217.170 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 91.440 217.170 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 91.440 217.170 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "dc0db16d-ee48-5ffe-9bdb-87ed875f0a73"))(pin "2" (uuid "cf8666ae-7e6f-571d-8642-df5c8fe87f3d"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "LED14") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 106.68 223.52 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6344da32-2af5-59ef-99c1-48664206605d") (property "Reference" "R83" (at 106.680 220.120 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 106.680 226.920 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 106.680 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 106.680 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "eeb00a08-f4cd-588f-9e84-eef1a1bafba5"))(pin "2" (uuid "fe6d4555-f1ae-5783-8471-fc2dba76955e"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R83") (unit 1)))))
+(global_label "IN7" (shape passive) (at 121.92 223.52 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4f7e885a-0b1b-5f4c-bac9-88bb5c04e2f5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:GND") (at 116.84 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "52e177f3-e201-51e1-bfa9-55588dcd3452") (property "Reference" "#PWR127" (at 116.84 233.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 116.84 238.760 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 116.84 233.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 116.84 233.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f82c7579-0c27-54d6-8960-7055732722d3")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR127") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 116.84 229.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "efabeb08-643c-54a2-a63b-d880bbc0f117") (property "Reference" "C28" (at 119.380 228.600 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 119.380 231.140 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 116.840 229.870 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 116.840 229.870 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "167fef0e-9194-5274-ab6e-ad3fb1452ac3"))(pin "2" (uuid "08403a20-04df-5354-b3fd-dc939e695025"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "C28") (unit 1)))))
+(text "IN8: button 4" (exclude_from_sim no) (at 149.860 195.580 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left top)) (uuid "eb0e8255-dea5-5c58-a1eb-aff7e5423b60"))
+(global_label "IN8_WIRE" (shape passive) (at 163.83 223.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dc55bb61-d1c4-5b04-acd1-40c46a23aaba") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:R_3k3_1210") (at 170.18 223.52 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d1c8f8a8-54a0-5882-8dc1-6e6e9eebedf4") (property "Reference" "R84" (at 170.180 220.120 90) (effects (font (size 1.27 1.27))))(property "Value" "3.3k 0.5W" (at 170.180 226.920 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder" (at 170.180 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 170.180 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "RC1210FR-073K3L" (at 170.180 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "d14d81fb-3d02-5ea3-abb2-18b3b446ae63"))(pin "2" (uuid "67e462f4-465b-581c-b2c2-0964022ccc8f"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R84") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 177.8 228.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bcf85f8b-a776-558f-b15b-2c742461a515") (property "Reference" "#PWR128" (at 177.8 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 177.8 233.680 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 177.8 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 177.8 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "da845511-b294-5202-8c50-1b1287eab685")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR128") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 198.12 228.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b740bce0-e3c3-52d1-9928-2df49d365651") (property "Reference" "#PWR129" (at 198.12 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 198.12 233.680 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 198.12 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 198.12 228.6 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "24cdf6d9-4659-54ce-85d7-3efe938045e1")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR129") (unit 1)))))
+(symbol (lib_id "shedbox:LTV-354T-A") (at 187.96 226.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bc68c793-8578-5716-8692-8798b752b438") (property "Reference" "U14" (at 182.880 215.900 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "LTV-354T-A" (at 182.880 218.186 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm" (at 187.960 226.060 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 187.960 226.060 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "LTV-354T-A" (at 187.960 226.060 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "LCSC" "C10802" (at 187.960 226.060 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "5cf7d2ea-fdde-5415-b681-8fb36cf2b17d"))(pin "2" (uuid "2ff75cb0-50ae-5b40-859b-750781d24a3b"))(pin "3" (uuid "16af61db-79ca-581f-ac6d-555b6759191f"))(pin "4" (uuid "57a90f0b-5f95-51d5-a119-971c31c9cfad"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "U14") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 203.2 213.36 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8d7b0671-c682-5a1d-ab49-0afb7bf81671") (property "Reference" "#PWR130" (at 203.2 213.36 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 203.2 208.280 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 203.2 213.36 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 203.2 213.36 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "7872f649-41b2-5771-a0ce-3986031cb05a")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR130") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 203.2 217.17 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "14ab4fe6-506a-5061-9d19-a37dbf683571") (property "Reference" "R85" (at 205.740 215.900 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 205.740 218.440 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 203.200 217.170 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 203.200 217.170 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "833a1afe-3010-5b66-9cc0-c7c8e9ca4800"))(pin "2" (uuid "5aa4780e-d16e-517b-aa6d-fa7e4b7d1fb5"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R85") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 218.44 204.47 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2bc92f60-dcf1-5b3a-afc7-8b0521ac6f25") (property "Reference" "#PWR131" (at 218.44 204.47 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 218.44 199.390 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 218.44 204.47 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 218.44 204.47 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "233704ba-12c0-5210-9ed8-acef18db28dd")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR131") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 218.44 208.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7061c990-9aef-5865-81f3-619bb3cbbb0e") (property "Reference" "R86" (at 220.980 207.010 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "2.2k" (at 220.980 209.550 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 218.440 208.280 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 218.440 208.280 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a523571c-519a-551e-a4f6-61b416ddd06e"))(pin "2" (uuid "5ee666bd-fc9a-52d0-a75b-e7b0904c866d"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R86") (unit 1)))))
+(symbol (lib_id "shedbox:LED_YG") (at 218.44 217.17 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1fb518a4-b042-5c2b-924a-bbdfd50afdc5") (property "Reference" "LED15" (at 220.980 215.900 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "IN8" (at 220.980 218.440 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 218.440 217.170 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 218.440 217.170 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 218.440 217.170 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 218.440 217.170 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "e2cc9e11-bcdf-5130-bc49-97f5cb8b1856"))(pin "2" (uuid "c04f22b3-92fb-50fd-ae8c-56154a69cb9e"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "LED15") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 233.68 223.52 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "03ad3071-48d1-5bc2-9594-e3423a5c524d") (property "Reference" "R87" (at 233.680 220.120 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 233.680 226.920 90) (effects (font (size 1.27 1.27))))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 233.680 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 233.680 223.520 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "3ff63ab7-ebbe-5463-941f-bbb413905454"))(pin "2" (uuid "1da85e5e-cf78-5c78-953d-b493415afb85"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "R87") (unit 1)))))
+(global_label "IN8" (shape passive) (at 248.92 223.52 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d2d69eca-6bd3-5de8-aa6e-ecbba01ab61b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:GND") (at 243.84 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3b86f938-6463-5cb5-8c68-950fdcbcad52") (property "Reference" "#PWR132" (at 243.84 233.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 243.84 238.760 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 243.84 233.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 243.84 233.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "532e1a86-45d9-54da-b3ce-f19ab7e660df")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "#PWR132") (unit 1)))))
+(symbol (lib_id "shedbox:C_0805") (at 243.84 229.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "31c09504-ef02-5ec8-8241-3792ebed5b4f") (property "Reference" "C29" (at 246.380 228.600 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 246.380 231.140 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 243.840 229.870 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 243.840 229.870 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "43fea823-caf6-5bed-a76c-43cf77ad8adc"))(pin "2" (uuid "b333a71c-85b0-5d5d-8c33-e7249a3d24d2"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "C29") (unit 1)))))
+)
