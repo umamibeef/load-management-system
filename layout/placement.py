@@ -12,8 +12,8 @@ P = [  # name, note, x, y, w, h, kind
  ("J2","outputs",8.2,3,27,12,"conn"), ("J7","door LED",37,3,11,5,"conn"), ("J6","metering",50,3,21,5,"conn"),
  ("RGB","",37,9,6,6,"ui"), ("PWR","",44.2,10.8,3.8,2.4,"ui"), ("BEAT","",48.9,10.8,3.8,2.4,"ui"), ("J4","display",54,9,17,6.5,"conn"),
  ("J1","trunk",8.2,92.5,27,12,"conn"), ("F1","fuse",37,97.6,10.5,6,"power"), ("D2","",50,98.5,7,4.2,"power"), ("D1","",68.4,96,3,6.5,"power"),
- ("C1","bulk",63.4,85.7,8,8,"power"), ("U2","5 V",51,85.5,11.6,8.5,"power"), ("D3","",47.4,86.2,3,6.5,"power"), ("U3","3.3 V",39.6,85.8,7.2,7.2,"power"), ("D4","",35.9,86.2,3,6.5,"power"),
- ("C2","",51,94.4,5,2,"power"), ("C3","",39.6,93.4,3.4,2,"power"), ("C4","",43.4,93.4,3.4,2,"power"),
+ ("C1","bulk",63.4,85.7,8,8,"power"), ("D3","",59.4,85.7,3,6.5,"power"), ("C2","",54.4,86,4.2,4,"power"), ("U2","3.3 V",48.2,85.7,5.4,5,"power"), ("L1","coil",41.4,85.6,6,6,"power"),
+ ("C4","",36.4,85.3,4.2,3.6,"power"), ("D7","",36,89.3,4.8,2.6,"power"), ("D8","",36.4,93.1,4.5,2.5,"power"), ("F2","",41.8,92.4,6,4,"power"), ("D4","",48.8,92.6,6.5,3,"power"), ("C3","",56,92.9,3.4,2.2,"power"),
  ("JP1","",9,88.2,6,3.5,"conn"), ("R1","",15.8,88.4,3.6,3,"proc"), ("D5","",20.2,88.2,4,3.5,"proc"), ("U4","CAN",16,79.7,9,7,"proc"), ("CAN","",9.5,82,3.8,2.4,"ui"),
  ("U1","ESP32-S3",9,36.5,18,25.5,"proc"), ("D6","",12,63.3,4,3.5,"proc"), ("J5","USB-C",9,68,10,7.3,"conn"), ("S1","boot",21,63.7,6,6,"ui"), ("S2","reset",21,70.4,6,6,"ui"),
  ("U5","watchdog",30,36.5,11,7.5,"out"), ("C5","",30,45.2,3.8,2.4,"out"), ("C6","",35,45.2,3.8,2.4,"out"), ("T1","temp",30,50,6.5,5.5,"proc"),
@@ -58,9 +58,9 @@ for yy, a, b in ((Y(H/2), "Interface relays", "this side"),):
     o.append(f'<text x="{X(W)+76}" y="{yy}" text-anchor="middle" font-size="13">Lid buttons and</text><text x="{X(W)+76}" y="{yy+18}" text-anchor="middle" font-size="13">contactor feedback</text>')
 # power path, from the trunk to the 3.3 V rail, and from USB
 at = {p[0]: (p[2]+p[4]/2, p[3]+p[5]/2) for p in P}
-fy = at["F1"][1]; d1 = at["D1"][0]; row = at["C1"][1]+2.1; u3 = at["U3"][0]
-path = [(31, fy), (d1, fy), (d1, row), (u3+1.5, row)]
-usb = [(at["J5"][0], 75.3), (at["J5"][0], 77.9), (28.3, 77.9), (28.3, row), (u3-1.5, row)]
+fy = at["F1"][1]; d1 = at["D1"][0]; row = 88.6
+path = [(31, fy), (d1, fy), (d1, row), (39.6, row)]
+usb = [(at["J5"][0], 75.3), (at["J5"][0], 77.9), (28.3, 77.9), (28.3, 91.7), (35.8, 91.7), (35.8, 94.4), (52, 94.4), (52, 90.2)]
 o.append(f'<rect x="{X(35.6)}" y="{Y(84.9)}" width="{36.3*S}" height="{19.6*S}" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="3 4"/>')
 o.append('<defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c2410c"/></marker></defs>')
 for line in (path, usb):
@@ -69,8 +69,8 @@ lx = X(0)
 for k, t in (("conn","Connectors"),("power","Power"),("out","Outputs, fail-safe"),("proc","Processor, CAN"),("inp","Isolated inputs"),("ui","Lights, buttons")):
     o.append(f'<rect x="{lx}" y="{Y(H)+22}" width="14" height="14" fill="{C[k]}" stroke="#555"/><text x="{lx+19}" y="{Y(H)+34}" font-size="13">{t}</text>'); lx += 34 + 7.2*len(t)
 o.append(f'<text x="{X(0)}" y="{Y(H)+66}" font-size="13">Dashed line: usable area, from Phoenix’s catalogue figures for this carrier. The rail runs left to right behind the board.</text>'
-         f'<text x="{X(0)}" y="{Y(H)+86}" font-size="13">Orange: trunk J1, fuse F1, surge clamp D2, polarity diode D1, capacitor C1, 5 V U2, D3, 3.3 V U3. USB J5 joins through D4.</text>'
-         f'<text x="{X(0)}" y="{Y(H)+106}" font-size="13">C2 to C4: regulator capacitors. JP1, R1: 120 ohm termination. Blank red: small parts for each output.</text>'
-         f'<text x="{X(0)}" y="{Y(H)+126}" font-size="13">D5: CAN protection. D6: USB protection. T1: temperature. C5, C6: watchdog timing.</text></svg>')
+         f'<text x="{X(0)}" y="{Y(H)+86}" font-size="13">Orange: trunk J1, fuse F1, surge clamp D2, polarity diode D1, capacitor C1, D3, 3.3 V converter U2 with coil L1. USB J5 joins through D8, F2 and D4.</text>'
+         f'<text x="{X(0)}" y="{Y(H)+106}" font-size="13">C2 to C4: converter capacitors. JP1, R1: 120 ohm termination. Blank red: small parts for each output.</text>'
+         f'<text x="{X(0)}" y="{Y(H)+126}" font-size="13">D5: CAN protection. D6: USB protection. T1: temperature. C5, C6: watchdog timing. D7, D8: over-voltage clamps.</text></svg>')
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "placement.svg"), "w").write("\n".join(o))
 raise SystemExit(bool(bad))

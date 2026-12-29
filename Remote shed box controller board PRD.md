@@ -191,7 +191,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 
 ## Open questions
 
-- [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. An SMBJ28CA suppressor clamps at 45.4 V at its 13.3 A peak rating. The output transistors, input diode and 5 V converter are all rated 72 V or more, so the margin is wide.
+- [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. An SMBJ28CA suppressor clamps at 45.4 V at its 13.3 A peak rating. The output transistors, input diode and 3.3 V converter are all rated 65 V or more, so the margin is wide.
 - [x] **Master switch and four channels:** Five MJD32C transistors, one as the master and one per channel, each channel with its own current limit. These replace the protected switch chips chosen earlier, which came in packages that are hard to replace by hand.
 - [x] **Feedback contact:** Use the normally closed contact of ABB’s EH04-11N add-on block, so a broken wire shows as a fault. ABB’s catalogue lists it for every ESB..N contactor from ESB16 to ESB100, with a minimum load of 17 V and 5 mA, which R8 meets. ABB’s catalogue does not call it a mirror contact, so weld detection is treated as likely but not guaranteed. No safety function depends on it, because the board cannot open a welded contactor in any case.
 - [x] **Derating rule:** 80 percent for operating voltage, 60 percent for current and power.
@@ -215,8 +215,7 @@ The sections from here down describe one design that meets the requirements. The
 
 + J1 Trunk · +24 V and 0 V · CAN high and low
 + Input protection · Fuse, diode, clamp
-+ 5 V converter
-+ 3.3 V regulator
++ 3.3 V converter
 + CAN transceiver
 + ESP32-S3 module · No-PSRAM variant, rated -40 to 85 C
 + Heartbeat detector · Holds the master switch on
@@ -225,9 +224,8 @@ The sections from here down describe one design that meets the requirements. The
 + Display port, J4 · 3.3 V I2C to the lid display
 + USB-C, J5 · Programming and logs
 + J1 Trunk → Input protection
-+ Input protection → 5 V converter
-+ 5 V converter → 3.3 V regulator
-+ 3.3 V regulator → ESP32-S3 module
++ Input protection → 3.3 V converter
++ 3.3 V converter → ESP32-S3 module
 + J1 Trunk ↔ CAN transceiver
 + CAN transceiver ↔ ESP32-S3 module
 + ESP32-S3 module → Heartbeat detector
@@ -237,7 +235,7 @@ The sections from here down describe one design that meets the requirements. The
 + ESP32-S3 module ↔ Display port, J4
 + ESP32-S3 module ↔ USB-C, J5
 
-Power and CAN arrive on J1. The four output switches, shown highlighted, close only when the controller commands them and the heartbeat detector (the watchdog chip) holds the master switch on. The diagram shows the outputs as one block and does not draw the master switch separately. The picture still shows the earlier I2C level shifter and 5 V display supply; J4 is now a direct 3.3 V port.
+Power and CAN arrive on J1. The four output switches, shown highlighted, close only when the controller commands them and the heartbeat detector (the watchdog chip) holds the master switch on. The diagram shows the outputs as one block and does not draw the master switch separately. The picture is out of date in two places. It shows an I2C level shifter and 5 V display supply, but J4 is now a direct 3.3 V port. It also shows separate 5 V and 3.3 V regulators, but there is now one 3.3 V converter.
 
 ## Connectors and pinouts
 
@@ -274,9 +272,9 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Block | Approach | Candidate | Checked |
 | --- | --- | --- | --- |
 | Controller | Module soldered directly to the board by its 1.27 mm edge pads. Espressif says the pad underneath need not be soldered, so leave it open to keep the module removable | [ESP32-S3-WROOM-1-N8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | Variants without PSRAM are rated -40 to 85 C. The R8 and R16V variants are only rated to 65 C, so avoid them. |
-| CAN | 5 V transceiver with a 3.3 V logic pin, SOIC-8 | Microchip MCP2562FD-E/SN | Bus pins rated +/-58 V, logic pin 1.8 to 5.5 V |
-| 5 V rail | Three-pin switching converter module | [RECOM R-78HB5.0-0.5](https://recom-power.com/pdf/Innoline/R-78HB-0.5.pdf) | 9 to 72 V in, 0.5 A, -40 to 85 C with derating, SIP-3 |
-| 3.3 V rail | Linear regulator from 5 V. Radio off, so no radio peaks. | Microchip MCP1825S-3302E/DB | 0.5 A, 6 V maximum input, junction -40 to 125 C, SOT-223 |
+| CAN | 3.3 V transceiver, SOIC-8. Its standby pin is tied low. | [TI TCAN3414DR](https://www.ti.com/lit/ds/symlink/tcan3414.pdf) | 3.0 to 3.6 V supply, bus pins rated +/-58 V |
+| 3.3 V supply | The only regulator on the board. A switching converter makes 3.3 V straight from the trunk or from USB. 33 uH coil (SMNR5040-330MT), 2.2 uF 100 V input and two 22 uF output capacitors, 31.6 k and 10 k 1 percent feedback resistors. | [TI LMR51606XFDBVR](https://www.ti.com/lit/ds/symlink/lmr51606.pdf), SOT-23-6 | 4 to 65 V in, 70 V absolute maximum, 0.6 A, junction -40 to 150 C |
+| 3.3 V over-voltage clamp | An SMF5.0A across the 3.3 V rail. If the converter fails shorted, it holds the rail down until the trunk fuse blows. Without it, 24 V would reach the processor and watchdog. | SMF5.0A, SOD-123FL | Starts to conduct at 6.4 V, so the board may still be damaged. It is there to protect R6. Test this fault on a spare board. |
 | Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | Littelfuse 0154001.DRT 1 A slow fuse and holder, SMBJ28CA, SS110 | SMBJ28CA: 28 V standoff, 45.4 V clamp at 13.3 A, works in both directions. SS110: 100 V, 1 A. Both are surface-mount with two large end pads. |
 | Master switch | One PNP transistor feeding all four channels, turned on only by the watchdog chip through an MMBT5551 | MJD32CT4G | 100 V, 3 A, -65 to 150 C, DPAK |
 | Output switches | Per channel: a PNP transistor, a 22 ohm sense resistor and an MMBT5401 that limit the current, and an MMBT5551 driver. A 100 k and 10 k divider lets the firmware read each output’s voltage. | MJD32CT4G, MMBT5401, MMBT5551 | Simulated in `sim/output_stage.py`: a shorted output is held to 27 to 36 mA indefinitely. In a 55 C box that is about 0.8 W and a 120 C junction on the smallest pads, against a 150 C limit. Give each transistor a copper area on its tab to bring it inside R14. With 20 V at J1 the relay gets 19.1 V. |
@@ -286,7 +284,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Display port | 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and an MMBT3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
 | Temperature | One-wire sensor on its own pin, away from the display bus | DS18B20Z+ | SOIC-8, -55 to 125 C |
-| USB | Upright through-hole USB-C receptacle facing the lid, next to J1, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 and D4 feed the 3.3 V regulator from whichever 5 V source is higher and stop either from feeding back into the other. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -40 to 85 C per LCSC’s listing. Check the pinout and footprint against its drawing. USB data is on GPIO19 and GPIO20 of the module. |
+| USB | Upright through-hole USB-C receptacle facing the lid, next to J1, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -40 to 85 C per LCSC’s listing. Check the pinout and footprint against its drawing. USB data is on GPIO19 and GPIO20 of the module. |
 | Address | 4-position switch read through an I2C expander. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | Surface-mount 5 x 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. J7 repeats it for the door. | GL5050RGB01-A | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper, next to J1 |  |  |
@@ -334,12 +332,12 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ![Rough placement of the parts on the 80 x 107.5 mm board, to scale](images/placement.png)
 
-Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 71 percent of the usable area.
+Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 70 percent of the usable area.
 
 - Outputs, their transistors and the watchdog are grouped at the top, close to the interface relays’ wiring.
 - The line-side wiring of the inputs stays on the right edge, with the isolators between it and the processor.
-- All the power parts are in one rectangle in the bottom right corner, next to the trunk connector. Power runs right along the bottom row through the fuse, surge clamp and polarity diode, then left along the top row through the bulk capacitor, 5 V converter and 3.3 V regulator. USB power joins from the left through D4. The surge current stays in the corner, away from the processor.
-- Everything except the connectors, the bulk capacitor and the 5 V converter is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area, and the converter is a ready-made module.
+- All the power parts are in one rectangle in the bottom right corner, next to the trunk connector. Power runs right along the bottom row through the fuse, surge clamp and polarity diode, then left along the top row through the bulk capacitor, D3 and the 3.3 V converter. USB power joins from the left through its fuse and D4. The surge current stays in the corner, away from the processor.
+- Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
 - The usable area comes from Phoenix’s catalogue figures; see the carrier entry in the open questions.
 - USB-C is directly below the processor, with its protection chip between the two. It is an upright socket facing the lid, so the cable plugs in from the front.
 - Everything on the CAN lines is lined up behind the trunk connector: surge protection and the 120 ohm resistor with its jumper first, then the CAN chip.

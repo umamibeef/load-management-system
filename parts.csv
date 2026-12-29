@@ -1,11 +1,15 @@
 Block,Qty,Part,Package,Unplugs,Key ratings,Alternate,Status
 Processor,1,Espressif ESP32-S3-WROOM-1-N8,SMD module with 1.27 mm edge pads,No,-40 to 85 C; no PSRAM,WROOM-1U-N8 with external antenna,Rating from data sheet; in stock at LCSC
 USB,1,ST USBLC6-2SC6,SOT-23-6 with 0.95 mm pitch,No,USB ESD protection,Several second sources,In stock at LCSC
-5 V supply,1,RECOM R-78HB5.0-0.5,SIP-3,No,9 to 72 V in; 0.5 A; -40 to 85 C with derating,None confirmed,Active; in stock at DigiKey and Mouser
-3.3 V supply,1,Microchip MCP1825S-3302E/DB,SOT-223 with 2.3 mm pitch,No,6 V in max; 0.5 A; -40 to 125 C junction,Same part in TO-220,Rating from data sheet; in stock at LCSC
-CAN,1,Microchip MCP2562FD-E/SN,SOIC-8,No,Bus pins +/-58 V; -40 to 125 C,Microchip MCP2562-E/SN,Rating from data sheet; in stock at LCSC
+3.3 V supply,1,TI LMR51606XFDBVR converter,SOT-23-6 with 0.95 mm pitch,No,4 to 65 V in; 0.6 A; -40 to 150 C junction,LMR51610XDBVR,About 900 at LCSC
+3.3 V supply,1,SMNR5040-330MT 33 uH shielded coil,5 x 5 mm,No,1.1 A,Any 33 uH 1 A,About 9800 at LCSC
+3.3 V supply,1,Murata GRM32ER72A225KA35L 2.2 uF 100 V X7R,1210,No,100 V,Any,About 32000 at LCSC
+3.3 V supply,2,Samsung CL32B226KAJNNNE 22 uF 25 V X7R,1210,No,25 V,Any,About 113000 at LCSC
+Over-voltage clamps,2,SMF5.0A (3.3 V rail and USB supply),SOD-123FL,No,5 V standoff; 9.2 V clamp,SMBJ5.0A,In stock at LCSC
+USB,1,Littelfuse 1812L050/60GR resettable fuse,1812,No,60 V; 0.5 A hold; -40 to 85 C,,About 84000 at LCSC
+CAN,1,TI TCAN3414DR,SOIC-8,No,3.3 V; bus pins +/-58 V; -40 to 125 C,TI TCAN3413DR,About 10300 at LCSC
 Input protection,1,Littelfuse 0154001.DRT 1 A slow fuse with holder,SMD 9.7 x 5 mm,Fuse,125 V; -55 to 125 C,Newark and Mouser stock it,About 1300 at LCSC; one seller lists it as fast-acting so check the data sheet
-Input protection,1,SS110 Schottky diode,SMA; two large end pads,No,100 V; 1 A,SB1100 through hole,In stock at LCSC
+Input protection,2,SS110 Schottky diode (trunk input and supply selection),SMA; two large end pads,No,100 V; 1 A,Any,In stock at LCSC
 Input protection,1,SMBJ28CA suppressor,SMB; two large end pads,No,28 V standoff; 45.4 V clamp at 13.3 A,P6KE33CA through hole,In stock at LCSC
 Input protection,1,Panasonic EEUFC1J101LJ 100 uF 63 V,Radial 8 x 15 mm,No,-55 to 105 C,Nichicon UPW1J101MPD6TD,In stock at LCSC
 Output switches,5,onsemi MJD32CT4G (one master and four channels),DPAK,No,100 V; 3 A; -65 to 150 C,MJD32C from others,About 3400 at LCSC
@@ -24,7 +28,7 @@ Address,1,DSIC04LSGET 4-position DIP switch,Surface mount with 2.54 mm pitch,No,
 J1 and J2,2,Phoenix 1755765 vertical header with 1757048 plug,5.08 mm 5-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,In stock at Newark
 J3,1,Phoenix 1755804 vertical header with 1757080 plug,5.08 mm 9-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,In production; stock not confirmed
 Carrier,1,Phoenix 1310939 UM-PRO-KIT-B108-L80-7035,108 x 80 mm board,,83.8 mm on the rail; 127.8 mm high,UM-BASIC 1300353,Reseller listing; measure before layout
-Supply selection,2,SS14 (5 V rail and USB),SMA; two large end pads,No,40 V; 1 A,1N5819 through hole,In stock at LCSC
+Supply selection,1,SS16 (USB),SMA; two large end pads,No,60 V; 1 A,Any,In stock at LCSC
 Resettable fuses,2,Littelfuse 1812L020/60GR (input wetting supply and display supply),1812,No,60 V; 0.2 A hold; -40 to 85 C,Bourns MF-MSMF020/60-2,About 26000 at LCSC
 Lid,1,MMBT3904 (backlight switch on the adapter),SOT-23,No,40 V,Any,Millions at LCSC
 J4,1,Molex 22-23-2061 6-way locking header,2.54 mm,Plug,-40 to 80 C,Any KK 254,In production; matching plug and crimps still to pick

@@ -34,22 +34,28 @@
 <rect x="720.6" y="841.3000000000001" width="72" height="72" rx="3" fill="#f6d9b8" stroke="#555"/>
 <text x="756.6" y="874.3000000000001" text-anchor="middle" font-size="15.0" font-weight="bold">C1</text>
 <text x="756.6" y="890.3000000000001" text-anchor="middle" font-size="13.0">bulk</text>
-<rect x="609" y="839.5" width="104.39999999999999" height="76.5" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="661.2" y="874.75" text-anchor="middle" font-size="15.0" font-weight="bold">U2</text>
-<text x="661.2" y="890.75" text-anchor="middle" font-size="13.0">5 V</text>
-<rect x="576.5999999999999" y="845.8000000000001" width="27" height="58.5" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="590.0999999999999" y="879.0500000000001" text-anchor="middle" font-size="12.0" font-weight="bold">D3</text>
-<rect x="506.40000000000003" y="842.1999999999999" width="64.8" height="64.8" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="538.8" y="871.5999999999999" text-anchor="middle" font-size="15.0" font-weight="bold">U3</text>
-<text x="538.8" y="887.5999999999999" text-anchor="middle" font-size="13.0">3.3 V</text>
-<rect x="473.09999999999997" y="845.8000000000001" width="27" height="58.5" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="486.59999999999997" y="879.0500000000001" text-anchor="middle" font-size="12.0" font-weight="bold">D4</text>
-<rect x="609" y="919.6" width="45" height="18" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="631.5" y="932.6" text-anchor="middle" font-size="12.0" font-weight="bold">C2</text>
-<rect x="506.40000000000003" y="910.6" width="30.599999999999998" height="18" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="521.7" y="923.6" text-anchor="middle" font-size="12.0" font-weight="bold">C3</text>
-<rect x="540.5999999999999" y="910.6" width="30.599999999999998" height="18" rx="3" fill="#f6d9b8" stroke="#555"/>
-<text x="555.9000000000001" y="923.6" text-anchor="middle" font-size="12.0" font-weight="bold">C4</text>
+<rect x="684.6" y="841.3000000000001" width="27" height="58.5" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="698.1" y="874.5500000000001" text-anchor="middle" font-size="12.0" font-weight="bold">D3</text>
+<rect x="639.5999999999999" y="844" width="37.800000000000004" height="36" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="658.5" y="866.0" text-anchor="middle" font-size="12.0" font-weight="bold">C2</text>
+<rect x="583.8" y="841.3000000000001" width="48.6" height="45" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="608.1" y="860.8000000000001" text-anchor="middle" font-size="15.0" font-weight="bold">U2</text>
+<text x="608.1" y="876.8000000000001" text-anchor="middle" font-size="13.0">3.3 V</text>
+<rect x="522.5999999999999" y="840.4" width="54" height="54" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="549.5999999999999" y="864.4" text-anchor="middle" font-size="15.0" font-weight="bold">L1</text>
+<text x="549.5999999999999" y="880.4" text-anchor="middle" font-size="13.0">coil</text>
+<rect x="477.59999999999997" y="837.6999999999999" width="37.800000000000004" height="32.4" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="496.5" y="857.9" text-anchor="middle" font-size="12.0" font-weight="bold">C4</text>
+<rect x="474" y="873.6999999999999" width="43.199999999999996" height="23.400000000000002" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="495.59999999999997" y="889.4" text-anchor="middle" font-size="12.0" font-weight="bold">D7</text>
+<rect x="477.59999999999997" y="907.9" width="40.5" height="22.5" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="497.84999999999997" y="923.15" text-anchor="middle" font-size="12.0" font-weight="bold">D8</text>
+<rect x="526.2" y="901.6" width="54" height="36" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="553.2" y="923.6" text-anchor="middle" font-size="12.0" font-weight="bold">F2</text>
+<rect x="589.2" y="903.4" width="58.5" height="27" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="618.45" y="920.9" text-anchor="middle" font-size="12.0" font-weight="bold">D4</text>
+<rect x="654" y="906.1" width="30.599999999999998" height="19.8" rx="3" fill="#f6d9b8" stroke="#555"/>
+<text x="669.3000000000001" y="920.0" text-anchor="middle" font-size="12.0" font-weight="bold">C3</text>
 <rect x="231" y="863.8000000000001" width="54" height="31.5" rx="3" fill="#cfe3d4" stroke="#555"/>
 <text x="258.0" y="883.5500000000001" text-anchor="middle" font-size="12.0" font-weight="bold">JP1</text>
 <rect x="292.20000000000005" y="865.6" width="32.4" height="27" rx="3" fill="#c9d7f0" stroke="#555"/>
@@ -139,12 +145,12 @@
 <text x="946" y="553.75" text-anchor="middle" font-size="13">Lid buttons and</text><text x="946" y="571.75" text-anchor="middle" font-size="13">contactor feedback</text>
 <rect x="470.40000000000003" y="834.1" width="326.7" height="176.4" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="3 4"/>
 <defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c2410c"/></marker></defs>
-<polyline points="429,975 779,975 779,896 552,896" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-opacity="0.75" marker-end="url(#a)"/>
-<polyline points="276,748 276,771 405,771 405,896 525,896" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-opacity="0.75" marker-end="url(#a)"/>
+<polyline points="429,975 779,975 779,867 506,867" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-opacity="0.75" marker-end="url(#a)"/>
+<polyline points="276,748 276,771 405,771 405,895 472,895 472,920 618,920 618,882" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-opacity="0.75" marker-end="url(#a)"/>
 <rect x="150" y="1059.5" width="14" height="14" fill="#cfe3d4" stroke="#555"/><text x="169" y="1071.5" font-size="13">Connectors</text>
 <rect x="256.0" y="1059.5" width="14" height="14" fill="#f6d9b8" stroke="#555"/><text x="275.0" y="1071.5" font-size="13">Power</text>
 <rect x="326.0" y="1059.5" width="14" height="14" fill="#f3c3bd" stroke="#555"/><text x="345.0" y="1071.5" font-size="13">Outputs, fail-safe</text>
 <rect x="489.6" y="1059.5" width="14" height="14" fill="#c9d7f0" stroke="#555"/><text x="508.6" y="1071.5" font-size="13">Processor, CAN</text>
 <rect x="624.4000000000001" y="1059.5" width="14" height="14" fill="#e3d3ee" stroke="#555"/><text x="643.4000000000001" y="1071.5" font-size="13">Isolated inputs</text>
 <rect x="766.4000000000001" y="1059.5" width="14" height="14" fill="#f5ebb0" stroke="#555"/><text x="785.4000000000001" y="1071.5" font-size="13">Lights, buttons</text>
-<text x="150" y="1103.5" font-size="13">Dashed line: usable area, from Phoenix’s catalogue figures for this carrier. The rail runs left to right behind the board.</text><text x="150" y="1123.5" font-size="13">Orange: trunk J1, fuse F1, surge clamp D2, polarity diode D1, capacitor C1, 5 V U2, D3, 3.3 V U3. USB J5 joins through D4.</text><text x="150" y="1143.5" font-size="13">C2 to C4: regulator capacitors. JP1, R1: 120 ohm termination. Blank red: small parts for each output.</text><text x="150" y="1163.5" font-size="13">D5: CAN protection. D6: USB protection. T1: temperature. C5, C6: watchdog timing.</text></svg>
+<text x="150" y="1103.5" font-size="13">Dashed line: usable area, from Phoenix’s catalogue figures for this carrier. The rail runs left to right behind the board.</text><text x="150" y="1123.5" font-size="13">Orange: trunk J1, fuse F1, surge clamp D2, polarity diode D1, capacitor C1, D3, 3.3 V converter U2 with coil L1. USB J5 joins through D8, F2 and D4.</text><text x="150" y="1143.5" font-size="13">C2 to C4: converter capacitors. JP1, R1: 120 ohm termination. Blank red: small parts for each output.</text><text x="150" y="1163.5" font-size="13">D5: CAN protection. D6: USB protection. T1: temperature. C5, C6: watchdog timing. D7, D8: over-voltage clamps.</text></svg>
