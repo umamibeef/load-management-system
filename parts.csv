@@ -20,7 +20,7 @@ Expander,2,Microchip MCP23008-E/SO (one on the board and one on the display adap
 Temperature,1,DS18B20+,TO-92,No,-55 to 125 C,Microchip MCP9700A with an analog pin,In stock at LCSC; range from data sheet; buy from an authorised seller because fakes are common
 Status LED,1,Kingbright WP154A4SUREQBFZGC,5 mm RGB common cathode,No,-40 to 85 C,WP154A4SEJ3VBDZGW,In stock at DigiKey
 Lid,1,Newhaven NHD-0420AZ-FSW-GBW-33V3 20x4 LCD,2.54 mm pin row,Soldered to adapter,3.3 V; -20 to 70 C,NHD-0420H1Z-FSW-GBW-33V3,Active; about 1600 at DigiKey on an undated listing
-USB,1,GCT USB4085-GF-A,USB-C through hole,No,-40 to 85 C,To find,Active; in stock at DigiKey
+USB,1,TYPE-C 16PLC-H10.0 upright socket (LCSC C3151747),USB-C through hole 10 mm tall,No,-40 to 85 C,GCT USB4085-GF-A if it moves back to an edge,About 48000 at LCSC; ratings from the listing; drawing not checked
 Address,1,DSIC04LSGET 4-position DIP switch,Surface mount with 2.54 mm pitch,No,-40 to 85 C,Any,In stock at LCSC; one listing says -30 C
 J1 and J2,2,Phoenix 1755765 vertical header with 1757048 plug,5.08 mm 5-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,In stock at Newark
 J3,1,Phoenix 1755804 vertical header with 1757080 plug,5.08 mm 9-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,In production; stock not confirmed

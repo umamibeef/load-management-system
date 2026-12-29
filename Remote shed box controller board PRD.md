@@ -286,7 +286,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Display port | 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and a 2N3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
 | Temperature | One-wire sensor on its own pin, away from the display bus | DS18B20+ | TO-92. Data sheet not read. |
-| USB | Through-hole USB-C receptacle on the main board, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. Bus power is diode-ORed into the 5 V rail. | [GCT USB4085-GF-A](https://gct.co/files/specs/usb4085-spec.pdf), USBLC6-2SC6 | USB4085: -40 to 85 C. USB data is on GPIO19 and GPIO20 of the module. |
+| USB | Upright through-hole USB-C receptacle facing the lid, next to J1, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. Bus power is diode-ORed into the 5 V rail. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -40 to 85 C per LCSC’s listing. Check the pinout and footprint against its drawing. USB data is on GPIO19 and GPIO20 of the module. |
 | Address | 4-position switch read through an I2C expander. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. J7 repeats it for the door. | Kingbright WP154A4SUREQBFZGC | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper |  |  |
@@ -333,14 +333,14 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ![Rough placement of the parts on the 80 x 108 mm board, to scale](images/placement.png)
 
-Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 77 percent of the area estimated to be clear of the carrier. That is dense, so the final layout may need more surface-mount parts.
+Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 78 percent of the area estimated to be clear of the carrier. That is dense, so the final layout may need more surface-mount parts.
 
 - Outputs, their transistors and the heartbeat circuit are grouped at the top, close to the interface relays’ wiring.
 - The line-side wiring of the inputs stays on the right edge, with the isolators between it and the processor.
-- The trunk, fuse and power conversion are at the bottom.
+- All the power parts are in one group at the bottom, next to the trunk connector, with nothing else between them. Power runs through it in order: fuse, surge clamp, polarity diode, bulk capacitor, 5 V converter, then the 3.3 V regulator. The surge current stays in the bottom right corner, away from the processor. D4 brings in USB power.
 - The CAN chip, comparator and expander are in SOIC packages, and small resistors and capacitors are 1206, to make room.
 - The clear area is estimated from the board areas in Phoenix’s listings: about 2.5 mm lost along the top and bottom, and 8 mm at each end. Measure it on a real kit.
-- J5 is drawn at the right edge, inside the 8 mm end strip. Check that the carrier’s end piece leaves the USB opening clear.
+- USB-C is just below the processor and next to the trunk connector. It is an upright socket facing the lid, so the cable plugs in from the front and nothing at the board’s edges can block it.
 
 ## Metering add-in board
 
