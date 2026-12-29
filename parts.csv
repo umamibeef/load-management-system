@@ -26,7 +26,7 @@ USB,1,TYPE-C 16PLC-H10.0 upright socket (LCSC C3151747),USB-C through hole 10 mm
 Address,1,DSIC04LSGET 4-position DIP switch,Surface mount with 2.54 mm pitch,No,-40 to 85 C,Any,In stock at LCSC; one listing says -30 C
 J1 and J2,2,Phoenix 1803455 vertical header with 1803604 plug,3.81 mm 5-way,Plugs,30 to 14 AWG; 8 A,Any 3.81 mm MCV type,Sold by several distributors; stock not checked; add coding pins
 J3,1,Phoenix 1803497 vertical header with 1803646 plug,3.81 mm 9-way,Plugs,30 to 14 AWG; 8 A,WJ15EDGVC-3.81-09P,Sold by several distributors; stock not checked
-Carrier,1,Phoenix 1310939 UM-PRO-KIT-B108-L80-7035,108 x 80 mm board,,83.8 mm on the rail; 127.8 mm high,UM-BASIC 1300353,Reseller listing; measure before layout
+Mounting,1,Hammond 1427DINCLIP DIN-rail clips (pair with screws),Holes 29.75 mm apart,,Temperature rating not on the drawing,Any clip with the same holes,Stock and temperature rating not checked
 Supply selection,1,SS16 (USB),SMA; two large end pads,No,60 V; 1 A,Any,In stock at LCSC
 Resettable fuses,2,Littelfuse 1812L020/60GR (input wetting supply and display supply),1812,No,60 V; 0.2 A hold; -40 to 85 C,Bourns MF-MSMF020/60-2,About 26000 at LCSC
 Lid,1,MMBT3904 (backlight switch on the adapter),SOT-23,No,40 V,Any,Millions at LCSC

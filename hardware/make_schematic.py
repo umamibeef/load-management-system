@@ -265,6 +265,18 @@ for n, b in pr.lib.items():
     if not q: continue
     pads = set(re.findall(r'\(pad "([^"]+)"', open(f"shedbox.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
     if ps - pads or (pads - ps): print("PIN AND PAD MISMATCH", n, "no pad:", sorted(ps-pads), "no pin:", sorted(pads-ps))
+open("shedbox.pretty/DIN_Clip_Hole_4.3mm.kicad_mod", "w").write('''(footprint "DIN_Clip_Hole_4.3mm"
+\t(version 20240108) (generator "make_schematic") (layer "F.Cu")
+\t(descr "Screw hole for Hammond 1427DINCLIP, #6 pan head screw")
+\t(property "Reference" "H**" (at 0 -4.6 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+\t(property "Value" "DIN clip screw" (at 0 4.6 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+\t(attr exclude_from_pos_files exclude_from_bom)
+\t(fp_circle (center 0 0) (end 3.5 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+\t(fp_circle (center 0 0) (end 3.7 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+\t(fp_circle (center 0 0) (end 3.7 0) (stroke (width 0.05) (type solid)) (fill no) (layer "B.CrtYd"))
+\t(pad "" np_thru_hole circle (at 0 0) (size 4.3 4.3) (drill 4.3) (layers "*.Cu" "*.Mask"))
+)
+''')
 import make_3d; make_3d.apply()
 write(pr, "Shed box controller")
 if not os.path.exists("shed-controller.kicad_pro"): open("shed-controller.kicad_pro", "w").write('{"meta": {"filename": "shed-controller.kicad_pro", "version": 1}}\n')

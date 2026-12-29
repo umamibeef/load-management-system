@@ -110,7 +110,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R12 | LEDs for power, CAN activity, each output and each input, plus one RGB status LED that sums up the state of the box | Should | Visual check, with each RGB state forced in turn |
 | R13 | Every part rated -40 to +85 C or wider, except the pin headers, which are rated to +80 C, and the USB socket, which is rated -30 to +80 C and is only used at the bench. The processor’s built-in sensor gives an estimate of box temperature. | Must | Parts list reviewed line by line against data sheets. A soak in a household freezer as a practical check. Reported temperature compared with a thermometer in the box after an hour of running. |
 | R14 | Every part used at no more than 80 percent of its rated operating voltage and 60 percent of its rated current and power. Surge clamps are exempt from the voltage figure. | Should | Parts list reviewed against the schematic’s worst case |
-| R15 | Open board on a DIN-rail carrier, no enclosure. No more than 100 mm along the rail. | Must | Fitted on the rail in the box, and checked in the box model |
+| R15 | Open board held on the DIN rail by two clips, no enclosure. No more than 100 mm along the rail. | Must | Fitted on the rail in the box, and checked in the box model |
 | R16 | Field wiring on pluggable screw terminals that accept 22 to 16 AWG | Must | Both wire sizes terminated and pull-tested by hand |
 | R17 | No continuous voltage above 36 V anywhere on the board. Surges are limited by R1. | Must | Schematic review |
 | R18 | Works with Wi-Fi and Bluetooth switched off | Must | Full verification run with the radio disabled |
@@ -184,7 +184,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 1. This PRD agreed, with every open question below answered or accepted.
 2. Schematic complete, with the watchdog’s worst-case timing checked.
 3. Failure mode review of the schematic against the safety principles.
-4. Layout complete and reviewed against the carrier drawing and the feedback input clearance.
+4. Layout complete and reviewed against the clip drawing and the feedback input clearance.
 5. Prototype boards ordered, with spares.
 6. Bench bring-up: every row of the requirements table verified, including the fault-insertion tests.
 7. One board fitted in one indoor box and run on a real circuit.
@@ -204,7 +204,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 - [x] **Address switch or stored address:** The switch stays.
 - [x] **RS-485 footprint:** Left out.
 - [x] **Input clearance:** The 5 mm rule applies between J3’s circuits and the rest of the board, not between neighbouring J3 pins, which are all on the same 24 V.
-- [x] **Carrier dimensions:** The carrier is Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035. Phoenix’s catalogue gives 83.8 mm along the rail, which meets R15, 127.8 mm across it and 39.45 mm deep. Its ordering example puts the board at 107.5 mm wide in the 108 mm profile. The profile is 16.2 mm shorter than the board, and the kit is listed with 6500 mm² of board surface, so the usable area is taken as 63.8 x 101.9 mm: 8.1 mm lost at each end and 2.8 mm along each long edge. The split is worked out from those figures, not read off a drawing. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 25 mm above and below a centred carrier.
+- [x] **Mounting:** Two DIN-rail clips screwed to the back of the board. The Phoenix carrier chosen earlier is no longer made, and it cost 8 mm of space at each side. The clips are Hammond 1427DINCLIP, sold as a pair with screws. Hammond’s drawing gives two holes 29.75 mm apart, a 10 mm wide clip, and 14 mm of height. It says only “plastic”, so check that they suit -25 to +55 C. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 35 mm above and below a centred board.
 
 ## Proposed design
 
@@ -275,7 +275,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a 0.5 W part in 1210. Filter on the collector, pull-up to 3.3 V. The input’s light is on this side too, because in series with the contact it would cut the current below 5 mA. | Lite-On LTV-354T-A, SOP-4 with 2.54 mm pitch | -55 to 110 C, AC input, 3.75 kV, per LCSC’s listing |
 | Display port | 3.3 V I2C on its own bus, shared only with the metering header, so a bad display cable cannot affect the address switch. Pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and an MMBT3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
-| USB | Upright through-hole USB-C receptacle facing the lid, below the processor, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -30 to 80 C per its drawing. Pinout and footprint made from the drawing and checked. USB data is on GPIO19 and GPIO20 of the module. |
+| USB | Upright through-hole USB-C receptacle facing the lid, on the top edge above the processor with its slot running up and down the board, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -30 to 80 C per its drawing. Pinout and footprint made from the drawing and checked. USB data is on GPIO19 and GPIO20 of the module. |
 | Address | 4-position switch read through an I2C expander, on a bus that never leaves the board. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | Surface-mount 5 x 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. | GL5050RGB01-A | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper, next to J1 |  |  |
@@ -310,11 +310,11 @@ GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because 
 
 ## Mechanical
 
-The board has no enclosure. It snaps into an open DIN-rail carrier and sits on the level rail beside the interface relay.
+The board has no enclosure. It clips to the DIN rail and sits on the level rail beside the interface relay.
 
-- **Carrier:** Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, an open carrier that clips to the rail and holds a bare board. The same range’s 72 mm kit is listed at -40 to +105 C and UL 94 V0.
-- **Board outline:** 107.5 x 80 mm, with the 80 mm along the rail, two layers. Parts stay inside the 63.8 x 101.9 mm usable area.
-- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides. J2 (outputs), J4 (display) and J6 (metering) are on the top edge. J1 (trunk) and J3 (inputs) are on the bottom edge, with J1 toward the M12 receptacle in the bottom wall. They do not all fit on one edge. With only about 25 mm above and below the carrier, use vertical headers so the plugs and wires point toward the lid, not at the box walls. USB-C sits inboard, because it is only used at the bench.
+- **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), one at each side, across the rail. Four 4.3 mm holes take their #6 screws. The clips stick out about 0.7 mm past the board, so it takes about 81.5 mm of rail. Keep solder joints, and tracks on the back, out from under them.
+- **Board outline:** 107.5 x 80 mm, with the 80 mm along the rail, two layers. The clips and their screws use a strip about 8 mm wide at each side.
+- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides. J2 (outputs), J4 (display) and J6 (metering) are on the top edge. J1 (trunk) and J3 (inputs) are on the bottom edge, with J1 toward the M12 receptacle in the bottom wall. They do not all fit on one edge. With only about 35 mm above and below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J5 (USB) is also on the top edge, between J4 and J6.
 - **Antenna:** The radio is off, so antenna placement does not matter. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
@@ -322,18 +322,17 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ## Rough placement
 
-![Rough placement of the parts on the 80 x 107.5 mm board, to scale](images/placement.png)
+![The board from above, parts placed at real size, no tracks yet](images/board-top.png)
 
-Drawn to scale by `layout/placement.py`, which also checks for overlaps. This was the first sketch, and it drew the small output parts too small. At real size all 205 parts still fit, using about 70 percent of the usable area: see `images/board-3d.png` and `hardware/make_board.py`.
+Placed by `hardware/make_board.py`, which also checks for overlaps. All 205 parts fit. `images/board-3d.png` shows it in 3D.
 
 - The outputs are at the top left, with their transistors directly below J2 and their driver parts below those.
 - The inputs are at the bottom right. Their resistors, isolators and lights follow in rows above J3. The wetting supply’s fuse, F3, sits between J1 and J3.
-- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp and polarity diode, and back left through the bulk capacitor and D3 to the 3.3 V converter by the left edge. USB power comes straight across from the USB socket through its clamp, its fuse and D4.
+- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp and polarity diode, and back left through the bulk capacitor and D3 to the 3.3 V converter by the left edge. USB power comes down from the USB socket, where its clamp D8 sits, through its fuse and D4.
 - **Keep signals away from the converter:** No signal trace runs through or under the power rectangle, on either layer, and the 0 V copper beneath it stays unbroken. The inputs have a clear path straight up to the processor, and the CAN signals pass below the rectangle. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
 - The display and metering connectors are at the top right, directly above the processor. The lights, the two buttons, the address switch, the watchdog and the expander are in one column beside it.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
-- The usable area comes from Phoenix’s catalogue figures; see the carrier entry in the open questions.
-- USB-C is directly below the processor, with its protection chip between the two. It is an upright socket facing the lid, so the cable plugs in from the front.
+- USB-C is at the top edge, with its protection chip, its clamp and its two resistors beside it. It is an upright socket facing the lid, so the cable plugs in from the front.
 - J1’s power pins are on its left and its CAN pins on its right, so power goes up the left edge and the CAN parts sit toward the middle. They are lined up behind the connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip.
 - The layout borrows from two Adafruit open designs, the [Metro ESP32-S3](https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB) and the [RP2040 CAN Bus Feather](https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB). Protection and termination sit right behind their connector, power parts follow the order the current flows, each regulator has its capacitors against it, and BOOT and RESET sit side by side. As on their boards, print a label at every terminal, button and light.
 
@@ -369,7 +368,7 @@ Power metering is a separate, optional board. The controller carries only an exp
 
 - One voltage input gives exact power for 240 V circuits. A 120 V circuit is computed from half the hot-to-hot voltage. Two ATM90E32AS chips would measure both legs; that part’s temperature rating and price are not checked.
 - The ADE7816’s I2C address has to be checked against the display’s.
-- How the add-in mounts: stacked above the controller on standoffs, or on its own length of carrier. Stacking keeps the rail length inside R15 but needs the depth to the cover checked.
+- How the add-in mounts: stacked above the controller on standoffs, or beside it on its own clips. Stacking keeps the rail length inside R15 but needs the depth to the cover checked.
 - Where the voltage sensor mounts in the line-voltage compartment, and its fused tap. It has flying leads and no rail mount.
 - Filter and clamp values, taken from the chip maker’s reference design.
 
@@ -390,7 +389,7 @@ Steps 1 and 2 are done.
 2. Pull symbols and footprints for the checked parts, and confirm each “not looked up” part against its data sheet as it is placed.
 3. Check the watchdog’s worst-case timing. Done: see `sim/watchdog.py`. Run it again if a timing value changes, and measure the time on the first board.
 4. Set net classes for 24 V, the CAN pair and the feedback input clearance before routing.
-5. Draw the outline and terminal positions from the carrier drawing, then place the processor module with room for an iron at its edge pads.
+5. Draw the outline and the clip holes, then place the processor module with room for an iron at its edge pads.
 6. Run the electrical and design rule checks, then export fabrication files with a parts list and placement file for assembly.
 
 ## Sources
@@ -404,7 +403,6 @@ Steps 1 and 2 are done.
 - [NHD-0420AZ-FSW-GBW-33V3 data sheet, Newhaven](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf)
 - [ESB..N installation contactor catalogue, ABB](https://new.abb.com/docs/librariesprovider22/default-document-library/2cdc103051c0201_en_i_catalog_installation_contactors.pdf?sfvrsn=9dc5c60a_0)
 - [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)
-- [UM-PRO extruded profile housings, Phoenix Contact](https://www.phoenixcontact.com/en-us/products/electronics-housings/um-pro-extruded-profile-housings)
 - [DeviceNet M12 receptacle data sheet, Lumberg](https://www.mouser.com/datasheet/2/46/DN0936DMC151-1314797.pdf)
 
 The data sheets for the parts in the “Checked” column, the display and the ABB catalogue were checked directly, except where a row says otherwise. The rest were read as search results and product-page extracts.
