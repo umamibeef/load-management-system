@@ -116,7 +116,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R18 | Works with Wi-Fi and Bluetooth switched off | Must | Full verification run with the radio disabled |
 | R19 | The board and firmware are identical in every remote box; only the address and the number of circuits fitted differ | Must | Two boards swapped between boxes with only the address changed |
 | R20 | Works on a trunk up to 150 m long with up to 4 remote boxes, on 14 AWG power conductors. At least 20 V at J1 of the farthest box. | Must | Voltage drop by calculation. On the bench, 4 boards at full load through a resistance equal to 150 m of 14 AWG, with the supply at 22.8 V. CAN traffic error-free over 150 m of the actual cable. |
-| R21 | Repairable with ordinary soldering tools. Through-hole parts are preferred. Surface-mount parts are allowed if every connection that must be soldered is visible at the part’s edge, the pin pitch is 0.95 mm or more, and resistors and capacitors are 1206 or larger. No chip sockets. Terminals and the fuse unplug. | Must | Parts list review. On a test board, replace the processor module, one chip and one output transistor without damaging the board. |
+| R21 | Repairable with ordinary soldering tools. Through-hole parts are preferred. Surface-mount parts are allowed if every connection that must be soldered is visible at the part’s edge, the pin pitch is 0.95 mm or more, and resistors and capacitors are 1206 or larger. No chip sockets. Terminals and the fuse unplug. No ribbon cables anywhere in the box. | Must | Parts list review. On a test board, replace the processor module, one chip and one output transistor without damaging the board. |
 
 ## Trunk length and voltage
 
@@ -197,8 +197,8 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 - [x] **Derating rule:** 80 percent for operating voltage, 60 percent for current and power.
 - [x] **Lowest trunk voltage:** At least 20 V at the farthest box, with worst-case wire lengths in the trunk length and voltage section. The headline figure is 150 m with 4 boxes on 14 AWG.
 - [x] **Box layout for four circuits:** Tracked outside this PRD, because it does not hold up the board. It must include a heat check, and ABB’s spacers between adjacent contactors that stay on for over an hour above 40 C.
-- [x] **Display supply and logic levels:** The Newhaven NHD-C0420AZ-FSW-FBW-3V3 runs on 3.3 V with I2C built in, so there is no backpack and no level shifter. It connects by a 20-pin, 0.5 mm ribbon and needs a small adapter board in the lid.
-- [x] **Display temperature rating:** The display is an LCD, not an OLED. The 20 x 4 LCDs checked are rated to operate from -20 to +70 C and to be stored from -30 to +80 C, so they fall 5 C short of the box’s -25 C. Accepted: the display may be slow, unreadable or blank below -20 C. Candidate: Newhaven NHD-C0420AZ-FSW-FBW-3V3, with I2C and 3.3 V logic built in.
+- [x] **Display supply and logic levels:** The Newhaven NHD-0420AZ-FSW-GBW-33V3 runs on 3.3 V and has an ordinary 2.54 mm pin row, so there is no ribbon and no level shifter. A small adapter board solders to its pins and turns its parallel interface into I2C.
+- [x] **Display temperature rating:** The display is an LCD, not an OLED. The 20 x 4 LCDs checked are rated to operate from -20 to +70 C and to be stored from -30 to +80 C, so they fall 5 C short of the box’s -25 C. Accepted: the display may be slow, unreadable or blank below -20 C. Chosen: Newhaven NHD-0420AZ-FSW-GBW-33V3.
 - [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** The switch stays.
 - [x] **RS-485 footprint:** Left out.
@@ -259,8 +259,7 @@ J1 follows the M12 receptacle’s pin numbers, so its five leads land in order.
 |  |  | 2 | 0 V |
 |  |  | 3 | SDA |
 |  |  | 4 | SCL |
-|  |  | 5 | Display reset |
-|  |  | 6 | Backlight, switched |
+|  |  | 5 and 6 | Not used. The 6-way size keeps it from being swapped with J7. |
 | J5 USB | USB-C receptacle |  | Programming and logs |
 | J7 Door LED | 4-position header | 1 to 4 | Red, green, blue, 0 V. Optional. |
 
@@ -284,10 +283,11 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Load | Interface relay coil | [Phoenix PLC-RSC-24DC/21](https://www.phoenixcontact.com/product/2966171) | 9 mA typical at 24 V, input range 18.5 to 33.6 V, built-in freewheeling diode, 4 kV test voltage between coil and contact |
 | Heartbeat detector | Capacitor-coupled diode pump. A square wave on the heartbeat pin charges a small reservoir; a bleed resistor empties it when the toggling stops. A comparator turns the reservoir voltage into the master switch’s enable. Its second half inverts the signal. | 220 ohm in series with the pin, two 2.2 uF X7R in series as the coupling capacitor, two BAT85, one 2.2 uF X7R reservoir, two 43 k 1 percent bleed resistors in parallel, LM2903 in SOIC-8 with a 10 k, 10 k and 22 k 1 percent threshold divider on 3.3 V | Simulated in `sim/heartbeat.py` over 192 worst-case corners from -40 to 85 C: drop-out within 74 ms with the pin stuck high and 49 ms stuck low, including 5 ms for the switches. Rides through a 17 ms stall. No single failure among the pump’s parts keeps the outputs on. |
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a part rated 0.5 W or more. Filter on the collector, pull-up to 3.3 V. | Vishay SFH620A-3, soldered DIP-4 | -55 to 100 C, AC input |
-| Display port | Direct 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin, transistor for the backlight | [Newhaven NHD-C0420AZ-FSW-FBW-3V3](https://newhavendisplay.com/content/specs/NHD-C0420AZ-FSW-FBW-3V3.pdf) on a lid adapter | 3.0 to 3.6 V, 2.5 mA maximum plus a 60 mA typical backlight, I2C address 0x3C to 0x3F, -20 to +70 C operating, -30 to +80 C storage |
+| Display port | 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
+| Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and a 2N3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
 | Temperature | One-wire sensor on its own pin, away from the display bus | DS18B20+ | TO-92. Data sheet not read. |
 | USB | Through-hole USB-C receptacle on the main board, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. Bus power is diode-ORed into the 5 V rail. | [GCT USB4085-GF-A](https://gct.co/files/specs/usb4085-spec.pdf), USBLC6-2SC6 | USB4085: -40 to 85 C. USB data is on GPIO19 and GPIO20 of the module. |
-| Address | 4-position switch read through an I2C expander, which also drives the backlight and display reset. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
+| Address | 4-position switch read through an I2C expander. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. J7 repeats it for the door. | Kingbright WP154A4SUREQBFZGC | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper |  |  |
 
@@ -396,7 +396,7 @@ Power metering is a separate, optional board. The controller carries only an exp
 - [TIP32C data sheet, onsemi](https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf)
 - [SFH620A data sheet, Vishay](https://www.vishay.com/docs/83675/sfh620a.pdf)
 - [LM2903 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/lm2903.pdf)
-- [NHD-C0420AZ-FSW-FBW-3V3 data sheet, Newhaven](https://newhavendisplay.com/content/specs/NHD-C0420AZ-FSW-FBW-3V3.pdf)
+- [NHD-0420AZ-FSW-GBW-33V3 data sheet, Newhaven](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf)
 - [ESB..N installation contactor catalogue, ABB](https://new.abb.com/docs/librariesprovider22/default-document-library/2cdc103051c0201_en_i_catalog_installation_contactors.pdf?sfvrsn=9dc5c60a_0)
 - [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)
 - [UM-PRO extruded profile housings, Phoenix Contact](https://www.phoenixcontact.com/en-us/products/electronics-housings/um-pro-extruded-profile-housings)
