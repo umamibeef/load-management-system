@@ -50,8 +50,8 @@ def pack(refs, zone, up=False, gap=0):
         if not best: print("NO ROOM for", ref, "in", zone); continue
         put(ref, *best[1:])
 # top and bottom edges
-put("J2", X0, Y0, 180); put("J4", 30.2, Y0); put("J5", 43.6, Y0, 90); put("J6", 61.2, Y0)
-put("F4", 50.2, Y0, 90); put("D6", 50.2, 9.3, 90); put("D8", 55, Y0); put("R8", 55.2, 5.5); put("R9", 55.2, 7.7); put("D10", 34.5, 9.9)   # beside the USB and display sockets
+put("J2", X0, Y0, 180); put("J4", 30.8, Y0); put("J6", 42.8, Y0); put("J5", 71.4, Y0, 90)
+put("F4", 45, 10); put("D10", 36.5, 9.95); put("D6", 66.6, Y0+.4, 90); put("D8", 61, Y0); put("R8", 61.3, 5.5); put("R9", 61.3, 7.8)   # beside the USB and display sockets
 put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 35.1, 96.3)
 # four output channels side by side, then the master switch
 for i in range(4):
@@ -81,7 +81,7 @@ for k, (x, y) in enumerate((x, H/2 + d) for x in (4.3, W-4.3) for d in (-14.875,
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 for r, (x, y, w, h) in taken.items():
-    if r[0] != "H" and r != "J6" and (x < X0-.01 or y < Y0-.01 or x+w > X1+.05 or y+h > Y1+.05) or x < 0 or x+w > W: print("outside usable area:", r, round(x, 2), round(y, 2), round(x+w, 2), round(y+h, 2))
+    if r[0] != "H" and r != "J5" and (x < X0-.01 or y < Y0-.01 or x+w > X1+.05 or y+h > Y1+.05) or x < 0 or x+w > W: print("outside usable area:", r, round(x, 2), round(y, 2), round(x+w, 2), round(y+h, 2))
 L = list(taken.items())
 for i, (r, (x, y, w, h)) in enumerate(L):
     for s, (a, b, c, d) in L[i+1:]:
