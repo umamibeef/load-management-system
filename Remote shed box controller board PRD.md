@@ -191,7 +191,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 
 ## Open questions
 
-- [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. A P6KE33CA suppressor clamps at 45.7 V at its 13.1 A peak rating. The output transistors, input diode and 5 V converter are all rated 72 V or more, so the margin is wide.
+- [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. An SMBJ28CA suppressor clamps at 45.4 V at its 13.3 A peak rating. The output transistors, input diode and 5 V converter are all rated 72 V or more, so the margin is wide.
 - [x] **Master switch and four channels:** Five TIP32C transistors, one as the master and one per channel, each channel with its own current limit. These replace the protected switch chips chosen earlier, which came in packages that are hard to replace by hand.
 - [x] **Feedback contact:** Use the normally closed contact of ABB’s EH04-11N add-on block, so a broken wire shows as a fault. ABB’s catalogue lists it for every ESB..N contactor from ESB16 to ESB100, with a minimum load of 17 V and 5 mA, which R8 meets. ABB’s catalogue does not call it a mirror contact, so weld detection is treated as likely but not guaranteed. No safety function depends on it, because the board cannot open a welded contactor in any case.
 - [x] **Derating rule:** 80 percent for operating voltage, 60 percent for current and power.
@@ -203,7 +203,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 - [x] **Address switch or stored address:** The switch stays.
 - [x] **RS-485 footprint:** Left out.
 - [ ] **Input clearance:** The 5 mm rule for IN1 to IN4 cannot be met at J3 itself, where 5.08 mm terminals leave only about 3 mm between neighbouring pads. Decide whether to leave empty positions between them or to apply the rule only between the inputs and the rest of the board.
-- [ ] **Carrier dimensions:** Through-hole parts need more room than 72 x 80 mm, so the carrier is Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, for a 108 x 80 mm board. Listings give 83.8 mm along the rail, which meets R15, and 127.8 mm across it. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 25 mm above and below a centred carrier. Buy one kit and measure the board fit and edge clearances before fixing the outline.
+- [x] **Carrier dimensions:** The carrier is Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035. Phoenix’s catalogue gives 83.8 mm along the rail, which meets R15, 127.8 mm across it and 39.45 mm deep. Its ordering example puts the board at 107.5 mm wide in the 108 mm profile. The profile is 16.2 mm shorter than the board, and the kit is listed with 6500 mm² of board surface, so the usable area is taken as 63.8 x 101.9 mm: 8.1 mm lost at each end and 2.8 mm along each long edge. The split is worked out from those figures, not read off a drawing. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 25 mm above and below a centred carrier.
 
 ## Proposed design
 
@@ -277,11 +277,11 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | CAN | 5 V transceiver with a 3.3 V logic pin, SOIC-8 | Microchip MCP2562FD-E/SN | Bus pins rated +/-58 V, logic pin 1.8 to 5.5 V |
 | 5 V rail | Three-pin switching converter module | [RECOM R-78HB5.0-0.5](https://recom-power.com/pdf/Innoline/R-78HB-0.5.pdf) | 9 to 72 V in, 0.5 A, -40 to 85 C with derating, SIP-3 |
 | 3.3 V rail | Linear regulator from 5 V. Radio off, so no radio peaks. | Microchip MCP1825S-3302E/DB | 0.5 A, 6 V maximum input, junction -40 to 125 C, SOT-223 |
-| Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | 1 A slow 5 x 20 mm fuse, P6KE33CA, SB1100 | P6KE33CA: 28.2 V standoff, 45.7 V clamp at 13.1 A, works in both directions. SB1100: 100 V, 1 A. |
+| Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | 1 A slow 5 x 20 mm fuse, SMBJ28CA, SS110 | SMBJ28CA: 28 V standoff, 45.4 V clamp at 13.3 A, works in both directions. SS110: 100 V, 1 A. Both are surface-mount with two large end pads. |
 | Master switch | One PNP transistor feeding all four channels, turned on only by the heartbeat detector through a 2N5551 | TIP32C | 100 V, 3 A, -65 to 150 C, TO-220 |
 | Output switches | Per channel: a PNP transistor, a 22 ohm sense resistor and a 2N5401 that limit the current, and a 2N5551 driver. A 100 k and 10 k divider lets the firmware read each output’s voltage. | TIP32C, 2N5401, 2N5551 | Simulated in `sim/output_stage.py`: a shorted output is held to 27 to 36 mA indefinitely, at about 1 W. With 20 V at J1 the relay gets 19.1 V. |
 | Load | Interface relay coil | [Phoenix PLC-RSC-24DC/21](https://www.phoenixcontact.com/product/2966171) | 9 mA typical at 24 V, input range 18.5 to 33.6 V, built-in freewheeling diode, 4 kV test voltage between coil and contact |
-| Heartbeat detector | Capacitor-coupled diode pump. A square wave on the heartbeat pin charges a small reservoir; a bleed resistor empties it when the toggling stops. A comparator turns the reservoir voltage into the master switch’s enable. Its second half inverts the signal. | 220 ohm in series with the pin, two 2.2 uF X7R in series as the coupling capacitor, two BAT85, one 2.2 uF X7R reservoir, two 43 k 1 percent bleed resistors in parallel, LM2903 in SOIC-8 with a 10 k, 10 k and 22 k 1 percent threshold divider on 3.3 V | Simulated in `sim/heartbeat.py` over 192 worst-case corners from -40 to 85 C: drop-out within 74 ms with the pin stuck high and 49 ms stuck low, including 5 ms for the switches. Rides through a 17 ms stall. No single failure among the pump’s parts keeps the outputs on. |
+| Safety cutoff (heartbeat detector) | Turns every output off if the processor stops sending pulses. It is a capacitor-coupled diode pump. A square wave on the heartbeat pin charges a small reservoir; a bleed resistor empties it when the toggling stops. A comparator turns the reservoir voltage into the master switch’s enable. Its second half inverts the signal. | 220 ohm in series with the pin, two 2.2 uF X7R in series as the coupling capacitor, two BAT85, one 2.2 uF X7R reservoir, two 43 k 1 percent bleed resistors in parallel, LM2903 in SOIC-8 with a 10 k, 10 k and 22 k 1 percent threshold divider on 3.3 V | Simulated in `sim/heartbeat.py` over 192 worst-case corners from -40 to 85 C: drop-out within 74 ms with the pin stuck high and 49 ms stuck low, including 5 ms for the switches. Rides through a 17 ms stall. No single failure among the pump’s parts keeps the outputs on. |
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a part rated 0.5 W or more. Filter on the collector, pull-up to 3.3 V. | Vishay SFH620A-3, soldered DIP-4 | -55 to 100 C, AC input |
 | Display port | 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and a 2N3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
@@ -303,7 +303,7 @@ This is a proposed allocation for the ESP32-S3-WROOM-1-N8. It avoids the four st
 | CAN receive | GPIO18 | In |  |
 | I2C data | GPIO8 | Both | Display and expander |
 | I2C clock | GPIO9 | Out |  |
-| Heartbeat | GPIO10 | Out | Feeds the pump; toggled by the control loop |
+| Heartbeat | GPIO10 | Out | Feeds the safety cutoff; toggled by the control loop |
 | OUT1 to OUT4 command | GPIO11, 12, 13, 14 | Out | Pull-down on each |
 | Output voltage 1 to 4 | GPIO2, 4, 5, 6 | Analog in | Low while commanded on means a short or overload. High while commanded off means a shorted switch. |
 | Master rail sense | GPIO1 | Analog in | Divider from the master rail, read at start-up and while running |
@@ -322,7 +322,7 @@ GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because 
 The board has no enclosure. It snaps into an open DIN-rail carrier and sits on the level rail beside the interface relay.
 
 - **Carrier:** Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, an open carrier that clips to the rail and holds a bare board. The same range’s 72 mm kit is listed at -40 to +105 C and UL 94 V0.
-- **Board outline:** 108 x 80 mm, with the 80 mm along the rail, two layers. The exact size and edge clearances come from measuring the carrier; see the open questions.
+- **Board outline:** 107.5 x 80 mm, with the 80 mm along the rail, two layers. Parts stay inside the 63.8 x 101.9 mm usable area.
 - **Terminals:** J1 (trunk) on the bottom edge, toward the M12 receptacle in the bottom wall. J2 (outputs) on the top edge, toward the interface relays’ coil terminals. J3 (inputs) and J4 (display) on the edge facing away from the contactors. With only about 25 mm above and below the carrier, use vertical headers so the plugs and wires point toward the lid, not at the box walls.
 - **Antenna:** The radio is off, so antenna placement does not matter. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
@@ -333,11 +333,11 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ![Rough placement of the parts on the 80 x 108 mm board, to scale](images/placement.png)
 
-Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 78 percent of the area estimated to be clear of the carrier. That is dense, so the final layout may need more surface-mount parts.
+Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 76 percent of the usable area. That is dense, so the final layout may need more surface-mount parts.
 
 - Outputs, their transistors and the heartbeat circuit are grouped at the top, close to the interface relays’ wiring.
 - The line-side wiring of the inputs stays on the right edge, with the isolators between it and the processor.
-- All the power parts are in one group at the bottom, next to the trunk connector, with nothing else between them. Power runs through it in order: fuse, surge clamp, polarity diode, bulk capacitor, 5 V converter, then the 3.3 V regulator. The surge current stays in the bottom right corner, away from the processor. D4 brings in USB power.
+- All the power parts are in one rectangle in the bottom right corner, next to the trunk connector. Power runs right along the bottom row through the fuse, surge clamp and polarity diode, then left along the top row through the bulk capacitor, 5 V converter and 3.3 V regulator. USB power joins from the left through D4. The surge current stays in the corner, away from the processor.
 - The CAN chip, comparator and expander are in SOIC packages, and small resistors and capacitors are 1206, to make room.
 - The clear area is estimated from the board areas in Phoenix’s listings: about 2.5 mm lost along the top and bottom, and 8 mm at each end. Measure it on a real kit.
 - USB-C is just below the processor and next to the trunk connector. It is an upright socket facing the lid, so the cable plugs in from the front and nothing at the board’s edges can block it.
@@ -392,7 +392,7 @@ Power metering is a separate, optional board. The controller carries only an exp
 ## Sources
 
 - [ESP32-S3-WROOM-1 data sheet, Espressif](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
-- [P6KE suppressor data sheet, Vishay](https://www.vishay.com/docs/88369/p6ke.pdf)
+- [Electronics housings catalogue, Phoenix Contact](https://www.phoenixcontact.com/assets/be97e48b-d02b-4c50-879f-c680183873b5/epaper/1803327_EN_Elektronikgehaeuse_.pdf), pages 163 and 167
 - [TIP32C data sheet, onsemi](https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf)
 - [SFH620A data sheet, Vishay](https://www.vishay.com/docs/83675/sfh620a.pdf)
 - [LM2903 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/lm2903.pdf)
