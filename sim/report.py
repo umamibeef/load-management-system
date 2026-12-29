@@ -54,12 +54,12 @@ if __name__ == "__main__":
         i = next(k for k, l in enumerate(L) if l.startswith(a)); j = next((k for k, l in enumerate(L) if b and l.startswith(b)), len(L))
         return "\n".join("| " + ("Pass" if "[PASS]" in l else "**FAIL**") + " | " + (l.split("] ", 1)[1][0].upper() + l.split("] ", 1)[1][1:]).strip() + " |" for l in L[i:j] if l.startswith("["))
     HD = "| Result | Check |\n| --- | --- |\n"
-    pin = [r for r in F if max(f(r, "sense on V"), f(r, "sense command off V"), f(r, "master sense heartbeat stopped V")) > 3.6]
+    P = sorted((r for r in F if f(r, "worst pin current mA") >= .05), key=lambda r: -f(r, "worst pin current mA")); pins = "\n".join(f"| {r['part']} {r['fault']} | {f(r, 'worst pin current mA'):.2f} |" for r in P)
     table = "\n".join(f"| {r['part']} | {r['fault']} | {on(f(r,'on V'))} | {on(f(r,'command off V'))} | {on(f(r,'heartbeat stopped V'))} | {on(f(r,'both off V'))} |" for r in F)
     corner = "\n".join(f"| {r['rail V']} | {r['temp C']} | {r['gain']} | {f(r,'relay V'):.2f} | {f(r,'short mA'):.1f} | {f(r,'short W'):.2f} | {f(r,'other outputs V'):.2f} |" for r in S)
     open(H+"/REPORT.md", "w").write(f"""# Simulation report
 
-**{npass} of {npass+nfail} transistor checks pass{'' if nfail else ', none fail'}, and the watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its limit. One open item is listed below.** Nothing here has been built or measured.
+**{npass} of {npass+nfail} transistor checks pass{'' if nfail else ', none fail'}, and the watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its limit.** Nothing here has been built or measured.
 
 This file is written by `python3 sim/report.py`, which runs every simulation again. Do not edit it by hand.
 
@@ -73,12 +73,15 @@ This file is written by `python3 sim/report.py`, which runs every simulation aga
 
 **Not simulated:** the 3.3 V converter, the switchover between trunk and USB power, the inputs, CAN signals, surges, and faults in the watchdog chip or the 3.3 V supply.
 
-## Open item
+## Protecting the processor pins
 
-{len({r['part'] for r in pin})} faults in the voltage-sensing resistors put more than 3.6 V on a processor pin: {', '.join(r['part'] + ' ' + r['fault'] for r in pin)}. The simulation leaves out the pin's own protection. R19 (the same fault on the master rail) does the same, but only shows while the outputs are on.
+The processor reads each output, and the master rail, through a 100 k and 10 k divider. If a 100 k resistor shorted, about 27 V would reach the processor. A 10 k resistor in series with each of the five pins (R93 to R97) limits that. In these runs each pin clamps to 3.3 V through a generic diode, standing in for the processor's own protection.
 
-- **Open lower resistor:** the 100 k above it holds the current to about 0.25 mA, which should be harmless.
-- **Shorted 100 k resistor:** nothing limits the current except the switch feeding it, so the processor could be destroyed and the 3.3 V supply pushed up. The watchdog runs from that supply too. Resistors rarely fail this way. A 10 k resistor in series with each of the five sense pins would hold it to about 2.5 mA.
+| Fault | Highest pin current, mA |
+| --- | --- |
+{pins}
+
+Every other fault puts less than 0.05 mA into a pin. This covers one failed part at a time.
 
 ## Outputs: on, off and shorted
 

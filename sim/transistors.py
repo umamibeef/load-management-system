@@ -15,11 +15,11 @@ LED = ".model LED D(IS=1e-18 N=1.9 RS=8)\n.model DW D(IS=1e-9 N=1.8 RS=0.5)\n"
 def parts():
     """name -> [kind, nodes, value]"""
     p = {"Q1": ["Q", "m mb s", "BCX5316"], "R15": ["R", "s mb", 10e3], "R16": ["R", "mb md", 3300], "Q7": ["Q", "md mdb 0", "MMBT5551"],
-         "R17": ["R", "wd mdb", 4700], "R18": ["R", "mdb 0", 47e3], "R19": ["R", "m ms", 100e3], "R20": ["R", "ms 0", 10e3], "C16": ["C", "ms 0", 100e-9]}
+         "R17": ["R", "wd mdb", 4700], "R18": ["R", "mdb 0", 47e3], "R19": ["R", "m mv", 100e3], "R20": ["R", "mv 0", 10e3], "R93": ["R", "mv ms", 10e3], "C16": ["C", "ms 0", 100e-9]}
     for i in "1234":
         for n, k, nodes, v in (("Rsense", "R", "m e", 33), ("Qlimit", "Q", "b e m", "MMBT5401"), ("Qswitch", "Q", "o b e", "BCX5316"),
                                ("Rbe", "R", "m b", 10e3), ("Rbase", "R", "b d", 10e3), ("Qdriver", "Q", "d db 0", "MMBT5551"),
-                               ("Rcmd", "R", "cmd db", 4700), ("Rpull", "R", "db 0", 47e3), ("Rtop", "R", "o os", 100e3), ("Rbot", "R", "os 0", 10e3),
+                               ("Rcmd", "R", "cmd db", 4700), ("Rpull", "R", "db 0", 47e3), ("Rtop", "R", "o ov", 100e3), ("Rbot", "R", "ov 0", 10e3), ("Rpin", "R", "ov os", 10e3),
                                ("Cs", "C", "os 0", 100e-9), ("Rled", "R", "o l", 22e3), ("Dled", "D", "l 0", "LED")):
             p[n+i] = [k, " ".join(x if x in "m0" else x+i for x in nodes.split()), v]
     return p
@@ -28,6 +28,8 @@ def deck(p, vs, wd, cmd, temp, load, gain, extra=""):
     s = f"outputs\n{vs}\n{wd}\n" + "\n".join(f"Vc{i} cmd{i} 0 {c}" for i, c in zip("1234", cmd)) + "\n"
     for n, (k, nodes, v) in p.items(): s += (f"{k}{n} {nodes} {v}\n")
     for i, r in zip("1234", load): s += f"Vm{i} o{i} x{i} 0\nRL{i} x{i} 0 {r}\nDf{i} 0 x{i} DW\nCw{i} x{i} 0 1n\n"
+    for i, n in enumerate(("ms", "os1", "os2", "os3", "os4")): s += f"Dpin{i} {n} pc{i} DW\nVpin{i} pc{i} p33 0\n"   # each processor pin clamps to 3.3 V
+    s += "Vp33 p33 0 3.3\n"
     m = MODELS
     for t, b in BF.items(): m = re.sub(rf"(MODEL {t} .*? BF=){b}\b", lambda k: k[1] + str(b*gain), m)
     return s + LED + m + f".options temp={temp}\n{extra}"
@@ -43,7 +45,7 @@ def spice(text):
     return out
 
 def op(p, vr, wd, cmd, temp=25, load=(2700,)*4, gain=1):
-    v = "v(m) v(s) v(e1) v(ms) " + " ".join(f"v(o{i}) v(os{i}) i(Vm{i})" for i in "1234")
+    v = "v(m) v(s) v(e1) v(ms) " + " ".join(f"v(o{i}) v(os{i}) i(Vm{i})" for i in "1234") + " " + " ".join(f"i(Vpin{i})" for i in range(5))
     return spice(deck(p, f"Vs s 0 {vr}", f"Vwd wd 0 {wd}", cmd, temp, load, gain, f".control\nop\nprint {v}\n.endc\n.end\n"))
 
 fails = 0
@@ -116,12 +118,13 @@ if __name__ == "__main__":
         return n, what, cmdoff, wdoff, both, on
     for n, what, cmdoff, wdoff, both, on in pool.map(one, faults):
         A, B, C = (max(x[f"v(o{i})"] for i in k) for x, k in ((cmdoff, "1"), (wdoff, "1234"), (both, "1234"))); tag = f"{n} {what}"
-        table.append((n, what, on["v(o1)"], A, B, C, on["v(os1)"], cmdoff["v(os1)"], wdoff["v(ms)"], min(on[f"v(o{i})"] for i in "234")))
+        table.append((n, what, on["v(o1)"], A, B, C, on["v(os1)"], cmdoff["v(os1)"], wdoff["v(ms)"], min(on[f"v(o{i})"] for i in "234"), max(x[f"i(vpin{i})"] for x in (on, cmdoff, wdoff, both) for i in range(5))*1e3))
         if C > 2: bad.append(f"{tag}: {C:.1f} V")
         if A > 2: by_cmd.append((tag, A, cmdoff["v(os1)"]))
         if B > 2: by_wd.append((tag, B, wdoff["v(ms)"]))
         if A > 2 and B > 2: bad.append(f"{tag}: neither switch alone clears it")
-    save("faults", ["part", "fault", "on V", "command off V", "heartbeat stopped V", "both off V", "sense on V", "sense command off V", "master sense heartbeat stopped V", "other outputs on V"], table)
+    save("faults", ["part", "fault", "on V", "command off V", "heartbeat stopped V", "both off V", "sense on V", "sense command off V", "master sense heartbeat stopped V", "other outputs on V", "worst pin current mA"], table)
+    worst = max(table, key=lambda r: r[-1]); say(worst[-1] < 3, f"highest current into any processor pin in any fault: {worst[-1]:.1f} mA ({worst[0]} {worst[1]})")
     say(not bad, f"{len(faults)} faults tried; with both the command and the heartbeat removed, none leaves an output on" if not bad else "; ".join(bad))
     print("   Faults the command alone cannot clear (stopping the heartbeat does), and what the output's sense pin reads:")
     for t, v, s in by_cmd: print(f"     {t:28} {v:5.1f} V   sense {s:.2f} V")

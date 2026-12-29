@@ -58,8 +58,8 @@ for i in range(4):
     put(f"Q{i+2}", x+.8, 12.6, 90); put(q1, x+.6, 22.2); put(q2, x+.6, 26.4)
     small = [n[0], n[1], n[2], n[3], n[4], n[5], n[6], f"C{17+i}", n[7], f"LED{4+i}"]
     for k, s in enumerate(small[:9]): put(s, x+.2+2.12*(k % 3), 30.7+4.2*(k//3), 90)
-    put(small[9], x+1.4, 43.4)
-pack("Q1 R16 Q7 R15 R17 R18 R19 R20 C16 TP8 TP9", (X0, 46.3, 35.2, 58), gap=.15)
+    put(small[9], x+1.4, 43.4); put(f"R{94+i}", x+1.4, 45.6)
+pack("Q1 R16 Q7 R15 R17 R18 R19 R20 R93 C16 TP8 TP9", (X0, 47.9, 35.2, 60), gap=.15)
 # power: trunk comes up the left edge
 put("F1", X0, 84.6, 90); put("D2", X0, 74.9, 90); put("D1", X0+5, 74.9, 90)
 pack("C1 D3 C8 U2 C9 C2 C10 L1 C4 C7 R2 R3 D7 D4 C3 R4 F2 D8 TP1 TP2 TP3 TP4", (X0, 50, 35.2, 79), up=True, gap=.1)

@@ -176,8 +176,9 @@ two(s, "R_3k3_1210", ox+6, oy+6, "MASTER_B", "MASTER_D", q="12"); s.wire((ox+6, 
 s.place(nx("Q"), "MMBT5551", ox+5, oy+11, {"1": "MASTER_DB", "3": "MASTER_D", "2": "GND"}, quiet="13")
 two(s, "R_0805", ox-1.5, oy+11, "WD_OK", "MASTER_DB", "4.7k", rot=90, q="2"); s.wire((ox, oy+11), (ox+3, oy+11)); two(s, "R_0805", ox+1.5, oy+13.5, "MASTER_DB", "GND", "47k", q="1"); s.wire((ox+1.5, oy+11), (ox+1.5, oy+12))
 s.wire((ox, oy+5.5), (ox, oy+7.5), (ox-3, oy+7.5)); s.label("MASTER", ox-3, oy+7.5, 180)
-two(s, "R_0805", ox+16, oy+2, "MASTER", "MASTER_SENSE", "100k", q="2"); two(s, "R_0805", ox+16, oy+6, "MASTER_SENSE", "GND", "10k", q="1"); s.wire((ox+16, oy+3.5), (ox+16, oy+4.5)); s.wire((ox+16, oy+4), (ox+24, oy+4)); s.label("MASTER_SENSE", ox+24, oy+4, 0)
-two(s, "C_0805", ox+21, oy+6, "MASTER_SENSE", "GND", "100n", q="1"); s.wire((ox+21, oy+4), (ox+21, oy+4.5))
+two(s, "R_0805", ox+16, oy+2, "MASTER", "MASTER_DIV", "100k", q="2"); two(s, "R_0805", ox+16, oy+6, "MASTER_DIV", "GND", "10k", q="1"); s.wire((ox+16, oy+3.5), (ox+16, oy+4.5)); s.wire((ox+16, oy+4), (ox+18.5, oy+4)); two(s, "R_0805", ox+20, oy+4, "MASTER_DIV", "MASTER_SENSE", "10k", ref="R93", rot=90, q="12"); s.wire((ox+21.5, oy+4), (ox+26, oy+4)); s.label("MASTER_SENSE", ox+26, oy+4, 0)
+two(s, "C_0805", ox+24, oy+6, "MASTER_SENSE", "GND", "100n", q="1"); s.wire((ox+24, oy+4), (ox+24, oy+4.5))
+s.text("R93 to R97 protect the processor if a 100k resistor shorts", ox+3, oy+19)
 tp(s, "MASTER", ox+27, oy+10); tp(s, "WD_OK", ox+17, oy+12)
 def channel(i, ox, oy):
     M, E, B, D, O = "MASTER", f"CH{i}_E", f"CH{i}_B", f"CH{i}_D", f"OUT{i}"
@@ -190,11 +191,11 @@ def channel(i, ox, oy):
     s.place(nx("Q"), "MMBT5551", ox+12, oy+13, {"1": f"CH{i}_DB", "3": D, "2": "GND"}, quiet="13")
     two(s, "R_0805", ox+.5, oy+13, f"CMD{i}", f"CH{i}_DB", "4.7k", rot=90, q="2"); s.wire((ox+2, oy+13), (ox+10, oy+13)); two(s, "R_0805", ox+4, oy+15.5, f"CH{i}_DB", "GND", "47k", q="1"); s.wire((ox+4, oy+13), (ox+4, oy+14))
     s.wire((ox, oy+8.5), (ox, oy+10), (ox-3, oy+10)); s.label(O, ox-3, oy+10, 180)
-    S = f"OUT{i}_SENSE"
-    two(s, "R_0805", ox+22, oy+3, O, S, "100k", q="2"); two(s, "R_0805", ox+22, oy+7, S, "GND", "10k", q="1"); s.wire((ox+22, oy+4.5), (ox+22, oy+5.5)); s.wire((ox+22, oy+5), (ox+29, oy+5)); s.label(S, ox+29, oy+5, 0)
-    two(s, "C_0805", ox+27, oy+7, S, "GND", "100n", q="1"); s.wire((ox+27, oy+5), (ox+27, oy+5.5))
-    two(s, "R_0805", ox+36, oy+3, O, f"CH{i}_L", "22k", q="2"); s.place(nx("LED"), "LED_YG", ox+36, oy+6, {"2": f"CH{i}_L", "1": "GND"}, rot=90, quiet="2", val=f"OUT{i}")
-for i, (x, y) in enumerate(((66, 12), (116, 12), (16, 46), (66, 46)), 1): channel(i, x, y)
+    S, V = f"OUT{i}_SENSE", f"OUT{i}_DIV"
+    two(s, "R_0805", ox+22, oy+3, O, V, "100k", q="2"); two(s, "R_0805", ox+22, oy+7, V, "GND", "10k", q="1"); s.wire((ox+22, oy+4.5), (ox+22, oy+5.5)); s.wire((ox+22, oy+5), (ox+24.5, oy+5)); two(s, "R_0805", ox+26, oy+5, V, S, "10k", ref=f"R{93+i}", rot=90, q="12"); s.wire((ox+27.5, oy+5), (ox+32, oy+5)); s.label(S, ox+32, oy+5, 0)
+    two(s, "C_0805", ox+30, oy+7, S, "GND", "100n", q="1"); s.wire((ox+30, oy+5), (ox+30, oy+5.5))
+    two(s, "R_0805", ox+40, oy+3, O, f"CH{i}_L", "22k", q="2"); s.place(nx("LED"), "LED_YG", ox+40, oy+6, {"2": f"CH{i}_L", "1": "GND"}, rot=90, quiet="2", val=f"OUT{i}")
+for i, (x, y) in enumerate(((63, 12), (113, 12), (13, 46), (63, 46)), 1): channel(i, x, y)
 s.text("TO THE INTERFACE RELAYS", 116, 40)
 s.place("J2", "Phoenix_5", 128, 48, {"1": "OUT1", "2": "OUT2", "3": "OUT3", "4": "OUT4", "5": "GND"}, val="Outputs")
 

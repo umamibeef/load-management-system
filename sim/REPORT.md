@@ -1,6 +1,6 @@
 # Simulation report
 
-**17 of 17 transistor checks pass, none fail, and the watchdog timing is within its limit. One open item is listed below.** Nothing here has been built or measured.
+**18 of 18 transistor checks pass, none fail, and the watchdog timing is within its limit.** Nothing here has been built or measured.
 
 This file is written by `python3 sim/report.py`, which runs every simulation again. Do not edit it by hand.
 
@@ -14,12 +14,18 @@ This file is written by `python3 sim/report.py`, which runs every simulation aga
 
 **Not simulated:** the 3.3 V converter, the switchover between trunk and USB power, the inputs, CAN signals, surges, and faults in the watchdog chip or the 3.3 V supply.
 
-## Open item
+## Protecting the processor pins
 
-2 faults in the voltage-sensing resistors put more than 3.6 V on a processor pin: Rtop1 shorted, Rbot1 open. The simulation leaves out the pin's own protection. R19 (the same fault on the master rail) does the same, but only shows while the outputs are on.
+The processor reads each output, and the master rail, through a 100 k and 10 k divider. If a 100 k resistor shorted, about 27 V would reach the processor. A 10 k resistor in series with each of the five pins (R93 to R97) limits that. In these runs each pin clamps to 3.3 V through a generic diode, standing in for the processor's own protection.
 
-- **Open lower resistor:** the 100 k above it holds the current to about 0.25 mA, which should be harmless.
-- **Shorted 100 k resistor:** nothing limits the current except the switch feeding it, so the processor could be destroyed and the 3.3 V supply pushed up. The watchdog runs from that supply too. Resistors rarely fail this way. A 10 k resistor in series with each of the five sense pins would hold it to about 2.5 mA.
+| Fault | Highest pin current, mA |
+| --- | --- |
+| R19 shorted | 2.35 |
+| Rtop1 shorted | 2.28 |
+| R20 open | 0.21 |
+| Rbot1 open | 0.21 |
+
+Every other fault puts less than 0.05 mA into a pin. This covers one failed part at a time.
 
 ## Outputs: on, off and shorted
 
@@ -71,11 +77,11 @@ The voltage is after the input diode, about 0.5 V below J1. Gain 0.4 is a weak t
 | Result | Check |
 | --- | --- |
 | Pass | -40 C: on in 1 us, off in 9 us after the watchdog changes |
-| Pass | -40 C: sudden short settles to 22.8 mA without oscillating (ripple 0.02 mA), peak 399 mA, above 100 mA for 0.01 us; output 2 stays at 26.8 V |
+| Pass | -40 C: sudden short settles to 22.8 mA without oscillating (ripple 0.01 mA), peak 399 mA, above 100 mA for 0.01 us; output 2 stays at 26.8 V |
 | Pass | 25 C: on in 1 us, off in 11 us after the watchdog changes |
-| Pass | 25 C: sudden short settles to 19.3 mA without oscillating (ripple 0.02 mA), peak 548 mA, above 100 mA for 0.02 us; output 2 stays at 26.6 V |
+| Pass | 25 C: sudden short settles to 19.3 mA without oscillating (ripple 0.01 mA), peak 548 mA, above 100 mA for 0.02 us; output 2 stays at 26.6 V |
 | Pass | 85 C: on in 2 us, off in 14 us after the watchdog changes |
-| Pass | 85 C: sudden short settles to 15.9 mA without oscillating (ripple 0.02 mA), peak 628 mA, above 100 mA for 0.03 us; output 2 stays at 26.5 V |
+| Pass | 85 C: sudden short settles to 15.9 mA without oscillating (ripple 0.01 mA), peak 628 mA, above 100 mA for 0.03 us; output 2 stays at 26.5 V |
 | Pass | 24 V arriving (fast plug-in, 10u) with the processor dead: output peaks at 14 mV |
 | Pass | 24 V arriving (slow, 10m) with the processor dead: output peaks at 0 mV |
 
@@ -89,11 +95,12 @@ The short is at the end of about 1 m of wire.
 
 | Result | Check |
 | --- | --- |
-| Pass | 71 faults tried; with both the command and the heartbeat removed, none leaves an output on |
+| Pass | Highest current into any processor pin in any fault: 2.3 mA (R19 shorted) |
+| Pass | 75 faults tried; with both the command and the heartbeat removed, none leaves an output on |
 
 Each part of the master switch and of output 1 was failed in every way listed, at the highest trunk voltage and 25 C. An output needs both its command and the heartbeat, so a fault may defeat one of them but never both. When a fault does hold a switch on, the matching sense pin reads about 2.4 V instead of 0, so the firmware can report it.
 
-<details><summary>All 71 faults</summary>
+<details><summary>All 75 faults</summary>
 
 Rsense1 to Dled1 are the parts of output 1. The last three columns should be off; "on" in one of the first two of them means the other switch has to do the job.
 
@@ -125,6 +132,8 @@ Rsense1 to Dled1 are the parts of output 1. The last three columns should be off
 | R19 | open | on | off | off | off |
 | R20 | shorted | on | off | off | off |
 | R20 | open | on | off | off | off |
+| R93 | shorted | on | off | off | off |
+| R93 | open | on | off | off | off |
 | C16 | shorted | on | off | off | off |
 | C16 | open | on | off | off | off |
 | Rsense1 | shorted | on | off | off | off |
@@ -162,6 +171,8 @@ Rsense1 to Dled1 are the parts of output 1. The last three columns should be off
 | Rtop1 | open | on | off | off | off |
 | Rbot1 | shorted | on | off | off | off |
 | Rbot1 | open | on | off | off | off |
+| Rpin1 | shorted | on | off | off | off |
+| Rpin1 | open | on | off | off | off |
 | Cs1 | shorted | on | off | off | off |
 | Cs1 | open | on | off | off | off |
 | Rled1 | shorted | off | off | off | off |
