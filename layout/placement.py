@@ -10,20 +10,19 @@ UX0, UX1, UY0, UY1 = 8.1, 71.9, 2.8, 104.7  # Phoenix catalogue: 16.2 mm lost to
 C = dict(conn="#cfe3d4", power="#f6d9b8", out="#f3c3bd", proc="#c9d7f0", inp="#e3d3ee", ui="#f5ebb0")
 P = [  # name, note, x, y, w, h, kind
  ("J2","outputs",8.2,3,27,12,"conn"), ("J7","door LED",37,3,11,5,"conn"), ("J6","metering",50,3,21,5,"conn"),
- ("RGB","",37,9,6,6,"ui"), ("PWR","",44,10,4,4,"ui"), ("BEAT","",48.8,10,4,4,"ui"), ("J4","display",54,9,17,6.5,"conn"),
- ("J1","trunk",8.2,92.5,27,12,"conn"), ("F1","fuse",36.2,95.5,23,9,"power"), ("D2","",60.2,98,7,4.2,"power"), ("D1","",68.4,95.5,3,6.5,"power"),
- ("C1","bulk",63.4,85,8,8,"power"), ("U2","5 V",51,84.6,11.6,8.5,"power"), ("D3","",47.4,86,3,6.5,"power"), ("U3","3.3 V",39.6,85.5,7.2,7.2,"power"), ("D4","",35.9,86,3,6.5,"power"),
- ("C2","",51,93.2,5,1.9,"power"), ("C3","",39.6,92.9,3.4,2,"power"), ("C4","",43.4,92.9,3.4,2,"power"),
- ("JP1","",9,88.2,6,3.5,"conn"), ("R1","",15.8,88.4,3.6,3,"proc"), ("D5","",20.2,88.2,4,3.5,"proc"), ("U4","CAN",16,80,9,7,"proc"), ("CAN","",9.5,81.5,4,4,"ui"),
- ("D6","",12,64.5,4,3.5,"proc"),
- ("U1","ESP32-S3",9,38,18,25.5,"proc"), ("S1","boot",21,64.7,6,6,"ui"), ("S2","reset",21,71.4,6,6,"ui"), ("T1","temp",38.4,52,5,4,"proc"),
- ("U5","watchdog",29.5,38.5,11,7.5,"out"), ("C5","",29.5,47.5,7.3,4.5,"out"), ("C6","",29.5,53,7.3,4.5,"out"),
- ("U6","expander",29.5,60,13,11,"proc"), ("SW1","address",29.5,73,12,9.5,"ui"),
- ("U7-14","8 isolators",44,37,9.5,47,"inp"), ("R","+ LEDs",54,37,5.5,47,"inp"), ("J3","inputs",59.8,37,12,47,"conn"),
- ("J5","USB-C",9,69,10,7.3,"conn"),
+ ("RGB","",37,9,6,6,"ui"), ("PWR","",44.2,10.8,3.8,2.4,"ui"), ("BEAT","",48.9,10.8,3.8,2.4,"ui"), ("J4","display",54,9,17,6.5,"conn"),
+ ("J1","trunk",8.2,92.5,27,12,"conn"), ("F1","fuse",37,97.6,10.5,6,"power"), ("D2","",50,98.5,7,4.2,"power"), ("D1","",68.4,96,3,6.5,"power"),
+ ("C1","bulk",63.4,85.7,8,8,"power"), ("U2","5 V",51,85.5,11.6,8.5,"power"), ("D3","",47.4,86.2,3,6.5,"power"), ("U3","3.3 V",39.6,85.8,7.2,7.2,"power"), ("D4","",35.9,86.2,3,6.5,"power"),
+ ("C2","",51,94.4,5,2,"power"), ("C3","",39.6,93.4,3.4,2,"power"), ("C4","",43.4,93.4,3.4,2,"power"),
+ ("JP1","",9,88.2,6,3.5,"conn"), ("R1","",15.8,88.4,3.6,3,"proc"), ("D5","",20.2,88.2,4,3.5,"proc"), ("U4","CAN",16,79.7,9,7,"proc"), ("CAN","",9.5,82,3.8,2.4,"ui"),
+ ("U1","ESP32-S3",9,36.5,18,25.5,"proc"), ("D6","",12,63.3,4,3.5,"proc"), ("J5","USB-C",9,68,10,7.3,"conn"), ("S1","boot",21,63.7,6,6,"ui"), ("S2","reset",21,70.4,6,6,"ui"),
+ ("U5","watchdog",30,36.5,11,7.5,"out"), ("C5","",30,45.2,3.8,2.4,"out"), ("C6","",35,45.2,3.8,2.4,"out"), ("T1","temp",30,50,6.5,5.5,"proc"),
+ ("U6","expander",30,58.5,13,11,"proc"), ("SW1","address",30,72,12,9.5,"ui"),
+ ("U7-14","8 isolators",45.4,36.5,8,47,"inp"), ("R","+ LEDs",54,36.5,5.2,47,"inp"), ("J3","inputs",59.8,36.5,12,47,"conn"),
 ]
 for i, n in enumerate(("master", "OUT1", "OUT2", "OUT3", "OUT4")):
-    P += [(f"Q{i+1}", n, 8.5 + 12.7*i, 17, 10.5, 5, "out"), ("control", n, 8.2 + 12.7*i, 23.3, 12, 12, "out")]
+    x = 8.2 + 12.8*i
+    P += [(f"Q{i+1}", n, x, 17.5, 7, 10.5, "out"), ("", "", x+7.4, 17.5, 4.8, 15.8, "out"), ("", "", x, 28.5, 7, 4.8, "out")]
 
 bad = 0
 for i, a in enumerate(P):
@@ -38,7 +37,7 @@ print(f"{len(P)} blocks, {used:.0f} of {room:.0f} mm2 clear area used ({used/roo
 S, MX, MY = 9, 150, 70
 def X(v): return MX + v*S
 def Y(v): return MY + v*S
-o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*S+300} {H*S+210}" font-family="Helvetica,Arial,sans-serif" fill="#222">',
+o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*S+300} {H*S+230}" font-family="Helvetica,Arial,sans-serif" fill="#222">',
      '<rect width="100%" height="100%" fill="#fff"/>',
      f'<text x="{X(W/2)}" y="32" text-anchor="middle" font-size="22" font-weight="bold">Rough placement, 80 x 107.5 mm, to scale</text>',
      f'<rect x="{X(0)}" y="{Y(0)}" width="{W*S}" height="{H*S}" rx="6" fill="#f1f1ee" stroke="#333" stroke-width="2"/>',
@@ -59,10 +58,10 @@ for yy, a, b in ((Y(H/2), "Interface relays", "this side"),):
     o.append(f'<text x="{X(W)+76}" y="{yy}" text-anchor="middle" font-size="13">Lid buttons and</text><text x="{X(W)+76}" y="{yy+18}" text-anchor="middle" font-size="13">contactor feedback</text>')
 # power path, from the trunk to the 3.3 V rail, and from USB
 at = {p[0]: (p[2]+p[4]/2, p[3]+p[5]/2) for p in P}
-fy = at["F1"][1]+2.8; d1 = at["D1"][0]; row = at["C1"][1]+2.8; u3 = at["U3"][0]
+fy = at["F1"][1]; d1 = at["D1"][0]; row = at["C1"][1]+2.1; u3 = at["U3"][0]
 path = [(31, fy), (d1, fy), (d1, row), (u3+1.5, row)]
-usb = [(at["J5"][0], 76.3), (at["J5"][0], 78.7), (28.3, 78.7), (28.3, row), (u3-1.5, row)]
-o.append(f'<rect x="{X(35.6)}" y="{Y(84.4)}" width="{36.3*S}" height="{20.3*S}" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="3 4"/>')
+usb = [(at["J5"][0], 75.3), (at["J5"][0], 77.9), (28.3, 77.9), (28.3, row), (u3-1.5, row)]
+o.append(f'<rect x="{X(35.6)}" y="{Y(84.9)}" width="{36.3*S}" height="{19.6*S}" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="3 4"/>')
 o.append('<defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c2410c"/></marker></defs>')
 for line in (path, usb):
     o.append('<polyline points="' + " ".join(f"{X(a):.0f},{Y(b):.0f}" for a, b in line) + '" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-opacity="0.75" marker-end="url(#a)"/>')
@@ -71,6 +70,7 @@ for k, t in (("conn","Connectors"),("power","Power"),("out","Outputs, fail-safe"
     o.append(f'<rect x="{lx}" y="{Y(H)+22}" width="14" height="14" fill="{C[k]}" stroke="#555"/><text x="{lx+19}" y="{Y(H)+34}" font-size="13">{t}</text>'); lx += 34 + 7.2*len(t)
 o.append(f'<text x="{X(0)}" y="{Y(H)+66}" font-size="13">Dashed line: usable area, from Phoenix’s catalogue figures for this carrier. The rail runs left to right behind the board.</text>'
          f'<text x="{X(0)}" y="{Y(H)+86}" font-size="13">Orange: trunk J1, fuse F1, surge clamp D2, polarity diode D1, capacitor C1, 5 V U2, D3, 3.3 V U3. USB J5 joins through D4.</text>'
-         f'<text x="{X(0)}" y="{Y(H)+106}" font-size="13">C2 to C4: regulator capacitors. JP1 and R1: 120 ohm termination. D5: CAN protection. D6: USB protection. T1: temperature. C5, C6: watchdog timing.</text></svg>')
+         f'<text x="{X(0)}" y="{Y(H)+106}" font-size="13">C2 to C4: regulator capacitors. JP1, R1: 120 ohm termination. Blank red: small parts for each output.</text>'
+         f'<text x="{X(0)}" y="{Y(H)+126}" font-size="13">D5: CAN protection. D6: USB protection. T1: temperature. C5, C6: watchdog timing.</text></svg>')
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "placement.svg"), "w").write("\n".join(o))
 raise SystemExit(bool(bad))

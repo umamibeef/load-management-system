@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Output stage check (needs ngspice): master switch and one channel in series.
 
-TIP32C pass transistors, 2N5551 drivers, 2N5401 with 22 ohm as the current limit.
+MJD32C pass transistors, MMBT5551 drivers, MMBT5401 with 22 ohm as the current limit.
+They are the surface-mount versions of the TIP32C, 2N5551 and 2N5401 modelled here.
 The rail is J1 less 0.5 V for the input diode. Transistor models are generic.
 """
 import itertools, os, subprocess, tempfile
@@ -44,11 +45,11 @@ print v(o) v(m) i(Vm)
         o = subprocess.run(["ngspice", "-b", f], capture_output=True, text=True).stdout
     return [float(l.split("=")[1]) for l in o.splitlines() if l.startswith(("v(","i("))]
 ok = True
-for vr, t in itertools.product((19.5, 27.5), (-40, 25, 85)):
+for vr, t in itertools.product((19.5, 27.5), (-40, 25, 55, 85)):
     on, short = run(vr, t, 2000), run(vr, t, 0.1)
     off = max(run(vr, t, 2000, cmd=0)[0], run(vr, t, 2000, hb=0)[0])
     watts = (short[1] - 22 * short[2]) * short[2]
-    tj = 55 + 62.5 * watts                      # TIP32C in free air, box at 55 C
+    tj = min(t, 55) + 80 * watts                # MJD32C on its smallest pads; the box never passes 55 C
     good = on[0] >= 18.5 and short[2] < 0.05 and off < 0.1 and tj < 125
     ok &= good
     print(f"[{'PASS' if good else 'FAIL'}] rail {vr} V, {t:3} C: relay gets {on[0]:.2f} V, short {short[2]*1e3:.0f} mA "
