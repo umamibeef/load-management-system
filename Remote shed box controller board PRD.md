@@ -202,7 +202,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 - [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** The switch stays.
 - [x] **RS-485 footprint:** Left out.
-- [ ] **Carrier dimensions:** Through-hole parts need more room than 72 x 80 mm, so the carrier is Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, for a 108 x 80 mm board. Listings give 83.8 mm along the rail, which meets R15, and 127.8 mm across it. Confirm the box has that height free, then buy one kit and measure the board fit and edge clearances before fixing the outline.
+- [ ] **Carrier dimensions:** Through-hole parts need more room than 72 x 80 mm, so the carrier is Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, for a 108 x 80 mm board. Listings give 83.8 mm along the rail, which meets R15, and 127.8 mm across it. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 25 mm above and below a centred carrier. Buy one kit and measure the board fit and edge clearances before fixing the outline.
 
 ## Proposed design
 
@@ -322,7 +322,7 @@ The board has no enclosure. It snaps into an open DIN-rail carrier and sits on t
 
 - **Carrier:** Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035, an open carrier that clips to the rail and holds a bare board. The same range’s 72 mm kit is listed at -40 to +105 C and UL 94 V0.
 - **Board outline:** 108 x 80 mm, with the 80 mm along the rail, two layers. The exact size and edge clearances come from measuring the carrier; see the open questions.
-- **Terminals:** J1 (trunk) on the bottom edge, toward the M12 receptacle in the bottom wall. J2 (outputs) on the top edge, toward the interface relays’ coil terminals. J3 (inputs) and J4 (display) on the edge facing away from the contactors.
+- **Terminals:** J1 (trunk) on the bottom edge, toward the M12 receptacle in the bottom wall. J2 (outputs) on the top edge, toward the interface relays’ coil terminals. J3 (inputs) and J4 (display) on the edge facing away from the contactors. With only about 25 mm above and below the carrier, use vertical headers so the plugs and wires point toward the lid, not at the box walls.
 - **Antenna:** The radio is off, so antenna placement does not matter. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 

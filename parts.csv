@@ -22,6 +22,6 @@ Status LED,1,Kingbright WP154A4SUREQBFZGC,5 mm RGB common cathode,No,-40 to 85 C
 Display,1,Newhaven NHD-C0420AZ-FSW-FBW-3V3,Lid adapter,Ribbon,-20 to 70 C,NHD-C0420BZ-NSW-BBW-3V3,Stock not checked
 USB,1,GCT USB4085-GF-A,USB-C through hole,No,-40 to 85 C,To find,Active; in stock at DigiKey
 Address,1,4-position DIP switch,DIP-8,No,,Any,To pick
-J1 and J2,2,Phoenix 1757271 header with 1757048 plug,5.08 mm 5-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,Stocked at RS
-J3,1,Phoenix 1757310 header with 1757080 plug,5.08 mm 9-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,In stock at Master Electronics
+J1 and J2,2,Phoenix 1757271 header with 1757048 plug (switch to the vertical header),5.08 mm 5-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,Stocked at RS
+J3,1,Phoenix 1757310 header with 1757080 plug (switch to the vertical header),5.08 mm 9-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,In stock at Master Electronics
 Carrier,1,Phoenix 1310939 UM-PRO-KIT-B108-L80-7035,108 x 80 mm board,,83.8 mm on the rail; 127.8 mm high,UM-BASIC 1300353,Reseller listing; measure before layout
