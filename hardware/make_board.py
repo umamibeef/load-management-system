@@ -25,8 +25,6 @@ for b in re.split(r'\(net\s+\(code ', nets)[1:]:
             if pad.GetNumber() == p: pad.SetNet(n)
 taken = {}
 def box(f):
-    if f.GetReference() == "U1":   # the module itself; its antenna is not used
-        q = f.GetPosition(); return (q.x/1e6-9.8, q.y/1e6-12.9, 19.6, 26.6)
     f.BuildCourtyardCaches(); b = f.GetCourtyard(pcbnew.F_CrtYd).BBox(); return (b.GetX()/1e6, b.GetY()/1e6, b.GetWidth()/1e6, b.GetHeight()/1e6)
 def put(ref, x, y, rot=0):
     """top left corner of the part's outline at x, y"""
@@ -51,9 +49,9 @@ def pack(refs, zone, up=False, gap=0):
         put(ref, *best[1:])
 # top and bottom edges
 put("J2", 1, Y0, 180); put("J5", 23.9, Y0, 90); put("J4", 30.4, Y0); put("J6", 42.1, Y0)
-put("U1", 59.6, -6.2)   # top right corner, antenna just past the board edge so wireless can work
+put("U1", W-26.7, 10.2, 270)   # antenna to the right, over the cut-out corner, so wireless can work
 put("D6", 30.2, 9.9); put("D8", 35.3, 9.9); put("R8", 35.6, 12.5); put("R9", 35.6, 14.6)   # beside the USB socket
-put("D10", 40.3, 9.9); put("F4", 45.6, 9.95); put("C12", 55.3, 9.9); put("C11", 54, 12.2)
+put("D10", 40.3, 9.9); put("F4", 45.6, 9.95); put("C12", 69, 7.7); put("C11", 63.4, 6.5); pack("C13 R6", (59.2, 1, 73, 9.9), gap=.2)
 put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 35.1, 96.3)
 # four output channels side by side, then the master switch
 for i in range(4):
@@ -73,8 +71,8 @@ for i in range(8):
     for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
 # processor, USB, lights, buttons, address, watchdog
 put("LED1", 37, 17); put("LED2", 44.8, 15, 90); put("LED3", 44.8, 19, 90)
-put("S1", 37, 23.6); put("S2", 37, 31.2); put("SW1", 36.5, 38.8); put("U6", 57.5, 24.5); put("U5", 58, 41, 90)
-pack("C13 R6 R7 R10 R11 R12 R5", (50, 16, 57, 45), gap=.3); pack("C30 R88 R89 R90", (52, 37, X1, 60), gap=.3)
+put("S1", 37, 23.6); put("S2", 37, 31.2); put("SW1", 36.5, 38.8); put("U6", 57.5, 32); put("U5", 58, 48.2, 90)
+pack("R7 R10 R11 R12 R5", (48.6, 15, 53.2, 45), gap=.3); pack("C30 R88 R89 R90", (52, 44, X1, 60), gap=.3)
 pack("C5 C6 R53 R54 R55 C21 C31 R91 R92 TP5 TP6 TP7", (35.8, 51, X1, 70), gap=.3)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
 for k, (x, y) in enumerate((x, H/2 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
@@ -83,12 +81,23 @@ for k, (x, y) in enumerate((x, H/2 + d) for x in (4.3, W-4.3) for d in (-14.875,
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 for r, (x, y, w, h) in taken.items():
-    if x < .4 or (y < .4 and r != "U1") or x+w > W-.4 or y+h > H-.4: print("too near the board edge:", r, round(x, 2), round(y, 2), round(x+w, 2), round(y+h, 2))
+    if x < .4 or y < .4 or (x+w > W-.4 and r != "U1") or y+h > H-.4: print("too near the board edge:", r, round(x, 2), round(y, 2), round(x+w, 2), round(y+h, 2))
 L = list(taken.items())
 for i, (r, (x, y, w, h)) in enumerate(L):
     for s, (a, b, c, d) in L[i+1:]:
         if x+.02 < a+c and a+.02 < x+w and y+.02 < b+d and b+.02 < y+h: print("overlap", r, s)
-R = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); R.SetStart(pcbnew.VECTOR2I(0, 0)); R.SetEnd(pcbnew.VECTOR2I(mm(W), mm(H))); R.SetLayer(pcbnew.Edge_Cuts); R.SetWidth(mm(.1)); bd.Add(R)
+# outline: a plain rectangle with the top right corner cut away around the antenna. The inside corner is rounded for the cutter
+CX, CY, CR = W-6.1, 31.2, 1.5
+def edge(kind, *pts):
+    e = pcbnew.PCB_SHAPE(bd, kind); q = [pcbnew.VECTOR2I(mm(x), mm(y)) for x, y in pts]; e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(mm(.1))
+    if len(q) == 3: e.SetArcGeometry(*q)
+    else: e.SetStart(q[0]); e.SetEnd(q[1])
+    bd.Add(e)
+k = CR*(1-2**-.5); P = [(CX+CR, CY), (W, CY), (W, H), (0, H), (0, 0), (CX, 0), (CX, CY-CR)]
+for a, b in zip(P, P[1:]): edge(pcbnew.SHAPE_T_SEGMENT, a, b)
+edge(pcbnew.SHAPE_T_ARC, (CX, CY-CR), (CX+k, CY-k), (CX+CR, CY))
+for r, (x, y, w, h) in taken.items():
+    if r != "U1" and x+w > CX-.4 and y < CY+.4: print("in the cut-out corner:", r)
 for f in F.values():   # small neat names; the outlines are too crowded for more
     f.Reference().SetVisible(f.GetReference()[0] in "JFSU" or f.GetReference() in ("SW1", "C1", "L1"))
 used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used/(W*H):.0%} of the board covered")
