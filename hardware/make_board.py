@@ -33,18 +33,19 @@ def put(ref, x, y, rot=0):
     f = F[ref]; f.SetPosition(pcbnew.VECTOR2I(0, 0)); f.SetOrientationDegrees(rot); a, b, w, h = box(f)
     f.SetPosition(pcbnew.VECTOR2I(mm(x-a), mm(y-b))); taken[ref] = (x, y, w, h)
 def free(x, y, w, h): return all(x >= a+c or a >= x+w or y >= b+d or b >= y+h for a, b, c, d in taken.values())
-def pack(refs, zone, up=False):
+def pack(refs, zone, up=False, gap=0):
+    """first free spot for each part in turn, leaving gap mm around it"""
     x0, y0, x1, y1 = zone; S = .25
     for ref in refs.split():
         best = None
         for rot in (0, 90):
-            F[ref].SetPosition(pcbnew.VECTOR2I(0, 0)); F[ref].SetOrientationDegrees(rot); w, h = box(F[ref])[2:]
+            F[ref].SetPosition(pcbnew.VECTOR2I(0, 0)); F[ref].SetOrientationDegrees(rot); w, h = (v + 2*gap for v in box(F[ref])[2:])
             for j in range(int((y1-y0-h)/S)+1):
                 y = y1-h-j*S if up else y0+j*S
                 x = next((x0+i*S for i in range(int((x1-x0-w)/S)+1) if free(x0+i*S, y, w, h)), None)
                 if x is not None:
                     k = (j*S + h, x)
-                    if best is None or k < best[0]: best = (k, x, y, rot)
+                    if best is None or k < best[0]: best = (k, x+gap, y+gap, rot)
                     break
         if not best: print("NO ROOM for", ref, "in", zone); continue
         put(ref, *best[1:])
@@ -54,24 +55,24 @@ put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 35.1, 96.3)
 # four output channels side by side, then the master switch
 for i in range(4):
     x = X0 + 6.8*i; r = 21 + 8*i; n = [f"R{r+k}" for k in range(8)]; q1, q2 = f"Q{8+2*i}", f"Q{9+2*i}"
-    put(f"Q{i+2}", x+.8, 11.4, 90); put(q1, x+.6, 18.8); put(q2, x+.6, 22.5)
+    put(f"Q{i+2}", x+.8, 12.6, 90); put(q1, x+.6, 22.2); put(q2, x+.6, 26.4)
     small = [n[0], n[1], n[2], n[3], n[4], n[5], n[6], f"C{17+i}", n[7], f"LED{4+i}"]
-    for k, s in enumerate(small[:9]): put(s, x+.2+2.12*(k % 3), 26.2+3.95*(k//3), 90)
-    put(small[9], x+1.4, 38.1)
-pack("Q1 R16 Q7 R15 R17 R18 R19 R20 C16 TP8 TP9", (X0, 40.3, 35.2, 56))
+    for k, s in enumerate(small[:9]): put(s, x+.2+2.12*(k % 3), 30.7+4.2*(k//3), 90)
+    put(small[9], x+1.4, 43.4)
+pack("Q1 R16 Q7 R15 R17 R18 R19 R20 C16 TP8 TP9", (X0, 46.3, 35.2, 58), gap=.15)
 # power: trunk comes up the left edge
 put("F1", X0, 84.6, 90); put("D2", X0, 74.9, 90); put("D1", X0+5, 74.9, 90)
-pack("C1 D3 C8 U2 C9 C2 C10 L1 C4 C7 R2 R3 D7 D4 C3 R4 F2 D8 TP1 TP2 TP3 TP4", (X0, 50, 35.2, 84.4))
+pack("C1 D3 C8 U2 C9 C2 C10 L1 C4 C7 R2 R3 D7 D4 C3 R4 F2 D8 TP1 TP2 TP3 TP4", (X0, 50, 35.2, 79), up=True, gap=.1)
 pack("D5 D9 R1 JP1 U4 C15 C14 Q6 R13 R14", (14, 70, 35.2, 96), up=True)
 # inputs: one column each
 for i in range(8):
     x = 35.6 + 4.55*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82, 90)
     for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
 # processor, USB, lights, buttons, address, watchdog
-put("U1", 36.4, 14.2); put("D6", 40, 41.2); put("J5", 41, 47.5)
-put("LED1", 57.5, 11, 0); put("LED2", 65.5, 11); put("LED3", 65.5, 13.4)
-put("S1", 57.5, 17); put("S2", 57.5, 24.2); put("SW1", 57.5, 31.4); put("U6", 57.5, 44.2); put("U5", 57.5, 56.8, 90)
-pack("C11 C12 C13 R6 R7 R8 R9 R10 R11 R12 R5", (35.8, 41, 57.2, 71)); pack("C5 C6 R53 R54 R55 C21 C30 C31 R88 R89 R90 R91 R92 TP5 TP6 TP7", (35.8, 44, X1, 71))
+put("U1", 36.4, 13.2); put("D6", 43, 41.4); put("J5", 40.5, 50.5)
+put("LED1", 57.5, 10.6); put("LED2", 65.8, 11); put("LED3", 65.8, 13.8)
+put("S1", 58.5, 17.6); put("S2", 58.5, 25.6); put("SW1", 58, 33.6); put("U6", 58, 47.2); put("U5", 58.5, 60.6, 90)
+pack("C11 C12 C13 R6 R7 R8 R9 R10 R11 R12 R5", (35.8, 41, 57.5, 69), gap=.3); pack("C30 R88 R89 R90", (35.8, 57, X1, 70), gap=.3); pack("C5 C6 R53 R54 R55 C21 C31 R91 R92 TP5 TP6 TP7", (35.8, 57, X1, 70), gap=.3)
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 for r, (x, y, w, h) in taken.items():
