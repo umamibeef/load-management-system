@@ -22,4 +22,9 @@
 (pad "SH" thru_hole oval (at -2 1.93) (size 1.8 0.9) (drill oval 1.4 0.5) (layers "*.Cu" "*.Mask") (uuid "813d78ed-a491-55f8-ab6a-2427ce288701"))
 (pad "SH" thru_hole oval (at 2 -1.93) (size 1.8 0.9) (drill oval 1.4 0.5) (layers "*.Cu" "*.Mask") (uuid "9a297a64-8776-53d3-9fd8-bb1ce87777db"))
 (pad "SH" thru_hole oval (at 2 1.93) (size 1.8 0.9) (drill oval 1.4 0.5) (layers "*.Cu" "*.Mask") (uuid "bb25c587-7eb8-5dc7-9f03-69707c971898"))
+	(model "${KIPRJMOD}/3d/USB_C_ShouHan_TYPE-C-16PLC-H10.0_Vertical.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -1,0 +1,87 @@
+"""Places every part on the board at its real size, for the 3D view and as a start for the layout. No tracks.
+
+Run with KiCad's own Python:
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 make_board.py
+Overwrites shed-controller.kicad_pcb, so stop running it once the board is being laid out by hand.
+"""
+import os, re, subprocess, sys, tempfile
+import pcbnew
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; OUT = "shed-controller.kicad_pcb"
+W, H = 80, 107.5; X0, X1, Y0, Y1 = 8.1, 71.9, 2.8, 104.7
+net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "shed-controller.kicad_sch"], check=True, capture_output=True)
+t = open(net).read(); head, nets = t.split("(nets", 1)
+C = {}
+for b in re.split(r'\(comp\s+\(ref ', head)[1:]:
+    r = re.match(r'"([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(footprint "shedbox:([^"]*)"', b); path = re.search(r'\(sheetpath.*?\(tstamps "([^"]*)"', b, re.S)[1]
+    C[r[1]] = (r[2], r[3], path + re.findall(r'\(tstamps "([^"]*)"\)', b)[-1])
+bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; F = {}
+for ref, (val, fp, path) in C.items():
+    f = pcbnew.FootprintLoad("shedbox.pretty", fp); f.SetFPID(pcbnew.LIB_ID("shedbox", fp)); f.SetReference(ref); f.SetValue(val); f.SetPath(pcbnew.KIID_PATH(path)); bd.Add(f); F[ref] = f
+for b in re.split(r'\(net\s+\(code ', nets)[1:]:
+    n = pcbnew.NETINFO_ITEM(bd, re.search(r'\(name "([^"]*)"', b)[1]); bd.Add(n)
+    for r, p in re.findall(r'\(ref "([^"]+)"\)\s+\(pin "([^"]+)"', b):
+        for pad in F[r].Pads():
+            if pad.GetNumber() == p: pad.SetNet(n)
+taken = {}
+def box(f):
+    if f.GetReference() == "U1":   # the module itself; its antenna is not used
+        q = f.GetPosition(); return (q.x/1e6-9.8, q.y/1e6-12.9, 19.6, 26.6)
+    f.BuildCourtyardCaches(); b = f.GetCourtyard(pcbnew.F_CrtYd).BBox(); return (b.GetX()/1e6, b.GetY()/1e6, b.GetWidth()/1e6, b.GetHeight()/1e6)
+def put(ref, x, y, rot=0):
+    """top left corner of the part's outline at x, y"""
+    f = F[ref]; f.SetPosition(pcbnew.VECTOR2I(0, 0)); f.SetOrientationDegrees(rot); a, b, w, h = box(f)
+    f.SetPosition(pcbnew.VECTOR2I(mm(x-a), mm(y-b))); taken[ref] = (x, y, w, h)
+def free(x, y, w, h): return all(x >= a+c or a >= x+w or y >= b+d or b >= y+h for a, b, c, d in taken.values())
+def pack(refs, zone, up=False):
+    x0, y0, x1, y1 = zone; S = .25
+    for ref in refs.split():
+        best = None
+        for rot in (0, 90):
+            F[ref].SetPosition(pcbnew.VECTOR2I(0, 0)); F[ref].SetOrientationDegrees(rot); w, h = box(F[ref])[2:]
+            for j in range(int((y1-y0-h)/S)+1):
+                y = y1-h-j*S if up else y0+j*S
+                x = next((x0+i*S for i in range(int((x1-x0-w)/S)+1) if free(x0+i*S, y, w, h)), None)
+                if x is not None:
+                    k = (j*S + h, x)
+                    if best is None or k < best[0]: best = (k, x, y, rot)
+                    break
+        if not best: print("NO ROOM for", ref, "in", zone); continue
+        put(ref, *best[1:])
+# top and bottom edges
+put("J2", X0, Y0, 180); put("J4", 32, Y0); put("F4", 43.6, Y0); put("D10", 50.2, Y0); put("J6", 55.5, Y0)
+put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 35.1, 96.3)
+# four output channels side by side, then the master switch
+for i in range(4):
+    x = X0 + 6.8*i; r = 21 + 8*i; n = [f"R{r+k}" for k in range(8)]; q1, q2 = f"Q{8+2*i}", f"Q{9+2*i}"
+    put(f"Q{i+2}", x+.8, 11.4, 90); put(q1, x+.6, 18.8); put(q2, x+.6, 22.5)
+    small = [n[0], n[1], n[2], n[3], n[4], n[5], n[6], f"C{17+i}", n[7], f"LED{4+i}"]
+    for k, s in enumerate(small[:9]): put(s, x+.2+2.12*(k % 3), 26.2+3.95*(k//3), 90)
+    put(small[9], x+1.4, 38.1)
+pack("Q1 R16 Q7 R15 R17 R18 R19 R20 C16 TP8 TP9", (X0, 40.3, 35.2, 56))
+# power: trunk comes up the left edge
+put("F1", X0, 84.6, 90); put("D2", X0, 74.9, 90); put("D1", X0+5, 74.9, 90)
+pack("C1 D3 C8 U2 C9 C2 C10 L1 C4 C7 R2 R3 D7 D4 C3 R4 F2 D8 TP1 TP2 TP3 TP4", (X0, 50, 35.2, 84.4))
+pack("D5 D9 R1 JP1 U4 C15 C14 Q6 R13 R14", (14, 70, 35.2, 96), up=True)
+# inputs: one column each
+for i in range(8):
+    x = 35.6 + 4.55*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82, 90)
+    for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
+# processor, USB, lights, buttons, address, watchdog
+put("U1", 36.4, 14.2); put("D6", 40, 41.2); put("J5", 41, 47.5)
+put("LED1", 57.5, 11, 0); put("LED2", 65.5, 11); put("LED3", 65.5, 13.4)
+put("S1", 57.5, 17); put("S2", 57.5, 24.2); put("SW1", 57.5, 31.4); put("U6", 57.5, 44.2); put("U5", 57.5, 56.8, 90)
+pack("C11 C12 C13 R6 R7 R8 R9 R10 R11 R12 R5", (35.8, 41, 57.2, 71)); pack("C5 C6 R53 R54 R55 C21 C30 C31 R88 R89 R90 R91 R92 TP5 TP6 TP7", (35.8, 44, X1, 71))
+for r in F:
+    if r not in taken: print("NOT PLACED", r)
+for r, (x, y, w, h) in taken.items():
+    if x < X0-.01 or y < Y0-.01 or x+w > X1+.05 or y+h > Y1+.05: print("outside usable area:", r, round(x, 2), round(y, 2), round(x+w, 2), round(y+h, 2))
+L = list(taken.items())
+for i, (r, (x, y, w, h)) in enumerate(L):
+    for s, (a, b, c, d) in L[i+1:]:
+        if x+.02 < a+c and a+.02 < x+w and y+.02 < b+d and b+.02 < y+h: print("overlap", r, s)
+R = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); R.SetStart(pcbnew.VECTOR2I(0, 0)); R.SetEnd(pcbnew.VECTOR2I(mm(W), mm(H))); R.SetLayer(pcbnew.Edge_Cuts); R.SetWidth(mm(.1)); bd.Add(R)
+for f in F.values():   # small neat names; the outlines are too crowded for more
+    f.Reference().SetVisible(f.GetReference()[0] in "JFSU" or f.GetReference() in ("SW1", "C1", "L1"))
+used = sum(w*h for _, _, w, h in taken.values()); print(f"{len(taken)} of {len(F)} parts placed, {used:.0f} of {(X1-X0)*(Y1-Y0):.0f} mm2 used ({used/((X1-X0)*(Y1-Y0)):.0%})")
+pcbnew.SaveBoard(OUT, bd)

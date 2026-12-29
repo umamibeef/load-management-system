@@ -252,6 +252,11 @@ while (m := re.compile(r'\(pad "(41|)" smd').search(t, i)):
     b = block(t, m.start()); c = b.replace('"F.Paste"', "") if m[1] == "41" or '"F.Cu"' not in b else b
     if '"F.Cu"' not in c and '"F.Paste"' not in c and '"B.Cu"' not in c: c = ""
     t = t[:m.start()] + c + t[m.start()+len(b):]; i = m.start()+max(len(c), 1)
+# the radio stays off, so drop the antenna's clear area, and the vias in the unsoldered pad
+for m in reversed(list(re.finditer(r'\((fp_line|zone|pad "41" thru_hole)', t))):
+    b = block(t, m.start())
+    if m[1] != "fp_line" or '"F.CrtYd"' in b: t = t[:m.start()] + t[m.start()+len(b):]
+t = t.rstrip()[:-1] + '\t(fp_rect (start -9.8 -12.9) (end 9.8 13.7) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))\n)\n'
 open(f, "w").write(t)
 # every symbol pin needs a pad with the same number
 for n, b in pr.lib.items():
@@ -259,6 +264,7 @@ for n, b in pr.lib.items():
     if not q: continue
     pads = set(re.findall(r'\(pad "([^"]+)"', open(f"shedbox.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
     if ps - pads or (pads - ps): print("PIN AND PAD MISMATCH", n, "no pad:", sorted(ps-pads), "no pin:", sorted(pads-ps))
+import make_3d; make_3d.apply()
 write(pr, "Shed box controller")
 if not os.path.exists("shed-controller.kicad_pro"): open("shed-controller.kicad_pro", "w").write('{"meta": {"filename": "shed-controller.kicad_pro", "version": 1}}\n')
 
