@@ -50,13 +50,15 @@ def pack(refs, zone, up=False, gap=0):
         if not best: print("NO ROOM for", ref, "in", zone); continue
         put(ref, *best[1:])
 # top and bottom edges
-put("J2", X0, Y0, 180); put("J4", 30.8, Y0); put("J6", 42.8, Y0); put("J5", 71.4, Y0, 90)
-put("F4", 45, 10); put("D10", 36.5, 9.95); put("D6", 66.6, Y0+.4, 90); put("D8", 61, Y0); put("R8", 61.3, 5.5); put("R9", 61.3, 7.8)   # beside the USB and display sockets
+put("J2", 1, Y0, 180); put("J5", 23.9, Y0, 90); put("J4", 30.4, Y0); put("J6", 42.1, Y0)
+put("U1", 59.6, -6.2)   # top right corner, antenna just past the board edge so wireless can work
+put("D6", 30.2, 9.9); put("D8", 35.3, 9.9); put("R8", 35.6, 12.5); put("R9", 35.6, 14.6)   # beside the USB socket
+put("D10", 40.3, 9.9); put("F4", 45.6, 9.95); put("C12", 55.3, 9.9); put("C11", 54, 12.2)
 put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 35.1, 96.3)
 # four output channels side by side, then the master switch
 for i in range(4):
     x = X0 + 6.8*i; r = 21 + 8*i; n = [f"R{r+k}" for k in range(8)]; q1, q2 = f"Q{8+2*i}", f"Q{9+2*i}"
-    put(f"Q{i+2}", x+.8, 12.6, 90); put(q1, x+.6, 22.2); put(q2, x+.6, 26.4)
+    put(f"Q{i+2}", x+.8, 14, 90); put(q1, x+.6, 22.2); put(q2, x+.6, 26.4)
     small = [n[0], n[1], n[2], n[3], n[4], n[5], n[6], f"C{17+i}", n[7], f"LED{4+i}"]
     for k, s in enumerate(small[:9]): put(s, x+.2+2.12*(k % 3), 30.7+4.2*(k//3), 90)
     put(small[9], x+1.4, 43.4); put(f"R{94+i}", x+1.4, 45.6)
@@ -70,10 +72,10 @@ for i in range(8):
     x = 35.6 + 4.55*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82, 90)
     for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
 # processor, USB, lights, buttons, address, watchdog
-put("U1", 36.4, 14.4)
-put("LED1", 57.5, 10.6); put("LED2", 65.8, 11); put("LED3", 65.8, 13.8)
-put("S1", 58.5, 17.6); put("S2", 58.5, 25.6); put("SW1", 58, 33.6); put("U6", 58, 47.2); put("U5", 58.5, 60.6, 90)
-pack("C11 C12 C13 R6 R7 R10 R11 R12 R5", (35.8, 41, 57.5, 69), gap=.3); pack("C30 R88 R89 R90", (35.8, 57, X1, 70), gap=.3); pack("C5 C6 R53 R54 R55 C21 C31 R91 R92 TP5 TP6 TP7", (35.8, 57, X1, 70), gap=.3)
+put("LED1", 37, 17); put("LED2", 44.8, 15, 90); put("LED3", 44.8, 19, 90)
+put("S1", 37, 23.6); put("S2", 37, 31.2); put("SW1", 36.5, 38.8); put("U6", 57.5, 24.5); put("U5", 58, 41, 90)
+pack("C13 R6 R7 R10 R11 R12 R5", (50, 16, 57, 45), gap=.3); pack("C30 R88 R89 R90", (52, 37, X1, 60), gap=.3)
+pack("C5 C6 R53 R54 R55 C21 C31 R91 R92 TP5 TP6 TP7", (35.8, 51, X1, 70), gap=.3)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
 for k, (x, y) in enumerate((x, H/2 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("shedbox.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("shedbox", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
@@ -81,7 +83,7 @@ for k, (x, y) in enumerate((x, H/2 + d) for x in (4.3, W-4.3) for d in (-14.875,
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 for r, (x, y, w, h) in taken.items():
-    if r[0] != "H" and r != "J5" and (x < X0-.01 or y < Y0-.01 or x+w > X1+.05 or y+h > Y1+.05) or x < 0 or x+w > W: print("outside usable area:", r, round(x, 2), round(y, 2), round(x+w, 2), round(y+h, 2))
+    if x < .4 or (y < .4 and r != "U1") or x+w > W-.4 or y+h > H-.4: print("too near the board edge:", r, round(x, 2), round(y, 2), round(x+w, 2), round(y+h, 2))
 L = list(taken.items())
 for i, (r, (x, y, w, h)) in enumerate(L):
     for s, (a, b, c, d) in L[i+1:]:
@@ -89,5 +91,5 @@ for i, (r, (x, y, w, h)) in enumerate(L):
 R = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); R.SetStart(pcbnew.VECTOR2I(0, 0)); R.SetEnd(pcbnew.VECTOR2I(mm(W), mm(H))); R.SetLayer(pcbnew.Edge_Cuts); R.SetWidth(mm(.1)); bd.Add(R)
 for f in F.values():   # small neat names; the outlines are too crowded for more
     f.Reference().SetVisible(f.GetReference()[0] in "JFSU" or f.GetReference() in ("SW1", "C1", "L1"))
-used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used:.0f} of {(X1-X0)*(Y1-Y0):.0f} mm2 used ({used/((X1-X0)*(Y1-Y0)):.0%})")
+used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used/(W*H):.0%} of the board covered")
 pcbnew.SaveBoard(OUT, bd)

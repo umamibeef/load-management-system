@@ -253,7 +253,7 @@ while (m := re.compile(r'\(pad "(41|)" smd').search(t, i)):
     b = block(t, m.start()); c = b.replace('"F.Paste"', "") if m[1] == "41" or '"F.Cu"' not in b else b
     if '"F.Cu"' not in c and '"F.Paste"' not in c and '"B.Cu"' not in c: c = ""
     t = t[:m.start()] + c + t[m.start()+len(b):]; i = m.start()+max(len(c), 1)
-# the radio stays off, so drop the antenna's clear area, and the vias in the unsoldered pad
+# the antenna hangs past the board edge, so drop its clear area, and the vias in the unsoldered pad
 for m in reversed(list(re.finditer(r'\((fp_line|zone|pad "41" thru_hole)', t))):
     b = block(t, m.start())
     if m[1] != "fp_line" or '"F.CrtYd"' in b: t = t[:m.start()] + t[m.start()+len(b):]
