@@ -152,21 +152,21 @@ These set what the circuit has to make possible; the firmware itself is a separa
 
 1. **Start-up:** Every output stays off until a self-test passes, the control loop is running, the heartbeat is toggling, and a valid permit message has arrived from the base station. The self-test confirms that the master rail is off before the heartbeat starts.
 2. **Permit timeout:** The base station broadcasts a permit once a second, with a separate flag for each circuit. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again.
-3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. A stall of more than 17 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
+3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. A stall of more than about 35 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
 4. **Feedback check:** The firmware compares each feedback input with its command for that circuit. The feedback contact is normally closed, so the input is on when the contactor is open. Input off while commanded open means a welded contactor, a welded interface relay, the override switch in use, or a broken feedback wire. Input on while commanded closed means the contactor did not pull in, usually a lost coil supply. Both are reported on CAN and the display.
 5. **Buttons:** IN5 to IN8 are one button each for circuits 1 to 4. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base station within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart.
 6. **Address:** The node address is read from the switch at start-up.
 7. **Temperature:** The box temperature is reported on CAN, with warning thresholds at or inside the contactors’ limits of -25 and +55 C.
 8. **Display:** A blank, missing or faulty display, or a stuck display bus, never delays or changes the switching of a circuit. The display recovers by itself when it warms up.
 9. **RGB status LED:** Flashing red is a fault, slow-flashing blue is no permit from the base station, steady yellow is a circuit forced on or off, and steady green is all circuits in automatic with no fault. The first that applies wins. Off means no power or no running firmware. The flashing makes the states readable without telling the colours apart. J7 can carry a second LED to the door.
-10. **Master switch test:** With every output commanded off, the firmware stops the heartbeat with the pin high, confirms the master rail drops within 100 ms, then resumes. Stopping high matters, because only that shows a shorted coupling capacitor. If it does not drop, the firmware reports the fault and keeps every output off. The time since the last passed test is reported on CAN.
+10. **Master switch test:** With every output commanded off, the firmware stops the heartbeat, confirms the master rail drops within 100 ms, then resumes. It leaves the pin high on one test and low on the next. If it does not drop, the firmware reports the fault and keeps every output off. The time since the last passed test is reported on CAN.
 11. **Resets:** The task watchdog and brown-out detector are enabled, and the reset reason is reported after every restart.
 
 ## Risks
 
 | Risk | Effect | How it is contained |
 | --- | --- | --- |
-| The heartbeat detector’s values are wrong | Nuisance drop-outs, or an output that stays on after a hang | Simulate before layout, test both stuck states on the first board, check across part tolerances |
+| The watchdog’s timing values are wrong | Nuisance drop-outs, or an output that stays on after a hang | Calculate the worst case before layout, test both stuck states on the first board, check across part tolerances |
 | The trunk voltage at the far box falls below the relay’s 18.5 V | The contactor drops under load | Size the wire from the trunk length table. The firmware reports the master rail voltage and warns below 19.5 V. |
 | A surge exceeds the output switch’s rating | Dead output | Choose the switch and the clamp together; see the open questions |
 | The first boards have an error | Weeks lost to a second order | Order spares, bring up against the verification column, keep bought modules as the fallback |
@@ -181,7 +181,7 @@ One board controls up to four circuits, so a board failure opens all four at onc
 No dates are set yet. Each step is a gate: the next one starts when it passes.
 
 1. This PRD agreed, with every open question below answered or accepted.
-2. Schematic complete, with the heartbeat detector simulated.
+2. Schematic complete, with the watchdog’s worst-case timing checked.
 3. Failure mode review of the schematic against the safety principles.
 4. Layout complete and reviewed against the carrier drawing and the feedback input clearance.
 5. Prototype boards ordered, with spares.
@@ -237,7 +237,7 @@ The sections from here down describe one design that meets the requirements. The
 + ESP32-S3 module ↔ Display port, J4
 + ESP32-S3 module ↔ USB-C, J5
 
-Power and CAN arrive on J1. The four output switches, shown highlighted, close only when the controller commands them and the heartbeat detector holds the master switch on. The diagram shows the outputs as one block and does not draw the master switch separately. The picture still shows the earlier I2C level shifter and 5 V display supply; J4 is now a direct 3.3 V port.
+Power and CAN arrive on J1. The four output switches, shown highlighted, close only when the controller commands them and the heartbeat detector (the watchdog chip) holds the master switch on. The diagram shows the outputs as one block and does not draw the master switch separately. The picture still shows the earlier I2C level shifter and 5 V display supply; J4 is now a direct 3.3 V port.
 
 ## Connectors and pinouts
 
@@ -278,10 +278,10 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | 5 V rail | Three-pin switching converter module | [RECOM R-78HB5.0-0.5](https://recom-power.com/pdf/Innoline/R-78HB-0.5.pdf) | 9 to 72 V in, 0.5 A, -40 to 85 C with derating, SIP-3 |
 | 3.3 V rail | Linear regulator from 5 V. Radio off, so no radio peaks. | Microchip MCP1825S-3302E/DB | 0.5 A, 6 V maximum input, junction -40 to 125 C, SOT-223 |
 | Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | 1 A slow 5 x 20 mm fuse, SMBJ28CA, SS110 | SMBJ28CA: 28 V standoff, 45.4 V clamp at 13.3 A, works in both directions. SS110: 100 V, 1 A. Both are surface-mount with two large end pads. |
-| Master switch | One PNP transistor feeding all four channels, turned on only by the heartbeat detector through a 2N5551 | TIP32C | 100 V, 3 A, -65 to 150 C, TO-220 |
+| Master switch | One PNP transistor feeding all four channels, turned on only by the watchdog chip through a 2N5551 | TIP32C | 100 V, 3 A, -65 to 150 C, TO-220 |
 | Output switches | Per channel: a PNP transistor, a 22 ohm sense resistor and a 2N5401 that limit the current, and a 2N5551 driver. A 100 k and 10 k divider lets the firmware read each output’s voltage. | TIP32C, 2N5401, 2N5551 | Simulated in `sim/output_stage.py`: a shorted output is held to 27 to 36 mA indefinitely, at about 1 W. With 20 V at J1 the relay gets 19.1 V. |
 | Load | Interface relay coil | [Phoenix PLC-RSC-24DC/21](https://www.phoenixcontact.com/product/2966171) | 9 mA typical at 24 V, input range 18.5 to 33.6 V, built-in freewheeling diode, 4 kV test voltage between coil and contact |
-| Safety cutoff (heartbeat detector) | Turns every output off if the processor stops sending pulses. It is a capacitor-coupled diode pump. A square wave on the heartbeat pin charges a small reservoir; a bleed resistor empties it when the toggling stops. A comparator turns the reservoir voltage into the master switch’s enable. Its second half inverts the signal. | 220 ohm in series with the pin, two 2.2 uF X7R in series as the coupling capacitor, two BAT85, one 2.2 uF X7R reservoir, two 43 k 1 percent bleed resistors in parallel, LM2903 in SOIC-8 with a 10 k, 10 k and 22 k 1 percent threshold divider on 3.3 V | Simulated in `sim/heartbeat.py` over 192 worst-case corners from -40 to 85 C: drop-out within 74 ms with the pin stuck high and 49 ms stuck low, including 5 ms for the switches. Rides through a 17 ms stall. No single failure among the pump’s parts keeps the outputs on. |
+| Watchdog (heartbeat detector) | A retriggerable timer. Every heartbeat pulse restarts its countdown. If the pulses stop, its output goes off and stays off until they return. It responds to edges, so a pin stuck high or low both count as stopped. The chip holds two timers: both watch the heartbeat, and the first also holds the second in reset, so either one timing out turns the outputs off. A 10 k resistor holds the heartbeat pin low while the processor is in reset. | Nexperia 74HC123D in SOIC-16. Each timer has a 270 k 1 percent resistor, a 0.47 uF 5 percent film capacitor (TDK B32529C0474J289) and a BAT85S that protects the chip when power is removed. | Worst case from `sim/watchdog.py`: outputs off about 39 to 85 ms after the last pulse, including the switch. No single timing part can keep the outputs on. A failed chip could hold the master switch on, but the channel switches still turn off, and the master switch test finds it. |
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a part rated 0.5 W or more. Filter on the collector, pull-up to 3.3 V. | Vishay SFH620A-3, soldered DIP-4 | -55 to 100 C, AC input |
 | Display port | 3.3 V I2C with pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and a 2N3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
@@ -292,7 +292,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper, next to J1 |  |  |
 | CAN protection | Two-line surge protector at J1. Its 36 V standoff is above the trunk’s 28 V, so a trunk wire touching a CAN line does not make it conduct. | Nexperia PESD2CANFD36LT-QR, SOT-23 | 36 V standoff per LCSC’s listing. Check that its clamp voltage stays inside the CAN chip’s +/-58 V. |
 
-**How the fail-safe works:** Each output passes through two switches in series. The master switch feeds all four channels and is enabled only while the heartbeat detector’s reservoir is charged. Each channel switch is enabled by its own command pin. A heartbeat pin stuck high or stuck low passes no current through the coupling capacitor, so the reservoir drains, the master switch opens and every output drops. A channel switch that fails shorted is still cut off by the master switch. A master switch that fails shorted leaves each channel under command, and the firmware finds it at start-up by reading the master rail before the heartbeat starts. The heartbeat must be toggled by the control loop itself. A hardware PWM channel would keep running after a crash and defeat the purpose.
+**How the fail-safe works:** Each output passes through two switches in series. The master switch feeds all four channels and is enabled only while the watchdog chip sees heartbeat pulses. Each channel switch is enabled by its own command pin. A heartbeat pin stuck high or low gives no more edges, so the timer runs out, the master switch opens and every output drops. A channel switch that fails shorted is still cut off by the master switch. A master switch that fails shorted leaves each channel under command, and the firmware finds it at start-up by reading the master rail before the heartbeat starts. The heartbeat must be toggled by the control loop itself. A hardware PWM channel would keep running after a crash and defeat the purpose.
 
 ## GPIO allocation
 
@@ -304,7 +304,7 @@ This is a proposed allocation for the ESP32-S3-WROOM-1-N8. It avoids the four st
 | CAN receive | GPIO18 | In |  |
 | I2C data | GPIO8 | Both | Display and expander |
 | I2C clock | GPIO9 | Out |  |
-| Heartbeat | GPIO10 | Out | Feeds the safety cutoff; toggled by the control loop |
+| Heartbeat | GPIO10 | Out | Feeds the watchdog chip; toggled by the control loop |
 | OUT1 to OUT4 command | GPIO11, 12, 13, 14 | Out | Pull-down on each |
 | Output voltage 1 to 4 | GPIO2, 4, 5, 6 | Analog in | Low while commanded on means a short or overload. High while commanded off means a shorted switch. |
 | Master rail sense | GPIO1 | Analog in | Divider from the master rail, read at start-up and while running |
@@ -334,12 +334,12 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ![Rough placement of the parts on the 80 x 107.5 mm board, to scale](images/placement.png)
 
-Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 77 percent of the usable area. That is dense, so the final layout may need more surface-mount parts.
+Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 76 percent of the usable area. That is dense, so the final layout may need more surface-mount parts.
 
-- Outputs, their transistors and the heartbeat circuit are grouped at the top, close to the interface relays’ wiring.
+- Outputs, their transistors and the watchdog are grouped at the top, close to the interface relays’ wiring.
 - The line-side wiring of the inputs stays on the right edge, with the isolators between it and the processor.
 - All the power parts are in one rectangle in the bottom right corner, next to the trunk connector. Power runs right along the bottom row through the fuse, surge clamp and polarity diode, then left along the top row through the bulk capacitor, 5 V converter and 3.3 V regulator. USB power joins from the left through D4. The surge current stays in the corner, away from the processor.
-- The CAN chip, comparator and expander are in SOIC packages, and small resistors and capacitors are 1206, to make room.
+- The CAN chip, watchdog and expander are in SOIC packages, and small resistors and capacitors are 1206, to make room.
 - The usable area comes from Phoenix’s catalogue figures; see the carrier entry in the open questions.
 - USB-C is directly below the processor, with its protection chip between the two. It is an upright socket facing the lid, so the cable plugs in from the front.
 - Everything on the CAN lines is lined up behind the trunk connector: surge protection and the 120 ohm resistor with its jumper first, then the CAN chip.
@@ -387,7 +387,7 @@ Power metering is a separate, optional board. The controller carries only an exp
 
 1. Create the project with one hierarchical sheet per block: power, controller, CAN, output and heartbeat, inputs, display and USB.
 2. Pull symbols and footprints for the checked parts, and confirm each “not looked up” part against its data sheet as it is placed.
-3. Simulate the heartbeat detector in ngspice. Done: see `sim/heartbeat.py`. Run it again if any value or part changes.
+3. Check the watchdog’s worst-case timing. Done: see `sim/watchdog.py`. Run it again if a timing value changes, and measure the time on the first board.
 4. Set net classes for 24 V, the CAN pair and the feedback input clearance before routing.
 5. Draw the outline and terminal positions from the carrier drawing, then place the processor module with room for an iron at its edge pads.
 6. Run the electrical and design rule checks, then export fabrication files with a parts list and placement file for assembly.
@@ -398,7 +398,7 @@ Power metering is a separate, optional board. The controller carries only an exp
 - [Electronics housings catalogue, Phoenix Contact](https://www.phoenixcontact.com/assets/be97e48b-d02b-4c50-879f-c680183873b5/epaper/1803327_EN_Elektronikgehaeuse_.pdf), pages 163 and 167
 - [TIP32C data sheet, onsemi](https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf)
 - [SFH620A data sheet, Vishay](https://www.vishay.com/docs/83675/sfh620a.pdf)
-- [LM2903 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/lm2903.pdf)
+- [CD74HC123 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/cd74hc123.pdf), used for the timing formula and spread
 - [NHD-0420AZ-FSW-GBW-33V3 data sheet, Newhaven](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf)
 - [ESB..N installation contactor catalogue, ABB](https://new.abb.com/docs/librariesprovider22/default-document-library/2cdc103051c0201_en_i_catalog_installation_contactors.pdf?sfvrsn=9dc5c60a_0)
 - [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)

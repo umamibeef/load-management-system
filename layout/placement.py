@@ -17,7 +17,7 @@ P = [  # name, note, x, y, w, h, kind
  ("JP1","",9,88.2,6,3.5,"conn"), ("R1","",15.8,88.4,3.6,3,"proc"), ("D5","",20.2,88.2,4,3.5,"proc"), ("U4","CAN",16,80,9,7,"proc"), ("CAN","",9.5,81.5,4,4,"ui"),
  ("D6","",12,64.5,4,3.5,"proc"),
  ("U1","ESP32-S3",9,38,18,25.5,"proc"), ("S1","boot",21,64.7,6,6,"ui"), ("S2","reset",21,71.4,6,6,"ui"), ("T1","temp",38.4,52,5,4,"proc"),
- ("Safety","cutoff",29,37.5,14,12,"out"), ("U5","cutoff",29.5,51,8,7,"out"),
+ ("U5","watchdog",29.5,38.5,11,7.5,"out"), ("C5","",29.5,47.5,7.3,4.5,"out"), ("C6","",29.5,53,7.3,4.5,"out"),
  ("U6","expander",29.5,60,13,11,"proc"), ("SW1","address",29.5,73,12,9.5,"ui"),
  ("U7-14","8 isolators",44,37,9.5,47,"inp"), ("R","+ LEDs",54,37,5.5,47,"inp"), ("J3","inputs",59.8,37,12,47,"conn"),
  ("J5","USB-C",9,69,10,7.3,"conn"),
@@ -71,6 +71,6 @@ for k, t in (("conn","Connectors"),("power","Power"),("out","Outputs, fail-safe"
     o.append(f'<rect x="{lx}" y="{Y(H)+22}" width="14" height="14" fill="{C[k]}" stroke="#555"/><text x="{lx+19}" y="{Y(H)+34}" font-size="13">{t}</text>'); lx += 34 + 7.2*len(t)
 o.append(f'<text x="{X(0)}" y="{Y(H)+66}" font-size="13">Dashed line: usable area, from Phoenix’s catalogue figures for this carrier. The rail runs left to right behind the board.</text>'
          f'<text x="{X(0)}" y="{Y(H)+86}" font-size="13">Orange: trunk J1, fuse F1, surge clamp D2, polarity diode D1, capacitor C1, 5 V U2, D3, 3.3 V U3. USB J5 joins through D4.</text>'
-         f'<text x="{X(0)}" y="{Y(H)+106}" font-size="13">C2 to C4: regulator capacitors. JP1 and R1: 120 ohm termination. D5: CAN protection. D6: USB protection. T1: temperature.</text></svg>')
+         f'<text x="{X(0)}" y="{Y(H)+106}" font-size="13">C2 to C4: regulator capacitors. JP1 and R1: 120 ohm termination. D5: CAN protection. D6: USB protection. T1: temperature. C5, C6: watchdog timing.</text></svg>')
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "placement.svg"), "w").write("\n".join(o))
 raise SystemExit(bool(bad))
