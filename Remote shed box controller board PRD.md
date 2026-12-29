@@ -133,7 +133,7 @@ The table gives the longest one-way trunk that meets this in the worst case: the
 | 8 | 30 m | 45 m | 75 m | 125 m |
 
 - The gauge is that of the +24 V and 0 V conductors. The base station’s own load is not on the trunk.
-- J1’s 5.08 mm plug accepts 24 to 12 AWG, so the trunk wire lands on it directly.
+- The 14 AWG trunk does not land on the board. The box plugs in through its M12 receptacle, and only that receptacle’s short leads reach J1, carrying about 0.25 A. M12 plugs of this type usually take 20 to 24 AWG, so each box needs a tee or junction where a thin drop cable leaves the 14 AWG trunk.
 - If a run is too long for the table, use heavier wire or feed the 24 V from a point nearer the middle of the trunk.
 
 ## Safety and certification constraints
@@ -202,7 +202,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 - [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** The switch stays.
 - [x] **RS-485 footprint:** Left out.
-- [ ] **Input clearance:** The 5 mm rule for IN1 to IN4 cannot be met at J3 itself, where 5.08 mm terminals leave only about 3 mm between neighbouring pads. Decide whether to leave empty positions between them or to apply the rule only between the inputs and the rest of the board.
+- [ ] **Input clearance:** The 5 mm rule for IN1 to IN4 cannot be met at J3 itself, where 3.81 mm terminals leave only about 2 mm between neighbouring pads. Decide whether to leave empty positions between them or to apply the rule only between the inputs and the rest of the board.
 - [x] **Carrier dimensions:** The carrier is Phoenix Contact 1310939, UM-PRO-KIT-B108-L80-7035. Phoenix’s catalogue gives 83.8 mm along the rail, which meets R15, 127.8 mm across it and 39.45 mm deep. Its ordering example puts the board at 107.5 mm wide in the 108 mm profile. The profile is 16.2 mm shorter than the board, and the kit is listed with 6500 mm² of board surface, so the usable area is taken as 63.8 x 101.9 mm: 8.1 mm lost at each end and 2.8 mm along each long edge. The split is worked out from those figures, not read off a drawing. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 25 mm above and below a centred carrier.
 
 ## Proposed design
@@ -262,6 +262,8 @@ J1 follows the M12 receptacle’s pin numbers, so its five leads land in order.
 | J7 Door LED | 4-position header | 1 to 4 | Red, green, blue, 0 V. Optional. |
 
 Each contact wires between J3 pin 1 and its input. The shield’s drain lead is grounded at the base station only, so J1 pin 1 is just a safe place to park it.
+
+J1, J2 and J3 are 3.81 mm terminals. J1 and J2 are the same size, so fit Phoenix coding pins to stop their plugs being swapped.
 
 ## Circuit blocks and candidate parts
 
@@ -332,7 +334,7 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ![Rough placement of the parts on the 80 x 107.5 mm board, to scale](images/placement.png)
 
-Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 70 percent of the usable area.
+Drawn to scale by `layout/placement.py`, which also checks for overlaps. Everything fits, using about 61 percent of the usable area.
 
 - Outputs, their transistors and the watchdog are grouped at the top, close to the interface relays’ wiring.
 - The line-side wiring of the inputs stays on the right edge, with the isolators between it and the processor.

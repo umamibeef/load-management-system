@@ -25,8 +25,8 @@ Status LED,1,GL5050RGB01-A,5 x 5 mm RGB common cathode,No,-40 to 85 C,Any 5050 w
 Lid,1,Newhaven NHD-0420AZ-FSW-GBW-33V3 20x4 LCD,2.54 mm pin row,Soldered to adapter,3.3 V; -20 to 70 C,NHD-0420H1Z-FSW-GBW-33V3,Active; about 1600 at DigiKey on an undated listing
 USB,1,TYPE-C 16PLC-H10.0 upright socket (LCSC C3151747),USB-C through hole 10 mm tall,No,-40 to 85 C,GCT USB4085-GF-A if it moves back to an edge,About 48000 at LCSC; ratings from the listing; drawing not checked
 Address,1,DSIC04LSGET 4-position DIP switch,Surface mount with 2.54 mm pitch,No,-40 to 85 C,Any,In stock at LCSC; one listing says -30 C
-J1 and J2,2,Phoenix 1755765 vertical header with 1757048 plug,5.08 mm 5-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,In stock at Newark
-J3,1,Phoenix 1755804 vertical header with 1757080 plug,5.08 mm 9-way,Plugs,24 to 12 AWG,Any 5.08 mm MSTB type,In production; stock not confirmed
+J1 and J2,2,Phoenix 1803455 vertical header with 1803604 plug,3.81 mm 5-way,Plugs,30 to 14 AWG; 8 A,Any 3.81 mm MCV type,Sold by several distributors; stock not checked; add coding pins
+J3,1,Phoenix 1803497 vertical header with 1803646 plug,3.81 mm 9-way,Plugs,30 to 14 AWG; 8 A,WJ15EDGVC-3.81-09P,Sold by several distributors; stock not checked
 Carrier,1,Phoenix 1310939 UM-PRO-KIT-B108-L80-7035,108 x 80 mm board,,83.8 mm on the rail; 127.8 mm high,UM-BASIC 1300353,Reseller listing; measure before layout
 Supply selection,1,SS16 (USB),SMA; two large end pads,No,60 V; 1 A,Any,In stock at LCSC
 Resettable fuses,2,Littelfuse 1812L020/60GR (input wetting supply and display supply),1812,No,60 V; 0.2 A hold; -40 to 85 C,Bourns MF-MSMF020/60-2,About 26000 at LCSC

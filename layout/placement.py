@@ -9,16 +9,16 @@ W, H = 80, 107.5
 UX0, UX1, UY0, UY1 = 8.1, 71.9, 2.8, 104.7  # Phoenix catalogue: 16.2 mm lost to the ends, 6500 mm2 usable
 C = dict(conn="#cfe3d4", power="#f6d9b8", out="#f3c3bd", proc="#c9d7f0", inp="#e3d3ee", ui="#f5ebb0")
 P = [  # name, note, x, y, w, h, kind
- ("J2","outputs",8.2,3,27,12,"conn"), ("J7","door LED",37,3,11,5,"conn"), ("J6","metering",50,3,21,5,"conn"),
+ ("J2","outputs",8.2,3,21,9.5,"conn"), ("J7","door LED",37,3,11,5,"conn"), ("J6","metering",50,3,21,5,"conn"),
  ("RGB","",37,9,6,6,"ui"), ("PWR","",44.2,10.8,3.8,2.4,"ui"), ("BEAT","",48.9,10.8,3.8,2.4,"ui"), ("J4","display",54,9,17,6.5,"conn"),
- ("J1","trunk",8.2,92.5,27,12,"conn"), ("F1","fuse",37,97.6,10.5,6,"power"), ("D2","",50,98.5,7,4.2,"power"), ("D1","",68.4,96,3,6.5,"power"),
+ ("J1","trunk",8.2,95,21,9.5,"conn"), ("F1","fuse",37,97.6,10.5,6,"power"), ("D2","",50,98.5,7,4.2,"power"), ("D1","",68.4,96,3,6.5,"power"),
  ("C1","bulk",63.4,85.7,8,8,"power"), ("D3","",59.4,85.7,3,6.5,"power"), ("C2","",54.4,86,4.2,4,"power"), ("U2","3.3 V",48.2,85.7,5.4,5,"power"), ("L1","coil",41.4,85.6,6,6,"power"),
  ("C4","",36.4,85.3,4.2,3.6,"power"), ("D7","",36,89.3,4.8,2.6,"power"), ("D8","",36.4,93.1,4.5,2.5,"power"), ("F2","",41.8,92.4,6,4,"power"), ("D4","",48.8,92.6,6.5,3,"power"), ("C3","",56,92.9,3.4,2.2,"power"),
- ("JP1","",9,88.2,6,3.5,"conn"), ("R1","",15.8,88.4,3.6,3,"proc"), ("D5","",20.2,88.2,4,3.5,"proc"), ("U4","CAN",16,79.7,9,7,"proc"), ("CAN","",9.5,82,3.8,2.4,"ui"),
+ ("JP1","",9,90.7,6,3.5,"conn"), ("R1","",15.8,90.9,3.6,3,"proc"), ("D5","",20.2,90.7,4,3.5,"proc"), ("U4","CAN",16,82,9,7,"proc"), ("CAN","",9.5,84.3,3.8,2.4,"ui"),
  ("U1","ESP32-S3",9,36.5,18,25.5,"proc"), ("D6","",12,63.3,4,3.5,"proc"), ("J5","USB-C",9,68,10,7.3,"conn"), ("S1","boot",21,63.7,6,6,"ui"), ("S2","reset",21,70.4,6,6,"ui"),
  ("U5","watchdog",30,36.5,11,7.5,"out"), ("C5","",30,45.2,3.8,2.4,"out"), ("C6","",35,45.2,3.8,2.4,"out"), ("T1","temp",30,50,6.5,5.5,"proc"),
  ("U6","expander",30,58.5,13,11,"proc"), ("SW1","address",30,72,12,9.5,"ui"),
- ("U7-14","8 isolators",45.4,36.5,8,47,"inp"), ("R","+ LEDs",54,36.5,5.2,47,"inp"), ("J3","inputs",59.8,36.5,12,47,"conn"),
+ ("U7-14","8 isolators",47.8,36.5,8,36.5,"inp"), ("R","+ LEDs",56.4,36.5,5.2,36.5,"inp"), ("J3","inputs",62.2,36.5,9.5,36.5,"conn"),
 ]
 for i, n in enumerate(("master", "OUT1", "OUT2", "OUT3", "OUT4")):
     x = 8.2 + 12.8*i
@@ -59,7 +59,7 @@ for yy, a, b in ((Y(H/2), "Interface relays", "this side"),):
 # power path, from the trunk to the 3.3 V rail, and from USB
 at = {p[0]: (p[2]+p[4]/2, p[3]+p[5]/2) for p in P}
 fy = at["F1"][1]; d1 = at["D1"][0]; row = 88.6
-path = [(31, fy), (d1, fy), (d1, row), (39.6, row)]
+path = [(25, fy), (d1, fy), (d1, row), (39.6, row)]
 usb = [(at["J5"][0], 75.3), (at["J5"][0], 77.9), (28.3, 77.9), (28.3, 91.7), (35.8, 91.7), (35.8, 94.4), (52, 94.4), (52, 90.2)]
 o.append(f'<rect x="{X(35.6)}" y="{Y(84.9)}" width="{36.3*S}" height="{19.6*S}" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="3 4"/>')
 o.append('<defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c2410c"/></marker></defs>')
