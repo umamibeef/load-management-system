@@ -13,39 +13,52 @@ def add(new, body, fp=None, mpn=None, value=None):
     pr.lib[new] = body
 dev = lambda new, base, fp, **k: add(new, std("Device", base, new), fp, **k)
 dev("R_0805", "R", "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder", value="R"); dev("C_0805", "C", "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder", value="C")
+dev("TVS_43", "D_TVS", "Diode_SMD:D_SOD-123F", mpn="SMF4L43CA", value="SMF4L43CA"); dev("TVS_5", "D_TVS", "Diode_SMD:D_SOD-123F", mpn="SMF4L5.0CA", value="SMF4L5.0CA")
+dev("Crystal_8M", "Crystal", "Crystal:Crystal_SMD_HC49-SD", mpn="ECS-81.92-18-5PLX-AGN-TR", value="8.192 MHz")
 add("KK_4", std("Connector_Generic", "Conn_01x04", "KK_4"), "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical", mpn="22-23-2041")
-add("Phoenix_8", std("Connector_Generic", "Conn_01x08", "Phoenix_8"), "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_8-G-3.81_1x08_P3.81mm_Vertical", mpn="1803484")
 for n in ("GND", "+3V3", "PWR_FLAG"): add(n, std("power", n))
+add("ATM90E26", std("Sensor_Energy", "ATM90E26-YU", "ATM90E26"), "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm", mpn="ATM90E26-YU-R")
 L, R = -12.7, 12.7
-add("BL0942", custom("BL0942", "U", 10.16, 25.4, [("1","VDD","power_in",0,27.94,270),("5","GND","power_in",0,-27.94,90),("2","IP","input",L,12.7,0),("3","IN","input",L,7.62,0),("4","VP","input",L,-7.62,0),("10","CF1","output",L,-15.24,0),("9","ZX","output",L,-17.78,0),("8","CF2","output",L,-20.32,0),
-    ("14","TX","tri_state",R,22.86,180),("13","RX","input",R,20.32,180),("12","BPS","input",R,10.16,180),("11","SEL","input",R,5.08,180),("6","A1","input",R,-7.62,180),("7","A2","input",R,-17.78,180)]),
-    "Package_SO:TSSOP-14_4.4x5mm_P0.65mm", mpn="BL0942-TSSOP14L", value="BL0942")
+add("SC18IS602B", custom("SC18IS602B", "U", 10.16, 12.7, [("12","VDD","power_in",0,15.24,270), ("4","VSS","power_in",0,-15.24,90), ("7","SDA","bidirectional",L,10.16,0), ("8","SCL","input",L,7.62,0), ("3","~{RESET}","input",L,2.54,0), ("14","A0","input",L,-2.54,0), ("15","A1","input",L,-5.08,0), ("16","A2","input",L,-7.62,0),
+    ("1","~{SS0}","output",R,10.16,180), ("2","~{SS1}","output",R,7.62,180), ("11","SPICLK","output",R,5.08,180), ("6","MOSI","output",R,2.54,180), ("5","MISO","input",R,0,180), ("9","~{INT}","open_collector",R,-5.08,180), ("10","SS2","output",R,-7.62,180), ("13","SS3","output",R,-10.16,180)]),
+    "Package_SO:TSSOP-16_4.4x5mm_P0.65mm", mpn="SC18IS602BIPW,128")
+add("Phoenix_4", std("Connector_Generic", "Conn_01x04", "Phoenix_4"), "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_4-G-3.81_1x04_P3.81mm_Vertical", mpn="1803442")
+add("Jumper_Circuit", std("Connector_Generic", "Conn_02x02_Odd_Even", "Jumper_Circuit"), "Connector_PinHeader_2.54mm:PinHeader_2x02_P2.54mm_Vertical", mpn="PZ254V-12-04P")
 def two(s, sym, ref, x, y, a, b, val=None, rot=0, q=()): s.place(ref, sym, x, y, {"1": a, "2": b}, rot=rot, val=val, quiet=q)
 
-# ---------------------------------------------------------------- what the four circuits share
-s = Sheet(pr, "shared", "Controller plug, power and sensor plug", "A4")
-s.text("CONTROLLER: 3.3 V, GND and serial at 9600 baud. The four chips share the two data wires", 4, 4)
-s.place("J1", "KK_4", 14, 13, {"1": "+3V3", "2": "GND", "3": "METER_TX", "4": "METER_RX"}, val="Controller", tpos=((-1, -3.6), (-1, -2.7)), quiet="2"); s.wire((12, 13), (8, 13), (8, 16)); s.pw("GND", 8, 16)
-two(s, "C_0805", "C1", 26, 14, "+3V3", "GND", "10u 10V X7R"); two(s, "R_0805", "R1", 34, 13, "+3V3", "METER_TX", "4.7k"); two(s, "R_0805", "R2", 42, 13, "+3V3", "METER_RX", "10k")
-for i, n in enumerate(("+3V3", "GND")): pr.pwr += 1; s.place(f"#FLG{pr.pwr:03d}", "PWR_FLAG", 50+6*i, 13, {"1": n}, hide=True, tpos=((-2, -2.6), (-2, -2.6)))
-s.text("SENSORS: each circuit has its own CT (0.333 V) and its own Class 2 transformer (24 V AC)", 4, 26)
-s.place("J2", "Phoenix_8", 14, 37, {str(2*k+1+m): ("GND" if m else f"CT{k+1}") for k in range(4) for m in (0, 1)}, val="Current sensors", tpos=((-1, -5.6), (-1, -4.7)))
-s.place("J3", "Phoenix_8", 34, 37, {str(8-2*k-m): ("GND" if m else f"VT{k+1}") for k in range(4) for m in (0, 1)}, val="24 V AC from transformers", tpos=((-1, -5.6), (-1, -4.7)))
+# ---------------------------------------------------------------- the chain plugs, the circuit number and the I2C to SPI converter
+s = Sheet(pr, "chain", "Chain plugs, circuit number and converter", "A4")
+s.text("CHAIN: both plugs are the same. Wired as J6 on the control board", 4, 4)
+for k, n in enumerate(("J1", "J2")):
+    x = 14+20*k; s.place(n, "KK_4", x, 13, {"1": "+3V3", "2": "GND", "3": "SDA", "4": "SCL"}, val="Chain", tpos=((-1, -3.6), (-1, -2.7)), quiet="2"); s.wire((x-2, 13), (x-6, 13), (x-6, 16)); s.pw("GND", x-6, 16)
+for i, n in enumerate(("+3V3", "GND")): pr.pwr += 1; s.place(f"#FLG{pr.pwr:03d}", "PWR_FLAG", 46+6*i, 13, {"1": n}, hide=True, tpos=((-2, -2.6), (-2, -2.6)))
+s.text("CIRCUIT NUMBER: no caps is 1, +1 is 2, +2 is 3, both is 4", 62, 4)
+s.place("JP1", "Jumper_Circuit", 72, 13, {"1": "ADD1", "3": "ADD2", "2": "+3V3", "4": "+3V3"}, val="Circuit", quiet="4", tpos=((-1, -3.6), (-1, -2.7))); s.wire((75, 13), (75, 14))
+two(s, "R_0805", "R12", 84, 14, "ADD1", "GND", "10k"); two(s, "R_0805", "R13", 92, 14, "ADD2", "GND", "10k")
+s.text("CONVERTER: I2C from the remote unit to SPI for the metering chip. Address 0x28 to 0x2B, set by the circuit number", 4, 24)
+s.place("U1", "SC18IS602B", 20, 35, {"12": "+3V3", "4": "GND", "7": "SDA", "8": "SCL", "3": "RESET", "14": "ADD1", "15": "ADD2", "16": "GND", "1": "CS", "2": "", "11": "SCLK", "6": "MOSI", "5": "MISO", "9": "", "10": "", "13": ""}, tpos=((1.5, -7.2), (1.5, -6.3)))
+two(s, "C_0805", "C6", 38, 35, "+3V3", "GND", "100n"); two(s, "R_0805", "R9", 46, 35, "+3V3", "RESET", "10k"); two(s, "C_0805", "C5", 54, 35, "RESET", "GND", "100n")
+for k, n in enumerate(("CS", "MISO")): two(s, "R_0805", f"R{10+k}", 62+8*k, 35, "+3V3", n, "10k")
 
-# ---------------------------------------------------------------- one block per circuit, all the same apart from the chip's address
-s = Sheet(pr, "circuits", "Metering, one block per circuit", "A3")
-s.text("Fit only the blocks needed. Block 1 first. CT inputs take 0.333 V, voltage inputs take 24 V AC from a Class 2 transformer. 24 V DC on a CT input does no harm.", 4, 2, 2, False)
-for i in range(4):
-    n = i+1; ox, oy = 4 + 74*(i % 2), 12 + 38*(i//2); I, VT, IP, VP = f"CT{n}", f"VT{n}", f"IP{n}", f"VP{n}"; r, c = 10*n, 10*n
-    s.text(f"CIRCUIT {n}", ox, oy-3)
-    y1, y2 = oy+7, oy+15                      # the current line and the voltage line, straight into the chip
-    s.wire((ox+8, y1), (ox+11.5, y1)); s.label(I, ox+8, y1, 180); s.wire((ox+8, y2), (ox+11.5, y2)); s.label(VT, ox+8, y2, 180)
-    two(s, "R_0805", f"R{r+1}", ox+13, y1, I, IP, "10k 1%", 90, "12"); two(s, "R_0805", f"R{r+3}", ox+13, y2, VT, VP, "1.2M 1%", 90, "12")
-    s.wire((ox+14.5, y1), (ox+34, y1)); s.wire((ox+14.5, y2), (ox+34, y2)); s.label(IP, ox+17, y1, 90); s.label(VP, ox+17, y2, 90)
-    for y, rr, cc, a, vr, vc in ((y1, r+2, c+1, IP, "750 1%", "39n X7R"), (y2, r+4, c+2, VP, "2.2k 1%", "12n X7R")):
-        two(s, "R_0805", f"R{rr}", ox+20, y+2, a, "GND", vr, q="1"); two(s, "C_0805", f"C{cc}", ox+26, y+2, a, "GND", vc, q="1"); s.wire((ox+20, y), (ox+20, y+.5)); s.wire((ox+26, y), (ox+26, y+.5))
-    s.place(f"U{10+n}", "BL0942", ox+39, oy+12, {"1": "+3V3", "5": "GND", "2": IP, "3": "GND", "4": VP, "6": "+3V3" if i & 1 else "GND", "7": "+3V3" if i & 2 else "GND", "14": "METER_TX", "13": "METER_RX", "12": "+3V3", "11": "GND", "10": "", "9": "", "8": ""}, tpos=((1.5, -12.6), (1.5, -11.7)), quiet="24")
-    two(s, "C_0805", f"C{c+3}", ox+56, oy+12, "+3V3", "GND", "100n")
+# ---------------------------------------------------------------- the metering chip and its two inputs
+s = Sheet(pr, "meter", "Metering chip and inputs", "A3")
+s.text("Chip wired as in Microchip application note 46102. The CT goes to its second current input, the one meant for CTs. The first one is not used and is tied to GND.", 4, 2, 2, False)
+s.text("METERING CHIP", 72, 7); cx, cy = 92, 24
+s.place("U2", "ATM90E26", cx, cy, {"28": "+3V3", "1": "+3V3", "4": "RESET", "7": "IP", "8": "IN", "10": "GND", "11": "GND", "12": "GND", "13": "VREF", "27": "MOSI", "26": "MISO", "25": "SCLK", "24": "CS", "23": "XO", "22": "XI", "16": "VP", "15": "VN",
+    **{p: "" for p in ("17", "18", "19", "20", "21")}, "3": "+3V3", "5": "+3V3", "2": "GND", "9": "GND", "6": "GND", "14": "GND"}, quiet=("1", "10", "11", "5", "6", "14"), tpos=((3, -9.4), (3, -8.5)))
+s.wire((cx-6, cy-6), (cx-6, cy-5)); s.wire((cx-6, cy+2), (cx-6, cy+4)); s.wire((cx-1, cy-9), (cx+1, cy-9)); s.wire((cx-1, cy+9), (cx+1, cy+9))
+for j, (r, n, v) in enumerate((("C7", "+3V3", "10u 10V X7R"), ("C8", "+3V3", "100n"), ("C9", "+3V3", "100n"), ("C10", "VREF", "1u"), ("C11", "VREF", "1n"))): two(s, "C_0805", r, cx-18+9*j, 44, n, "GND", v)
+s.place("Y1", "Crystal_8M", cx-10, 56, {"1": "XI", "2": "XO"}); two(s, "C_0805", "C12", cx+2, 56, "XI", "GND", "12p C0G"); two(s, "C_0805", "C13", cx+11, 56, "XO", "GND", "12p C0G")
+s.text("SENSORS", 4, 7); s.place("J3", "Phoenix_4", 14, 15, {"1": "VT_A", "2": "VT_B", "3": "CT_A", "4": "CT_B"}, val="24 V AC from the transformer, and the CT", tpos=((-1, -3.6), (-1, -2.7)))
+s.text("Voltage input: both wires go through 100k, so either way round works, and so does a grounded transformer. Current input: for 0.333 V CTs.", 4, 21, 1.6, False)
+ox, y0 = 8, 27
+for j in range(4):
+    v = j < 2; y = y0+8*j; a = f"{'VT' if v else 'CT'}_{'AB'[j%2]}"; o = f"{'VI'[not v]}{'PN'[j%2]}"
+    s.label(a, ox, y, 180); s.wire((ox, y), (ox+15.5, y)); s.wire((ox+4, y), (ox+4, y+.5)); two(s, "TVS_43" if v else "TVS_5", f"D{j+1}", ox+4, y+2, "GND", a, rot=90, q="2")
+    if not v: s.wire((ox+11, y), (ox+11, y+.5)); two(s, "R_0805", f"R{j+3}", ox+11, y+2, a, "GND", "10k", q="1")
+    two(s, "R_0805", f"R{j+1 if v else j+5}", ox+17, y, a, o, "100k 1%" if v else "1k 1%", 90, "12"); s.wire((ox+18.5, y), (ox+35, y)); s.label(o, ox+35, y, 0)
+    if v: s.wire((ox+23, y), (ox+23, y+.5)); two(s, "R_0805", f"R{j+3}", ox+23, y+2, o, "GND", "1k 1%", q="1")
+    s.wire((ox+29, y), (ox+29, y+.5)); two(s, "C_0805", f"C{j+1}", ox+29, y+2, o, "GND", "33n C0G", q="1")
 
 for n, src in FPD.items(): shutil.copy(src, f"LS-parts.pretty/{n}.kicad_mod")
 for n in ("MountingHole_3.2mm_M3",): shutil.copy(f"{FPS}MountingHole.pretty/{n}.kicad_mod", f"LS-parts.pretty/{n}.kicad_mod")

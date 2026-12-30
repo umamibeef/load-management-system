@@ -2,21 +2,24 @@
 
 ![Metering board](../images/metering-top.png)
 
-The metering board (LS-RU-METER) measures volts, amps, watts and energy on each of the remote unit's four circuits. It is optional. The controller reads it over one 4-wire plug.
+The metering board (LS-RU-METER) measures volts, amps, watts and energy on one circuit. Use one board per circuit and chain up to four. The first board plugs into J6 on the control board, and each board plugs into the next. Metering is optional.
 
 ## Requirements
 
 | # | Requirement | How it is met |
 | --- | --- | --- |
-| 1 | Four circuits, each with its own current and voltage measurement | One metering chip per circuit, with its own CT input and its own voltage input. Circuits on different lines, and any mix of 120 V and 240 V, each use their own voltage |
-| 2 | The board never touches line voltage, so it stays on the Class 2 side | Every input comes from the isolated side of a Class 2 transformer or a CT. See Isolation |
-| 3 | A fault on this board cannot turn an output on or hold one on | It connects to the controller by 3.3 V, GND and two data wires only |
-| 4 | Repairable | Every solder joint is visible, 0805 parts, plug-in connectors. The chips have 0.65 mm pin spacing, finer than the control board's 0.95 mm rule. The same chip in its 10-pin package has no chip-number pins, so four of those could not share one pair of data wires |
-| 5 | Works from -25 to +55 C in the box | Metering chip is rated -40 to +85 C. The controller plug is rated to +80 C |
+| 1 | One circuit per board, chained, up to four | Two identical chain plugs, and a jumper that sets the circuit number |
+| 2 | Current and voltage for each circuit, on any line | Each board has its own CT input and its own voltage input |
+| 3 | The board never touches line voltage, so it stays on the Class 2 side | Every input comes from the isolated side of a Class 2 transformer or a CT. See Isolation |
+| 4 | Plugs into the remote unit as it is | Same plug, pins and I2C bus as J6. No change to the control board |
+| 5 | A fault on this board cannot turn an output on or hold one on | It connects by 3.3 V, GND and the two data wires it shares with the display |
+| 6 | Based on proven circuits | See Circuit |
+| 7 | Repairable | Every solder joint is visible, 0805 parts, plug-in connectors. The two chips have 0.65 mm pin spacing, finer than the control board's 0.95 mm rule |
+| 8 | Works from -25 to +55 C in the box | Both chips and the crystal are rated -40 to +85 C. The chain plugs are rated to +80 C |
 
 ## Isolation
 
-- **Voltage:** each circuit has its own certified Class 2 transformer in the line-voltage compartment, 24 V AC out. Its input side connects to that circuit through a fuse. Only the 24 V AC wires come to the board. The certification covers both the isolation and the power available at the output, including during a fault.
+- **Voltage:** each circuit has its own certified Class 2 transformer in the line-voltage compartment, 24 V AC out. Its input side connects to that circuit through a fuse. Only the 24 V AC wires come to the board. This 24 V AC is separate from the 24 V DC on the CAN cable. The certification covers both the isolation and the power available at the output, including during a fault.
 - **Fuse:** use the fused tap that already feeds the circuit's contactor coil if the fuse suits the transformer's instructions. Otherwise give the transformer its own fuse.
 - **Unused input wires:** the transformer has separate wires for 120, 208 and 240 V. The ones not used are live when it is powered. Cap each one separately.
 - **Current:** a CT goes around each circuit's insulated wire. Only its 0.333 V output comes to the board.
@@ -27,44 +30,54 @@ The metering board (LS-RU-METER) measures volts, amps, watts and energy on each 
 
 | Ref | Part | Connections |
 | --- | --- | --- |
-| J1 | Molex 22-23-2041, 4-way | 1: 3.3 V, 2: GND, 3: OUT (data to the controller), 4: IN (data from the controller) |
-| J2 | Phoenix 1803484, 8-way 3.81 mm | CT 1 to CT 4, + and - each |
-| J3 | Phoenix 1803484, 8-way 3.81 mm | 24VAC 1 to 24VAC 4, + and - each. - is joined to GND on the board |
+| J1, J2 | Molex 22-23-2041, 4-way | Chain. 1: 3.3 V, 2: GND, 3: SDA, 4: SCL. The two are joined pin to pin, so either can be the way in |
+| J3 | Phoenix 1803442, 4-way 3.81 mm | VOLTS + and -, CT + and - |
+| JP1 | 2 x 2 pin header | Circuit number. No caps is 1, +1 is 2, +2 is 3, both is 4. Same scheme as the channel jumpers on the control board |
 
-If two circuits really are on the same line, one transformer can feed both inputs. J2 and J3 are the same part. By calculation, swapping them does no damage, but the readings are wrong, so fit coding pins.
+Chain cables are straight through: pin 1 to pin 1. The last board's second plug stays empty. Two boards must not have the same number. If two circuits are on the same line, one transformer can feed both boards.
 
 ## Circuit
 
-- **Metering chip, U11 to U14:** Shanghai Belling BL0942 in TSSOP-14. Each measures one voltage and one current, and reports RMS volts and amps, signed watts, an energy count and frequency.
-- **Data:** the four chips share one serial pair at 9600 baud. Two pins on each chip set its number, 0 to 3.
-- **Current input:** 10 k and 750 ohm divide 0.333 V to 23 mV. The chip's limit is 30 mV, so readings hold up to 1.29 times the CT's rating.
-- **Voltage input:** 1.2 M and 2.2 k divide 24 V AC to 44 mV. The limit is 70 mV, reached at 38 V AC. That leaves room for a lightly loaded transformer, which gives more than 24 V.
-- **Filters:** 39 nF and 12 nF, chosen so that both inputs are delayed equally. This does not correct the transformer's own timing shift. See Accuracy.
-- **Wiring mistakes:** 24 V AC on a CT input puts about 2.4 V peak on the chip, inside its 4 V limit.
-- **Supply:** 3.0 to 3.6 V, about 15 mA.
+- **Metering chip, U2:** Microchip ATM90E26. It follows Microchip application note 46102, and was compared with the open-source ATM90E26 breakout board by whatnick. The CT uses the chip's second current input, the one the note uses for CTs.
+- **Converter, U1:** NXP SC18IS602B. The metering chip speaks SPI and the remote unit's plug is I2C. The jumper sets its address, 0x28 to 0x2B. The display board is at 0x21, so they do not clash.
+- **Voltage input:** each wire goes through 100 k to a 1 k resistor and a 33 nF filter. 24 V AC gives the chip 0.24 V. Its limit is 0.6 V, so the chip has plenty of room. The surge clamps set the real maximum, 30 V AC, which covers a 24 V transformer with a light load and high mains. Neither wire is joined to GND, so a transformer with one side grounded also works.
+- **Current input:** each wire goes through 1 k to a 33 nF filter. 0.333 V CTs read correctly up to 1.8 times their rating. Do not use CTs with a current output, because there is no load resistor for them.
+- **Surge clamps:** one on each sensor wire, SMF4L43CA on the voltage side and SMF4L5.0CA on the CT side.
+- **Supply:** about 13 mA per board.
+
+### Differences from the reference circuits
+
+| Change | Why |
+| --- | --- |
+| 100 k in each voltage wire instead of a 840 k chain from the mains | The input is 24 V AC from a transformer |
+| Both voltage wires have the same resistors | Either wire can be grounded, or neither |
+| 10 k from each CT wire to GND, no load resistor | 0.333 V CTs have their own load resistor and are not grounded |
+| Surge clamps added | The sensor wires leave the board |
+
+## Simulation
+
+`sim/metering_input.py` runs both inputs in ngspice. Every judged case passes: normal use, a grounded transformer, a 6 kV surge on the mains, 8 kV static, 28 V DC trunk power on the voltage input, sensor wires swapped, and each part failing one at a time.
+
+- **Not survivable:** a 100 k resistor failing short destroys the chip. Resistors of this type normally fail open.
+- **Swapped sensor wires:** the chip survives, but the two CT-side clamps would overheat and need replacing.
+- **Assumed:** the data sheet gives no safe current into a pin. The script assumes 10 mA for a short event and 1 mA continuously. The transformer's internal values are also assumed.
 
 ## Accuracy
 
-The transformers are not made for measuring. One calibration against a known meter corrects volts and amps. The transformer also shifts the timing of the voltage slightly, and the chip cannot correct that. The size of the shift has to be measured on the bench. The calculated error in watts is:
-
-| Shift | Heater (PF 1) | PF 0.8 | PF 0.5 |
-| --- | --- | --- | --- |
-| 1 degree | under 0.1 % | 1.3 % | 3 % |
-| 3 degrees | 0.1 % | 4 % | 9 % |
-| 5 degrees | 0.4 % | 7 % | 16 % |
+The transformer is not made for measuring. It shifts the timing of the voltage slightly, which causes an error in watts on motor loads. The metering chip has a setting that corrects this, and one calibration per circuit against a known meter sets it along with the volts and amps. The size of the shift, and how much it moves with load and temperature, has to be measured on the bench.
 
 ## Firmware
 
-- Send 0x58 plus the chip number, then 0xAA. The chip answers with 23 bytes.
-- Wait more than 20 ms before asking a different chip. All four take about 0.2 s, so once a second is comfortable.
-- Power factor is watts divided by (volts x amps).
-- Negative watts mean that a CT or a transformer is connected backwards.
-- If a chip does not answer, report a metering fault and mark its readings as missing. Shedding carries on.
-- Calibrate each circuit once against a known meter and store the factors in the controller.
+- Run the bus at 100 kHz. Look for boards at 0x28 to 0x2B at start-up and report which circuits have one.
+- Set the converter to SPI mode 3 and 115 kHz. The chip's limit is 160 kHz, so the default of 1843 kHz does not work.
+- Each read or write is 3 bytes: a 7-bit register address with a read or write bit, then 16 bits of data.
+- Set LNSel in the MMode register to the N line, with a gain of 1. That selects the CT input.
+- Negative watts mean that the CT or the transformer is connected backwards.
+- If a board stops answering, report a metering fault and mark its readings as missing. Shedding carries on.
 
 ## Mechanical
 
-46 x 49.4 mm, 2 layers, black solder mask. Four 3.2 mm holes for M3 screws, 3 mm in from each corner.
+32 x 48.6 mm, 2 layers, black solder mask, 37 parts. Four 3.2 mm holes for M3 screws, 3 mm in from each corner.
 
 ## Sensors
 
@@ -76,12 +89,13 @@ The transformers are not made for measuring. One calibration against a known met
 
 ## Open points
 
-1. **Space:** four transformers at 69 x 55 x 73 mm have to fit in the line-voltage compartment. Not checked against the box.
-2. **Controller pins:** J1 needs a serial port, so two free ESP32-S3 pins. J6 on the control board drawing in `hardware/` is I2C shared with the display and does not suit this board as drawn.
-3. **Stock:** BL0942 in TSSOP-14 looked out of stock at LCSC. Find a source before ordering boards. Stock of the connectors is not checked.
-4. **Fuse and approval:** the electrician or inspector confirms the transformer's fuse and the installation.
-5. **Where it mounts:** the box needs four M3 standoffs on the low-voltage side.
-6. Nothing has been built or measured. The figures above are calculated.
+1. **Space:** four transformers at 69 x 55 x 73 mm have to fit in the line-voltage compartment, and four of these boards on the low-voltage side. Not checked against the box.
+2. **Supply at the far end:** four boards and the display draw about 76 mA through fuse F4 on the control board. At F4's highest resistance, 4.4 ohm, that leaves about 2.97 V. The chip runs down to 2.8 V, but its accuracy is only guaranteed from 3.0 V. Measure it with four boards.
+3. **Chip select timing:** the metering chip needs its select line held for about 3.7 microseconds after the last clock. The converter's data sheet does not give this figure. If it is too short, firmware can hold the line itself by using that pin as a general output.
+4. **Shared bus:** the display and metering boards share the two data wires, so a shorted chain cable also stops the display. Keep the total cable length under about 1 m until it is tested.
+5. **Parts:** stock changes, and the sources for the SC18IS602B disagreed. Check it before ordering. Confirm the crystal's pads against its drawing.
+6. **Fuse and approval:** the electrician or inspector confirms the transformer's fuse and the installation.
+7. Nothing has been built or measured. The figures above are calculated or simulated.
 
 ## Files
 
@@ -90,6 +104,9 @@ The transformers are not made for measuring. One calibration against a known met
 
 ## Sources
 
-- [BL0942 data sheet V1.06, Shanghai Belling](https://www.belling.com.cn/media/file_object/bel_product/BL0942/datasheet/BL0942_V1.06_en.pdf)
+- [ATM90E26 data sheet, Microchip](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-46002-SE-M90E26-Datasheet.pdf)
+- [Application note 46102, Microchip](https://www.microchip.com/en-us/application-notes/an46102)
+- [ATM90E26 breakout, whatnick](https://github.com/whatnick/ATM90E26_Breakout)
+- [SC18IS602B data sheet, NXP](https://www.nxp.com/docs/en/data-sheet/SC18IS602B.pdf)
 - [TR40VA040 data sheet, Functional Devices](https://hosted.functionaldevices.com/downloads/datasheets/TR40VA040.pdf)
 - [Non-contact voltage measurement errors, IEEE TIM 2018](https://doi.org/10.1109/TIM.2018.2809079) and [2026 comparison](https://www.sciencedirect.com/science/article/abs/pii/S0263224126009358), read as search results

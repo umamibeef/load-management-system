@@ -5,8 +5,7 @@ import json, os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; OUT = "LS-RU-METER.kicad_pcb"
-W, H = 46, 49.4                          # board size
-XC = [W/2 + 8.4*(i-1.5) for i in range(4)]   # middle of each circuit's column
+W, H = 32, 48.6                          # board size
 net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LS-RU-METER.kicad_sch"], check=True, capture_output=True)
 head, nets = open(net).read().split("(nets", 1); bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; V = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y)); F = {}
 for b in re.split(r'\(comp\s+\(ref ', head)[1:]:
@@ -24,13 +23,19 @@ def put(ref, x, y, rot=0):
 def taken_w(ref): F[ref].SetPosition(V(0, 0)); return box(F[ref])[2]
 def mid(ref): x, y, w, h = taken[ref]; return x+w/2, y+h/2
 def pin(ref, n): p = next(p for p in F[ref].Pads() if p.GetNumber() == str(n)).GetPosition(); return p.x/1e6, p.y/1e6
-# the two sensor plugs, one above the other; the label and the controller plug line up with their edges
-L0 = (W-taken_w("J2"))/2; R0 = W-L0; put("J3", L0, 4, 180); put("J2", L0, 37.4); put("J1", R0-11.25, 14.8)
-# one column per circuit, all the same: chip, its dividers and filters. The three parts they share sit in the row above the chips
-for i, x in enumerate(XC):
-    n = i+1; put(f"C{n}3", x-3.87, 22.2); put(f"U{10+n}", x-3.9, 24.6)
-    if i < 3: put(("C1", "R1", "R2")[i], x+.02, 22.2)
-    for k, (a, b) in enumerate(((f"C{n}1", f"C{n}2"), (f"R{n}2", f"R{n}4"), (f"R{n}1", f"R{n}3"))): put(a, x-3.87, 30.4+2.2*k); put(b, x+.02, 30.4+2.2*k)
+# sensor plug at the top, a chain plug on each side, and one straight column of parts under each sensor wire
+CX = W/2; put("J3", CX-taken_w("J3")/2, .7); put("J1", .5, 12, 270); put("J2", W-.5-6.89, 12, 270)
+for k, col in enumerate((("D1", "R1", "R3", "C1"), ("D2", "R2", "R4", "C2"), ("D3", "R5", "R7", "C3"), ("D4", "R6", "R8", "C4"))):
+    x = pin("J3", k+1)[0]
+    for r, y in zip(col, (12, 16.55, 20.4, 24.25)): F[r].SetOrientationDegrees(90); w = box(F[r])[2]; put(r, x-w/2, y, 90)
+for k, r in enumerate(("R12", "R13", "R10")): put(r, .55+2.2*k, 24.31, 90)
+for k, r in enumerate(("R11", "R9", "C5")): put(r, W-.55-2.05-2.2*(2-k), 24.31 if r[0] == "R" else 24.25, 90)
+# the metering chip with its capacitors on the right, its crystal and the converter on the left
+put("U2", 16.6, 28.5, 180)
+for k, r in enumerate(("C10", "C11", "C9", "C8", "C7")): put(r, W-1.4-3.85, 28.6+2.15*k)
+put("Y1", .6, 28.5); put("U1", .6, 34.4)
+for k, r in enumerate(("C12", "C13", "C6")): put(r, 12.6, 34.4+2.15*k)
+put("JP1", 19.2, 42.1, 90)
 HOLES = [(x, y) for x in (3, W-3) for y in (3, H-3)]
 for k, (x, y) in enumerate(HOLES):
     f = pcbnew.FootprintLoad("LS-parts.pretty", "MountingHole_3.2mm_M3"); f.SetFPID(pcbnew.LIB_ID("LS-parts", "MountingHole_3.2mm_M3")); f.SetReference(f"H{k+1}"); f.SetValue("M3 screw"); f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(V(x, y)); f.Reference().SetVisible(False); bd.Add(f)
@@ -47,14 +52,14 @@ def rect(x, y, w, h, layer, line=0, fill=True): b = pcbnew.PCB_SHAPE(bd, pcbnew.
 def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
     o = pcbnew.PCB_TEXT(bd); o.SetText(t); o.SetLayer(layer); o.SetTextSize(V(size, size)); o.SetTextThickness(mm(max(.15, size*.15)) if size > .8 else mm(.13)); o.SetTextAngleDegrees(rot); o.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
     o.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_CENTER); o.SetPosition(V(x, y)); o.SetMirrored(layer == pcbnew.B_SilkS); bd.Add(o)
-for k, t in enumerate(("3V3", "GND", "OUT", "IN")): word(t, pin("J1", k+1)[0], 13.7, .8)
-for j, y1, y2 in (("J2", H-1.3, H-2.8), ("J3", 1.4, 2.9)):
-    for k in range(4):
-        a, c = (2*k+1, 2*k+2) if j == "J2" else (8-2*k, 7-2*k)
-        word(f"{'CT' if j == 'J2' else '24VAC'} {k+1}", (pin(j, a)[0]+pin(j, c)[0])/2, y1, .9); word("+", pin(j, a)[0], y2, .9); word("-", pin(j, c)[0], y2, .9)
-FX, FY, FW, FH = L0+.2, 13.2, 19.4, 8.3
+for k, t in enumerate("+-+-"): word(t, pin("J3", k+1)[0], 11.1, .9)
+for k, t in enumerate(("VOLTS", "CT")): word(t, (pin("J3", 2*k+1)[0]+pin("J3", 2*k+2)[0])/2, 9.8, .9)
+for r in ("J1", "J2"): word("3V3", pin(r, 1)[0], 11.1, .8); word("CHAIN", mid(r)[0], 23.8, .8)
+for k, t in enumerate(("+1", "+2")): word(t, pin("JP1", 1+2*k)[0], 41.6, .9)
+word("CIRCUIT", mid("JP1")[0], 40.2, .9)
+FX, FY, FW, FH = 7, 41.6, 11.8, 6.2
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.F_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
-word("LOAD SHEDDER", FX+.9, FY+1.5, 1.1, left=True); word("METERING BOARD  REV A", FX+.9, FY+3.3, .85, left=True); rect(FX+.9, FY+4.6, FW-1.8, 2.8, pcbnew.F_SilkS)
+word("LOAD SHEDDER", FX+.7, FY+1.3, .85, left=True); word("METER  REV A", FX+.7, FY+2.8, .85, left=True); rect(FX+.7, FY+3.8, FW-1.4, 1.8, pcbnew.F_SilkS)
 # ---- tracks and the GND areas, which fill both sides
 if "bare" not in sys.argv and os.path.exists("tracks.json"):
     for t in json.load(open("tracks.json")):
