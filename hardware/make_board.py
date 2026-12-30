@@ -41,7 +41,7 @@ put("C11", 68.4, .7); line("R6 C13 C12", 68.95, 4.5, dy=2.3)
 put("D10", 30.4, 9.9); put("F4", 36.4, 9.95)
 # USB on the top edge, right above its own pins on the processor, with its small parts between the two
 put("J5", 53.4, .6); line("R8 R9", 52.7, 6.8, dy=2.3); put("D6", 57, 6.3, 270); put("D8", 61.3, 6.6)
-put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 35.1, 96.3)
+put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 37.1, 96.3)   # J3 and the input parts stay over 5 mm from the CAN parts
 # four output channels side by side, then the master switch
 for i in range(4):
     x = X0 + 6.8*i; r = 21 + 8*i; n = [f"R{r+k}" for k in range(8)]; q1, q2 = f"Q{8+2*i}", f"Q{9+2*i}"
@@ -58,10 +58,10 @@ put("L1", 29.5, 65.3, 90); put("C7", 29.8, 61.8); put("C4", 24.5, 61.8); put("D7
 put("F2", X0, 58.7); put("C3", 15, 59); put("D4", X0, 63.2, 180); put("R4", 17.8, 64)
 # CAN: clamps right behind J1, then the 120 ohm and its jumper, then the chip and its light
 line("D5 D9", 14.3, 91.6, dx=9.7); put("JP1", 14.3, 87.8, 90); put("R1", 14.9, 85.2); put("U4", 21.6, 85.8)
-put("C14", 25.9, 80.8); put("C15", 31.3, 81.4); put("Q6", 29.6, 84.2); line("R13 R14", 30.1, 87.8, dx=2.4, rot=90)
+put("C14", 25.9, 80.8); put("C15", 31.3, 81.4); put("Q6", 36.6, 63.2); line("R13 R14", 42.8, 64, dx=4.1)   # the CAN light driver, kept over 5 mm from the input wires
 # inputs: one column each
 for i in range(8):
-    x = 35.6 + 4.55*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82, 90)
+    x = 37.6 + 4.55*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82, 90)
     for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
 # power and CAN lights, then the lid bus parts, in rows beside the processor
 line("LED2 R5 LED3 R7", 36.6, 15.8, dx=4.1); line("R91 R92 C31", 36.6, 18.9, dx=4.1)
@@ -73,9 +73,9 @@ COL = 63
 put("LED1", COL-3.55, 35.2); line("R10 R11 R12", 54.6, 35, dy=2.05)
 put("S1", COL-5.1, 41.5); put("S2", COL-5.1, 48.9); put("SW1", COL-6.2, 56.3, 90)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
-for k, (x, y) in enumerate((x, H/2 + 2 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
+for k, (x, y) in enumerate((x, H/2 - .6 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("shedbox.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("shedbox", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
-    f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); f.Reference().SetVisible(False); bd.Add(f); taken[f"H{k+1}"] = (x-3.7, y-3.7, 7.4, 7.4)
+    f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); f.Reference().SetVisible(False); bd.Add(f); taken[f"H{k+1}"] = (x-3.1, y-3.1, 6.2, 6.2)   # roughly the round keep-clear area; the design rule check tests the exact circle
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 for r, (x, y, w, h) in taken.items():

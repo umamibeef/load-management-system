@@ -30,7 +30,7 @@ Safety outranks every other requirement in this document. Where a requirement co
 8. A nuisance trip is acceptable and a failure to open is not. When in doubt, the board opens.
 9. The box is not a disconnect. The breaker remains the means of isolation for anyone working on a circuit, and the box is labelled to say so.
 10. Forcing a circuit on is always a deliberate act by a person at the box. It overrides a shed command, but never a lost trunk or a detected fault. It is shown on the display and reported to the base station.
-11. The design is reviewed for failure modes before layout, and the first boards are tested by inserting faults.
+11. The design is reviewed for failure modes before the tracks are drawn, and the first boards are tested by inserting faults.
 
 ## Circuits it switches
 
@@ -101,7 +101,7 @@ With more than one circuit on the board, every case above applies to each circui
 | R3 | One classic CAN port at 125 kbit/s, not isolated, referenced to trunk 0 V. Survives 24 V shorted onto either CAN line. 120 ohm termination fitted by jumper. | Must | Error-free traffic with the base station over the full trunk. 24 V applied to each CAN line for one minute, then traffic resumes. |
 | R4 | Four independent 24 V high-side outputs, each current limited, each driving one Phoenix interface relay coil (9 mA typical). A fault on one output does not disturb the others. | Must | Each relay pulls in across R1’s range down to the relay’s own 18.5 V minimum. Each output shorted to 0 V in turn: its current limits, the fault is reported, the other three stay on, and it recovers. |
 | R5 | An output is on only while firmware toggles a heartbeat pin. All four drop within 100 ms of the toggling stopping, whether the pin sticks high or low. They are off during reset, boot and programming. | Must | Test firmware holds the pin high, then low; drop-out time measured on a scope. Outputs watched through reset, boot and a firmware upload. |
-| R6 | No single component failure can turn an output on or keep it on. Each output passes through a channel switch and a shared master switch in series, and the master switch is held on by the heartbeat hardware alone. | Must | On a test board, each switch is shorted in turn; the outputs still drop when the command or the heartbeat is removed. Failure mode review of the schematic. |
+| R6 | No single component failure can turn an output on or keep it on. Each output passes through a channel switch and a shared master switch in series, and the master switch is held on by the heartbeat hardware alone. | Must | On a test board, each switch is shorted in turn. With the channel switch shorted, the output drops when the heartbeat stops. With the master switch shorted, it drops when the command is removed. Failure mode review of the schematic. |
 | R7 | The firmware can read back the master rail and each output’s own fault status. It tests the master switch at start-up and whenever all outputs have been off for a while, at most once a day. | Must | With the heartbeat stopped the master rail reads off. A shorted master switch is reported at start-up, and by the periodic test without a restart. Each output faulted in turn is named correctly. |
 | R8 | Eight isolated inputs for dry contacts, wetted from the board’s 24 V with at least 5 mA whenever J1 is at 20 V or more, with about 10 ms of hardware filtering. IN1 to IN4 are the contactor feedbacks, from normally closed auxiliary contacts. IN5 to IN8 are the door buttons, one per circuit. | Must | Each contact closed and opened across R1’s range. Wetting current measured. |
 | R9 | I2C port at 3.3 V for the 20 x 4 display on the lid, cable up to 0.5 m, 100 kHz | Must | Display runs for 24 hours on a 0.5 m cable with no corrupted characters |
@@ -142,7 +142,7 @@ The board stays certifiable by never touching line voltage. The two sides meet i
 
 - **Class 2 only:** Every net on the board is fed from the trunk’s 24 V Class 2 supply. Ontario’s safety authority states that equipment on the load side of an approved Class 2 supply needs no approval of its own. Technical Safety BC’s position is still unconfirmed.
 - **Isolation:** The PLC-RSC-24DC/21 is tested at 4 kV between coil and contact. The board only ever drives its 24 V coil.
-- **Feedback inputs:** The contactor feedback wires run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk. Bond the trunk’s 0 V to ground at the base station so that such a fault trips the breaker; whether the supply chosen there allows this is still to check. On the board, keep J3 and the input side of its optocouplers at least 5 mm from all other copper. The 5 mm is my design target, not a code figure.
+- **Feedback inputs:** The contactor feedback wires run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk. Bond the trunk’s 0 V to ground at the base station so that such a fault trips the breaker; whether the supply chosen there allows this is still to check. On the board, keep the eight input wires, from J3 to their optocouplers, at least 5 mm from every other circuit, including any 0 V copper fill. The exceptions are their own 24 V supply, their own 0 V return, and the far side of each optocoupler, which is 4.3 mm away because of the part’s size. The 5 mm is my design target, not a code figure.
 - **Markings on the silkscreen:** Board name and revision, “24 V DC Class 2”, maximum current, the fuse’s type and rating beside it, and every terminal’s name.
 - **Board material:** Order FR-4 rated UL 94 V-0 with the fabricator’s UL mark on the board. A field evaluator is likely to look for it; this is from memory, not from the evaluation code.
 
@@ -167,23 +167,24 @@ These set what the circuit has to make possible; the firmware itself is a separa
 
 | Risk | Effect | How it is contained |
 | --- | --- | --- |
-| The watchdog’s timing values are wrong | Nuisance drop-outs, or an output that stays on after a hang | Calculate the worst case before layout, test both stuck states on the first board, check across part tolerances |
+| The watchdog’s timing values are wrong | Nuisance drop-outs, or an output that stays on after a hang | The worst case is calculated in `sim/watchdog.py`. Test both stuck states on the first board and check across part tolerances. |
+| The master switch fails shorted while a circuit is on for weeks | The board still opens on command, but a processor hang would no longer open that circuit | The master switch test finds it, but can only run while every output is off. How long a box may go without the test is still to decide. |
 | The trunk voltage at the far box falls below the relay’s 18.5 V | The contactor drops under load | Size the wire from the trunk length table. The firmware reports the master rail voltage and warns below 19.0 V. |
 | A surge exceeds the output switch’s rating | Dead output | The output transistors are rated 80 V and the clamp holds surges to 45.4 V |
 | The first boards have an error | Weeks lost to a second order | Order spares, bring up against the verification column, keep bought modules as the fallback |
 | A field evaluator does not accept an unmarked board | Rework or a certified substitute | Keep the board Class 2 only, order boards with the fabricator’s UL mark, ask the evaluator early |
 | A capacitor loses value in the cold | Unstable supply | Use ceramic capacitors where the values allow |
-| A chosen part is out of stock at the assembler | Delay or a late substitution | Name an alternate for every active part before layout |
+| A chosen part is out of stock at the assembler | Delay or a late substitution | Name an alternate for every active part before ordering. The MCP23008 still needs one. |
 
 One board controls up to four circuits, so a board failure opens all four at once. That is the safe direction, and it takes four circuits down together.
 
 ## Milestones
 
-No dates are set yet. Each step is a gate: the next one starts when it passes.
+No dates are set yet. Each step is a gate: the next one starts when it passes. Step 2 is done. The parts are placed, but no tracks are drawn, and step 3 has to pass before they are.
 
 1. This PRD agreed, with every open question below answered or accepted.
 2. Schematic complete, with the watchdog’s worst-case timing checked.
-3. Failure mode review of the schematic against the safety principles.
+3. Failure mode review of the schematic against the safety principles. The transistor circuits are done, in `sim/report.html`. Still to do: the watchdog chip, the 3.3 V supply and the processor.
 4. Layout complete and reviewed against the clip drawing and the feedback input clearance.
 5. Prototype boards ordered, with spares.
 6. Bench bring-up: every row of the requirements table verified, including the fault-insertion tests.
@@ -203,12 +204,12 @@ No dates are set yet. Each step is a gate: the next one starts when it passes.
 - [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** The switch stays.
 - [x] **RS-485 footprint:** Left out.
-- [x] **Input clearance:** The 5 mm rule applies between J3’s circuits and the rest of the board, not between neighbouring J3 pins, which are all on the same 24 V.
+- [x] **Input clearance:** The 5 mm rule applies between the input wires and other circuits, not between neighbouring J3 pins, which are all on the same 24 V. The exceptions are listed under safety and certification.
 - [x] **Mounting:** Two DIN-rail clips screwed to the back of the board. The Phoenix carrier chosen earlier is no longer made, and it cost 8 mm of space at each side. The clips are Hammond 1427DINCLIP, sold as a pair with screws. Hammond’s drawing gives two holes 29.75 mm apart, a 10 mm wide clip, and 14 mm of height. It says only “plastic”, so check that they suit -25 to +55 C. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 35 mm above and below a centred board.
 
 ## Proposed design
 
-The sections from here down describe one design that meets the requirements. They are a starting point for schematic capture, not requirements. Where a design detail and a requirement disagree, the requirement wins.
+The sections from here down describe one design that meets the requirements. They describe the schematic and board as they stand, and they are not requirements. Where a design detail and a requirement disagree, the requirement wins.
 
 ## Block diagram
 
@@ -259,7 +260,7 @@ J1, J2 and J3 are 3.81 mm terminals. J1 and J2 are the same size, so fit Phoenix
 
 The full parts list, with alternates and what is still unchecked, is in `parts.csv`.
 
-Ratings in the “Checked” column come from the maker’s page or data sheet, linked under Sources. Everything else is a starting suggestion to check in the data sheet before it goes in the schematic.
+Ratings in the “Checked” column come from the maker’s page or data sheet, linked under Sources. Anything else still has to be checked against the data sheet before boards are ordered.
 
 | Block | Approach | Candidate | Checked |
 | --- | --- | --- | --- |
@@ -274,7 +275,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Watchdog (heartbeat detector) | A retriggerable timer. Every heartbeat pulse restarts its countdown. If the pulses stop, its output goes off and stays off until they return. It responds to edges, so a pin stuck high or low both count as stopped. The chip holds two timers: both watch the heartbeat, and the first also holds the second in reset, so either one timing out turns the outputs off. A 10 k resistor holds the heartbeat pin low while the processor is in reset. | Nexperia 74HC123D in SOIC-16. Each timer has a 110 k 1 percent resistor and a 1 uF X7R capacitor, both 1206. No discharge diode is fitted: its leakage when hot would shorten the timing, and the 3.3 V rail should fall slowly enough not to need one. Check this on the first board. | Worst case from `sim/watchdog.py`: outputs off about 25 to 92 ms after the last pulse, including the switch. No single timing part can keep the outputs on. A failed chip could hold the master switch on, but the channel switches still turn off, and the master switch test finds it. |
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a 0.5 W part in 1210. Filter on the collector, pull-up to 3.3 V. The input’s light is on this side too, because in series with the contact it would cut the current below 5 mA. | Lite-On LTV-354T-A, SOP-4 with 2.54 mm pitch | -55 to 110 C, AC input, 3.75 kV, per LCSC’s listing |
 | Display port | 3.3 V I2C on its own bus, shared only with the metering header, so a bad display cable cannot affect the address switch. Pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
-| Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and an MMBT3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
+| Display adapter | Not designed yet. Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and an MMBT3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
 | USB | Upright through-hole USB-C receptacle facing the lid, on the top edge above the processor, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -30 to 80 C per its drawing. Pinout and footprint made from the drawing and checked. USB data is on GPIO19 and GPIO20 of the module. |
 | Address | 4-position switch read through an I2C expander, on a bus that never leaves the board. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | Surface-mount 5 x 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. | GL5050RGB01-A | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
@@ -285,7 +286,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 
 ## GPIO allocation
 
-This is the allocation for the ESP32-S3-WROOM-1-N8, arranged so each signal leaves the module on the side facing its parts. Do not substitute an R8 module: its memory uses GPIO35 to 37. The voltage-sensing pins must stay on GPIO1 to 10, which can still measure while wireless is on. It avoids the four strapping pins (GPIO0, GPIO3, GPIO45, GPIO46), the USB pins and the console UART.
+This is the allocation for the ESP32-S3-WROOM-1-N8, arranged so most signals leave the module on the side facing their parts. The status light is the exception. Do not substitute an R8 module: its memory uses GPIO35 to 37. The voltage-sensing pins must stay on GPIO1 to 10, which can still measure while wireless is on. Three strapping pins (GPIO3, GPIO45, GPIO46) are left unconnected, and the fourth, GPIO0, is used only for BOOT.
 
 | Function | Pin | Direction | Note |
 | --- | --- | --- | --- |
@@ -328,12 +329,12 @@ Placed by `hardware/make_board.py`, which also checks for overlaps. All 205 part
 
 - The outputs are at the top left, with their transistors directly below J2 and their driver parts below those.
 - The inputs are at the bottom right. Their resistors, isolators and lights follow in rows above J3. The wetting supply’s fuse, F3, sits between J1 and J3.
-- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp and polarity diode, and back left through the bulk capacitor and D3 to the 3.3 V converter by the left edge. USB power comes down from the USB socket, where its clamp D8 sits, through its fuse and D4 at the top of the rectangle.
-- **Keep signals away from the converter:** No signal trace runs through or under the power rectangle, on either layer, and the 0 V copper beneath it stays unbroken. The inputs have a clear path straight up to the processor, and the CAN signals pass below the rectangle. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
+- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp, the polarity diode, the bulk capacitor and D3 to the 3.3 V converter. USB power comes down from the USB socket, where its clamp D8 sits, through its fuse and D4 at the top of the rectangle.
+- **Keep signals away from the converter:** No signal trace runs through or under the power rectangle, on either layer, and the 0 V copper beneath it stays unbroken. The inputs run up to the processor between the address chip and the switches. The CAN signals leave to the right, below the rectangle, and run up the middle of the board. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
 - The display and metering connectors are side by side on the top edge, with the power and CAN lights below them. The processor is at the top right. The RGB status light, BOOT, RESET and the address switch are stacked in one close column below it, about 11 mm in from the right edge. The watchdog and the address expander are stacked to the left of that column, with the watchdog beside the output drivers it controls.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
 - USB-C is on the top edge, directly above its own two pins on the processor, about 10 mm from the antenna. Its protection chip, clamp and two resistors sit between the two. It is an upright socket facing the lid, so the cable plugs in from the front.
-- J1’s power pins are on its left and its CAN pins on its right, so power goes up the left edge and the CAN parts sit toward the middle. They are lined up behind the connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip.
+- J1’s power pins are on its left and its CAN pins on its right, so power goes up the left edge and the CAN parts sit toward the middle. They are lined up behind the connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip. The transistor that drives the CAN light is further up, to stay 5 mm from the input wires.
 - The layout borrows from two Adafruit open designs, the [Metro ESP32-S3](https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB) and the [RP2040 CAN Bus Feather](https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB). Protection and termination sit right behind their connector, power parts follow the order the current flows, each regulator has its capacitors against it, and BOOT and RESET sit together. As on their boards, print a label at every terminal, button and light.
 
 ## Metering add-in board
@@ -383,21 +384,26 @@ The schematic is a KiCad 10 project in `hardware/`: open `shed-controller.kicad_
 
 ## First steps in KiCad
 
-Steps 1 and 2 are done.
+Done:
 
-1. Create the project with one hierarchical sheet per block: power, controller, CAN, output and heartbeat, inputs, display and USB.
-2. Pull symbols and footprints for the checked parts, and confirm each “not looked up” part against its data sheet as it is placed.
-3. Check the watchdog’s worst-case timing. Done: see `sim/watchdog.py`. Run it again if a timing value changes, and measure the time on the first board.
-4. Set net classes for 24 V, the CAN pair and the feedback input clearance before routing.
-5. Draw the outline and the clip holes, then place the processor module with room for an iron at its edge pads.
-6. Run the electrical and design rule checks, then export fabrication files with a parts list and placement file for assembly.
+1. The project, with one sheet per block.
+2. Symbols and footprints for every part. The USB socket, status light, address switch, optocouplers and coil are checked against their makers’ drawings. The rest are still to check.
+3. The watchdog’s worst-case timing, in `sim/watchdog.py`. Run it again if a timing value changes, and measure the time on the first board.
+4. The outline, the clip holes and the placement of every part.
+
+Still to do:
+
+1. Check the remaining footprints against the makers’ drawings.
+2. Set the spacing and track width rules for 24 V, the CAN pair and the input wires.
+3. Draw the tracks.
+4. Run the electrical and design rule checks, then export fabrication files with a parts list and placement file for assembly.
 
 ## Sources
 
 - [ESP32-S3-WROOM-1 data sheet, Espressif](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
-- [Electronics housings catalogue, Phoenix Contact](https://www.phoenixcontact.com/assets/be97e48b-d02b-4c50-879f-c680183873b5/epaper/1803327_EN_Elektronikgehaeuse_.pdf), pages 163 and 167
+- [1427DINCLIP drawing, Hammond](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf)
 - [BCX53 data sheet, Diodes Inc](https://www.diodes.com/datasheet/download/BCX53.pdf)
-- [SMBJ33CA data sheet, Vishay](https://www.vishay.com/docs/88392/smbj.pdf)
+- [SMBJ series data sheet, Vishay](https://www.vishay.com/docs/88392/smbj.pdf)
 - [Littelfuse 154 series fuse block](https://www.littelfuse.com/en/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-blocks/pcb-mount-fuse-blocks/154)
 - [CD74HC123 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/cd74hc123.pdf), used for the timing formula and spread
 - [NHD-0420AZ-FSW-GBW-33V3 data sheet, Newhaven](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf)
