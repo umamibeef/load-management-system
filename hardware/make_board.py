@@ -131,7 +131,8 @@ for ref, title, names, y, ty, size in (("J2", "J2 OUTPUTS", "OUT1 OUT2 OUT3 OUT4
 FX, FY, FW, FH = X0+.5, 52.2, 27.8, 9.2   # middle of the copper line
 def rectangle(x, y, w, h, layer, line, fill):
     b = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); b.SetStart(pcbnew.VECTOR2I(mm(x), mm(y))); b.SetEnd(pcbnew.VECTOR2I(mm(x+w), mm(y+h))); b.SetLayer(layer); b.SetWidth(mm(line)); b.SetFilled(fill); bd.Add(b); return b
-frame = rectangle(FX, FY, FW, FH, pcbnew.F_Cu, .6, False); frame.SetCornerRadius(mm(1)); frame.SetHasSolderMask(True); frame.SetNet(bd.FindNet("GND"))
+for x, y, w, h in ((FX-.3, FY-.3, FW+.6, .6), (FX-.3, FY+FH-.3, FW+.6, .6), (FX-.3, FY-.3, .6, FH+.6), (FX+FW-.3, FY-.3, .6, FH+.6)):   # four solid bars, because a drawn line has round corners
+    bar = rectangle(x, y, w, h, pcbnew.F_Cu, 0, True); bar.SetHasSolderMask(True); bar.SetNet(bd.FindNet("GND"))
 LX = FX+1.4
 word("SHED BOX CONTROLLER", LX, FY+1.9, 1.38, left=True); word("REV A  24 V DC CLASS 2  1 A MAX", LX, FY+4.1, .92, left=True)
 rectangle(LX, FY+5.3, FW-2.8, 2.7, pcbnew.F_SilkS, .1, True)
