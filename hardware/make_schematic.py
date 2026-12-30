@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the KiCad schematic, project library and footprints for the controller board.
+"""Writes the KiCad schematic, project library and footprints for the control board.
 
 Run it from this folder. Once you start editing in KiCad, stop running it: it overwrites.
 """
@@ -279,7 +279,7 @@ open("shedbox.pretty/DIN_Clip_Hole_4.3mm.kicad_mod", "w").write('''(footprint "D
 )
 ''')
 import make_3d; make_3d.apply()
-write(pr, "Shed box controller")
+write(pr, "Load Shedder remote unit: control board")
 if not os.path.exists("shed-controller.kicad_pro"): open("shed-controller.kicad_pro", "w").write('{"meta": {"filename": "shed-controller.kicad_pro", "version": 1}}\n')
 
 # ---------------------------------------------------------------- check KiCad reads the same circuit that was intended

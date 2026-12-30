@@ -72,7 +72,7 @@ if __name__ == "__main__":
     corners = table(("Supply, V", "Temperature, °C", "Gain", "Relay voltage, V", "Short current, mA", "Short power, W", "Other outputs, V"), [(r["rail V"], r["temp C"], r["gain"], f"{f(r,'relay V'):.2f}", f"{f(r,'short mA'):.1f}", f"{f(r,'short W'):.2f}", f"{f(r,'other outputs V'):.2f}") for r in S])
     good = not nfail and w.returncode == 0
     open(H+"/report.html", "w").write(f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shed box controller: simulation report</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Load Shedder remote unit, control board: simulation report</title>
 <style>
 :root {{ color-scheme: light dark; --bg:#f9f9f9; --card:#fff; --ink:#191919; --mute:#666; --grid:#e6e6e6; --c1:#257de0; --c2:#f47230; --c3:#00b894; --ok:#006c10; --bad:#b52a2b }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg:#0b0b0b; --card:#191919; --ink:#efefef; --mute:#9c9c9c; --grid:#383838; --c1:#338ced; --c2:#e76624; --c3:#00a888; --ok:#0aac23; --bad:#eb6263 }} }}
@@ -86,7 +86,7 @@ figure {{ margin:20px 0; background:var(--card); padding:14px }} figcaption {{ f
 .tip {{ position:absolute; top:34px; background:var(--card); border:1px solid var(--grid); padding:6px 9px; font-size:13px; pointer-events:none; white-space:nowrap }}
 details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {{ font-size:14px }}
 </style></head><body><main>
-<h1>Shed box controller: simulation report</h1>
+<h1>Load Shedder remote unit, control board: simulation report</h1>
 <div class="sum"><b>{npass} of {npass+nfail} checks on the transistor circuits pass. The calculated watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its 100 ms limit.</b><br>These are simulations and calculations. No board has been built or measured.</div>
 <ul>
 <li>The relay gets at least {min(f(r, 'relay V') for r in lo):.1f} V with 20 V at J1. It needs 18.5 V.</li>

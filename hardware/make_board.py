@@ -134,8 +134,9 @@ def rectangle(x, y, w, h, layer, line, fill):
 for x, y, w, h in ((FX-.3, FY-.3, FW+.6, .6), (FX-.3, FY+FH-.3, FW+.6, .6), (FX-.3, FY-.3, .6, FH+.6), (FX+FW-.3, FY-.3, .6, FH+.6)):   # four solid bars, because a drawn line has round corners
     bar = rectangle(x, y, w, h, pcbnew.F_Cu, 0, True); bar.SetHasSolderMask(True); bar.SetNet(bd.FindNet("GND"))
 LX = FX+1.4
-word("SHED BOX CONTROLLER", LX, FY+1.9, 1.38, left=True); word("REV A  24 V DC CLASS 2  1 A MAX", LX, FY+4.1, .92, left=True)
-rectangle(LX, FY+5.3, FW-2.8, 2.7, pcbnew.F_SilkS, .1, True)
+word("LOAD SHEDDER REMOTE UNIT", LX, FY+1.55, 1.12, left=True)
+word("CONTROL BOARD  REV A", LX, FY+3.2, .92, left=True); word("24 V DC CLASS 2  1 A MAX", LX, FY+4.7, .92, left=True)
+rectangle(LX, FY+5.75, FW-2.8, 2.5, pcbnew.F_SilkS, .1, True)
 word("F1   1 A SLOW   125 V", 6.8, mid("F1")[1], 1, 90);
 word("USB", 53.7, 41, 1); word("STATUS", taken["LED1"][0]+.3, 33.1, 1, left=True); word("BOOT", 67.6, mid("S1")[1], 1); word("RESET", 68.1, mid("S2")[1], 1); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
 for k, v in enumerate("1248"): word(v, pin("SW1", k+1)[0], 67.5, 1)
