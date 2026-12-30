@@ -36,10 +36,10 @@ def draw(v240, ntr=False):
     # voltage sensor
     box(720, 160, 910, 280, "#e8eaf6"); t(815, 152, "Voltage sensor", 16, "middle", w="bold"); t(730, 195, "brown", 14); t(730, 255, "blue", 14); t(900, 195, "white", 14, "end"); t(900, 255, "black", 14, "end"); t(815, 225, "SPT-0375-300", 14, "middle")
     # current sensor
-    o.append(f'<ellipse cx="{Lx}" cy="650" rx="44" ry="15" fill="none" stroke="#37474f" stroke-width="9"/>'); t(330, 628, "CT around L1, arrow pointing to the load" if ntr else "Current sensor (CT) around L1 only, arrow pointing to the load", 15)
+    o.append(f'<ellipse cx="{Lx}" cy="650" rx="44" ry="15" fill="none" stroke="#37474f" stroke-width="9"/>'); t(330, 628, "CT around L1, its \"Label Toward Source\" side facing the breaker" if ntr else "Current sensor (CT) around L1 only, \"Label Toward Source\" side facing the breaker", 15)
     if ntr:
         o.append(f'<ellipse cx="{Nx}" cy="700" rx="44" ry="15" fill="none" stroke="#37474f" stroke-width="9"/>'); p(LOW, (344, 695), (1110, 695), (1110, 645)); p(LOW, (344, 710), (1130, 710), (1130, 660)); dot(1110, 645, LOW); dot(1130, 660, LOW)
-        t(360, 740, "Second CT around L2, arrow pointing to the breaker. Same part and same rating as the first.", 15); t(360, 760, "The two are wired in parallel, so the board reads the average of L1 and L2.", 15)
+        t(360, 740, "Second CT around L2, that side facing the load instead. Same part and rating as the first.", 15); t(360, 760, "The two are wired in parallel, so the board reads the average of L1 and L2.", 15)
     elif v240: t(330, 700, "If the load also has a neutral (most ranges and dryers),", 15); t(330, 720, "use the version with two current sensors instead.", 15)
     # low-voltage boards
     p(LOW, (910, 190), (1190, 190)); p(LOW, (910, 250), (1160, 250), (1160, 220), (1190, 220)); p(LOW, (224, 645), (1110, 645), (1110, 270), (1190, 270)); p(LOW, (224, 660), (1130, 660), (1130, 300), (1190, 300))

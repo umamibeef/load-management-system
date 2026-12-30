@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Builds images/box-3d.html, a 3D view of the single-circuit box that opens in any browser. Run: python3 make_box_3d.py
+Positions and wires come from make_box.py. The two boards are exported from KiCad with their real parts. Depths are set in box-3d.js."""
+import array, base64, contextlib, io, json, os, runpy, struct, subprocess, sys, tempfile
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+b64 = lambda a: base64.b64encode(a.tobytes()).decode()
+
+def board(pcb, origin):
+    """Exports a board and merges its thousands of faces into one mesh per color, in units of 0.01 mm."""
+    with tempfile.TemporaryDirectory() as d:
+        f = os.path.join(d, "b.glb"); subprocess.run([CLI, "pcb", "export", "glb", "-f", "--subst-models", "--no-dnp", "--include-silkscreen", "--include-soldermask", "--include-pads", "--user-origin", origin, "-o", f, pcb], check=True, capture_output=True); raw = open(f, "rb").read()
+    n = struct.unpack("<I", raw[12:16])[0]; j = json.loads(raw[20:20+n]); data = raw[28+n:]; out = {}
+    def read(i):
+        a = j["accessors"][i]; v = j["bufferViews"][a["bufferView"]]; k = {"SCALAR": 1, "VEC3": 3}[a["type"]]; code = {5123: "H", 5125: "I", 5126: "f", 5121: "B"}[a["componentType"]]
+        size = struct.calcsize(code)*k; st = v.get("byteStride", size); p = v.get("byteOffset", 0)+a.get("byteOffset", 0)
+        assert st == size; return array.array(code, data[p:p+size*a["count"]])
+    def mul(A, B): return [sum(A[k*4+r]*B[c*4+k] for k in range(4)) for c in range(4) for r in range(4)]
+    def local(nd):
+        if "matrix" in nd: return nd["matrix"]
+        x, y, z, w = nd.get("rotation", (0, 0, 0, 1)); s = nd.get("scale", (1, 1, 1)); t = nd.get("translation", (0, 0, 0))
+        R = [1-2*(y*y+z*z), 2*(x*y+z*w), 2*(x*z-y*w), 2*(x*y-z*w), 1-2*(x*x+z*z), 2*(y*z+x*w), 2*(x*z+y*w), 2*(y*z-x*w), 1-2*(x*x+y*y)]
+        return [R[0]*s[0], R[1]*s[0], R[2]*s[0], 0, R[3]*s[1], R[4]*s[1], R[5]*s[1], 0, R[6]*s[2], R[7]*s[2], R[8]*s[2], 0, *t, 1]
+    def walk(i, M):
+        nd = j["nodes"][i]; M = mul(M, local(nd))
+        if "mesh" in nd:
+            for p in j["meshes"][nd["mesh"]]["primitives"]:
+                m = j["materials"][p["material"]]["pbrMetallicRoughness"]; key = tuple(round(c, 3) for c in m.get("baseColorFactor", (1, 1, 1, 1)))
+                pos, idx = out.setdefault(key, ({}, array.array("I"))); v = read(p["attributes"]["POSITION"]); q = []
+                for a in range(0, len(v), 3):
+                    x, y, z = v[a:a+3]; P = tuple(round(1e5*(M[r]*x+M[4+r]*y+M[8+r]*z+M[12+r])) for r in range(3)); q.append(pos.setdefault(P, len(pos)))
+                ix = read(p["indices"]) if "indices" in p else range(len(q))
+                for a in range(0, len(ix), 3):
+                    t = [q[ix[a+b]] for b in range(3)]
+                    if len(set(t)) == 3: idx.extend(t)
+        for c in nd.get("children", ()): walk(c, M)
+    for r in j["scenes"][0]["nodes"]: walk(r, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
+    return [{"c": c, "p": b64(array.array("h", [q for P in pos for q in P])), "i": b64(idx)} for c, (pos, idx) in out.items()]
+
+def box(arg):
+    argv, sys.argv = sys.argv, ["make_box.py", arg]
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()): g = runpy.run_path("make_box.py")
+    sys.argv = argv; return {k.lower(): g[k] for k in ("PARTS", "WIRES", "SCREWS", "RINGS", "LIST")}
+
+D = {"versions": {k: box(a) for k, a in (("neutral", "neutral"), ("240", "240"), ("120", "120"))},
+     "control": board("../hardware/LS-RU-CTRL.kicad_pcb", "0x-5mm"), "metering": board("../metering/LS-RU-METER.kicad_pcb", "0x0mm")}
+h = open("box-3d.template.html").read()
+for k, v in (("/*THREE*/", open("three.min.js").read()), ("/*DATA*/", "const D = "+json.dumps(D, separators=(",", ":"))+";"), ("/*APP*/", open("box-3d.js").read())):
+    assert h.count(k) == 1; h = h.replace(k, v.replace("</script", "<\\/script"))
+open("box-3d.html", "w").write(h); print(f"box-3d.html, {len(h)/1e6:.1f} MB")

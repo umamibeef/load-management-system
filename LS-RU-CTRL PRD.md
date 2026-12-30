@@ -376,6 +376,10 @@ The board has no enclosure. It clips to the DIN rail and sits on the level rail 
 
 ### Inside the single-circuit box
 
+Open `images/box-3d.html` in a browser to turn the box around, open the door and pick out wires. `images/make_box_3d.py` builds it from the same positions as the drawings and from the real boards. Depths of the fuse holder, switch, terminals, feedback contact and wires are estimates, and so are the cover and door display.
+
+![The box in 3D, range or dryer version](images/box-3d.png)
+
 240 V circuit:
 
 ![Inside the box with a 240 V circuit](images/box-240v.png)

@@ -73,13 +73,13 @@
 <text x="900" y="255" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">black</text>
 <text x="815" y="225" font-size="14" text-anchor="middle" fill="#222222" font-weight="normal">SPT-0375-300</text>
 <ellipse cx="180" cy="650" rx="44" ry="15" fill="none" stroke="#37474f" stroke-width="9"/>
-<text x="330" y="628" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">CT around L1, arrow pointing to the load</text>
+<text x="330" y="628" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">CT around L1, its "Label Toward Source" side facing the breaker</text>
 <ellipse cx="300" cy="700" rx="44" ry="15" fill="none" stroke="#37474f" stroke-width="9"/>
 <polyline points="344,695 1110,695 1110,645" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="344,710 1130,710 1130,660" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="1110" cy="645" r="6" fill="#2e7d32"/>
 <circle cx="1130" cy="660" r="6" fill="#2e7d32"/>
-<text x="360" y="740" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">Second CT around L2, arrow pointing to the breaker. Same part and same rating as the first.</text>
+<text x="360" y="740" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">Second CT around L2, that side facing the load instead. Same part and rating as the first.</text>
 <text x="360" y="760" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">The two are wired in parallel, so the board reads the average of L1 and L2.</text>
 <polyline points="910,190 1190,190" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="910,250 1160,250 1160,220 1190,220" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
