@@ -1,212 +1,252 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2080 2161" width="2080" height="2161" font-family="Helvetica, Arial, sans-serif"><rect width="2080" height="2161" fill="#fff"/><text x="60.0" y="45.0" font-size="28" text-anchor="start" font-weight="bold" fill="#222">Inside the single-circuit box: one 240 V circuit with metering, to scale</text>
-<text x="60.0" y="76.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Bud NBF-32218 seen from the front, door open. Wires are drawn over the parts so you can follow them. Heavy wires are drawn thinner than they are. Dot = joined. Orange screws = what holds each part to the steel back panel.</text>
-<text x="550.0" y="115.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#d32f2f">LINE-VOLTAGE SIDE</text>
-<text x="1530.0" y="115.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#388e3c">LOW-VOLTAGE SIDE</text>
-<rect x="60.0" y="130.0" width="1960.0" height="1246.0" fill="#fafafa" stroke="#222" stroke-width="1.6" rx="14"/>
-<rect x="105.5" y="158.0" width="1869.0" height="1190.0" fill="#e4e8ea" stroke="#90a4ae" stroke-width="1.6" />
-<circle cx="130.0" cy="186.0" r="9" fill="#fff" stroke="#607d8b" stroke-width="3"/><path d="M125.0 186.0h10M130.0 181.0v10" stroke="#607d8b" stroke-width="2.5"/>
-<circle cx="1950.0" cy="186.0" r="9" fill="#fff" stroke="#607d8b" stroke-width="3"/><path d="M1945.0 186.0h10M1950.0 181.0v10" stroke="#607d8b" stroke-width="2.5"/>
-<circle cx="130.0" cy="1320.0" r="9" fill="#fff" stroke="#607d8b" stroke-width="3"/><path d="M125.0 1320.0h10M130.0 1315.0v10" stroke="#607d8b" stroke-width="2.5"/>
-<circle cx="1950.0" cy="1320.0" r="9" fill="#fff" stroke="#607d8b" stroke-width="3"/><path d="M1945.0 1320.0h10M1950.0 1315.0v10" stroke="#607d8b" stroke-width="2.5"/>
-<rect x="105.5" y="574.5" width="1778.0" height="245.0" fill="#cfd8dc" stroke="#78909c" stroke-width="1.6" />
-<rect x="105.5" y="501.0" width="66.5" height="392.0" fill="#d7d7d7" stroke="#333" stroke-width="1.6" />
-<text x="143.8" y="697.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 143.8 697.0)">End bracket</text>
-<rect x="172.0" y="504.5" width="84.0" height="385.0" fill="#c5e1a5" stroke="#333" stroke-width="1.6" />
-<text x="219.0" y="697.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 219.0 697.0)">Ground terminal</text>
-<rect x="256.0" y="399.5" width="378.0" height="595.0" fill="#fff3c4" stroke="#333" stroke-width="1.6" />
-<text x="445.0" y="691.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Contactor</text>
-<text x="445.0" y="711.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">ESB40 or ESB63</text>
-<rect x="634.0" y="399.5" width="63.0" height="595.0" fill="#fff9c4" stroke="#333" stroke-width="1.6" />
-<text x="670.5" y="697.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 670.5 697.0)">Feedback contact</text>
-<rect x="697.0" y="424.0" width="245.0" height="546.0" fill="#ffcdd2" stroke="#333" stroke-width="1.6" />
-<text x="819.5" y="691.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Fuses</text>
-<text x="819.5" y="711.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">2-pole</text>
-<rect x="942.0" y="399.5" width="63.0" height="595.0" fill="#ffe0b2" stroke="#333" stroke-width="1.6" />
-<text x="978.5" y="697.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 978.5 697.0)">Override switch</text>
-<rect x="1005.0" y="417.0" width="43.4" height="560.0" fill="#b2dfdb" stroke="#333" stroke-width="1.6" />
-<text x="1031.7" y="697.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 1031.7 697.0)">Relay</text>
-<rect x="1048.4" y="158.0" width="14.0" height="1190.0" fill="#616161" stroke="#333" stroke-width="1.6" />
-<text x="1055.4" y="124.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">partition</text>
-<rect x="648.0" y="1014.8" width="396.2" height="325.5" fill="#c5cae9" stroke="#333" stroke-width="1.6" />
-<text x="846.1" y="1161.8" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Voltage sensor</text>
-<text x="846.1" y="1186.3" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Magnelab SPT-0375-300</text>
-<image href="board-top.png" x="1052.2" y="254.4" width="662.1" height="886.3" style="mix-blend-mode:normal" clip-path="url(#cb)"/><clipPath id="cb"><rect x="1082.0" y="268.6" width="602" height="857.5"/></clipPath>
-<clipPath id="mb"><rect x="1701.5" y="963.0" width="224" height="364"/></clipPath><image href="metering-top.png" x="1697.5" y="959.9" width="232.3" height="370.1" clip-path="url(#mb)"/>
-<rect x="1689.6" y="501.0" width="66.5" height="392.0" fill="#d7d7d7" stroke="#333" stroke-width="1.6" />
-<text x="1727.9" y="697.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 1727.9 697.0)">End bracket</text>
-<polyline points="88.0,1376.0 88.0,214.0 340.0,214.0 340.0,417.0" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="88.0,1376.0 88.0,214.0 340.0,214.0 340.0,417.0" fill="none" stroke="#d32f2f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="159.4,1376.0 159.4,263.0 494.0,263.0 494.0,417.0" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="159.4,1376.0 159.4,263.0 494.0,263.0 494.0,417.0" fill="none" stroke="#7b1fa2" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="340.0,977.0 340.0,1376.0" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="340.0,977.0 340.0,1376.0" fill="none" stroke="#d32f2f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="494.0,977.0 494.0,1376.0" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="494.0,977.0 494.0,1376.0" fill="none" stroke="#7b1fa2" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="200.0,1376.0 200.0,872.0" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><polyline points="200.0,1376.0 200.0,872.0" fill="none" stroke="#388e3c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="249.0,1376.0 249.0,1026.0 231.5,998.0 231.5,872.0" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><polyline points="249.0,1376.0 249.0,1026.0 231.5,998.0 231.5,872.0" fill="none" stroke="#388e3c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="179.0,1292.0 218.2,1292.0 218.2,872.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="179.0,1292.0 218.2,1292.0 218.2,872.0" fill="none" stroke="#388e3c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="179.0" cy="1292.0" r="9" fill="#fff" stroke="#388e3c" stroke-width="3"/><path d="M174.0 1292.0h10M179.0 1287.0v10" stroke="#388e3c" stroke-width="2.5"/>
-<polyline points="340.0,368.0 756.5,368.0 756.5,445.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="340.0,368.0 756.5,368.0 756.5,445.0" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="494.0,326.0 882.5,326.0 882.5,445.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="494.0,326.0 882.5,326.0 882.5,445.0" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="756.5,949.0 756.5,987.5 973.5,987.5 973.5,970.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="756.5,949.0 756.5,987.5 973.5,987.5 973.5,970.0" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="756.5,987.5 588.5,987.5 588.5,1103.0 648.0,1103.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="756.5,987.5 588.5,987.5 588.5,1103.0 648.0,1103.0" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="882.5,949.0 882.5,966.5 620.0,966.5 620.0,1250.0 648.0,1250.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="882.5,949.0 882.5,966.5 620.0,966.5 620.0,1250.0 648.0,1250.0" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="643.8,966.5 643.8,396.0 606.0,396.0 606.0,424.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="643.8,966.5 643.8,396.0 606.0,396.0 606.0,424.0" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="917.5,987.5 917.5,389.0 1017.6,389.0 1017.6,431.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="917.5,987.5 917.5,389.0 1017.6,389.0 1017.6,431.0" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1037.2,431.0 1037.2,284.0 557.0,284.0 557.0,424.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1037.2,431.0 1037.2,284.0 557.0,284.0 557.0,424.0" fill="none" stroke="#8d3b00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="973.5,410.0 973.5,284.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="973.5,410.0 973.5,284.0" fill="none" stroke="#8d3b00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1017.6,963.0 1017.6,1152.0 1136.7,1152.0 1136.7,1081.9" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1017.6,963.0 1017.6,1152.0 1136.7,1152.0 1136.7,1081.9" fill="none" stroke="#37474f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1037.2,963.0 1037.2,1176.5 1163.9,1176.5 1163.9,1081.9" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1037.2,963.0 1037.2,1176.5 1163.9,1176.5 1163.9,1081.9" fill="none" stroke="#37474f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="657.8,977.0 657.8,1360.6 1190.1,1360.6 1190.1,1081.9" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="657.8,977.0 657.8,1360.6 1190.1,1360.6 1190.1,1081.9" fill="none" stroke="#0277bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="681.6,977.0 681.6,1003.6 1027.4,1003.6 1027.4,1201.0 1216.8,1201.0 1216.8,1081.9" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="681.6,977.0 681.6,1003.6 1027.4,1003.6 1027.4,1201.0 1216.8,1201.0 1216.8,1081.9" fill="none" stroke="#0277bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1044.2,1229.0 1656.0,1229.0 1656.0,935.0 1773.5,935.0 1773.5,1001.2" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1044.2,1229.0 1656.0,1229.0 1656.0,935.0 1773.5,935.0 1773.5,1001.2" fill="none" stroke="#0277bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1044.2,1257.0 1673.5,1257.0 1673.5,917.5 1800.2,917.5 1800.2,1001.2" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1044.2,1257.0 1673.5,1257.0 1673.5,917.5 1800.2,917.5 1800.2,1001.2" fill="none" stroke="#0277bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="340" cy="1180" rx="50" ry="19" fill="none" stroke="#263238" stroke-width="13"/>
-<polyline points="340.0,1152.0 340.0,1177.2" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="340.0,1152.0 340.0,1177.2" fill="none" stroke="#d32f2f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="389.0,1173.0 417.0,1173.0 417.0,1313.0 1684.0,1313.0 1684.0,900.0 1826.8,900.0 1826.8,1001.2" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="389.0,1173.0 417.0,1173.0 417.0,1313.0 1684.0,1313.0 1684.0,900.0 1826.8,900.0 1826.8,1001.2" fill="none" stroke="#00897b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="389.0,1190.5 400.9,1190.5 400.9,1334.0 1695.9,1334.0 1695.9,882.5 1853.5,882.5 1853.5,1001.2" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="389.0,1190.5 400.9,1190.5 400.9,1334.0 1695.9,1334.0 1695.9,882.5 1853.5,882.5 1853.5,1001.2" fill="none" stroke="#00897b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1487.3,281.1 1487.3,221.0 1978.0,221.0 1978.0,1089.8 1920.5,1089.8" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="1487.3,281.1 1487.3,221.0 1978.0,221.0 1978.0,1089.8 1920.5,1089.8" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1635.0,1376.0 1635.0,1278.0 1073.6,1278.0 1073.6,214.0 1192.3,214.0 1192.3,318.0" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><polyline points="1635.0,1376.0 1635.0,1278.0 1073.6,1278.0 1073.6,214.0 1192.3,214.0 1192.3,318.0" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="158.0" cy="697.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M153.0 697.0h10M158.0 692.0v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="998.0" cy="697.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M993.0 697.0h10M998.0 692.0v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="1838.0" cy="697.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1833.0 697.0h10M1838.0 692.0v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="690.5" cy="1297.6" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M685.5 1297.6h10M690.5 1292.6v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="1001.7" cy="1057.5" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M996.7 1057.5h10M1001.7 1052.5v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="1722.5" cy="984.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1717.5 984.0h10M1722.5 979.0v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="1722.5" cy="1306.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1717.5 1306.0h10M1722.5 1301.0v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="1904.5" cy="984.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1899.5 984.0h10M1904.5 979.0v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="1904.5" cy="1306.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1899.5 1306.0h10M1904.5 1301.0v10" stroke="#ef6c00" stroke-width="2.5"/>
-<circle cx="340.0" cy="368.0" r="5.5" fill="#d32f2f"/>
-<circle cx="494.0" cy="326.0" r="5.5" fill="#7b1fa2"/>
-<circle cx="756.5" cy="987.5" r="5.5" fill="#d32f2f"/>
-<circle cx="643.8" cy="966.5" r="5.5" fill="#7b1fa2"/>
-<circle cx="917.5" cy="987.5" r="5.5" fill="#d32f2f"/>
-<circle cx="973.5" cy="284.0" r="5.5" fill="#8d3b00"/>
-<circle cx="88.0" cy="1180.0" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
-<text x="88.0" y="1185.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">1</text>
-<circle cx="159.4" cy="1250.0" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
-<text x="159.4" y="1255.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">1</text>
-<circle cx="340.0" cy="1299.0" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
-<text x="340.0" y="1304.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">2</text>
-<circle cx="494.0" cy="1299.0" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
-<text x="494.0" y="1304.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">2</text>
-<circle cx="200.0" cy="1110.0" r="13" fill="#fff" stroke="#388e3c" stroke-width="3"/>
-<text x="200.0" y="1115.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">3</text>
-<circle cx="249.0" cy="1180.0" r="13" fill="#fff" stroke="#388e3c" stroke-width="3"/>
-<text x="249.0" y="1185.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">3</text>
-<circle cx="676.0" cy="368.0" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
-<text x="676.0" y="373.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">4</text>
-<circle cx="795.0" cy="326.0" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
-<text x="795.0" y="331.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">4</text>
-<circle cx="588.5" cy="1047.0" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
-<text x="588.5" y="1052.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">5</text>
-<circle cx="620.0" cy="1194.0" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
-<text x="620.0" y="1199.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">5</text>
-<circle cx="643.8" cy="550.0" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
-<text x="643.8" y="555.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">7</text>
-<circle cx="917.5" cy="550.0" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
-<text x="917.5" y="555.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">6</text>
-<circle cx="725.0" cy="284.0" r="13" fill="#fff" stroke="#8d3b00" stroke-width="3"/>
-<text x="725.0" y="289.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">8</text>
-<circle cx="1096.0" cy="1152.0" r="13" fill="#fff" stroke="#37474f" stroke-width="3"/>
-<text x="1096.0" y="1157.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">9</text>
-<circle cx="1106.5" cy="1176.5" r="13" fill="#fff" stroke="#37474f" stroke-width="3"/>
-<text x="1106.5" y="1182.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">9</text>
-<circle cx="830.0" cy="1360.6" r="13" fill="#fff" stroke="#0277bd" stroke-width="3"/>
-<text x="830.0" y="1366.1" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">10</text>
-<circle cx="844.0" cy="1003.6" r="13" fill="#fff" stroke="#0277bd" stroke-width="3"/>
-<text x="844.0" y="1009.1" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">10</text>
-<circle cx="1355.0" cy="1229.0" r="13" fill="#fff" stroke="#0277bd" stroke-width="3"/>
-<text x="1355.0" y="1234.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">11</text>
-<circle cx="1439.0" cy="1257.0" r="13" fill="#fff" stroke="#0277bd" stroke-width="3"/>
-<text x="1439.0" y="1262.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">11</text>
-<circle cx="1250.0" cy="1313.0" r="13" fill="#fff" stroke="#00897b" stroke-width="3"/>
-<text x="1250.0" y="1318.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">12</text>
-<circle cx="1334.0" cy="1334.0" r="13" fill="#fff" stroke="#00897b" stroke-width="3"/>
-<text x="1334.0" y="1339.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">12</text>
-<circle cx="1978.0" cy="550.0" r="13" fill="#fff" stroke="#111" stroke-width="3"/>
-<text x="1978.0" y="555.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">13</text>
-<circle cx="1073.6" cy="690.0" r="13" fill="#fff" stroke="#111" stroke-width="3"/>
-<text x="1073.6" y="695.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">14</text>
-<text x="130.0" y="1400.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#222">from the breaker</text>
-<text x="382.0" y="1400.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#222">to the load</text>
-<text x="1635.0" y="1400.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#222">trunk cable socket (M12)</text>
-<text x="60.0" y="1446.0" font-size="22" text-anchor="start" font-weight="bold" fill="#222">Wires</text>
-<text x="60.0" y="1480.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">1</text>
-<text x="94.0" y="1480.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Breaker to contactor: L1 (red) and L2 (purple), full circuit size</text>
-<text x="60.0" y="1509.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">2</text>
-<text x="94.0" y="1509.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Contactor to load, full circuit size. The current sensor clamps around L1 only</text>
-<text x="60.0" y="1538.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">3</text>
-<text x="94.0" y="1538.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Ground: supply, load and steel panel all land on the ground terminal</text>
-<text x="60.0" y="1567.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">4</text>
-<text x="94.0" y="1567.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Taps: from the contactor's breaker side to the top of each fuse</text>
-<text x="60.0" y="1596.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">5</text>
-<text x="94.0" y="1596.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Fuse outputs to the voltage sensor: L1 to brown, L2 to blue</text>
-<text x="60.0" y="1625.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">6</text>
-<text x="94.0" y="1625.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Fused L1 to the override switch and to relay contact 11</text>
-<text x="60.0" y="1654.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">7</text>
-<text x="94.0" y="1654.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Fused L2 to contactor coil A2</text>
-<text x="1040.0" y="1480.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">8</text>
-<text x="1074.0" y="1480.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Switched L1: relay contact 14 and override switch to coil A1</text>
-<text x="1040.0" y="1509.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">9</text>
-<text x="1074.0" y="1509.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Relay coil A1 and A2 to CHANNEL 1: OUT and GND</text>
-<text x="1040.0" y="1538.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">10</text>
-<text x="1074.0" y="1538.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Feedback contact to CHANNEL 1: COM and FB</text>
-<text x="1040.0" y="1567.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">11</text>
-<text x="1074.0" y="1567.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Voltage sensor white and black to VOLTAGE + and −</text>
-<text x="1040.0" y="1596.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">12</text>
-<text x="1074.0" y="1596.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Current sensor to CURRENT + and −</text>
-<text x="1040.0" y="1625.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">13</text>
-<text x="1074.0" y="1625.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Qwiic cable, J6 to the metering board's LINK</text>
-<text x="1040.0" y="1654.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">14</text>
-<text x="1074.0" y="1654.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Trunk cable to J1</text>
-<text x="60.0" y="1731.0" font-size="22" text-anchor="start" font-weight="bold" fill="#222">How each part is held (side views, not to scale)</text>
-<rect x="60" y="1751" width="470" height="375" fill="#fff" stroke="#999"/>
-<text x="74.0" y="1779.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Rail and rail parts</text>
-<text x="74.0" y="1993.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">Rail: three M5 screws, nuts and lock washers through</text>
-<text x="74.0" y="2017.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">the steel panel. Contactor, fuses, switch, relay and the</text>
-<text x="74.0" y="2041.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">control board clip on. An end bracket at each end stops</text>
-<text x="74.0" y="2065.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">them sliding. Panel: four screws into the box's bosses.</text>
-<rect x="120" y="1801" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
-<rect x="130" y="1846" width="16" height="14" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
-<rect x="130" y="1902" width="16" height="14" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
-<rect x="130" y="1846" width="6" height="70" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
-<rect x="146" y="1816" width="170" height="130" fill="#fff3c4" stroke="#333" stroke-width="1.5"/>
-<text x="231.0" y="1886.0" font-size="16" text-anchor="middle" font-weight="normal" fill="#222">contactor</text>
-<rect x="104" y="1875" width="40" height="12" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
-<rect x="550" y="1751" width="470" height="375" fill="#fff" stroke="#999"/>
-<text x="564.0" y="1779.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Voltage sensor (490 g)</text>
-<text x="564.0" y="1993.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">Flat against the panel. Two #8-32 screws with lock</text>
-<text x="564.0" y="2017.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">washers go in from behind the panel, into the sensor's</text>
-<text x="564.0" y="2041.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">own threaded holes. Measure how deep the holes are</text>
-<text x="564.0" y="2065.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">first, so the screws don't bottom out.</text>
-<rect x="610" y="1801" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
-<rect x="620" y="1816" width="150" height="130" fill="#c5cae9" stroke="#333" stroke-width="1.5"/>
-<text x="705.0" y="1886.0" font-size="16" text-anchor="middle" font-weight="normal" fill="#222">sensor</text>
-<rect x="594" y="1833" width="60" height="11" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
-<rect x="594" y="1918" width="60" height="11" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
-<rect x="594" y="1828" width="10" height="21" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
-<rect x="594" y="1913" width="10" height="21" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
-<rect x="1040" y="1751" width="470" height="375" fill="#fff" stroke="#999"/>
-<text x="1054.0" y="1779.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Metering board</text>
-<text x="1054.0" y="1993.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">Four M3 standoffs, 10 mm tall, screwed to the panel.</text>
-<text x="1054.0" y="2017.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">The board screws onto them through its four corner</text>
-<text x="1054.0" y="2041.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">holes. Use nylon washers under the screw heads.</text>
-<text x="1054.0" y="2065.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222"></text>
-<rect x="1100" y="1801" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
-<rect x="1110" y="1821" width="60" height="12" fill="#ffcc80" stroke="#333" stroke-width="1.5"/>
-<rect x="1110" y="1929" width="60" height="12" fill="#ffcc80" stroke="#333" stroke-width="1.5"/>
-<rect x="1170" y="1809" width="10" height="144" fill="#1b5e20" stroke="#333" stroke-width="1.5"/>
-<rect x="1180" y="1819" width="12" height="16" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
-<rect x="1180" y="1927" width="12" height="16" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
-<rect x="1180" y="1851" width="34" height="40" fill="#74e08f" stroke="#333" stroke-width="1.5"/>
-<text x="1230.0" y="1886.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">board</text>
-<rect x="1530" y="1751" width="470" height="375" fill="#fff" stroke="#999"/>
-<text x="1544.0" y="1779.0" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Wires</text>
-<text x="1544.0" y="1993.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">Tie each bundle to screw-down tie mounts on the panel,</text>
-<text x="1544.0" y="2017.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">within 50 mm of each end. Power cables are held by</text>
-<text x="1544.0" y="2041.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">their glands. The current sensor closes around L1; tie</text>
-<text x="1544.0" y="2065.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">it so it can't slide. Ferrules on every stranded wire.</text>
-<rect x="1590" y="1801" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
-<rect x="1600" y="1859" width="26" height="40" fill="#eeeeee" stroke="#333" stroke-width="1.5"/>
-<circle cx="1648" cy="1879" r="24" fill="none" stroke="#111" stroke-width="5"/>
-<circle cx="1640" cy="1871" r="7" fill="#d32f2f"/>
-<circle cx="1656" cy="1871" r="7" fill="#7b1fa2"/>
-<circle cx="1648" cy="1887" r="7" fill="#ef6c00"/>
-<text x="1690.0" y="1884.0" font-size="16" text-anchor="start" font-weight="normal" fill="#222">tie mount</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2140 2394" width="2140" height="2394" font-family="Helvetica, Arial, sans-serif"><rect width="2140" height="2394" fill="#fff"/><text x="60.0" y="45.0" font-size="28" text-anchor="start" font-weight="bold" fill="#222">Inside the single-circuit box: one 240 V circuit up to 60 A with metering, to scale</text>
+<text x="60.0" y="76.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Bud NBF-32226 seen from the front, door open, covers off. Heavy wires are drawn thinner than they are. Dot = joined. Lines that cross without a dot are not joined. Orange screws hold each part to the steel plate.</text>
+<text x="762.0" y="115.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#d32f2f">LINE-VOLTAGE SIDE</text>
+<text x="1761.0" y="115.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#388e3c">LOW-VOLTAGE SIDE</text>
+<rect x="60.0" y="130.0" width="2019.6" height="1479.6" fill="#fafafa" stroke="#222" stroke-width="1.6" rx="14"/>
+<rect x="92.4" y="154.3" width="1954.8" height="1431.0" fill="#e4e8ea" stroke="#90a4ae" stroke-width="1.6" />
+<circle cx="114.0" cy="178.6" r="9" fill="#fff" stroke="#607d8b" stroke-width="3"/><path d="M109.0 178.6h10M114.0 173.6v10" stroke="#607d8b" stroke-width="2.5"/>
+<circle cx="2025.6" cy="178.6" r="9" fill="#fff" stroke="#607d8b" stroke-width="3"/><path d="M2020.6 178.6h10M2025.6 173.6v10" stroke="#607d8b" stroke-width="2.5"/>
+<circle cx="114.0" cy="1561.0" r="9" fill="#fff" stroke="#607d8b" stroke-width="3"/><path d="M109.0 1561.0h10M114.0 1556.0v10" stroke="#607d8b" stroke-width="2.5"/>
+<circle cx="2025.6" cy="1561.0" r="9" fill="#fff" stroke="#607d8b" stroke-width="3"/><path d="M2020.6 1561.0h10M2025.6 1556.0v10" stroke="#607d8b" stroke-width="2.5"/>
+<rect x="276.0" y="672.7" width="459.0" height="189.0" fill="#cfd8dc" stroke="#78909c" stroke-width="1.6" />
+<rect x="1350.6" y="672.7" width="99.9" height="189.0" fill="#cfd8dc" stroke="#78909c" stroke-width="1.6" />
+<rect x="303.0" y="616.0" width="51.3" height="302.4" fill="#d7d7d7" stroke="#333" stroke-width="1.6" />
+<text x="333.7" y="767.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 333.7 767.2)">End bracket</text>
+<rect x="354.3" y="618.7" width="64.8" height="297.0" fill="#c5e1a5" stroke="#333" stroke-width="1.6" />
+<text x="391.7" y="767.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 391.7 767.2)">Ground terminal</text>
+<rect x="419.1" y="556.6" width="189.0" height="421.2" fill="#ffcdd2" stroke="#333" stroke-width="1.6" />
+<text x="513.6" y="761.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Fuses</text>
+<text x="513.6" y="781.2" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">2-pole</text>
+<rect x="608.1" y="537.7" width="48.6" height="459.0" fill="#ffe0b2" stroke="#333" stroke-width="1.6" />
+<text x="637.4" y="767.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 637.4 767.2)">Override switch</text>
+<rect x="656.7" y="616.0" width="51.3" height="302.4" fill="#d7d7d7" stroke="#333" stroke-width="1.6" />
+<text x="687.4" y="767.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 687.4 767.2)">End bracket</text>
+<rect x="1361.4" y="616.0" width="51.3" height="302.4" fill="#d7d7d7" stroke="#333" stroke-width="1.6" />
+<text x="1392.1" y="767.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 1392.1 767.2)">End bracket</text>
+<rect x="1415.4" y="551.2" width="33.5" height="432.0" fill="#b2dfdb" stroke="#333" stroke-width="1.6" />
+<text x="1437.1" y="767.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 1437.1 767.2)">Relay</text>
+<rect x="897.0" y="508.5" width="378.0" height="517.3" fill="#fff3c4" stroke="#333" stroke-width="1.6" />
+<text x="1086.0" y="761.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Contactor</text>
+<text x="1086.0" y="781.2" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">ABB DP60C3P-2</text>
+<text x="1086.0" y="801.2" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">(middle pole not used)</text>
+<rect x="1275.0" y="605.2" width="70.2" height="324.0" fill="#fff9c4" stroke="#333" stroke-width="1.6" />
+<text x="1315.1" y="767.2" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 1315.1 767.2)">Feedback contact</text>
+<rect x="930.5" y="502.6" width="62.6" height="54.0" fill="#cfb26b" stroke="#333" stroke-width="1.6" />
+<rect x="934.8" y="472.9" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="972.6" y="472.9" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="930.5" y="977.8" width="62.6" height="54.0" fill="#cfb26b" stroke="#333" stroke-width="1.6" />
+<rect x="934.8" y="1031.8" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="972.6" y="1031.8" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1054.7" y="502.6" width="62.6" height="54.0" fill="#cfb26b" stroke="#333" stroke-width="1.6" />
+<rect x="1059.0" y="472.9" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1096.8" y="472.9" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1054.7" y="977.8" width="62.6" height="54.0" fill="#cfb26b" stroke="#333" stroke-width="1.6" />
+<rect x="1059.0" y="1031.8" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1096.8" y="1031.8" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1178.9" y="502.6" width="62.6" height="54.0" fill="#cfb26b" stroke="#333" stroke-width="1.6" />
+<rect x="1183.2" y="472.9" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1221.0" y="472.9" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1178.9" y="977.8" width="62.6" height="54.0" fill="#cfb26b" stroke="#333" stroke-width="1.6" />
+<rect x="1183.2" y="1031.8" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1221.0" y="1031.8" width="16.2" height="29.7" fill="#b0603a" stroke="#333" stroke-width="1.6" />
+<rect x="1005.0" y="478.8" width="13.5" height="32.4" fill="#b0bec5" stroke="#333" stroke-width="1.6" />
+<rect x="1029.3" y="478.8" width="13.5" height="32.4" fill="#b0bec5" stroke="#333" stroke-width="1.6" />
+<text x="1023.9" y="535.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">coil</text>
+<rect x="1453.2" y="154.3" width="10.8" height="1431.0" fill="#616161" stroke="#333" stroke-width="1.6" />
+<text x="1458.6" y="124.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">partition</text>
+<rect x="1129.2" y="1291.0" width="305.6" height="251.1" fill="#c5cae9" stroke="#333" stroke-width="1.6" />
+<text x="1282.0" y="1409.8" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Voltage sensor</text>
+<text x="1282.0" y="1431.4" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Magnelab SPT-0375-300</text>
+<rect x="1474.8" y="441.9" width="561.6" height="189.0" fill="#cfd8dc" stroke="#78909c" stroke-width="1.6" />
+<clipPath id="cb"><rect x="1501.8" y="205.6" width="464.40000000000003" height="661.5"/></clipPath><image href="board-top.png" x="1478.8" y="194.6" width="510.7" height="683.7" clip-path="url(#cb)"/>
+<clipPath id="mb"><rect x="1690.8" y="1091.2" width="172.8" height="280.8"/></clipPath><image href="metering-top.png" x="1687.7" y="1088.8" width="179.2" height="285.5" clip-path="url(#mb)"/>
+<rect x="1971.6" y="383.8" width="51.3" height="302.4" fill="#d7d7d7" stroke="#333" stroke-width="1.6" />
+<text x="2002.3" y="535.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 2002.3 535.0)">End bracket</text>
+<polyline points="146.4,1609.6 146.4,238.0 1210.2,238.0 1210.2,540.4" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="146.4,1609.6 146.4,238.0 1210.2,238.0 1210.2,540.4" fill="none" stroke="#d32f2f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="211.2,1609.6 211.2,308.2 961.8,308.2 961.8,540.4" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="211.2,1609.6 211.2,308.2 961.8,308.2 961.8,540.4" fill="none" stroke="#7b1fa2" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1210.2,994.0 1210.2,1226.2 870.0,1226.2 870.0,1609.6" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="1210.2,994.0 1210.2,1226.2 870.0,1226.2 870.0,1609.6" fill="none" stroke="#d32f2f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="961.8,994.0 961.8,1150.6 778.2,1150.6 778.2,1609.6" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="961.8,994.0 961.8,1150.6 778.2,1150.6 778.2,1609.6" fill="none" stroke="#7b1fa2" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="367.8,1609.6 367.8,902.2" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><polyline points="367.8,1609.6 367.8,902.2" fill="none" stroke="#388e3c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="686.4,1609.6 686.4,1328.8 386.7,1328.8 386.7,902.2" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><polyline points="686.4,1609.6 686.4,1328.8 386.7,1328.8 386.7,902.2" fill="none" stroke="#388e3c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="303.0,1544.8 303.0,1210.0 405.6,1210.0 405.6,902.2" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="303.0,1544.8 303.0,1210.0 405.6,1210.0 405.6,902.2" fill="none" stroke="#388e3c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="303.0" cy="1544.8" r="9" fill="#fff" stroke="#388e3c" stroke-width="3"/><path d="M298.0 1544.8h10M303.0 1539.8v10" stroke="#388e3c" stroke-width="2.5"/>
+<polyline points="1191.3,486.4 1191.3,378.4 466.1,378.4 466.1,567.4" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1191.3,486.4 1191.3,378.4 466.1,378.4 466.1,567.4" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="942.9,486.4 942.9,416.2 560.6,416.2 560.6,567.4" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="942.9,486.4 942.9,416.2 560.6,416.2 560.6,567.4" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="466.1,967.0 466.1,1058.8 632.4,1058.8 632.4,983.2" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="466.1,967.0 466.1,1058.8 632.4,1058.8 632.4,983.2" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="466.1,1058.8 466.1,1490.8 1129.2,1490.8" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="466.1,1058.8 466.1,1490.8 1129.2,1490.8" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="560.6,967.0 560.6,1436.8 1129.2,1436.8" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="560.6,967.0 560.6,1436.8 1129.2,1436.8" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="560.6,1021.0 751.2,1021.0 751.2,454.0 1011.5,454.0 1011.5,497.2" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="560.6,1021.0 751.2,1021.0 751.2,454.0 1011.5,454.0 1011.5,497.2" fill="none" stroke="#7b1fa2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="632.4,1058.8 826.8,1058.8 826.8,346.0 1423.5,346.0 1423.5,562.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="632.4,1058.8 826.8,1058.8 826.8,346.0 1423.5,346.0 1423.5,562.0" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1440.8,562.0 1440.8,432.4 1035.8,432.4 1035.8,497.2" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1440.8,562.0 1440.8,432.4 1035.8,432.4 1035.8,497.2" fill="none" stroke="#8d3b00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="632.4,551.2 632.4,432.4 1035.8,432.4" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="632.4,551.2 632.4,432.4 1035.8,432.4" fill="none" stroke="#8d3b00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1423.5,972.4 1423.5,923.8 1544.0,923.8 1544.0,833.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1423.5,972.4 1423.5,923.8 1544.0,923.8 1544.0,833.0" fill="none" stroke="#37474f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1440.8,972.4 1440.8,950.8 1565.0,950.8 1565.0,833.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1440.8,972.4 1440.8,950.8 1565.0,950.8 1565.0,833.0" fill="none" stroke="#37474f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1293.9,918.4 1293.9,1042.6 1585.2,1042.6 1585.2,833.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1293.9,918.4 1293.9,1042.6 1585.2,1042.6 1585.2,833.0" fill="none" stroke="#0277bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1326.3,918.4 1326.3,1010.2 1605.8,1010.2 1605.8,833.0" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1326.3,918.4 1326.3,1010.2 1605.8,1010.2 1605.8,833.0" fill="none" stroke="#0277bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="1210.2" cy="1118.2" rx="46" ry="18" fill="none" stroke="#263238" stroke-width="13"/>
+<polyline points="1210.2,1091.2 1210.2,1116.0" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><polyline points="1210.2,1091.2 1210.2,1116.0" fill="none" stroke="#d32f2f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1156.2" y="1123.2" font-size="14" text-anchor="end" font-weight="bold" fill="#222">Current sensor</text>
+<polyline points="1242.6,1107.4 1593.6,1107.4 1593.6,1048.0 1787.5,1048.0 1787.5,1120.7" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1242.6,1107.4 1593.6,1107.4 1593.6,1048.0 1787.5,1048.0 1787.5,1120.7" fill="none" stroke="#00897b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1242.6,1129.0 1609.8,1129.0 1609.8,1064.2 1808.1,1064.2 1808.1,1120.7" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1242.6,1129.0 1609.8,1129.0 1609.8,1064.2 1808.1,1064.2 1808.1,1120.7" fill="none" stroke="#00897b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1434.8,1382.8 1631.4,1382.8 1631.4,1080.4 1746.3,1080.4 1746.3,1120.7" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1434.8,1382.8 1631.4,1382.8 1631.4,1080.4 1746.3,1080.4 1746.3,1120.7" fill="none" stroke="#0277bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1434.8,1415.2 1653.0,1415.2 1653.0,1093.9 1766.9,1093.9 1766.9,1120.7" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><polyline points="1434.8,1415.2 1653.0,1415.2 1653.0,1093.9 1766.9,1093.9 1766.9,1120.7" fill="none" stroke="#0277bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1814.5,215.2 1814.5,186.7 1995.9,186.7 1995.9,1189.0 1859.8,1189.0" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><polyline points="1814.5,215.2 1814.5,186.7 1995.9,186.7 1995.9,1189.0 1859.8,1189.0" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1923.0,1609.6 1923.0,1507.0 2031.0,1507.0 2031.0,166.7 1586.9,166.7 1586.9,243.7" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><polyline points="1923.0,1609.6 1923.0,1507.0 2031.0,1507.0 2031.0,166.7 1586.9,166.7 1586.9,243.7" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="292.2" cy="767.2" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M287.2 767.2h10M292.2 762.2v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="721.5" cy="767.2" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M716.5 767.2h10M721.5 762.2v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="1488.3" cy="535.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1483.3 535.0h10M1488.3 530.0v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="2025.6" cy="535.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M2020.6 535.0h10M2025.6 530.0v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="1162.0" cy="1509.1" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1157.0 1509.1h10M1162.0 1504.1v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="1402.0" cy="1324.0" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1397.0 1324.0h10M1402.0 1319.0v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="1707.0" cy="1107.4" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1702.0 1107.4h10M1707.0 1102.4v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="1707.0" cy="1355.8" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1702.0 1355.8h10M1707.0 1350.8v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="1847.4" cy="1107.4" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1842.4 1107.4h10M1847.4 1102.4v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="1847.4" cy="1355.8" r="9" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1842.4 1355.8h10M1847.4 1350.8v10" stroke="#ef6c00" stroke-width="2.5"/>
+<circle cx="466.1" cy="1058.8" r="5.5" fill="#d32f2f"/>
+<circle cx="560.6" cy="1021.0" r="5.5" fill="#7b1fa2"/>
+<circle cx="632.4" cy="1058.8" r="5.5" fill="#d32f2f"/>
+<circle cx="1035.8" cy="432.4" r="5.5" fill="#8d3b00"/>
+<circle cx="146.4" cy="1210.0" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
+<text x="146.4" y="1215.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">1</text>
+<circle cx="211.2" cy="1274.8" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
+<text x="211.2" y="1280.3" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">1</text>
+<circle cx="870.0" cy="1512.4" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
+<text x="870.0" y="1517.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">2</text>
+<circle cx="778.2" cy="1512.4" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
+<text x="778.2" y="1517.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">2</text>
+<circle cx="367.8" cy="1399.0" r="13" fill="#fff" stroke="#388e3c" stroke-width="3"/>
+<text x="367.8" y="1404.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">3</text>
+<circle cx="686.4" cy="1426.0" r="13" fill="#fff" stroke="#388e3c" stroke-width="3"/>
+<text x="686.4" y="1431.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">3</text>
+<circle cx="654.0" cy="378.4" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
+<text x="654.0" y="383.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">4</text>
+<circle cx="735.0" cy="416.2" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
+<text x="735.0" y="421.7" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">4</text>
+<circle cx="600.0" cy="1490.8" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
+<text x="600.0" y="1496.3" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">5</text>
+<circle cx="600.0" cy="1436.8" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
+<text x="600.0" y="1442.3" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">5</text>
+<circle cx="751.2" cy="670.0" r="13" fill="#fff" stroke="#7b1fa2" stroke-width="3"/>
+<text x="751.2" y="675.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">7</text>
+<circle cx="826.8" cy="778.0" r="13" fill="#fff" stroke="#d32f2f" stroke-width="3"/>
+<text x="826.8" y="783.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">6</text>
+<circle cx="1334.4" cy="432.4" r="13" fill="#fff" stroke="#8d3b00" stroke-width="3"/>
+<text x="1334.4" y="437.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">8</text>
+<circle cx="1488.3" cy="923.8" r="13" fill="#fff" stroke="#37474f" stroke-width="3"/>
+<text x="1488.3" y="929.3" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">9</text>
+<circle cx="1509.9" cy="950.8" r="13" fill="#fff" stroke="#37474f" stroke-width="3"/>
+<text x="1509.9" y="956.3" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">9</text>
+<circle cx="1383.0" cy="1042.6" r="13" fill="#fff" stroke="#0277bd" stroke-width="3"/>
+<text x="1383.0" y="1048.1" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">10</text>
+<circle cx="1410.0" cy="1010.2" r="13" fill="#fff" stroke="#0277bd" stroke-width="3"/>
+<text x="1410.0" y="1015.7" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">10</text>
+<circle cx="1383.0" cy="1107.4" r="13" fill="#fff" stroke="#00897b" stroke-width="3"/>
+<text x="1383.0" y="1112.9" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">12</text>
+<circle cx="1415.4" cy="1129.0" r="13" fill="#fff" stroke="#00897b" stroke-width="3"/>
+<text x="1415.4" y="1134.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">12</text>
+<circle cx="1518.0" cy="1382.8" r="13" fill="#fff" stroke="#0277bd" stroke-width="3"/>
+<text x="1518.0" y="1388.3" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">11</text>
+<circle cx="1550.4" cy="1415.2" r="13" fill="#fff" stroke="#0277bd" stroke-width="3"/>
+<text x="1550.4" y="1420.7" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">11</text>
+<circle cx="1995.9" cy="940.0" r="13" fill="#fff" stroke="#111" stroke-width="3"/>
+<text x="1995.9" y="945.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">13</text>
+<circle cx="2031.0" cy="1210.0" r="13" fill="#fff" stroke="#111" stroke-width="3"/>
+<text x="2031.0" y="1215.5" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">14</text>
+<text x="222.0" y="1633.6" font-size="15" text-anchor="middle" font-weight="normal" fill="#222">from the breaker</text>
+<text x="772.8" y="1633.6" font-size="15" text-anchor="middle" font-weight="normal" fill="#222">to the load</text>
+<text x="1896.0" y="1633.6" font-size="15" text-anchor="middle" font-weight="normal" fill="#222">trunk cable socket (M12)</text>
+<text x="60.0" y="1679.6" font-size="22" text-anchor="start" font-weight="bold" fill="#222">Wires</text>
+<text x="60.0" y="1713.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">1</text>
+<text x="94.0" y="1713.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Breaker to contactor: L1 (red) and L2 (purple), full circuit size</text>
+<text x="60.0" y="1742.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">2</text>
+<text x="94.0" y="1742.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Contactor to load, full circuit size. The current sensor clamps around L1 only</text>
+<text x="60.0" y="1771.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">3</text>
+<text x="94.0" y="1771.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Ground: supply, load and steel panel all land on the ground terminal</text>
+<text x="60.0" y="1800.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">4</text>
+<text x="94.0" y="1800.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Taps: thin wires pushed onto the contactor's tabs, to the top of each fuse</text>
+<text x="60.0" y="1829.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">5</text>
+<text x="94.0" y="1829.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Fuse outputs to the voltage sensor: L1 to brown, L2 to blue</text>
+<text x="60.0" y="1858.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">6</text>
+<text x="94.0" y="1858.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Fused L1 to the override switch and to relay contact 11</text>
+<text x="60.0" y="1887.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">7</text>
+<text x="94.0" y="1887.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Fused L2 to contactor coil A2</text>
+<text x="1040.0" y="1713.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">8</text>
+<text x="1074.0" y="1713.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Switched L1: relay contact 14 and override switch to coil A1</text>
+<text x="1040.0" y="1742.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">9</text>
+<text x="1074.0" y="1742.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Relay coil A1 and A2 to CHANNEL 1: OUT and GND</text>
+<text x="1040.0" y="1771.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">10</text>
+<text x="1074.0" y="1771.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Feedback contact to CHANNEL 1: COM and FB</text>
+<text x="1040.0" y="1800.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">11</text>
+<text x="1074.0" y="1800.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Voltage sensor white and black to VOLTAGE + and −</text>
+<text x="1040.0" y="1829.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">12</text>
+<text x="1074.0" y="1829.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Current sensor to CURRENT + and −</text>
+<text x="1040.0" y="1858.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">13</text>
+<text x="1074.0" y="1858.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Qwiic cable, J6 to the metering board's LINK</text>
+<text x="1040.0" y="1887.6" font-size="17" text-anchor="start" font-weight="bold" fill="#222">14</text>
+<text x="1074.0" y="1887.6" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Trunk cable to J1</text>
+<text x="60.0" y="1964.6" font-size="22" text-anchor="start" font-weight="bold" fill="#222">How each part is held (side views, not to scale)</text>
+<rect x="60" y="1984.6000000000001" width="396" height="375" fill="#fff" stroke="#999"/>
+<text x="74.0" y="2012.6" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Rail and rail parts</text>
+<text x="74.0" y="2226.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">Three short rails, held with M5 screws, nuts and lock</text>
+<text x="74.0" y="2250.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">washers. Fuses, switch, relay, ground terminal and</text>
+<text x="74.0" y="2274.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">control board clip on. End brackets stop them sliding.</text>
+<text x="74.0" y="2298.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">The plate itself has four screws into the box.</text>
+<rect x="120" y="2034.6000000000001" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
+<rect x="130" y="2079.6000000000004" width="16" height="14" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
+<rect x="130" y="2135.6000000000004" width="16" height="14" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
+<rect x="130" y="2079.6000000000004" width="6" height="70" fill="#cfd8dc" stroke="#333" stroke-width="1.5"/>
+<rect x="146" y="2049.6000000000004" width="170" height="130" fill="#fff3c4" stroke="#333" stroke-width="1.5"/>
+<text x="231.0" y="2119.6" font-size="16" text-anchor="middle" font-weight="normal" fill="#222">fuses, relay...</text>
+<rect x="104" y="2108.6000000000004" width="40" height="12" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
+<rect x="876" y="1984.6000000000001" width="396" height="375" fill="#fff" stroke="#999"/>
+<text x="890.0" y="2012.6" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Voltage sensor (490 g)</text>
+<text x="890.0" y="2226.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">Flat against the panel. Two #8-32 screws with lock</text>
+<text x="890.0" y="2250.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">washers go in from behind the panel, into the sensor's</text>
+<text x="890.0" y="2274.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">own threaded holes. Measure how deep the holes are</text>
+<text x="890.0" y="2298.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">first, so the screws don't bottom out.</text>
+<rect x="936" y="2034.6000000000001" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
+<rect x="946" y="2049.6000000000004" width="150" height="130" fill="#c5cae9" stroke="#333" stroke-width="1.5"/>
+<text x="1031.0" y="2119.6" font-size="16" text-anchor="middle" font-weight="normal" fill="#222">sensor</text>
+<rect x="920" y="2066.6000000000004" width="60" height="11" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
+<rect x="920" y="2151.6000000000004" width="60" height="11" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
+<rect x="920" y="2061.6000000000004" width="10" height="21" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
+<rect x="920" y="2146.6000000000004" width="10" height="21" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
+<rect x="1284" y="1984.6000000000001" width="396" height="375" fill="#fff" stroke="#999"/>
+<text x="1298.0" y="2012.6" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Metering board</text>
+<text x="1298.0" y="2226.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">Four M3 standoffs, 10 mm tall, screwed to the panel.</text>
+<text x="1298.0" y="2250.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">The board screws onto them through its four corner</text>
+<text x="1298.0" y="2274.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">holes. Use nylon washers under the screw heads.</text>
+<text x="1298.0" y="2298.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222"></text>
+<rect x="1344" y="2034.6000000000001" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
+<rect x="1354" y="2054.6000000000004" width="60" height="12" fill="#ffcc80" stroke="#333" stroke-width="1.5"/>
+<rect x="1354" y="2162.6000000000004" width="60" height="12" fill="#ffcc80" stroke="#333" stroke-width="1.5"/>
+<rect x="1414" y="2042.6000000000001" width="10" height="144" fill="#1b5e20" stroke="#333" stroke-width="1.5"/>
+<rect x="1424" y="2052.6000000000004" width="12" height="16" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
+<rect x="1424" y="2160.6000000000004" width="12" height="16" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
+<rect x="1424" y="2084.6000000000004" width="34" height="40" fill="#74e08f" stroke="#333" stroke-width="1.5"/>
+<text x="1474.0" y="2119.6" font-size="16" text-anchor="start" font-weight="normal" fill="#222">board</text>
+<rect x="1692" y="1984.6000000000001" width="396" height="375" fill="#fff" stroke="#999"/>
+<text x="1706.0" y="2012.6" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Wires</text>
+<text x="1706.0" y="2226.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">Tie bundles to screw-down mounts, within 50 mm of</text>
+<text x="1706.0" y="2250.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">each end. Glands hold the power cables. Tie the</text>
+<text x="1706.0" y="2274.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">current sensor so it can't slide. Thin wires on tabs</text>
+<text x="1706.0" y="2298.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">get insulated crimp connectors.</text>
+<rect x="1752" y="2034.6000000000001" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
+<rect x="1762" y="2092.6000000000004" width="26" height="40" fill="#eeeeee" stroke="#333" stroke-width="1.5"/>
+<circle cx="1810" cy="2112.6000000000004" r="24" fill="none" stroke="#111" stroke-width="5"/>
+<circle cx="1802" cy="2104.6000000000004" r="7" fill="#d32f2f"/>
+<circle cx="1818" cy="2104.6000000000004" r="7" fill="#7b1fa2"/>
+<circle cx="1810" cy="2120.6000000000004" r="7" fill="#ef6c00"/>
+<text x="1852.0" y="2117.6" font-size="16" text-anchor="start" font-weight="normal" fill="#222">tie mount</text>
+<rect x="468" y="1984.6000000000001" width="396" height="375" fill="#fff" stroke="#999"/>
+<text x="482.0" y="2012.6" font-size="18" text-anchor="start" font-weight="bold" fill="#222">Contactor</text>
+<text x="482.0" y="2226.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">Its own metal base screws flat to the plate, with four</text>
+<text x="482.0" y="2250.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">screws, nuts and lock washers. It is not on a rail.</text>
+<text x="482.0" y="2274.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">Feedback contact snaps onto its side. Fit a clear</text>
+<text x="482.0" y="2298.6" font-size="14.5" text-anchor="start" font-weight="normal" fill="#222">cover over the terminals: they are live and exposed.</text>
+<rect x="528" y="2034.6000000000001" width="10" height="160" fill="#90a4ae" stroke="#455a64"/>
+<rect x="538" y="2044.6000000000001" width="6" height="140" fill="#90a4ae" stroke="#333" stroke-width="1.5"/>
+<rect x="544" y="2059.6000000000004" width="130" height="110" fill="#fff3c4" stroke="#333" stroke-width="1.5"/>
+<text x="609.0" y="2119.6" font-size="16" text-anchor="middle" font-weight="normal" fill="#222">contactor</text>
+<rect x="512" y="2048.6000000000004" width="44" height="9" fill="#ef6c00" stroke="#333" stroke-width="1.5"/>
+<rect x="512" y="2171.6000000000004" width="44" height="9" fill="#ef6c00" stroke="#333" stroke-width="1.5"/></svg>

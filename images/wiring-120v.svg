@@ -18,6 +18,9 @@
 <rect x="400" y="177" width="80" height="26" rx="6" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
 <line x1="400" y1="190" x2="480" y2="190" stroke="#c62828" stroke-width="2"/>
 <text x="440" y="171" font-size="14" text-anchor="middle" fill="#222222" font-weight="normal">Fuse</text>
+<text x="318" y="300" font-size="13" text-anchor="start" fill="#222222" font-weight="normal">L1 tap: thin wire pushes onto a tab on</text>
+<text x="318" y="319" font-size="13" text-anchor="start" fill="#222222" font-weight="normal">the contactor's L1 terminal. Neutral: at</text>
+<text x="318" y="338" font-size="13" text-anchor="start" fill="#222222" font-weight="normal">the neutral terminal</text>
 <rect x="120" y="380" width="320" height="190" rx="6" fill="#fffdf2" stroke="#222222" stroke-width="2"/>
 <text x="130" y="402" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">Contactor</text>
 <rect x="172" y="440" width="36" height="42" fill="#fffdf2"/>

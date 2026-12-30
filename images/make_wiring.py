@@ -20,6 +20,7 @@ def draw(v240):
     dot(Lx, 190, RED); p(RED, (Lx, 190), (560, 190), (720, 190)); dot(Nx, 250, two); p(two, (Nx, 250), (720, 250))
     for y, c, on in ((190, RED, True), (250, two, v240)):
         if on: box(400, y-13, 480, y+13, "#ffffff", c); o.append(f'<line x1="400" y1="{y}" x2="480" y2="{y}" stroke="{c}" stroke-width="2"/>'); t(440, y-19, "Fuse", 14, "middle")
+    for k, q in enumerate(("Taps: thin wires push onto tabs on", "the contactor's own L1 and L2 terminals") if v240 else ("L1 tap: thin wire pushes onto a tab on", "the contactor's L1 terminal. Neutral: at", "the neutral terminal")): t(318, 300+k*19, q, 13)
     # contactor
     box(120, 380, 440, 570, "#fffdf2"); t(130, 402, "Contactor", 16, w="bold")
     for x, c in ((Lx, RED),)+(((Nx, two),) if v240 else ()):

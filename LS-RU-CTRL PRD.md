@@ -58,18 +58,18 @@ The box switches ordinary household branch circuits: single-phase, 120 V or 240 
 
 | Circuit | Typical breaker | Contactor | Coil voltage |
 | --- | --- | --- | --- |
-| 120 V, one hot switched, neutral passes through | 15 or 20 A | ABB ESB25..N, 25 A | 110 to 120 V |
-| 240 V, both hots switched | 30 or 40 A | ABB ESB40..N, 40 A | 230 to 240 V |
-| 240 V, both hots switched | 50 or 60 A | ABB ESB63..N, 63 A | 230 to 240 V |
+| 120 V, one hot switched, neutral passes through | 15 or 20 A | ABB DP30C3P-1, 30 A | 110 to 120 V |
+| 240 V, both hots switched | 30 or 40 A | ABB DP40C3P-2, 40 A | 230 to 240 V |
+| 240 V, both hots switched | 50 or 60 A | ABB DP60C3P-2, 60 A | 230 to 240 V |
 
 One board handles up to four of these circuits in one box, in any mix. Each circuit has its own contactor, interface relay, coil fuse and override switch.
 
 - The contactor’s coil is fed from the circuit it switches, so the coil voltage follows the circuit voltage.
-- The currents are ABB’s general-use ratings. Motor loads are rated lower: 22 A for the ESB40 and 28 A for the ESB63 at 240 V single-phase.
-- The ESB40 and ESB63 are both 54 mm wide and accept 16 to 4 AWG wire.
+- These are definite-purpose contactors. The currents are ABB’s full-load motor ratings. For heating-type loads they are rated 40, 50 and 75 A.
+- Every power terminal has two 0.250 inch push-on tabs as well as the main connection. The thin wire to the coil fuses pushes onto a tab, so it never shares a screw with the full-size wire. The DP60 lug takes one 14 to 2 AWG wire. All three have three poles, because ABB offers the feedback contact block only on 3- and 4-pole models. The middle pole is not used.
 - The interface relay’s contact, which switches the coil, is rated 250 V AC and 6 A. That covers every coil in the table.
-- Exact contactor part numbers, including the 120 V coil versions, are still to pick per box.
-- ABB rates the ESB..N contactors for -25 to +55 C in operation. Confirm the same range for each exact part number picked.
+- The last digit of the part number is the coil: 1 is 120 V and 2 is 208 to 240 V.
+- ABB rates them for -40 to +65 C and lists CSA certification. Schneider’s 8910DPA was ruled out because it is rated from 0 C.
 - Three-phase circuits are out of scope.
 
 ## Goals and non-goals
@@ -79,7 +79,7 @@ One board handles up to four of these circuits in one box, in any mix. Each circ
 1. Every contactor opens on any fault, loss of power, loss of communication or controller failure, and hardware enforces it.
 2. One board controls one to four circuits, each independently.
 3. All of the box’s 24 V electronics sit on one board, in no more than 100 mm of rail.
-4. The box works unheated outdoors, mounted out of direct sun, with the air inside it from -25 to +55 C. The contactors set both limits. Every part on the board is rated wider, -40 to +85 C, except the pin headers at +80 C.
+4. The box works unheated outdoors, mounted out of direct sun, with the air inside it from -25 to +55 C. The contactors are rated wider, -40 to +65 C. Every part on the board is rated wider, -40 to +85 C, except the pin headers at +80 C.
 5. The board stays on the Class 2 side, so the box remains certifiable if a field evaluation is ever needed.
 6. One board design and one firmware image serve every remote unit, from a 120 V, 15 A circuit to a 240 V, 60 A one.
 7. Each box can be operated and read locally: buttons on the door, status on the lid display. The display may stop working below -20 C; everything else keeps working.
@@ -183,7 +183,7 @@ These set what the circuit has to make possible; the firmware itself is a separa
    - **Name:** The base unit keeps the names and sends them to the box, which stores a copy for its display.
    - **Replacement:** The base unit reports one box missing and one new. A person confirms the swap, and the new board takes over the number and the names.
    - **Channels:** At power-up every output is off, so a fitted contactor’s feedback input is on. Those channels are in use. The list is shown and stored when the box is confirmed. Channels not on it are never switched on. At later starts, a stored channel that does not show up is a fault, and it stays on the list. A welded contactor or an override switch left on looks like a missing channel, so check the list at commissioning.
-7. **Temperature:** The box temperature is estimated from the processor’s built-in sensor and reported on CAN, with warning thresholds at or inside the contactors’ limits of -25 and +55 C. The chip runs warmer than the air, so the difference is measured once on the bench and subtracted. This is a warning only, not a precise reading.
+7. **Temperature:** The box temperature is estimated from the processor’s built-in sensor and reported on CAN, with warning thresholds at or inside the box’s design limits of -25 and +55 C. The chip runs warmer than the air, so the difference is measured once on the bench and subtracted. This is a warning only, not a precise reading.
 8. **Display:** A blank, missing or faulty display, or a stuck display bus, never delays or changes the switching of a circuit. The display recovers by itself when it warms up.
 9. **RGB status LED:** Flashing red is a fault, slow-flashing blue is no permit from the base unit, steady yellow is a circuit forced on or off, and a brief green blink every 2 seconds is all circuits in automatic with no fault. The first that applies wins. Off, or green that does not blink, means the firmware is not running. The control loop drives it, so it also shows that the loop is alive.
 10. **Master switch test:** With every output commanded off, the firmware stops the heartbeat, confirms the master rail drops within 100 ms, then resumes. It leaves the pin high on one test and low on the next. If it does not drop, the firmware reports the fault and keeps every output off. The time since the last passed test is reported on CAN. Once a month the base unit sends a test request. The board then opens every circuit, including any forced on, runs the test, and closes them again after the usual 30 second wait. The base unit chooses the time and tests one box at a time. A board that has gone 35 days without a passed test reports it as a fault, but keeps its circuits running.
@@ -222,17 +222,17 @@ No dates are set yet. Each step is a gate: the next one starts when it passes. S
 
 - [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. An SMBJ28CA suppressor clamps at 45.4 V at its 13.3 A peak rating. The output transistors, input diode and 3.3 V converter are all rated 65 V or more, so the margin is wide.
 - [x] **Master switch and four channels:** Five BCX53 transistors, one as the master and one per channel, each channel with its own current limit. These replace the protected switch chips chosen earlier, which came in packages that are hard to replace by hand.
-- [x] **Feedback contact:** Use the normally closed contact of ABB’s EH04-11N add-on block, so a broken wire shows as a fault. ABB’s catalogue lists it for every ESB..N contactor from ESB16 to ESB100, with a minimum load of 17 V and 5 mA, which R8 meets. ABB’s catalogue does not call it a mirror contact, so weld detection is treated as likely but not guaranteed. No safety function depends on it, because the board cannot open a welded contactor in any case.
+- [ ] **Feedback contact:** Use the normally closed side of ABB’s CADP40-11 block, rated 600 V, so a broken wire shows as a fault. ABB’s catalogue lists it for the DP20 to DP60 3- and 4-pole contactors. Still to get from ABB: its size, and its minimum load, because R8 gives it only about 24 V and 5 mA and a contact made for heavier loads may not switch that reliably. ABB does not call it a mirror contact, so weld detection is likely but not guaranteed. No safety function depends on it.
 - [x] **Derating rule:** 80 percent for operating voltage, 60 percent for current and power.
 - [x] **Lowest trunk voltage:** At least 20 V at the farthest box, with worst-case wire lengths in the trunk length and voltage section. The headline figure is 150 m with 4 boxes on 14 AWG.
-- [x] **Box layout for four circuits:** Tracked outside this PRD, because it does not hold up the board. It must include a heat check, and ABB’s spacers between adjacent contactors that stay on for over an hour above 40 C.
+- [x] **Box layout for four circuits:** Tracked outside this PRD, because it does not hold up the board. It must include a heat check.
 - [x] **Display supply and logic levels:** The Newhaven NHD-0420AZ-FSW-GBW-33V3 runs on 3.3 V and has an ordinary 2.54 mm pin row, so there is no ribbon and no level shifter. A small adapter board solders to its pins and turns its parallel interface into I2C.
 - [x] **Display temperature rating:** The display is an LCD, not an OLED. The 20 x 4 LCDs checked are rated to operate from -20 to +70 C and to be stored from -30 to +80 C, so they fall 5 C short of the box’s -25 C. Accepted: the display may be slow, unreadable or blank below -20 C. Chosen: Newhaven NHD-0420AZ-FSW-GBW-33V3.
 - [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** Changed. No switch: the base unit gives each box a number, and the box stores it.
 - [x] **RS-485 footprint:** Left out.
 - [x] **Input clearance:** The 5 mm rule applies between the feedback wires and other circuits on the board, not between neighbouring pins of a plug. The exceptions are listed under safety and certification.
-- [x] **Mounting:** Two DIN-rail clips screwed to the back of the board. The Phoenix carrier chosen earlier is no longer made, and it cost 8 mm of space at each side. The clips are Hammond 1427DINCLIP, sold as a pair with screws. Hammond’s drawing gives two holes 29.75 mm apart, a 10 mm wide clip, and 14 mm of height. It says only “plastic”, so check that they suit -25 to +55 C. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 20 mm above and 36 mm below the board.
+- [x] **Mounting:** Two DIN-rail clips screwed to the back of the board. The Phoenix carrier chosen earlier is no longer made, and it cost 8 mm of space at each side. The clips are Hammond 1427DINCLIP, sold as a pair with screws. Hammond’s drawing gives two holes 29.75 mm apart, a 10 mm wide clip, and 14 mm of height. It says only “plastic”, so check that they suit -25 to +55 C. The single-circuit box, the Bud NBF-32226, is about 374 x 274 x 145 mm inside, which leaves about 14 mm above the board and about 137 mm below it, where the metering board goes.
 
 ## Proposed design
 
@@ -369,38 +369,25 @@ The board has no enclosure. It clips to the DIN rail and sits on the level rail 
 
 - **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), across the rail, one at each side edge. Four 4.3 mm holes take their #6 screws. Each clip sticks out about 0.7 mm past the board, so the board takes about 88 mm of rail. Each clip goes on with its spring tab at the top. The back of the board shows the outline of both clips, which way up they go, and where the rail runs. Keep solder joints, and tracks on the back, out from under them. `hardware/make_board.py` warns if a through-hole part lands there.
 - **Board outline:** 122.5 x 86 mm, with the 86 mm along the rail, two layers, black solder mask with white printing. The top right corner is cut away, 6.1 mm wide and 36.6 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
-- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides except USB. The four channel plugs fill the bottom edge. J1 (trunk), J3 (buttons), J4 (display) and J6 (metering) are on the top edge. The trunk cable has to come up from the M12 receptacle in the bottom wall, past the side of the board. With only about 20 mm above and 36 mm below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J5 (USB) faces right, over the cut-away corner. It is only used for programming at the bench, because on the rail the part to its right may block the plug.
+- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides except USB. The four channel plugs fill the bottom edge. J1 (trunk), J3 (buttons), J4 (display) and J6 (metering) are on the top edge. The trunk cable has to come up from the M12 receptacle in the bottom wall, past the side of the board. With only about 14 mm above the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J5 (USB) faces right, over the cut-away corner. It is only used for programming at the bench, because on the rail the part to its right may block the plug.
 - **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 86 x 122.5 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
-
-The line-voltage side of the rail, from the left: end bracket, ground terminal, contactor with its feedback contact, fuses, override switch, interface relay, partition. The voltage sensor and the current sensor used for metering are not on the rail.
-
-![Line-voltage side of the rail](images/rail-line-side.png)
-
-| Circuit | Line-voltage side | Left of 254 mm | Control board and end bracket, 98 mm |
-| --- | --- | --- | --- |
-| 120 V | 101 mm | 153 mm | Fits, with 55 mm to spare |
-| 240 V | 137 mm | 117 mm | Fits, with about 20 mm to spare |
 
 ### Inside the single-circuit box
 
 ![Inside the box with a 240 V circuit](images/box-240v.png)
 
-- **Back panel:** Bud's galvanized steel panel for this series, screwed to the bosses inside the box and joined to the ground terminal. The plastic version is 267 x 170 mm; the steel part number and size still need checking. Everything fixes to the panel, so nothing is drilled through the box except the cable glands and the M12 socket.
-- **Rail:** 81 mm below the top inside wall, not centred. That leaves room for the voltage sensor under the fuses. The control board then has about 20 mm above it and 36 mm below.
-- **Voltage sensor:** flat on the panel under the fuses, held by two #8-32 screws from behind into its own threaded holes. Its mains leads face left and its output leads face the partition.
-- **Metering board:** on four 10 mm M3 standoffs, to the right of the control board. Use its right-hand LINK socket: the left one is blocked by the control board.
-- **Low-voltage wires on the line side:** the feedback pair, the voltage sensor's output and the current sensor's leads. Use line-rated insulation, keep them apart from the mains wires, and pass them through the partition in a grommet.
-- **Taps:** each tap shares a contactor terminal with a full-size wire. Check that ABB allows the two sizes together, above all at 60 A. If not, a tap block is needed, and there is no room set aside for one.
-- **120 V circuit:** the same positions. L2 becomes neutral, runs straight through without the contactor's second pole or a fuse, and needs a neutral terminal.
-- **Drawn from data, not measured:** the contactor, fuse, switch and relay terminal positions are approximate. Follow the markings on each part.
-
-### Rail widths
-
-- **More circuits:** each extra 240 V circuit adds about 113 mm and each extra 120 V circuit about 78 mm. That needs more than one rail and a larger box, which is not laid out yet.
-- **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, off the rail, see above.
-- **Widths:** from the makers' or distributors' data, except the ground terminal (12 mm), and the partition (2 mm), which are estimates. The fuse holder is a Class CC type such as the Mersen USCC, 17.5 mm per pole.
-- **Not checked:** a UL mark for the override switch, and wire bending space above and below the contactor.
+- **Box:** Bud NBF-32226, 374 x 274 x 145 mm inside, with Bud's steel back plate NBX-32926, 362 x 265 mm. The smaller NBF-32218 is too small for this contactor. The plate is joined to the ground terminal. Everything fixes to the plate, so the only holes in the box are for cable glands and the M12 socket.
+- **Contactor:** 70 x 96 mm, screwed to the plate by its own base, not on a rail. It has about 65 mm above it for bending the full-size wires. Its terminals are live and exposed, so it needs a cover. ABB's catalogue lists a cover only for the small 2-pole models, so this one is a clear sheet on standoffs, still to design.
+- **Taps:** the thin wires push onto the contactor's own tabs with insulated crimp connectors, then go to the fuses. Keep them short, because only the circuit breaker protects them up to the fuse. Rule 14-100 of the Canadian Electrical Code covers this; the electrician confirms the wire size.
+- **Low-voltage wires:** the feedback contact, relay and both sensors sit next to the partition, so their low-voltage wires leave straight through it and never cross a mains wire. A short length is still on the mains side. Rule 16-212 asks for a barrier between Class 2 and mains wires in the same box, so ask the inspector whether sleeving that length is enough.
+- **Current sensor:** around L1, on the pole next to the partition.
+- **Rails:** three short pieces: one for the ground terminal, fuses and override switch, one for the relay, and one for the control board.
+- **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, flat on the plate, held by two #8-32 screws from behind into its own threaded holes.
+- **Metering board:** on four 10 mm M3 standoffs below the control board.
+- **120 V circuit:** the same positions with the DP30C3P-1. The neutral does not go through the contactor and needs a neutral terminal.
+- **Boxes with more circuits:** not laid out.
+- **Not exact:** the feedback contact's size, the ground terminal's width (12 mm) and the partition's thickness (2 mm) are estimates. Terminal positions are approximate, so follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
 
 ## Rough placement
 
@@ -464,7 +451,8 @@ Still to do:
 - [Littelfuse 154 series fuse block](https://www.littelfuse.com/en/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-blocks/pcb-mount-fuse-blocks/154)
 - [CD74HC123 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/cd74hc123.pdf), used for the timing formula and spread
 - [NHD-0420AZ-FSW-GBW-33V3 data sheet, Newhaven](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf)
-- [ESB..N installation contactor catalogue, ABB](https://new.abb.com/docs/librariesprovider22/default-document-library/2cdc103051c0201_en_i_catalog_installation_contactors.pdf?sfvrsn=9dc5c60a_0)
+- [Definite purpose contactor catalogue, ABB](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf)
+- [Steel back plate NBX-32926, Bud](https://www.budind.com/accessories/steel-internal-panel-nbx-32926/)
 - [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)
 - [DeviceNet M12 receptacle data sheet, Lumberg](https://www.mouser.com/datasheet/2/46/DN0936DMC151-1314797.pdf)
 
