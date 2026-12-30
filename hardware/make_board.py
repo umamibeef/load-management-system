@@ -68,7 +68,7 @@ line("R53 R54 R55", XR, 25.1, dy=2.4); line("C5 C6 C21", 44.2, 24.9, dy=2.4)
 put("U5", XR, 33.6); put("U6", XR, 47.6); put("Q6", XR, 60.2); line("R13 R14", 45, 60, dy=2.2); put("C30", 49.3, 52.8)
 # what a person looks at, plugs in and presses: one close column centred on COL, with USB level with the light
 put("LED1", COL-3.55, 34.2); put("S1", COL-5.1, 40.5); put("S2", COL-5.1, 47.8); put("SW1", COL-6.2, 55.1, 90)
-line("R10 R11 R12", 66.4, 33.6, dy=2.2); put("R7", 66.4, 40.2); line("TP5 TP6 TP7", 69.4, 53.4, dy=2.75)
+line("R10 R11 R12", 66.4, 33.6, dy=2.2); put("R7", 66.4, 40.2); line("TP5 TP6 TP7", 71.9, 41.6, dy=2.75); put("JP2", 66.9, 51.95)
 put("J5", 45.6, 34.3); put("D6", 45.6, 40.6); put("D8", 45.6, 44.9); line("R8 R9", 49.3, 47.8, dy=2.2)
 # power test points in a column on the left edge, between the clip screws
 line("TP1 TP2 TP3 TP4 TP8 TP9", 3, 39.8, dy=3.6)
@@ -138,19 +138,21 @@ word("LOAD SHEDDER REMOTE UNIT", LX, FY+1.55, 1.12, left=True)
 word("4-CHANNEL CONTROL BOARD", LX, FY+3.2, .92, left=True); word("REV A  24 V DC CLASS 2  1 A MAX", LX, FY+4.7, .92, left=True)
 rectangle(LX, FY+5.75, FW-2.8, 2.5, pcbnew.F_SilkS, .1, True)
 word("F1   1 A SLOW   125 V", 6.8, mid("F1")[1], 1, 90);
-word("USB", 53.7, 41, 1); word("STATUS", taken["LED1"][0]+.3, 33.1, 1, left=True); word("BOOT", 67.6, mid("S1")[1], 1); word("RESET", 68.1, mid("S2")[1], 1); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
+word("USB", 53.7, 41, 1); word("STATUS", taken["LED1"][0]+.3, 33.1, 1, left=True); word("BOOT", 66.2, mid("S1")[1], 1, left=True); word("RESET", 66.2, mid("S2")[1]-1.6, 1, left=True); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
 for k, v in enumerate("1248"): word(v, pin("SW1", k+1)[0], 67.5, 1)
 word("PWR", 42.3, mid("LED2")[1], 1); word("CAN", 42.3, mid("LED3")[1], 1); word("TERM", 17.2, 84.25); word("U1", 63.4, 9.9, 1)
 for i in range(4): word(f"OUT{i+1}", mid(f"LED{4+i}")[0], mid(f"LED{4+i}")[1]+1.75, .9)
 for i in range(8): word(f"IN{i+1}", mid(f"LED{8+i}")[0]-.2, 69.8, .9)
 for t, n in (("TP1", "+24V"), ("TP2", "VIN"), ("TP3", "3V3"), ("TP4", "0V"), ("TP8", "MASTER"), ("TP9", "WD OK")): word(n, mid(t)[0]-.1, mid(t)[1]+1.8, .9)
-for t, n in (("TP7", "BEAT"), ("TP5", "TX"), ("TP6", "RX")): word(n, 72.4, mid(t)[1], 1, left=True)
+for t, n in (("TP7", "BEAT"), ("TP5", "TX"), ("TP6", "RX")): word(n, 74.6, mid(t)[1], 1, left=True)
+for k in range(4): word(str(k+1), 74.1, pin("JP2", 2*k+1)[1], 1)
+word("CHANNELS", 76, mid("JP2")[1]-.4, 1, 90)
 UP, DN, LF, RT, LV, RV = (0, -1, 0), (0, 1, 0), (-1, 0, 0), (1, 0, 0), (-1, 0, 90), (1, 0, 90)
 SIDE = {}   # which side of the part its name goes, the same for every part in a group
 SIDE.update({"U5": UP, "U6": UP, "U2": RV})
 PRINTED = "U2 U4 U5 U6".split()   # only the main chips; every other part's name is in the KiCad files, not on the board
 missing = []
-NAMED = "C1 D5 JP1 U1 J1 J2 J3 J4 J5 J6 F1 S1 S2 SW1 LED1".split()
+NAMED = "C1 D5 JP2 JP1 U1 J1 J2 J3 J4 J5 J6 F1 S1 S2 SW1 LED1".split()
 for r in sorted(F, key=lambda r: (r[0] not in "UQL", r)):
     t = F[r].Reference(); t.SetVisible(False)
     if r in NAMED or r[:2] in ("TP", "LE") or r not in PRINTED: continue

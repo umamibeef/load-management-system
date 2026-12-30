@@ -34,6 +34,7 @@ J4,1,Molex 22-23-2041 4-way locking header (display),2.54 mm,Plug,80 C maximum,A
 J6,1,Molex 22-23-2041 4-way locking header (metering),2.54 mm,Plug,80 C maximum,Any KK 254,Same part as J4; fit only if metering is used
 Buttons,2,C&K PTS645SK43SMTR92LFS (BOOT and RESET),6 x 6 mm gull wing,No,-40 to 85 C,Any 6 mm,In stock at LCSC
 Termination,1,PZ254V-11-02P 2-pin header with jumper cap,2.54 mm,Jumper,-40 to 105 C,Any,In stock at LCSC
+Channel jumper,1,PZ254V-12-08P 2x4 pin header with one jumper cap,2.54 mm,Jumper,To confirm,Any 2.54 mm 2x4 header,Part number and stock not checked
 CAN protection,2,SMBJ33CA suppressor,SMB; two large end pads,No,33 V standoff; 53.3 V clamp at 11.3 A,SMBJ33CA from others,Over 200000 at LCSC across makers
 Indicator LEDs,2,XL-2012SYGC yellow-green (power and CAN),0805,No,-40 to 85 C,SZYY0805YG,About 230000 at LCSC
 Indicator LEDs,12,XL-2012SYGC yellow-green (outputs and inputs),0805,No,-40 to 85 C,SZYY0805YG,About 230000 at LCSC
