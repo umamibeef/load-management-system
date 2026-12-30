@@ -55,7 +55,7 @@ line("D5 D9", 14.3, 91.7, dx=9.7); put("JP1", 14.3, 87.1, 90); put("R1", 14.9, 8
 # inputs: one column each
 for i in range(8):
     x = XR + .5 + 4.8*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82.2, 90)
-    line(f"LED{8+i} R{r+2} C{22+i} R{r+3} R{r+1}", x+.2, 69.65, dy=2.63)
+    line(f"LED{8+i} R{r+2} C{22+i} R{r+3} R{r+1}", x+.2, 70.5, dy=2.42)
 # processor. Antenna to the right, over the cut-out corner, so wireless can work
 put("U1", W-26.7, 11.4, 270); put("C11", 68.4, .7); line("R6 C13 C12", 68.95, 4.5, dy=2.3)
 # two columns under J4: power and CAN lights and the bus pull-ups, then the watchdog's timing parts
@@ -128,26 +128,22 @@ word("SHED BOX", XR, 65.3, 1.1, left=True); word("CONTROLLER  REV A", XR, 67.2, 
 word("F1   1 A SLOW   125 V", 6.8, mid("F1")[1], 1, 90); word("24 V DC CLASS 2   1 A MAX", 4.4, mid("F1")[1], 1, 90)
 word("USB", 53.7, 41, 1); word("STATUS", COL, 33.1, 1); word("BOOT", 67.6, mid("S1")[1], 1); word("RESET", 68.1, mid("S2")[1], 1); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
 for k, v in enumerate("1248"): word(v, pin("SW1", k+1)[0], 67.5, 1)
-word("PWR", 42.3, mid("LED2")[1], 1); word("CAN", 42.3, mid("LED3")[1], 1); word("JP1 TERM", 17.2, 84.25); word("D5", 20.9, 89.8); word("C1", 25.3, 84.2); word("U1", 63.4, 9.9, 1)
+word("PWR", 42.3, mid("LED2")[1], 1); word("CAN", 42.3, mid("LED3")[1], 1); word("TERM", 17.2, 84.25); word("U1", 63.4, 9.9, 1)
 for i in range(4): word(f"OUT{i+1}", X0 + PC*i + 5.45, mid(f"LED{4+i}")[1], .8)
-for i in range(8): word(f"IN{i+1}", taken[f"LED{8+i}"][0]-.58, mid(f"LED{8+i}")[1], .8, 90)
+for i in range(8): word(f"IN{i+1}", mid(f"LED{8+i}")[0]-.2, 69.8, .9)
 for t, n in (("TP1", "+24V"), ("TP2", "VIN"), ("TP3", "3V3"), ("TP4", "0V"), ("TP8", "MASTER"), ("TP9", "WD OK")): word(n, mid(t)[0]-.1, mid(t)[1]+1.8, .9)
 for t, n in (("TP7", "BEAT"), ("TP5", "TX"), ("TP6", "RX")): word(n, 72.4, mid(t)[1], 1, left=True)
-for i in range(8): word(f"U{7+i}", mid(f"U{7+i}")[0], pin(f"U{7+i}", 4)[1]-.25, .8, 90)
 UP, DN, LF, RT, LV, RV = (0, -1, 0), (0, 1, 0), (-1, 0, 0), (1, 0, 0), (-1, 0, 90), (1, 0, 90)
 SIDE = {}   # which side of the part its name goes, the same for every part in a group
-for i in range(8):
-    for q in (f"R{56+4*i}", f"R{57+4*i}", f"R{58+4*i}", f"R{59+4*i}", f"C{22+i}"): SIDE[q] = LV
-SIDE.update({q: LF for q in "C11 R6 C13 C12 C10".split()}); SIDE.update({q: UP for q in "C1 U5 U6 R2 R3 C4 C7".split()}); SIDE.update({q: DN for q in "C30 D3 C14".split()})
-SIDE.update({q: RV for q in ["L1", "R4", "U2", "Q1", "R16", "Q7", "D10", "F4", "F3"] + [f"Q{k}" for k in (*range(2, 6), *range(8, 16))]})
-SMALL = {q for q in SIDE if SIDE[q] == LV}   # only the crowded input columns use the smaller print
+SIDE.update({"U5": UP, "U6": UP, "U2": RV})
+PRINTED = "U2 U4 U5 U6".split()   # only the main chips; every other part's name is in the KiCad files, not on the board
 missing = []
 NAMED = "C1 D5 JP1 U1 J1 J2 J3 J4 J5 J6 F1 S1 S2 SW1 LED1".split()
 for r in sorted(F, key=lambda r: (r[0] not in "UQL", r)):
     t = F[r].Reference(); t.SetVisible(False)
-    if r in NAMED or r[:2] in ("TP", "LE") or r in [f"U{7+i}" for i in range(8)]: continue
+    if r in NAMED or r[:2] in ("TP", "LE") or r not in PRINTED: continue
     pads = [rect(p) for p in F[r].Pads()]; body = (min(p[0] for p in pads), min(p[1] for p in pads), max(p[2] for p in pads), max(p[3] for p in pads)); x, y, w, h = taken[r]; cx, cy = mid(r); done = False
-    for size in ((.8,) if r in SMALL else (1, .8)):
+    for size in ((1, .8)):
         for step in range(0, 14):
             d = step*.1
             for dx, dy, rot in ([SIDE[r]] if r in SIDE and step < 8 else []) + ([] if r in SIDE and step < 8 else [RT, UP, DN, RV, LV, LF]):
