@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 860" width="1500" height="860" font-family="Helvetica, Arial, sans-serif"><rect width="1500" height="860" fill="#ffffff"/><rect x="20" y="60" width="980" height="780" fill="#fff4f2"/><rect x="1000" y="60" width="480" height="780" fill="#f1f8f1"/><line x1="1000" y1="60" x2="1000" y2="840" stroke="#555" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="30" y="38" font-size="24" text-anchor="start" fill="#222222" font-weight="bold">One 240 V circuit</text>
+<text x="980" y="84" font-size="15" text-anchor="end" fill="#c62828" font-weight="bold">LINE VOLTAGE SIDE</text>
+<text x="1020" y="84" font-size="15" text-anchor="start" fill="#2e7d32" font-weight="bold">LOW VOLTAGE SIDE</text>
+<text x="1000" y="50" font-size="14" text-anchor="middle" fill="#222222" font-weight="normal">partition</text>
+<polyline points="180,130 180,760" fill="none" stroke="#c62828" stroke-width="7" stroke-linejoin="round"/>
+<polyline points="300,130 300,760" fill="none" stroke="#6a1b9a" stroke-width="7" stroke-linejoin="round"/>
+<rect x="40" y="90" width="300" height="40" rx="6" fill="#eeeeee" stroke="#222222" stroke-width="2"/>
+<text x="190" y="116" font-size="16" text-anchor="middle" fill="#222222" font-weight="normal">From the breaker (2-pole)</text>
+<text x="190" y="152" font-size="15" text-anchor="start" fill="#c62828" font-weight="normal">L1 (hot)</text>
+<text x="310" y="152" font-size="15" text-anchor="start" fill="#6a1b9a" font-weight="normal">L2 (hot)</text>
+<rect x="40" y="760" width="300" height="40" rx="6" fill="#eeeeee" stroke="#222222" stroke-width="2"/>
+<text x="190" y="786" font-size="16" text-anchor="middle" fill="#222222" font-weight="normal">To the load</text>
+<circle cx="180" cy="190" r="6" fill="#c62828"/>
+<polyline points="180,190 560,190 720,190" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="300" cy="250" r="6" fill="#6a1b9a"/>
+<polyline points="300,250 720,250" fill="none" stroke="#6a1b9a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="400" y="177" width="80" height="26" rx="6" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+<line x1="400" y1="190" x2="480" y2="190" stroke="#c62828" stroke-width="2"/>
+<text x="440" y="171" font-size="14" text-anchor="middle" fill="#222222" font-weight="normal">Fuse</text>
+<rect x="400" y="237" width="80" height="26" rx="6" fill="#ffffff" stroke="#6a1b9a" stroke-width="2"/>
+<line x1="400" y1="250" x2="480" y2="250" stroke="#6a1b9a" stroke-width="2"/>
+<text x="440" y="231" font-size="14" text-anchor="middle" fill="#222222" font-weight="normal">Fuse</text>
+<rect x="120" y="380" width="320" height="190" rx="6" fill="#fffdf2" stroke="#222222" stroke-width="2"/>
+<text x="130" y="402" font-size="16" text-anchor="start" fill="#222222" font-weight="bold">Contactor</text>
+<rect x="172" y="440" width="36" height="42" fill="#fffdf2"/>
+<polyline points="180,482 202,442" fill="none" stroke="#c62828" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="180" cy="484" r="6" fill="#c62828"/>
+<circle cx="180" cy="438" r="6" fill="#c62828"/>
+<rect x="292" y="440" width="36" height="42" fill="#fffdf2"/>
+<polyline points="300,482 322,442" fill="none" stroke="#6a1b9a" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="300" cy="484" r="6" fill="#6a1b9a"/>
+<circle cx="300" cy="438" r="6" fill="#6a1b9a"/>
+<line x1="192" y1="462" x2="312" y2="462" stroke="#555" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="432" y="425" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">A1</text>
+<text x="432" y="465" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">A2</text>
+<text x="404" y="446" font-size="13" text-anchor="end" fill="#222222" font-weight="normal">coil</text>
+<text x="432" y="515" font-size="13" text-anchor="end" fill="#222222" font-weight="normal">aux NC</text>
+<text x="432" y="545" font-size="13" text-anchor="end" fill="#222222" font-weight="normal">aux NC</text>
+<circle cx="560" cy="190" r="6" fill="#c62828"/>
+<polyline points="560,190 560,340 850,340" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="850,420 440,420" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="640" cy="250" r="6" fill="#6a1b9a"/>
+<polyline points="640,250 640,460 440,460" fill="none" stroke="#6a1b9a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="760" cy="340" r="6" fill="#c62828"/>
+<circle cx="760" cy="420" r="6" fill="#c62828"/>
+<polyline points="760,340 760,360" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="760,420 760,400 778,364" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<text x="748" y="385" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">Override</text>
+<text x="748" y="401" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">switch</text>
+<rect x="850" y="310" width="210" height="140" rx="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="955" y="303" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Interface relay</text>
+<text x="860" y="345" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">11</text>
+<text x="860" y="425" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">14</text>
+<text x="1050" y="345" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">A1</text>
+<text x="1050" y="425" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">A2</text>
+<polyline points="885,340 905,340 905,358" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="885,420 905,420 905,402 922,364" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1010" y="362" width="26" height="42" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<polyline points="1023,340 1023,362" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1023,404 1023,420" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/>
+<rect x="720" y="160" width="190" height="120" rx="6" fill="#e8eaf6" stroke="#222222" stroke-width="2"/>
+<text x="815" y="152" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Voltage sensor</text>
+<text x="730" y="195" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">brown</text>
+<text x="730" y="255" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">blue</text>
+<text x="900" y="195" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">white</text>
+<text x="900" y="255" font-size="14" text-anchor="end" fill="#222222" font-weight="normal">black</text>
+<text x="815" y="225" font-size="14" text-anchor="middle" fill="#222222" font-weight="normal">SPT-0375-300</text>
+<ellipse cx="180" cy="650" rx="44" ry="15" fill="none" stroke="#37474f" stroke-width="9"/>
+<text x="330" y="628" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">Current sensor (CT) around L1 only, arrow pointing to the load</text>
+<text x="330" y="700" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">If the load also has a neutral (most ranges and dryers), one CT</text>
+<text x="330" y="720" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">around L1 misses current that flows only in L2.</text>
+<polyline points="910,190 1190,190" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="910,250 1160,250 1160,220 1190,220" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="224,645 1110,645 1110,270 1190,270" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="224,660 1130,660 1130,300 1190,300" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1190" y="130" width="270" height="190" rx="6" fill="#e8f5e9" stroke="#222222" stroke-width="2"/>
+<text x="1325" y="155" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Metering board, J3</text>
+<text x="1200" y="195" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">VOLTAGE +  (white)</text>
+<text x="1200" y="225" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">VOLTAGE −  (black)</text>
+<text x="1200" y="275" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">CURRENT +</text>
+<text x="1200" y="305" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">CURRENT −</text>
+<polyline points="1060,340 1075,340 1075,400 1190,400" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1060,420 1075,420 1075,430 1190,430" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="440,510 1190,510" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="440,540 1190,540" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
+<rect x="1190" y="345" width="270" height="220" rx="6" fill="#e8f5e9" stroke="#222222" stroke-width="2"/>
+<text x="1325" y="370" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Control board, CHANNEL plug</text>
+<text x="1200" y="405" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">OUT</text>
+<text x="1200" y="435" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">GND</text>
+<text x="1200" y="515" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">COM</text>
+<text x="1200" y="545" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">FB</text>
+<circle cx="-20" cy="-20" r="6" fill="#c62828"/>
+<text x="1020" y="695" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Current sensor + and −: follow the markings on the CT.</text>
+<text x="1020" y="720" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Dot = joined. Lines that cross without a dot are not joined.</text>
+<text x="1020" y="745" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Fuse sizes and wiring method: confirm with the electrician.</text>
+<text x="1020" y="770" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Ground wire not shown. It runs straight through and is bonded.</text></svg>

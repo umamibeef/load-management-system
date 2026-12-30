@@ -49,16 +49,16 @@ s.place("U2", "ATM90E26", cx, cy, {"28": "+3V3", "1": "+3V3", "4": "RESET", "7":
 s.wire((cx-6, cy-6), (cx-6, cy-5)); s.wire((cx-6, cy+2), (cx-6, cy+4)); s.wire((cx-1, cy-9), (cx+1, cy-9)); s.wire((cx-1, cy+9), (cx+1, cy+9))
 for j, (r, n, v) in enumerate((("C7", "+3V3", "10u 10V X7R"), ("C8", "+3V3", "100n"), ("C9", "+3V3", "100n"), ("C10", "VREF", "1u"), ("C11", "VREF", "1n"))): two(s, "C_0805", r, cx-18+9*j, 44, n, "GND", v)
 s.place("Y1", "Crystal_8M", cx-10, 56, {"1": "XI", "2": "XO"}); two(s, "C_0805", "C12", cx+2, 56, "XI", "GND", "12p C0G"); two(s, "C_0805", "C13", cx+11, 56, "XO", "GND", "12p C0G")
-s.text("SENSORS", 4, 7); s.place("J3", "Phoenix_4", 14, 15, {"1": "VOLTAGE_A", "2": "VOLTAGE_B", "3": "CURRENT_A", "4": "CURRENT_B"}, val="24 V AC from the transformer, and the CT", tpos=((-1, -3.6), (-1, -2.7)))
-s.text("Voltage input: both wires go through 100k, so either way round works, and so does a grounded transformer. Current input: for 0.333 V CTs.", 4, 21, 1.6, False)
+s.text("SENSORS", 4, 7); s.place("J3", "Phoenix_4", 14, 15, {"1": "VOLTAGE_A", "2": "VOLTAGE_B", "3": "CURRENT_A", "4": "CURRENT_B"}, val="0.333 V from the voltage transformer and the CT", tpos=((-1, -3.6), (-1, -2.7)))
+s.text("Both inputs are for sensors with a 0.333 V output. The 10k in each voltage wire also protects the chip if 24 V is connected by mistake.", 4, 21, 1.6, False)
 ox, y0 = 8, 27
 for j in range(4):
     v = j < 2; y = y0+8*j; n = "VOLTAGE" if v else "CURRENT"; a = f"{n}_{'AB'[j%2]}"; o = f"{n}_{'PN'[j%2]}"
     s.label(a, ox, y, 180); s.wire((ox, y), (ox+15.5, y)); s.wire((ox+4, y), (ox+4, y+.5)); two(s, "TVS_43" if v else "TVS_5", f"D{j+1}", ox+4, y+2, "GND", a, rot=90, q="2")
     if not v: s.wire((ox+11, y), (ox+11, y+.5)); two(s, "R_0805", f"R{j+3}", ox+11, y+2, a, "GND", "10k", q="1")
-    two(s, "R_0805", f"R{j+1 if v else j+5}", ox+17, y, a, o, "100k 1%" if v else "1k 1%", 90, "12"); s.wire((ox+18.5, y), (ox+35, y)); s.label(o, ox+35, y, 0)
-    if v: s.wire((ox+23, y), (ox+23, y+.5)); two(s, "R_0805", f"R{j+3}", ox+23, y+2, o, "GND", "1k 1%", q="1")
-    s.wire((ox+29, y), (ox+29, y+.5)); two(s, "C_0805", f"C{j+1}", ox+29, y+2, o, "GND", "33n C0G", q="1")
+    two(s, "R_0805", f"R{j+1 if v else j+5}", ox+17, y, a, o, "10k 1%" if v else "1k 1%", 90, "12"); s.wire((ox+18.5, y), (ox+35, y)); s.label(o, ox+35, y, 0)
+    if v: s.wire((ox+23, y), (ox+23, y+.5)); two(s, "R_0805", f"R{j+3}", ox+23, y+2, o, "GND", "100k 1%", q="1")
+    s.wire((ox+29, y), (ox+29, y+.5)); two(s, "C_0805", f"C{j+1}", ox+29, y+2, o, "GND", "3.3n C0G" if v else "33n C0G", q="1")
 
 for n, src in FPD.items(): shutil.copy(src, f"LS-parts.pretty/{n}.kicad_mod")
 for n in ("MountingHole_3.2mm_M3",): shutil.copy(f"{FPS}MountingHole.pretty/{n}.kicad_mod", f"LS-parts.pretty/{n}.kicad_mod")
