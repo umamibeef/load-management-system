@@ -69,10 +69,10 @@ line("R91 R92 C31", 36.6, 23.6, dx=4.1)
 # watchdog and its two timing pairs
 line("R53 R54", 36.6, 27.3, dy=2.6); line("C5 C6", 40.7, 27.1, dy=2.6); line("C21 R55", 46.1, 27.3, dy=2.6); line("TP7 TP5 TP6", 36.9, 32.6, dx=3.3)
 put("U5", 37.65, 36)
-# address chip, then one straight row: BOOT, RESET and the address switch, all centred on ROW
-ROW = 59.5
-put("U6", 50.85, 36); line("C30 R88 R89 R90", 64, 37.6, dy=2.4)
-put("S1", 36.3, ROW-3.45); put("S2", 51.7, ROW-3.45); put("SW1", 67.1, ROW-5.85, 90)
+# address chip under the watchdog, then BOOT, RESET and the address switch in one close column, all centred on COL
+COL = 63
+put("U6", 35.5, 49); line("C30 R88 R89 R90", 48.6, 50.6, dy=2.4)
+put("S1", COL-5.1, 38.2); put("S2", COL-5.1, 45.6); put("SW1", COL-6.2, 53, 90)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
 for k, (x, y) in enumerate((x, H/2 + 2 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("shedbox.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("shedbox", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
@@ -99,6 +99,7 @@ for r, (x, y, w, h) in taken.items():
     if r != "U1" and x+w > CX-.4 and y < CY+.4: print("in the cut-out corner:", r)
 for f in F.values():   # small neat names; the outlines are too crowded for more
     f.Reference().SetVisible(f.GetReference()[0] in "JFSU" or f.GetReference() in ("SW1", "C1", "L1"))
+for r, y in (("S1", 41.6), ("S2", 49)): F[r].Reference().SetPosition(pcbnew.VECTOR2I(mm(56), mm(y)))
 F["J5"].Reference().SetPosition(pcbnew.VECTOR2I(mm(65.3), mm(3.3)))
 used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used/(W*H):.0%} of the board covered")
 pcbnew.SaveBoard(OUT, bd)
