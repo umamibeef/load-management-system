@@ -35,12 +35,10 @@ def line(refs, x, y, dx=0, dy=0, rot=0):
     """several parts in a straight row or column, dx or dy apart"""
     for k, r in enumerate(refs.split()): put(r, x+k*dx, y+k*dy, rot)
 # top and bottom edges
-put("J2", 1, Y0, 180); put("J4", 23.6, Y0); put("J6", 35.6, Y0)
+put("J2", X0, Y0, 180); put("J4", 37.1, Y0); put("J6", 49.3, Y0)   # J2 sits over J1, and J4 starts where J3 does
 put("U1", W-26.7, 11.4, 270)   # antenna to the right, over the cut-out corner, so wireless can work
 put("C11", 68.4, .7); line("R6 C13 C12", 68.95, 4.5, dy=2.3)
-put("D10", 30.4, 9.9); put("F4", 36.4, 9.95)
-# USB on the top edge, right above its own pins on the processor, with its small parts between the two
-put("J5", 53.4, .6); line("R8 R9", 52.7, 6.8, dy=2.3); put("D6", 57, 6.3, 270); put("D8", 61.3, 6.6)
+put("D10", 37.1, 10.05); put("F4", 42.5, 9.9)
 put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 37.1, 96.3)   # J3 and the input parts stay over 5 mm from the CAN parts
 # four output channels side by side, then the master switch
 for i in range(4):
@@ -70,7 +68,9 @@ line("R53 R54", 36.6, 23, dy=2.6); line("C5 C6", 40.7, 22.8, dy=2.6); line("C21 
 put("U5", 37.65, 33); put("U6", 35.5, 47); line("C30 R88 R89 R90", 48.6, 48.6, dy=2.4)
 # what a person looks at and presses, in one close column centred on COL: status light, BOOT, RESET, address switch
 COL = 63
-put("LED1", COL-3.55, 35.2); line("R10 R11 R12", 54.6, 35, dy=2.05)
+put("LED1", COL-3.55, 35.2); line("R10 R11 R12", 67.3, 35, dy=2.05)
+# USB beside the status light, for programming only, with its small parts around it
+put("J5", 48.2, 35.3); put("D6", 47.6, 31.4); put("D8", 53.1, 32); line("R8 R9", 48.6, 41.1, dx=4.2)
 put("S1", COL-5.1, 41.5); put("S2", COL-5.1, 48.9); put("SW1", COL-6.2, 56.3, 90)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
 for k, (x, y) in enumerate((x, H/2 - .6 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
@@ -99,6 +99,6 @@ for r, (x, y, w, h) in taken.items():
 for f in F.values():   # small neat names; the outlines are too crowded for more
     f.Reference().SetVisible(f.GetReference()[0] in "JFSU" or f.GetReference() in ("SW1", "C1", "L1"))
 for r, y in (("S1", 44.9), ("S2", 52.3)): F[r].Reference().SetPosition(pcbnew.VECTOR2I(mm(56), mm(y)))
-F["J5"].Reference().SetPosition(pcbnew.VECTOR2I(mm(65.3), mm(3.3)))
+F["J5"].Reference().SetPosition(pcbnew.VECTOR2I(mm(46.9), mm(38)))
 used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used/(W*H):.0%} of the board covered")
 pcbnew.SaveBoard(OUT, bd)
