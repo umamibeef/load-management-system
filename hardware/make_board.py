@@ -63,16 +63,15 @@ put("C14", 25.9, 80.8); put("C15", 31.3, 81.4); put("Q6", 29.6, 84.2); line("R13
 for i in range(8):
     x = 35.6 + 4.55*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82, 90)
     for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
-# status lights with their resistors, then the lid bus and heartbeat parts, in rows beside the processor
-put("LED1", 36.8, 15.2); line("LED2 LED3", 44.7, 15.8, dy=2.6); line("R10 R11 R12 R5 R7", 49, 14.8, dy=2.3)
-line("R91 R92 C31", 36.6, 23.6, dx=4.1)
-# watchdog and its two timing pairs
-line("R53 R54", 36.6, 27.3, dy=2.6); line("C5 C6", 40.7, 27.1, dy=2.6); line("C21 R55", 46.1, 27.3, dy=2.6); line("TP7 TP5 TP6", 36.9, 32.6, dx=3.3)
-put("U5", 37.65, 36)
-# address chip under the watchdog, then BOOT, RESET and the address switch in one close column, all centred on COL
+# power and CAN lights, then the lid bus parts, in rows beside the processor
+line("LED2 R5 LED3 R7", 36.6, 15.8, dx=4.1); line("R91 R92 C31", 36.6, 18.9, dx=4.1)
+# watchdog and its two timing pairs, with the address chip under it
+line("R53 R54", 36.6, 23, dy=2.6); line("C5 C6", 40.7, 22.8, dy=2.6); line("C21 R55", 46.1, 23, dy=2.6); line("TP7 TP5 TP6", 36.9, 28.6, dx=3.3)
+put("U5", 37.65, 33); put("U6", 35.5, 47); line("C30 R88 R89 R90", 48.6, 48.6, dy=2.4)
+# what a person looks at and presses, in one close column centred on COL: status light, BOOT, RESET, address switch
 COL = 63
-put("U6", 35.5, 49); line("C30 R88 R89 R90", 48.6, 50.6, dy=2.4)
-put("S1", COL-5.1, 38.2); put("S2", COL-5.1, 45.6); put("SW1", COL-6.2, 53, 90)
+put("LED1", COL-3.55, 35.2); line("R10 R11 R12", 54.6, 35, dy=2.05)
+put("S1", COL-5.1, 41.5); put("S2", COL-5.1, 48.9); put("SW1", COL-6.2, 56.3, 90)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
 for k, (x, y) in enumerate((x, H/2 + 2 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("shedbox.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("shedbox", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
@@ -99,7 +98,7 @@ for r, (x, y, w, h) in taken.items():
     if r != "U1" and x+w > CX-.4 and y < CY+.4: print("in the cut-out corner:", r)
 for f in F.values():   # small neat names; the outlines are too crowded for more
     f.Reference().SetVisible(f.GetReference()[0] in "JFSU" or f.GetReference() in ("SW1", "C1", "L1"))
-for r, y in (("S1", 41.6), ("S2", 49)): F[r].Reference().SetPosition(pcbnew.VECTOR2I(mm(56), mm(y)))
+for r, y in (("S1", 44.9), ("S2", 52.3)): F[r].Reference().SetPosition(pcbnew.VECTOR2I(mm(56), mm(y)))
 F["J5"].Reference().SetPosition(pcbnew.VECTOR2I(mm(65.3), mm(3.3)))
 used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used/(W*H):.0%} of the board covered")
 pcbnew.SaveBoard(OUT, bd)
