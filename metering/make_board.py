@@ -51,7 +51,7 @@ for k, t in enumerate(("3V3", "GND", "OUT", "IN")): word(t, pin("J1", k+1)[0], 1
 for j, y1, y2 in (("J2", H-1.3, H-2.8), ("J3", 1.4, 2.9)):
     for k in range(4):
         a, c = (2*k+1, 2*k+2) if j == "J2" else (8-2*k, 7-2*k)
-        word(f"{'CT' if j == 'J2' else 'VOLTS'} {k+1}", (pin(j, a)[0]+pin(j, c)[0])/2, y1, .9); word("+", pin(j, a)[0], y2, .9); word("-", pin(j, c)[0], y2, .9)
+        word(f"{'CT' if j == 'J2' else '24VAC'} {k+1}", (pin(j, a)[0]+pin(j, c)[0])/2, y1, .9); word("+", pin(j, a)[0], y2, .9); word("-", pin(j, c)[0], y2, .9)
 FX, FY, FW, FH = L0+.2, 13.2, 19.4, 8.3
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.F_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
 word("LOAD SHEDDER", FX+.9, FY+1.5, 1.1, left=True); word("METERING BOARD  REV A", FX+.9, FY+3.3, .85, left=True); rect(FX+.9, FY+4.6, FW-1.8, 2.8, pcbnew.F_SilkS)
