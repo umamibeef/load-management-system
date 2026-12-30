@@ -1,0 +1,5 @@
+(version 1)
+# Some GND pins of the chips reach the front copper by one bridge only, because their neighbours are in the way.
+(rule "chip GND pins"
+  (constraint min_resolved_spokes 1)
+  (condition "A.Reference == 'U1' || A.Reference == 'U11' || A.Reference == 'U12' || A.Reference == 'U13' || A.Reference == 'U14'"))

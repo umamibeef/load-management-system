@@ -52,7 +52,7 @@ def custom(name, ref, w, h, plist):
 
 POWER = {"GND": "GND", "+3V3": "+3V3", "+24V": "+24V"}
 class Project:
-    def __init__(s, name): s.name, s.lib, s.sheets, s.truth, s.parts, s.pwr = name, {}, [], {}, [], 0; s.root = uid("root")
+    def __init__(s, name): s.name, s.lib, s.sheets, s.truth, s.parts, s.pwr = name, {}, [], {}, [], 0; s.unfitted = {"J7"}; s.root = uid("root")
 class Sheet:
     def __init__(s, pr, name, title, paper="A3"):
         s.pr, s.name, s.title, s.paper, s.o, s.w, s.pt, s.used = pr, name, title, paper, [], [], [], set()
@@ -93,7 +93,7 @@ class Sheet:
             return f'(property "{k}" "{t}" (at {q[0]:.3f} {q[1]:.3f} {ta}) {"(hide yes) " if hid else ""}(effects (font (size 1.27 1.27)){jj}))'
         extra = "".join(prop(k, v2, (X, Y), True) for k, v2 in re.findall(r'\(property "(MPN|LCSC)" "([^"]*)"', b))
         m = f" (mirror {mir})" if mir else ""
-        s.o.append(f'(symbol (lib_id "LS-parts:{sym}") (at {X} {Y} {rot}){m} (unit {unit}) (exclude_from_sim no) (in_bom {"no" if ref[0]=="#" or ref[:2]=="TP" else "yes"}) (on_board yes) (dnp no) (uuid "{uid(s.name,ref,unit)}") '
+        s.o.append(f'(symbol (lib_id "LS-parts:{sym}") (at {X} {Y} {rot}){m} (unit {unit}) (exclude_from_sim no) (in_bom {"no" if ref[0]=="#" else "yes"}) (on_board yes) (dnp {"yes" if ref in pr.unfitted else "no"}) (uuid "{uid(s.name,ref,unit)}") '
             + prop("Reference", ref, r, hide) + prop("Value", val, v, hide) + prop("Footprint", fpn, (X, Y), True) + prop("Datasheet", "", (X, Y), True) + extra
             + "".join(f'(pin "{n}" (uuid "{uid(s.name,ref,unit,n)}"))' for n in mine)
             + f'(instances (project "{pr.name}" (path "/{pr.root}/{s.id}" (reference "{ref}") (unit {unit})))))')
