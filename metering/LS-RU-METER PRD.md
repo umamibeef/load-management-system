@@ -116,7 +116,7 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 ## Open points
 
-1. **Space:** the voltage sensor and one of these boards fit in the single-circuit box, the Bud NBF-32226, both screwed to its back plate. See the box drawing in the control board PRD. A box with more circuits is not laid out.
+1. **Space:** the voltage sensor and one of these boards fit in the single-circuit box, the Bud NBF-32422, both screwed to its back plate. See the box drawing in the control board PRD. A box with more circuits is not laid out.
 2. **Supply at the far end:** four boards and the display draw about 76 mA through fuse F4 on the control board. At F4's highest resistance, 4.4 ohm, that leaves about 2.97 V. The chip runs down to 2.8 V, but its accuracy is only guaranteed from 3.0 V. Measure it with four boards.
 3. **Chip select timing:** the metering chip needs its select line held for about 3.7 microseconds after the last clock. The converter's data sheet does not give this figure. If it is too short, firmware can hold the line itself by using that pin as a general output.
 4. **Shared bus:** the display and metering boards share the two data wires, so a shorted link cable also stops the display. Keep the total cable length under about 1 m until it is tested.
