@@ -28,7 +28,8 @@ Every name goes from the system, to the unit, to the board. Each thing has one n
 | Control board | The board in this document, one in each remote unit | LS-RU-CTRL |
 | Display board | The small board behind the lid display | LS-RU-DISP |
 | Metering board 1 to 4 | The optional power metering board, one per channel, with the same number | LS-RU-METER |
-| Metering link | The cable from J6 to the first metering board and from each one to the next. Labelled LINK |  |
+| Metering case | The Phoenix Contact BC 17,8 rail housing that holds one metering board |  |
+| Metering link | The cable from J6 to the first metering case, and the connector in the rail that joins the cases to each other. Labelled LINK |  |
 | Trunk | The cable that carries 24 V and CAN from the base unit to the remote units |  |
 | Channel 1 to 4 | The part of the control board that switches one circuit. Channel 1 is plug CHANNEL 1 (output OUT1 and contactor feedback IN1) and button B1 (IN5). |  |
 | Circuit 1 to 4 | The household circuit that the channel with the same number switches |  |
@@ -183,13 +184,17 @@ These set what the circuit has to make possible; the firmware itself is a separa
    - **Which box is where:** The trunk is one shared cable, so the base unit cannot tell where a box is. A person confirms each new box once, by plugging boxes in one at a time or by pressing a button on the box. Outputs stay off until then.
    - **Name:** The base unit keeps the names and sends them to the box, which stores a copy for its display.
    - **Replacement:** The base unit reports one box missing and one new. A person confirms the swap, and the new board takes over the number and the names.
-   - **Channels:** At power-up every output is off, so a fitted contactor’s feedback input is on. Those channels are in use. The list is shown and stored when the box is confirmed. Channels not on it are never switched on. At later starts, a stored channel that does not show up is a fault, and it stays on the list. A welded contactor or an override switch left on looks like a missing channel, so check the list at commissioning.
+   - **Channels:** At power-up every output is off, so a fitted contactor’s feedback input is on. Those channels are in use. The list is shown and stored when the box is confirmed. Channels not on it are never switched on. At later starts, a stored channel that does not show up is a fault, and it stays on the list. A welded contactor or an override switch left on looks like a missing channel, so check the list at commissioning. The wiring check below has to pass before a channel is accepted.
 7. **Temperature:** The box temperature is estimated from the processor’s built-in sensor and reported on CAN, with warning thresholds at or inside the box’s design limits of -25 and +55 C. The chip runs warmer than the air, so the difference is measured once on the bench and subtracted. This is a warning only, not a precise reading.
 8. **Display:** A blank, missing or faulty display, or a stuck display bus, never delays or changes the switching of a circuit. The display recovers by itself when it warms up.
 9. **RGB status LED:** Flashing red is a fault, slow-flashing blue is no permit from the base unit, steady yellow is a circuit forced on or off, and a brief green blink every 2 seconds is all circuits in automatic with no fault. The first that applies wins. Off, or green that does not blink, means the firmware is not running. The control loop drives it, so it also shows that the loop is alive.
 10. **Master switch test:** With every output commanded off, the firmware stops the heartbeat, confirms the master rail drops within 100 ms, then resumes. It leaves the pin high on one test and low on the next. If it does not drop, the firmware reports the fault and keeps every output off. The time since the last passed test is reported on CAN. Once a month the base unit sends a test request. The board then opens every circuit, including any forced on, runs the test, and closes them again after the usual 30 second wait. The base unit chooses the time and tests one box at a time. A board that has gone 35 days without a passed test reports it as a fault, but keeps its circuits running.
 11. **Resets:** The task watchdog and brown-out detector are enabled, and the reset reason is reported after every restart.
 12. **Shorted output:** An output that reads as shorted for 1 second is switched off and reported. The firmware tries it again once a minute. The hardware limits the current on its own, so this only keeps the transistor cool.
+13. **Wiring check:** When a box is confirmed, and again whenever someone asks for it, the firmware tests one channel at a time. A person starts it, because it turns each load on for a few seconds. A channel that fails is never switched on, and the display and the base unit say which test failed.
+    - Command off: the feedback input must be on, and the output's sense pin must read low.
+    - Command on: the feedback input must go off, the sense pin must read high, with no short, and neither may flicker.
+    - With metering: turning on channel N must raise the amps on metering board N and on no other board, with positive watts. This finds swapped CHANNEL plugs, a wrong dial, a current sensor on the wrong circuit, and reversed sensors. It needs a load that is drawing current, so without one the display says that this part was not tested.
 
 ## Risks
 
@@ -223,7 +228,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes. S
 
 - [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. An SMBJ28CA suppressor clamps at 45.4 V at its 13.3 A peak rating. The output transistors, input diode and 3.3 V converter are all rated 65 V or more, so the margin is wide.
 - [x] **Master switch and four channels:** Five BCX53 transistors, one as the master and one per channel, each channel with its own current limit. These replace the protected switch chips chosen earlier, which came in packages that are hard to replace by hand.
-- [ ] **Feedback contact:** Use the normally closed side of ABB’s CADP40-11 block, rated 600 V, so a broken wire shows as a fault. ABB’s catalogue lists it for the DP20 to DP60 3- and 4-pole contactors. Still to get from ABB: its size, and its minimum load, because R8 gives it only about 24 V and 5 mA and a contact made for heavier loads may not switch that reliably. ABB does not call it a mirror contact, so weld detection is likely but not guaranteed. No safety function depends on it.
+- [ ] **Feedback contact:** Use the normally closed side of ABB’s CADP40-11 block, rated 600 V, so a broken wire shows as a fault. It fits the DP60: ABB’s [2020 catalogue](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf), its 2020 control catalogue and its 2011 brochure all list it for the DP20 to DP60 3- and 4-pole contactors. The documents that disagree are from 2007 and 2009. They list a CADP60-11 for this size, or none, and the later ones no longer mention that part. Some shops still describe the CADP40-11 as for 20 to 40 A only. Still to get from ABB: its size, and its minimum load, because R8 gives it only about 24 V and 5 mA and a contact made for heavier loads may not switch that reliably. ABB does not call it a mirror contact, so weld detection is likely but not guaranteed. No safety function depends on it.
 - [x] **Derating rule:** 80 percent for operating voltage, 60 percent for current and power.
 - [x] **Lowest trunk voltage:** At least 20 V at the farthest box, with worst-case wire lengths in the trunk length and voltage section. The headline figure is 150 m with 4 boxes on 14 AWG.
 - [x] **Box layout for four circuits:** Tracked outside this PRD, because it does not hold up the board. It must include a heat check.
@@ -285,7 +290,7 @@ J1 follows the M12 receptacle’s pin numbers, so its five leads land in order.
 
 Each contact or button wires between COM and its input. When it closes, the 24 V comes back on the input and the board reads it as on. The shield’s drain lead is connected to earth at the base unit only, so J1 pin 1 is just a safe place to park it.
 
-J1 and the channel plugs are 3.81 mm terminals. J1 has five positions and the channel plugs have four, so they cannot be swapped with each other. The four channel plugs are the same, and swapping two would shed the wrong circuit without any fault showing, because each relay moves with its own feedback. Label the four cables and fit Phoenix coding pins. The sensor plug on the metering board is the same size too, so code it differently. J3 and J4 are the same family with five and four positions.
+J1 and the channel plugs are 3.81 mm terminals. J1 has five positions and the channel plugs have four, so they cannot be swapped with each other. The four channel plugs are the same, and swapping two would shed the wrong circuit without any fault showing, because each relay moves with its own feedback. Label the four cables and fit Phoenix coding pins. The wiring check at commissioning finds a swap when metering is fitted. J3 and J4 are the same family with five and four positions. The display plug can be pushed onto J3 by mistake, see Wiring and setup mistakes.
 
 ## Circuit blocks and candidate parts
 
@@ -340,6 +345,27 @@ What the review leaves open:
 - **Start-up of the watchdog chip.** Its output may come on briefly when power arrives. The command pins are held low then, so the outputs stay off. Measure it on the first board.
 - **Firmware bugs.** The watchdog catches a stopped program, not a wrong one. The base unit’s permit messages are the second check.
 
+## Wiring and setup mistakes
+
+What happens if a wire goes to the wrong place or something is set wrong. The metering PRD has the same list for its own terminals.
+
+| Mistake | What happens | How it is found |
+| --- | --- | --- |
+| Trunk +24V and GND reversed at J1 | The series diode blocks it. Nothing is damaged | The power light stays off |
+| 24 V on CANH or CANL | No damage. The CAN chip withstands 58 V, and the clamps do not conduct below 33 V | No CAN light, and the base unit does not see the box |
+| CANH and CANL swapped | No communication. Outputs stay off | As above |
+| Wires of a CHANNEL plug in the wrong order | There are 24 possible orders. Two work, because the contact's two wires can go either way round. The current limit protects the board in the orders that short an output | The wiring check catches all 22 in simulation |
+| Relay between COM and GND | **The relay is on all the time, so the load is on with the command off.** Two of the 24 orders do this | The wiring check: feedback reads off while the command is off. The channel is refused, but the load stays on until the plug is corrected. Do this before connecting the load, or with its breaker off |
+| OUT shorted to GND | The current limit holds it at a safe level | Reported as a short after 1 second |
+| OUT touching COM | The relay is on, and stays on until the wire is freed | The sense pin reads high while the command is off. The firmware stops the heartbeat, which turns the other channels off too, and reports it |
+| Two CHANNEL plugs swapped | The wrong circuit is shed. Each relay moves with its own feedback, so feedback alone cannot show it | The wiring check, if metering is fitted and the load is drawing current. Without metering, shed each circuit and look |
+| Trunk plug on a CHANNEL header, or the reverse | Does not fit: five positions against four | |
+| Display plug pushed onto J3 | 24 V reaches the display board and may destroy it. The control board is not harmed | The display stays blank. Switching carries on |
+| Termination jumper missing or fitted in the middle of the trunk | CAN errors on a long trunk | The base unit reports the error count |
+| Override switch left on | The load stays on when shed | Feedback does not match the command, and it is reported |
+
+The CHANNEL results come from `sim/miswired_channel.py`. The rest were worked out from the circuit and the data sheets, not tested. The wiring check still has to be written in the firmware.
+
 ## GPIO allocation
 
 This is the allocation for the ESP32-S3-WROOM-1-N8, arranged so most signals leave the module on the side facing their parts. The status light is the exception. Do not substitute an R8 module: its memory uses GPIO35 to 37. The voltage-sensing pins must stay on GPIO1 to 10, which can still measure while wireless is on. Three strapping pins (GPIO3, GPIO45, GPIO46) are left unconnected, and the fourth, GPIO0, is used only for BOOT.
@@ -369,9 +395,9 @@ GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because 
 The board has no enclosure. It clips to the DIN rail and sits on the level rail beside the interface relay.
 
 - **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), across the rail, one at each side edge. Four 4.3 mm holes take their #6 screws. Each clip sticks out about 0.7 mm past the board, so the board takes about 88 mm of rail. Each clip goes on with its spring tab at the top. The back of the board shows the outline of both clips, which way up they go, and where the rail runs. Keep solder joints, and tracks on the back, out from under them. `hardware/make_board.py` warns if a through-hole part lands there.
-- **Board outline:** 122.5 x 86 mm, with the 86 mm along the rail, two layers, black solder mask with white printing. The top right corner is cut away, 6.1 mm wide and 36.6 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
+- **Board outline:** 109 mm tall and 86 mm along the rail, two layers, black solder mask with white printing. The top right corner is cut away, 6.1 mm wide and 36.6 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
 - **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides except USB. The four channel plugs fill the bottom edge. J1 (trunk), J3 (buttons), J4 (display) and J6 (metering) are on the top edge. The trunk cable has to come up from the M12 receptacle in the bottom wall, past the side of the board. With only about 12 mm above the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J5 (USB) faces right, over the cut-away corner. It is only used for programming at the bench, because on the rail the part to its right may block the plug.
-- **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 86 x 122.5 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
+- **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 86 x 109 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
 ### Inside the single-circuit box
@@ -411,14 +437,14 @@ ABB calls its own contactor drawings approximate, and some depths were scaled of
 - **Wiring duct:** every low-voltage wire drops into one duct, 17 mm wide and about 25 mm deep, that passes through the partition. Mains wires cross over its lid and never go inside. It is a channel bent from 1.5 mm steel with a screw-on steel lid, screwed to the plate so it is grounded. Line the wire openings with edge trim. Ready-made plastic duct was ruled out for now: the thickest wall found is 1.52 mm, and the older rule text asks for 1.6 mm.
 - **Wires sharing the duct:** the relay, feedback and sensor wires are all isolated from mains and each keeps its own insulation, so they can run together. Keep each sensor pair twisted. Relay and feedback wires need 600 V insulation, because they start beside mains.
 - **Current sensor:** around L1, on the pole next to the partition.
-- **Rails:** three short pieces: one for the ground terminal, fuses and override switch, one for the relay, and one for the control board.
+- **Rails:** four short pieces: one for the ground terminal, fuses and override switch, one for the relay, one for the control board, and one for the metering case.
 - **Rail parts:** Edison EHCC2DU fuse holder (EHCC1DU for 120 V), ABB E211-16-10 override switch, Konnect-It KN-G4 ground terminal and KN-EB3 end brackets. The KN-G4 takes one 12 to 4 AWG wire on each side: supply on top, load below.
 - **Contactor tabs:** the full-size wire enters its lug between two push-on tabs, with under 1 mm to spare on each side for a 6 AWG wire. Try the insulated push-on connectors on a real contactor before ordering a quantity.
 - **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, flat on the plate, held by two #8-32 screws from behind into its own threaded holes.
-- **Metering board:** on four 10 mm M3 standoffs below the control board.
+- **Metering board:** in a Phoenix Contact BC 17,8 case, 17.8 mm wide, 89.7 mm tall and 62.2 mm deep, on its own short rail below the control board. The sensor wires go into its bottom terminals and the link from J6 into its top terminals.
 - **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal is a Konnect-It KN-T4, 12 to 4 AWG, one wire on each side. The two sensors' leads join in two 3-way lever connectors on the back plate, one for + and one for -, and a single pair goes on to the metering board. They are WAGO 221-413, 18.8 x 18.6 mm. The metering board PRD explains how the two sensors work together.
 - **120 V circuit:** the same box, with the DP30C3P-1 (60 x 92 mm), one fuse instead of two, and a neutral terminal beside the ground terminal. Only the pole next to the partition is used. The neutral is cut with the rest of the cable, joined again at its terminal, and never switched. That terminal also feeds the coil and the voltage sensor, so it is a four-wire block, Konnect-It KN-P4-2-2, 28 to 10 AWG and 30 A. Its wires push in from the front.
-- **Not confirmed:** ABB's documents disagree on whether the CADP40-11 feedback contact fits the DP60 contactor, so ask ABB. Its shape and the relay's are approximate. The Konnect-It terminals are UL Recognized, with no CSA file listed, so the evaluator has to accept them. Follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
+- **Not confirmed:** the shapes of the CADP40-11 feedback contact and the relay are approximate. The Konnect-It terminals are UL Recognized, with no CSA file listed, so the evaluator has to accept them. Follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
 
 ### Inside the two-circuit box
 
@@ -439,7 +465,7 @@ One 240 V circuit and one 120 V circuit:
 ![Inside the box with a 240 V and a 120 V circuit](images/box-two-mixed.png)
 
 - **Box:** Bud NBF-32428, 450 x 350 x 163 mm outside and about 419 x 319 x 145 mm inside. Same outdoor type and ratings as the single-circuit box. Bud lists its steel back plate, NBX-32928, as 420 x 307 mm, about 1 mm longer than the inside of the box in Bud's own drawing. That is within the drawing's tolerance, so ask Bud or measure before ordering.
-- **Boards:** one control board, using CHANNEL 1 and CHANNEL 2, and two metering boards with their dials at 1 and 2. A Qwiic cable runs from J6 to one metering board, and a second one links the two.
+- **Boards:** one control board, using CHANNEL 1 and CHANNEL 2, and two metering cases side by side, with their dials at 1 and 2. One cable runs from J6 to one of them, and a connector in the rail joins the two.
 - **Each circuit has its own** contactor, feedback contact, relay, fuses, override switch, voltage sensor and current sensors, chosen as in the single-circuit box.
 - **Cables:** each is cut once and runs straight through, in at the top and out at the bottom. About 319 mm of cable crosses the box. The tightest wire is L2 of the second 240 V circuit, which needs 312 mm. In the other two versions it is ground or L2 of the first circuit, at 291 and 303 mm.
 - **Neutrals:** each circuit has its own neutral terminal. Never join them, because each neutral must return on its own cable. The grounds are joined to each other and to the plate through the rail.
@@ -462,7 +488,7 @@ Four circuits use every channel on the control board. `images/make_box4.py` draw
 - **Layout:** every circuit is the same column, 118 mm wide: contactor, current sensors, voltage sensor, then a rail with its fuses, override switch, relay, neutral and ground terminals. An installer learns one column and repeats it. A 120 V column has a smaller contactor, one fuse and one current sensor.
 - **Cables:** each is cut once and runs straight through. About 493 mm of cable crosses the box. The longest wire needs 462 mm.
 - **Wiring duct:** all low-voltage wires run in a 26 mm wide, 25 mm deep steel channel with a lid, made like the one in the single-circuit box, straight through the partition. Mains wires cross over the lid and never share the duct.
-- **Boards:** one control board and four metering boards with their dials at 1 to 4, linked by Qwiic cables.
+- **Boards:** one control board and four metering cases side by side, with their dials at 1 to 4. One cable runs from J6 to one of them, and connectors in the rail join the four.
 - **Neutrals:** four separate terminals, never joined.
 - **Heat:** not calculated. This is the hottest version, with four contactors and four loads.
 - **Three circuits:** use this box and leave one column empty.
@@ -513,10 +539,10 @@ Placed by `hardware/make_board.py`, which also checks for overlaps. All 197 part
 - Each channel is one column: its plug at the bottom, then its output driver on the left and its feedback circuit on the right. The four columns are the same.
 - The four button circuits are at the left, below the power section. The fuse for COM, F3, is beside them.
 - All the power parts are in one block at the top left, under J1. Trunk power goes from J1 to the fuse, then through the surge clamp, the polarity diode, the bulk capacitor and D3 to the 3.3 V converter. USB power comes across from the USB socket in the top right corner, where its clamp D8 sits, through its fuse and D4.
-- **Keep signals away from the converter:** Only the converter’s own tracks run within 3 mm of U2. Three slow signals, the channel 1 command and two button wires, pass within 3 mm of the coil, L1. They are on/off signals and L1 is a shielded part, so I expect no trouble, but it has not been measured. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
+- **Keep signals away from the converter:** Only power tracks run within 3 mm of U2. Three slow signals, the sense line of output 1 and two button wires, pass within 3 mm of the coil, L1. They are on/off signals and L1 is a shielded part, so I expect no trouble, but it has not been measured. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
 - The display and metering connectors are side by side on the top edge, with the power and CAN lights below them. The processor is at the top right. The RGB status light, BOOT and RESET are in one row below it, with the test header to their left. The watchdog is to the left of the test header, above the master switch it controls. J6 opens at the board edge, so its cable leaves flat.
 - Repeated circuits are laid out as identical columns: four for the channels and four for the buttons.
-- The printing covers what someone at the box needs. Connectors have a title, and the terminals people wire by hand (J1, J3 and the channel plugs) have a name on every pin. In the middle of the board, a label with a bare copper frame carries the names of the system, unit and board, the number of channels, the revision and the rating, with a white strip to write the box and serial numbers on. The frame is connected to GND, and top-side tracks have to go around it or change to the back. A white band runs down each side edge. Lights, buttons, the fuse and the test header are labelled with what they do. The main chips have their part names. All other part names are in the KiCad files only.
+- The printing covers what someone at the box needs. Connectors have a title, and the terminals people wire by hand (J1, J3 and the channel plugs) have a name on every pin. Below the status light and buttons, a label with a bare copper frame carries the names of the system, unit and board, the number of channels, the revision and the rating, with a white strip to write the box and serial numbers on. The frame is connected to GND, and top-side tracks have to go around it or change to the back. A white band runs down each side edge. Lights, buttons, the fuse and the test header are labelled with what they do. The main chips have their part names. All other part names are in the KiCad files only.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
 - USB-C is in the top right corner, above the processor, with its protection chip and clamp right behind it. It faces right. The metal socket is about 8 mm from the antenna. That is closer than Espressif recommends, so check the range if wireless is ever turned on.
 - J7 is a 6-pin 2.54 mm test header, left empty. Solder one in if you need it. Its pins are 3V3, TX, RX, BEAT (the heartbeat), GND and MASTER (the switched 24 V that feeds the outputs). GND sits between MASTER and the 3.3 V pins, so a slipped probe cannot join them. The 24 V supply is not on it. Measure that at J1.
@@ -527,7 +553,7 @@ Placed by `hardware/make_board.py`, which also checks for overlaps. All 197 part
 
 Power metering is a separate, optional board with its own document: [LS-RU-METER PRD](metering/LS-RU-METER%20PRD.md). It measures volts, amps, watts and energy, and it never touches line voltage.
 
-Each metering board covers one circuit. The first connects to J6 with a ready-made Qwiic cable, and up to four are linked in a row. A numbered dial on each one sets its channel. They use I2C addresses 0x29 to 0x2C, clear of the display at 0x21.
+Each metering board covers one circuit and sits in its own 17.8 mm wide case on the rail. Up to four cases clip on side by side and connect to each other through the rail. One Qwiic cable, with one end cut and fitted with ferrules, runs from J6 to any one of them. A numbered dial on each board sets its channel. They use I2C addresses 0x29 to 0x2C, clear of the display at 0x21.
 
 ## Schematic
 

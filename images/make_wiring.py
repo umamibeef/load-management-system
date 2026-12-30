@@ -43,7 +43,7 @@ def draw(v240, ntr=False):
     elif v240: t(330, 700, "If the load also has a neutral (most ranges and dryers),", 15); t(330, 720, "use the version with two current sensors instead.", 15)
     # low-voltage boards
     p(LOW, (910, 190), (1190, 190)); p(LOW, (910, 250), (1160, 250), (1160, 220), (1190, 220)); p(LOW, (224, 645), (1110, 645), (1110, 270), (1190, 270)); p(LOW, (224, 660), (1130, 660), (1130, 300), (1190, 300))
-    box(1190, 130, 1460, 320, "#e8f5e9"); t(1325, 155, "Metering board, J3", 16, "middle", w="bold")
+    box(1190, 130, 1460, 320, "#e8f5e9"); t(1325, 155, "Metering case, bottom terminals", 16, "middle", w="bold")
     for y, s in ((190, "VOLTAGE +  (white)"), (220, "VOLTAGE −  (black)"), (270, "CURRENT +"), (300, "CURRENT −")): t(1200, y+5, s, 14)
     p(LOW, (1060, 340), (1075, 340), (1075, 400), (1190, 400)); p(LOW, (1060, 420), (1075, 420), (1075, 430), (1190, 430)); p(LOW, (440, 510), (1190, 510)); p(LOW, (440, 540), (1190, 540))
     box(1190, 345, 1460, 565, "#e8f5e9"); t(1325, 370, "Control board, CHANNEL plug", 16, "middle", w="bold")

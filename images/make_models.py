@@ -89,7 +89,26 @@ gap = [B(-W, -Th, 2.3, 2*W, 2*Th, .5)]; cap = b.common(B(-W, -Th, 2.8, 2*W, 2*Th
 save("ct", ("#30363a", base), ("#3c4348", cap), (BLACK, fuse(B(-W/2-4, -6, -8, 4.2, 12, 15), B(W/2-.2, -6, -5, 5.7, 12, 8), B(-7, -5, top-Hh-6, 14, 10, 6.2))))
 # --- Magnelab SPT-0375-300: 46.48 x 56.64 x 37.34, leads at the two short ends. Upright here
 b = rnd(B(-23.24, -28.32, 0, 46.48, 56.64, 37.34), 1, up).cut([C(k*17.145, -k*22.225, -1, 2.1, 9) for k in (-1, 1)]); lab = B(-17, -9, 37.34, 34, 18, .15)
-save("vt", ("#23272b", b), ("#e8eaeb", lab))
+def lead(cs, y, k, n=3.4, L=2.6): return [(c, C(x, y if k > 0 else y-L, 17, r, L, "y")) for c, x, r in cs]   # the attached leads leave the middle of the two short ends
+save("vt", ("#23272b", b), ("#e8eaeb", lab), *lead((("#7a4a22", -2.2, 1.7), ("#2f6fd0", 2.2, 1.7)), 28.32, 1), *lead((("#f2f2f2", -1.2, .9), ("#111416", 1.2, .9)), -28.32, -1),
+     (STEEL, Part.makeCompound([C(k*17.145, -k*22.225, -1.4, 3.4, 1.3) for k in (-1, 1)])))
+# --- the plugs that go into the boards. Origin: middle of the pins on the board's face, z toward the door. x runs along the pins
+def screwplug(n, pitch, w, d, l, z0, name, c="#3f9b4b"):   # straight plug: wires go in from the front, screws face sideways. Phoenix MC 1,5/x-ST-3,81: 11.1 deep, 16.1 long, and 4.6 mm wider than its pins
+    xs = [pitch*(i-(n-1)/2) for i in range(n)]
+    b = rnd(B(-w/2, -d/2, z0, w, d, l), .5, up).cut([B(x-pitch*.36, -1.6, z0+l-7, pitch*.72, 4.2, 8) for x in xs]+[C(x, -d/2-1, z0+l-6.5, pitch*.33, d*.55, "y") for x in xs])
+    save(name, (c, b), (STEEL, Part.makeCompound([C(x, -d/2+1, z0+l-6.5, pitch*.3, 1.2, "y") for x in xs])))
+screwplug(4, 3.81, 16.03, 11.1, 16.1, 2.6, "plug4"); screwplug(5, 3.81, 19.84, 11.1, 16.1, 2.6, "plug5")
+for n in (4, 5):   # Molex KK 254 crimp housing 22-01-3047 / 22-01-3057, size approximate
+    w = 2.54*n; xs = [2.54*(i-(n-1)/2) for i in range(n)]
+    save(f"kk{n}", ("#eceae0", B(-w/2, -2.6, 2.6, w, 5.3, 12.7).cut([B(x-.8, -.9, 14, 1.6, 1.8, 2) for x in xs])))
+# --- Phoenix BC 17,8 case on the rail: 17.8 wide, 89.7 tall, 62.2 deep, stepped at both ends for its terminals. Outline from the data sheet, details approximate.
+# Drawn see-through so that the board inside shows. Origin: middle of the rail, the rail's front face
+half = [(44.85, 1), (44.85, 13), (31.8, 13), (31.8, 30), (21.6, 30), (21.6, 62.2)]; H_ = prism([(-y, z) for y, z in half]+[(y, z) for y, z in half[::-1]], -8.8, 17.6)
+clip_ = B(-8.8, -17.8, .2, 17.6, 35.6, 3.2)
+term = [B(-8.3, s*37.9-5.7, 13.2, 16.6, 11.4, 17.3).cut([C(x, s*37.9, 26, 1.9, 8) for x in (-5, 0, 5)]+[B(x-1.5, s*42.9-2, 17, 3, 4, 4) for x in (-5, 0, 5)]) for s in (-1, 1)]+[B(-8.3, s*27.6-5.4, 30.2, 16.6, 10.8, 17.3).cut([C(x, s*27.6, 43, 1.9, 8) for x in (-5, 0, 5)]+[B(x-1.5, s*32.6-2, 34, 3, 4, 4) for x in (-5, 0, 5)]) for s in (-1, 1)]
+save("bc178", ("#8f989d", H_.common(B(-9, -50, 0, 18, 100, 54.5)).cut(clip_), .32), ("#cfe6f2", H_.common(B(-9, -50, 54.5, 18, 100, 9)), .3), ("#2e7d32", Part.makeCompound(term)),
+     (STEEL, Part.makeCompound([C(x, s*y, z, 1.8, .6) for x in (-5, 0, 5) for s in (-1, 1) for y, z in ((37.9, 26), (27.6, 43))])))
+save("qwiic", ("#eceae0", B(-3, 0, .3, 6, 5.5, 2.5)))   # JST SH 4-pin housing. Lies flat, its wires leave upward, away from the board. Size approximate
 # --- WAGO 221-413: 18.8 x 18.6 x 8.4. Wires enter at the top (+y). Origin: middle
 b = prism([(-9.3, 0), (9.3, 0), (9.3, 6.4), (7.4, 8.4), (-7.6, 8.4), (-9.3, 6)], -9.4, 18.8).cut([B(-8.7+6.0*i, -6.5, 1, 5.4, 17, 4.6) for i in range(3)])
 save("wago", ("#dfe7ea", b, .45), ("#ef6a1a", Part.makeCompound([rnd(B(-8.8+6.0*i, -3.6, 6.2, 5.6, 12.6, 2.3), .6, up) for i in range(3)])), (COPPER, B(-8.6, -6.2, 1.2, 17.2, 3, 1)))

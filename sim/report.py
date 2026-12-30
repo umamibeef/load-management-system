@@ -44,7 +44,7 @@ def curve(temp):
 
 if __name__ == "__main__":
     ex = ThreadPoolExecutor(5); run = lambda f: subprocess.run([sys.executable, f"{H}/{f}"], capture_output=True, text=True)
-    jt, jw = ex.submit(run, "transistors.py"), ex.submit(run, "watchdog.py"); jf = ex.submit(run, "supply_fault.py"); jc = [ex.submit(curve, t) for t in (-40, 25, 85)]
+    jt, jw = ex.submit(run, "transistors.py"), ex.submit(run, "watchdog.py"); jf = ex.submit(run, "supply_fault.py"); jm, jx = ex.submit(run, "metering_input.py"), ex.submit(run, "miswired_channel.py"); jc = [ex.submit(curve, t) for t in (-40, 25, 85)]
     sh = "Lw x1 y1 0.7u\nRw y1 z1 0.1\nSsh z1 0 c 0 SW\n.model SW SW(VT=0.5 RON=0.1 ROFF=1e9)\nVk c 0 PULSE(0 1 5u 10n 10n 100u 1m)"
     ws = ex.submit(wave, sh, "i(Vm1)", ".tran 2n 11u"); wo = ex.submit(wave, "", "v(o1)", ".tran 0.05u 80u", "Vwd wd 0 PULSE(0 3.3 10u 0.1u 0.1u 30u 1m)")
     chart("current_limit", "Current an output can deliver", list(zip(("-40 °C", "25 °C", "85 °C"), [j.result() for j in jc])), (0, 28), (0, 25), range(0, 29, 4), range(0, 26, 5), "Output voltage, V (0 is a dead short). Trunk at 28 V.", "Current, mA", ((14, 7.5, "The relay needs about 10 mA", "middle"),), (" V", " mA"))
@@ -70,9 +70,13 @@ if __name__ == "__main__":
     state = lambda v, bad: ('<b class="on">on</b>' if bad else "on") if v > 2 else "off"
     faults = table(("Part", "Fault", "Normal, commanded on", "Command stopped", "Heartbeat stopped", "Both stopped"), [(r["part"], r["fault"]) + tuple(state(f(r, k), k != "on V") for k in ("on V", "command off V", "heartbeat stopped V", "both off V")) for r in F])
     corners = table(("Supply, V", "Temperature, °C", "Gain", "Relay voltage, V", "Short current, mA", "Short power, W", "Other outputs, V"), [(r["rail V"], r["temp C"], r["gain"], f"{f(r,'relay V'):.2f}", f"{f(r,'short mA'):.1f}", f"{f(r,'short W'):.2f}", f"{f(r,'other outputs V'):.2f}") for r in S])
-    good = not nfail and w.returncode == 0
+    m, x = jm.result(), jx.result(); ML = m.stdout.splitlines(); mgood = m.returncode == 0 and ML and ML[-1] == "ALL PASS"; mok = sum(l.startswith("ok ") for l in ML)
+    XR = [[c.strip() for c in re.split(r"\|", l)] for l in x.stdout.splitlines()[1:-1]]; xs = x.stdout.splitlines()[-1]; xgood = x.returncode == 0 and " 0 are missed" in xs
+    if len(XR) != 24: raise SystemExit(f"expected 24 wire orders, got {len(XR)}: {x.stderr}")
+    mt = re.search(r"worst with 5 % capacitors ([\d.]+) degrees = ([\d.]+) %", m.stdout).groups()
+    good = not nfail and w.returncode == 0 and mgood and xgood
     open(H+"/report.html", "w").write(f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Load Shedder remote unit, control board: simulation report</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Load Shedder remote unit, simulation report</title>
 <style>
 :root {{ color-scheme: light dark; --bg:#f9f9f9; --card:#fff; --ink:#191919; --mute:#666; --grid:#e6e6e6; --c1:#257de0; --c2:#f47230; --c3:#00b894; --ok:#006c10; --bad:#b52a2b }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg:#0b0b0b; --card:#191919; --ink:#efefef; --mute:#9c9c9c; --grid:#383838; --c1:#338ced; --c2:#e76624; --c3:#00a888; --ok:#0aac23; --bad:#eb6263 }} }}
@@ -86,8 +90,8 @@ figure {{ margin:20px 0; background:var(--card); padding:14px }} figcaption {{ f
 .tip {{ position:absolute; top:34px; background:var(--card); border:1px solid var(--grid); padding:6px 9px; font-size:13px; pointer-events:none; white-space:nowrap }}
 details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {{ font-size:14px }}
 </style></head><body><main>
-<h1>Load Shedder remote unit, control board: simulation report</h1>
-<div class="sum"><b>{npass} of {npass+nfail} checks on the transistor circuits pass. The calculated watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its 100 ms limit.</b><br>These are simulations and calculations. No board has been built or measured.</div>
+<h1>Load Shedder remote unit, simulation report</h1>
+<div class="sum"><b>{npass} of {npass+nfail} checks on the transistor circuits pass. The calculated watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its 100 ms limit. The metering inputs {'pass' if mgood else 'FAIL'} all {mok} cases. {'Every' if xgood else 'NOT every'} wrongly wired CHANNEL plug is caught.</b><br>These are simulations and calculations. No board has been built or measured.</div>
 <ul>
 <li>The relay gets at least {min(f(r, 'relay V') for r in lo):.1f} V with 20 V at J1. It needs 18.5 V.</li>
 <li>A shorted output is held to {span(S, 'short mA')} mA, and the other three stay on.</li>
@@ -131,6 +135,13 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 {table(("Case", "Calculated", ""), [(l.split(": ", 2)[1], l.split(": ", 2)[2], '<span class="ok">Pass</span>' if l.startswith("pass") else '<span class="bad">FAIL</span>') for l in jf.result().stdout.strip().splitlines()])}
 <h2>CAN light</h2>
 {table(("Temperature", "Current when lit", ""), [(f"{a} °C", f"{b} mA", ok(f"] {int(a):3} C: {b} mA on")) for a, b in can])}
+<h2>A CHANNEL plug wired in the wrong order</h2>
+<p>The relay's two wires and the feedback contact's two wires were tried in all 24 orders. The last column is what the firmware's wiring check would say. That firmware is not written yet.</p>
+<p><b>{xs.capitalize()}.</b> In two of the orders the relay sits between COM and GND, so the load turns on with the output off.</p>
+<details><summary>All 24 orders</summary>{table(("OUT, GND, COM, FB", "Output off", "Output on", "Wiring check"), [(", ".join(re.split(r"  +", a)), b_, c_, d_) for a, b_, c_, d_ in XR])}</details>
+<h2>Metering board inputs</h2>
+<p>Both sensor inputs were run in normal use, with a grounded sensor, a 6 kV surge on the mains, 8 kV static, 28 V DC on the sensor terminals, wires swapped, and each part failing one at a time. {mok} cases were judged. {'All pass' if mgood else 'NOT all pass'}. The two inputs match in timing to {mt[0]} degrees at worst, which is {mt[1]} % in watts at a power factor of 0.5, before calibration.</p>
+<details><summary>Every case</summary><pre style="overflow-x:auto;font-size:12px">{esc(m.stdout)}</pre></details>
 <h2>To measure on the first board</h2>
 <ul><li>How long the outputs take to drop with the heartbeat stuck high, then stuck low</li><li>That the outputs stay off through power-up, reset and programming</li><li>Current and temperature of a shorted output, and that it recovers</li><li>The current the relay draws, and the voltage at which it drops out</li></ul>
 <p class="note">To run everything again: <code>python3 sim/report.py</code>. The numbers are in <code>sim/results</code> and the transistor models in <code>sim/models</code>.</p>

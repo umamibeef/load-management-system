@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Load Shedder remote unit, control board: simulation report</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Load Shedder remote unit, simulation report</title>
 <style>
 :root { color-scheme: light dark; --bg:#f9f9f9; --card:#fff; --ink:#191919; --mute:#666; --grid:#e6e6e6; --c1:#257de0; --c2:#f47230; --c3:#00b894; --ok:#006c10; --bad:#b52a2b }
 @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0b; --card:#191919; --ink:#efefef; --mute:#9c9c9c; --grid:#383838; --c1:#338ced; --c2:#e76624; --c3:#00a888; --ok:#0aac23; --bad:#eb6263 } }
@@ -13,8 +13,8 @@ figure { margin:20px 0; background:var(--card); padding:14px } figcaption { font
 .tip { position:absolute; top:34px; background:var(--card); border:1px solid var(--grid); padding:6px 9px; font-size:13px; pointer-events:none; white-space:nowrap }
 details { margin:12px 0 } summary { cursor:pointer; font-weight:600 } code { font-size:14px }
 </style></head><body><main>
-<h1>Load Shedder remote unit, control board: simulation report</h1>
-<div class="sum"><b>18 of 18 checks on the transistor circuits pass. The calculated watchdog timing is within its 100 ms limit.</b><br>These are simulations and calculations. No board has been built or measured.</div>
+<h1>Load Shedder remote unit, simulation report</h1>
+<div class="sum"><b>18 of 18 checks on the transistor circuits pass. The calculated watchdog timing is within its 100 ms limit. The metering inputs pass all 47 cases. Every wrongly wired CHANNEL plug is caught.</b><br>These are simulations and calculations. No board has been built or measured.</div>
 <ul>
 <li>The relay gets at least 19.1 V with 20 V at J1. It needs 18.5 V.</li>
 <li>A shorted output is held to 15 to 23 mA, and the other three stay on.</li>
@@ -114,6 +114,71 @@ details { margin:12px 0 } summary { cursor:pointer; font-weight:600 } code { fon
 <div class="scroll"><table><tr><th>Case</th><th>Calculated</th><th></th></tr><tr><td>3.3 V rail at 6.4 V</td><td>watchdog supply 5.4 V (limit 7 V), 0.4 mA into its heartbeat pin (limit 20 mA), zener 27 mW, R92 5 mW</td><td><span class="ok">Pass</span></td></tr><tr><td>3.3 V rail at 9.2 V</td><td>watchdog supply 6.1 V (limit 7 V), 2.5 mA into its heartbeat pin (limit 20 mA), zener 102 mW, R92 44 mW</td><td><span class="ok">Pass</span></td></tr><tr><td>normal running</td><td>watchdog supply 3.03 V, heartbeat 2.91 V against 2.12 V needed</td><td><span class="ok">Pass</span></td></tr></table></div>
 <h2>CAN light</h2>
 <div class="scroll"><table><tr><th>Temperature</th><th>Current when lit</th><th></th></tr><tr><td>-40 °C</td><td>1.9 mA</td><td><span class="ok">&#10003; Pass</span></td></tr><tr><td>25 °C</td><td>1.8 mA</td><td><span class="ok">&#10003; Pass</span></td></tr><tr><td>85 °C</td><td>1.7 mA</td><td><span class="ok">&#10003; Pass</span></td></tr></table></div>
+<h2>A CHANNEL plug wired in the wrong order</h2>
+<p>The relay's two wires and the feedback contact's two wires were tried in all 24 orders. The last column is what the firmware's wiring check would say. That firmware is not written yet.</p>
+<p><b>2 work, 22 are caught, 0 are missed.</b> In two of the orders the relay sits between COM and GND, so the load turns on with the output off.</p>
+<details><summary>All 24 orders</summary><div class="scroll"><table><tr><th>OUT, GND, COM, FB</th><th>Output off</th><th>Output on</th><th>Wiring check</th></tr><tr><td>relay A1, relay A2, contact a, contact b</td><td>contactor open</td><td>contactor CLOSED</td><td>ok</td></tr><tr><td>relay A1, relay A2, contact b, contact a</td><td>contactor open</td><td>contactor CLOSED</td><td>ok</td></tr><tr><td>relay A1, contact a, relay A2, contact b</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>relay A1, contact b, relay A2, contact a</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>relay A1, contact a, contact b, relay A2</td><td>contactor open  , short</td><td>contactor open  , short</td><td>caught</td></tr><tr><td>relay A1, contact b, contact a, relay A2</td><td>contactor open  , short</td><td>contactor open  , short</td><td>caught</td></tr><tr><td>relay A2, relay A1, contact a, contact b</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>relay A2, relay A1, contact b, contact a</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>contact a, relay A1, relay A2, contact b</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>contact b, relay A1, relay A2, contact a</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>contact a, relay A1, contact b, relay A2</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>contact b, relay A1, contact a, relay A2</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>relay A2, contact a, relay A1, contact b</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>relay A2, contact b, relay A1, contact a</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>contact a, relay A2, relay A1, contact b</td><td>contactor CLOSED</td><td>contactor CLOSED</td><td>caught  <- energises with the output off</td></tr><tr><td>contact b, relay A2, relay A1, contact a</td><td>contactor CLOSED</td><td>contactor CLOSED</td><td>caught  <- energises with the output off</td></tr><tr><td>contact a, contact b, relay A1, relay A2</td><td>contactor open</td><td>contactor open  , short</td><td>caught</td></tr><tr><td>contact b, contact a, relay A1, relay A2</td><td>contactor open</td><td>contactor open  , short</td><td>caught</td></tr><tr><td>relay A2, contact a, contact b, relay A1</td><td>contactor open  , short</td><td>contactor open  , short</td><td>caught</td></tr><tr><td>relay A2, contact b, contact a, relay A1</td><td>contactor open  , short</td><td>contactor open  , short</td><td>caught</td></tr><tr><td>contact a, relay A2, contact b, relay A1</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>contact b, relay A2, contact a, relay A1</td><td>contactor open</td><td>contactor open</td><td>caught</td></tr><tr><td>contact a, contact b, relay A2, relay A1</td><td>contactor open</td><td>contactor open  , short</td><td>caught</td></tr><tr><td>contact b, contact a, relay A2, relay A1</td><td>contactor open</td><td>contactor open  , short</td><td>caught</td></tr></table></div></details>
+<h2>Metering board inputs</h2>
+<p>Both sensor inputs were run in normal use, with a grounded sensor, a 6 kV surge on the mains, 8 kV static, 28 V DC on the sensor terminals, wires swapped, and each part failing one at a time. 47 cases were judged. All pass. The two inputs match in timing to 0.128 degrees at worst, which is 0.39 % in watts at a power factor of 0.5, before calibration.</p>
+<details><summary>Every case</summary><pre style="overflow-x:auto;font-size:12px">-- normal: pins inside the data sheet range, readings under 600 mV RMS
+ok   120 V circuit, CT at full rating                               pins  -0.23 to  0.23 V,  0.000 mA into the chip; reads 154 mV and 325 mV RMS
+ok   240 V circuit, CT at 1.5 x rating                              pins  -0.34 to  0.34 V,  0.000 mA into the chip; reads 309 mV and 488 mV RMS
+ok   299 V (the sensor&#x27;s limit), CT at 1.5 x rating                 pins  -0.34 to  0.34 V,  0.000 mA into the chip; reads 385 mV and 488 mV RMS
+ok   240 V, sensor grounded on one side                             pins  -0.44 to  0.44 V,  0.000 mA into the chip; reads 309 mV and 325 mV RMS
+ok   240 V, wires the other way round, grounded                     pins  -0.44 to  0.44 V,  0.000 mA into the chip; reads 309 mV and 325 mV RMS
+ok   CT grounded on one side                                        pins  -0.46 to  0.46 V,  0.000 mA into the chip; reads 309 mV and 324 mV RMS
+-- surges and static: up to 10 mA into a pin
+ok   6 kV mains surge between the two input wires, floating         pins  -0.69 to  2.61 V,  0.319 mA into the chip
+ok   6 kV mains surge between the two input wires, grounded         pins  -0.03 to  3.96 V,  0.107 mA into the chip
+ok   6 kV mains surge on both input wires together, through 100 pF  pins  -0.77 to  3.25 V,  4.081 mA into the chip
+ok   8 kV static discharge into a CT terminal                       pins  -0.01 to  1.38 V,  0.000 mA into the chip
+ok   8 kV static discharge into a voltage terminal                  pins  -0.01 to  3.14 V,  0.000 mA into the chip
+ok   CT giving 20 V RMS during a short circuit                      pins  -0.73 to  4.02 V,  1.256 mA into the chip
+-- wired wrongly: up to 10 mA into a pin
+ok   trunk 28 V DC on a voltage input                               pins  -0.23 to  4.05 V,  2.345 mA into the chip
+ok   trunk 28 V DC, reversed                                        pins  -0.75 to  0.23 V,  2.715 mA into the chip
+ok   trunk 28 V DC on a current input                               pins  -0.22 to  4.05 V,  2.385 mA into the chip
+ok   trunk 28 V DC on a current input, reversed                     pins  -0.75 to  0.22 V,  2.723 mA into the chip
+ok   trunk 28 V DC on every sensor wire                             pins   4.05 to  4.05 V,  2.385 mA into the chip
+ok   28 V across the two terminals, voltage + to current -          pins   0.00 to  4.05 V,  2.345 mA into the chip
+ok   sensors swapped: CT on the voltage input, voltage sensor on the CT input pins  -0.24 to  0.24 V,  0.000 mA into the chip; reads 295 mV and 338 mV RMS
+-- one part failed, 240 V, grounded sensor, full current: up to 1 mA into a pin
+ok   R1 open                                                        pins  -0.23 to  0.23 V,  0.000 mA into the chip
+ok   R1 short                                                       pins  -0.49 to  0.49 V,  0.000 mA into the chip
+ok   R2 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   R2 short                                                       pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   R3 open                                                        pins  -0.48 to  0.48 V,  0.000 mA into the chip
+ok   R3 short                                                       pins  -0.23 to  0.23 V,  0.000 mA into the chip
+ok   R4 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   R4 short                                                       pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   R5 open                                                        pins  -0.45 to  0.45 V,  0.000 mA into the chip
+ok   R5 short                                                       pins  -0.46 to  0.46 V,  0.000 mA into the chip
+ok   R6 open                                                        pins  -0.45 to  0.45 V,  0.000 mA into the chip
+ok   R6 short                                                       pins  -0.46 to  0.46 V,  0.000 mA into the chip
+ok   R7 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   R7 short                                                       pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   R8 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   R8 short                                                       pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   C1 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   C1 short                                                       pins  -0.23 to  0.23 V,  0.000 mA into the chip
+ok   C2 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   C2 short                                                       pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   C3 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   C3 short                                                       pins  -0.46 to  0.46 V,  0.000 mA into the chip
+ok   C4 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   C4 short                                                       pins  -0.46 to  0.46 V,  0.000 mA into the chip
+ok   D1 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   D2 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   D3 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+ok   D4 open                                                        pins  -0.44 to  0.44 V,  0.000 mA into the chip
+-- timing match between voltage and current, and noise
+nominal -0.0618 degrees
+worst with 5 % capacitors 0.128 degrees = 0.39 % in watts at PF 0.5, before calibration
+    10000 Hz: current input   -7.1 dB, voltage input   -6.4 dB against 60 Hz
+   100000 Hz: current input  -26.1 dB, voltage input  -25.3 dB against 60 Hz
+  1000000 Hz: current input  -46.1 dB, voltage input  -45.3 dB against 60 Hz
+ALL PASS
+</pre></details>
 <h2>To measure on the first board</h2>
 <ul><li>How long the outputs take to drop with the heartbeat stuck high, then stuck low</li><li>That the outputs stay off through power-up, reset and programming</li><li>Current and temperature of a shorted output, and that it recovers</li><li>The current the relay draws, and the voltage at which it drops out</li></ul>
 <p class="note">To run everything again: <code>python3 sim/report.py</code>. The numbers are in <code>sim/results</code> and the transistor models in <code>sim/models</code>.</p>

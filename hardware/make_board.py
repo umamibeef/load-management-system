@@ -8,7 +8,9 @@ import os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; OUT = "LS-RU-CTRL.kicad_pcb"
-W, H, TOP = 86, 117.5, -5; X0, Y0 = 8.1, 3.6
+X0, Y0 = 8.1, 3.6
+import route_board as rb
+W, H, TOP, S, PLUG = rb.W, rb.H, -5, rb.S, rb.PLUG   # S: top of the channel rows. PLUG: top of the channel plugs
 net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LS-RU-CTRL.kicad_sch"], check=True, capture_output=True)
 t = open(net).read(); head, nets = t.split("(nets", 1)
 C = {}
@@ -35,29 +37,28 @@ def line(refs, x, y, dx=0, dy=0, rot=0):
     """several parts in a straight row or column, dx or dy apart"""
     for k, r in enumerate(refs.split()): put(r, x+k*dx, y+k*dy, rot)
 # ---- the grid. Bottom edge: one plug per channel, with that channel's parts straight above it. Top edge: trunk, buttons, display, metering, USB
-XR = 37.1; CH0, CHP = 4.74, 19.6   # left end of the first channel plug, and the distance to the next
+XR = 37.1; CH0, CHP = rb.CH[0], rb.CHP   # left end of the first channel plug, and the distance to the next
 EDGE = TOP+Y0
 put("J1", 5, EDGE, 180); put("J3", 27.3, EDGE); put("J4", 41.8, EDGE); put("J6", 53.9, TOP, 180)
 for i in range(4):
-    x = CH0 + CHP*i; d = x+3.36; r = 21 + 8*i; q = 56 + 4*i; f = x+14.58   # d: left side of the output driver. f: the middle of the feedback pin
+    x = CH0 + CHP*i; d = x+1.5; r = 21 + 8*i; q = 56 + 4*i; f = x+13.7   # d: left side of the output driver. f: the middle of the feedback parts, which stand beside it
     small = [f"R{r+k}" for k in range(7)] + [f"C{17+i}", f"R{94+i}", f"R{r+7}"]
-    for k, p in enumerate(small): put(p, d + 2.05*(k % 5), 69.7 + 5.1*(k//5), 90)
-    put(f"Q{8+2*i}", d, 79); put(f"Q{9+2*i}", d, 82.65); put(f"LED{4+i}", d+6.2, 79.2, 90); put(f"Q{i+2}", d, 86.4, 270)
-    line(f"LED{8+i} R{q+2} C{22+i} R{q+3} R{q+1}", f-1.9, 80.5, dy=2.42); put(f"U{7+i}", f-2.1, 92.2, 90); put(f"R{q}", f-1.63, 101.1, 90)
-    put(f"J{11+i}", x, 106.3)
+    for k, p in enumerate(small): put(p, d + 2.05*(k % 5), S + (4.7 if k < 5 else 0), 270 if k in (0, 1, 3, 9) else 90)   # measuring parts on top, the driver's own resistors next to its transistors
+    put(f"Q{8+2*i}", d, S+9.3); put(f"Q{9+2*i}", d, S+12.95); put(f"LED{4+i}", d+6.2, S+9.5, 90); put(f"Q{i+2}", d, S+16.7, 270)
+    line(f"LED{8+i} R{q+2} C{22+i} R{q+3} R{q+1}", f-1.9, S+.9, dy=2.3); put(f"U{7+i}", f-2.1, S+12.6, 90); put(f"R{q}", f-1.2, S+21.6, 90)
+    put(f"J{11+i}", x, PLUG)
 # the four button inputs, upside down, because their wires come from the top
 for i in range(4):
     x = X0 + 4.61*i; q = 72 + 4*i
-    put(f"R{q}", x+.47, 41.5, 270); put(f"U{11+i}", x, 46.6, 270); line(f"R{q+1} R{q+3} C{26+i} R{q+2} LED{12+i}", x+.2, 55.6, dy=2.42)
+    put(f"R{q}", x+.47, 41.5, 270); put(f"U{11+i}", x, 46.6, 270); put(f"R{q+1}", x+.2, 55.9, 90); put(f"R{q+3}", x+2.25, 55.9, 90); put(f"R{q+2}", x+.2, 60.3); put(f"LED{12+i}", x+.2, 62.45); put(f"C{26+i}", 51.4 - 2.05*i, 46.3, 90)
 # trunk power and CAN: one block, drawn with the trunk plug at the bottom and then turned half way round, so it hangs from the top edge
-import route_board as rb
 def turned(ref, x, y, rot=0): put(ref, 0, 0, rot); _, _, w, h = taken[ref]; put(ref, rb.TX-x-w, rb.TY-y-h, rot+180)
 for ref, *a in (("F1", 8.1, 84.8, 90), ("D2", 8.1, 74.4, 90), ("D1", 14.4, 74.4, 90), ("C1", 18.1, 75.2), ("D3", 26.9, 74.4, 270), ("C8", 30.9, 75.4), ("F2", 8.1, 62.2), ("D4", 8.1, 66.5, 180), ("C3", 8.1, 70.5), ("R4", 15.2, 70.3, 90),
                 ("D7", 19, 62.3, 90), ("C4", 22, 62.1, 90), ("C7", 25.7, 62.1, 90), ("L1", 29.5, 62.1, 90), ("C10", 24, 67.8), ("U2", 23.4, 70.2), ("R2", 19, 68.8), ("R3", 19, 72), ("C9", 29.3, 69, 90), ("C2", 31.8, 68.4, 90),
                 ("D5", 14.3, 91.7), ("D9", 24, 91.7), ("JP1", 14.3, 87.1, 90), ("R1", 14.9, 84.75), ("U4", 21.4, 85.4), ("C14", 30.9, 78.6, 90), ("C15", 29.2, 85.9)): turned(ref, *a)
 # master switch, and the fuse that feeds the contacts
-put("Q1", 28.2, 58.6, 90); put("R16", 33.5, 58.6); put("Q7", 33.5, 62.1); put("F3", 28.5, 42, 180)
-for k, q in enumerate("R15 R17 R18 R19 R20 R93 C16".split()): put(q, 39.3 + 2.05*k, 58.6, 90)
+put("Q1", 28.2, 48.2, 90); put("R16", 33.5, 48.2); put("Q7", 33.5, 51.7); put("F3", 28.5, 42, 180)
+for k, q in enumerate("R15 R17 R18 R19 R20 R93 C16".split()): put(q, 39 + 2.05*k, 51.3, 90)
 # processor. Antenna to the right, over the cut-out corner, so wireless can work
 put("U1", 57.3, 11.4, 270); put("C12", 74.62, 7.17, 90); put("C11", 71.25, 6.03, 90); put("C13", 69.1, 7.17, 90); put("R6", 67.0, 7.26, 270)   # one row against its pins, the 3.3 V capacitors over the power pins
 # two columns: power and CAN lights and the bus pull-ups, then the watchdog and its timing parts
@@ -76,12 +77,13 @@ for d in list(f.GraphicalItems()):
     if d.GetLayer() == pcbnew.F_SilkS and d.GetBoundingBox().GetRight() > mm(W-8.6): f.Delete(d)   # no printing over the edge
 put("D8", 65.6, -4.4); put("D6", 65.6, -.9, 180); put("R8", 65, 7.26, 90); put("R9", 63, 7.26, 90)
 put("J7", 53.85, 31.1); F["J7"].SetDNP(True)   # test header, left empty
+HC = 50.6   # middle of the clips
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
-for k, (x, y) in enumerate((x, H/2 - 2.8 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
+for k, (x, y) in enumerate((x, HC + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("LS-parts.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("LS-parts", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
     f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); f.Reference().SetVisible(False); bd.Add(f); taken[f"H{k+1}"] = (x-3.1, y-3.1, 6.2, 6.2)   # roughly the round keep-clear area; the design rule check tests the exact circle
 # from Hammond's drawing: the clip is 10 mm wide, its body runs from 5.85 mm above the top hole to 4.5 mm below the bottom one, and its spring tab ends 11.15 mm above the top hole
-HT, HB = H/2 - 2.8 - 14.875, H/2 - 2.8 + 14.875; CLIPS = [(c-5, HT-5.85, c+5, HB+4.5) for c in (4.3, W-4.3)]
+HT, HB = HC - 14.875, HC + 14.875; CLIPS = [(c-5, HT-5.85, c+5, HB+4.5) for c in (4.3, W-4.3)]
 for f in bd.GetFootprints():
     for q in f.Pads():
         b = q.GetBoundingBox(); b = (b.GetLeft()/1e6, b.GetTop()/1e6, b.GetRight()/1e6, b.GetBottom()/1e6)
@@ -144,10 +146,10 @@ for ref, title, names in (("J1", "J1 TRUNK", "SHLD +24V GND CANH CANL"), ("J3", 
     else: word(title, mid(ref)[0], TOP+2.7, 1)
 word("J6 METERING", mid("J6")[0], TOP+8.1, 1)   # J6 opens at the edge, so its name is below it
 for i in range(4):
-    for k, n in enumerate("OUT GND COM FB".split()): word(n, pin(f"J{11+i}", k+1)[0], 115.7, .85)
-    word(f"CHANNEL {i+1}", pin(f"J{11+i}", 1)[0]-1.2, 104.9, 1.1, left=True)
+    for k, n in enumerate("OUT GND COM FB".split()): word(n, pin(f"J{11+i}", k+1)[0], PLUG+9.4, .85)
+    word(f"CHANNEL {i+1}", pin(f"J{11+i}", 1)[0]-1.2, PLUG-1.35, 1.1, left=True)
 # the board's own label: a bare copper frame joined to GND, the words lined up on the left inside it, and a white strip to write the box and serial number on
-FX, FY, FW, FH = 28.5, 48.2, 27.8, 9.2   # middle of the copper line
+FX, FY, FW, FH = 55.6, 49.5, 27.6, 9.2   # middle of the copper line
 def rectangle(x, y, w, h, layer, line, fill):
     b = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); b.SetStart(pcbnew.VECTOR2I(mm(x), mm(y))); b.SetEnd(pcbnew.VECTOR2I(mm(x+w), mm(y+h))); b.SetLayer(layer); b.SetWidth(mm(line)); b.SetFilled(fill); bd.Add(b); return b
 for x, y, w, h in ((FX-.3, FY-.3, FW+.6, .6), (FX-.3, FY+FH-.3, FW+.6, .6), (FX-.3, FY-.3, .6, FH+.6), (FX+FW-.3, FY-.3, .6, FH+.6)):   # four solid bars, because a drawn line has round corners
@@ -159,8 +161,8 @@ rectangle(LX, FY+5.75, FW-2.8, 2.5, pcbnew.F_SilkS, .1, True)
 word("F1  1 A SLOW 125 V", 36.15, mid("F1")[1]+3, .9, 90);
 word("USB", 68.3, 4.3, 1); [word(n, mid(q)[0], 37.4, .9) for q, n in (("LED1", "STATUS"), ("S1", "BOOT"), ("S2", "RESET"))]
 word("PWR", 42.3, mid("LED2")[1], 1); word("CAN", 42.3, mid("LED3")[1], 1); word("TERM", rb.TX-17.2, rb.TY-84.25); word("U1", 61.2, 10.6, .9)
-for i in range(4): word("OUT", mid(f"LED{4+i}")[0]+.1, 83.9, .85)
-for i in range(4): word("FB", mid(f"LED{8+i}")[0], 79.7, .85); word(f"B{i+1}", mid(f"LED{12+i}")[0], 68.2, .85)
+for i in range(4): word("OUT", mid(f"LED{4+i}")[0]+.1, S+14.4, .85)
+for i in range(4): word("FB", mid(f"LED{8+i}")[0]+2.5, mid(f"LED{8+i}")[1], .85); word(f"B{i+1}", mid(f"LED{12+i}")[0], 65.2, .85)
 for k, n in enumerate("3V3 TX RX BEAT GND MASTER".split()):   # lined up on the right, against the pins
     x, y = pin("J7", k+1); word(n, x-1.65, y, .8, right=True)
 UP, DN, LF, RT, LV, RV = (0, -1, 0), (0, 1, 0), (-1, 0, 0), (1, 0, 0), (-1, 0, 90), (1, 0, 90)
@@ -211,11 +213,19 @@ for r in sorted(F, key=lambda r: (r[0] not in "UQL", r)):
 print("no room for the names of:", *missing)
 used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used/(W*(H-TOP)):.0%} of the board covered")
 for r in ("R25", "S1"): [p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL) for p in F[r].Pads() if p.GetNumber() == "2"]   # tracks leave no room for two spokes at these GND pads
-rb.apply(bd, auto="bare" not in sys.argv); pcbnew.SaveBoard(OUT, bd)
-bd = pcbnew.LoadBoard(OUT); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones()); pcbnew.SaveBoard(OUT, bd)   # tracks and copper areas
+rb.apply(bd, auto="bare" not in sys.argv); none = rb.stitch(bd) if "bare" not in sys.argv else []; print("GND pads without their own via:", *none)
+pcbnew.SaveBoard(OUT, bd)
+bd = pcbnew.LoadBoard(OUT); isl = lambda m: [z.SetIslandRemovalMode(m) for z in bd.Zones() if not z.GetIsRuleArea()]; isl(pcbnew.ISLAND_REMOVAL_MODE_NEVER); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones())
+if "bare" not in sys.argv:
+    import join_ground; clips = [pcbnew.BOX2I(rb.V((x, 29)), pcbnew.VECTOR2I(pcbnew.FromMM(9.9), pcbnew.FromMM(41.5))) for x in (0, W-9.9)]
+    join_ground.join(bd, clips)
+isl(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones())
+pcbnew.SaveBoard(OUT, bd)   # tracks and copper areas
 # black solder mask, white printing
 t = open(OUT).read(); assert t.count("\n\t(setup\n") == 1 and "(stackup" not in t
 layer = lambda n, k, *a: f'\t\t\t(layer "{n}"\n\t\t\t\t(type "{k}")\n' + "".join(f"\t\t\t\t({x})\n" for x in a) + "\t\t\t)\n"
 black = ('color "Black"', "thickness 0.01"); copper = ("thickness 0.035",)
 stack = layer("F.SilkS", "Top Silk Screen", 'color "White"') + layer("F.Paste", "Top Solder Paste") + layer("F.Mask", "Top Solder Mask", *black) + layer("F.Cu", "copper", *copper) + layer("dielectric 1", "core", "thickness 1.51", 'material "FR4"', "epsilon_r 4.5", "loss_tangent 0.02") + layer("B.Cu", "copper", *copper) + layer("B.Mask", "Bottom Solder Mask", *black) + layer("B.Paste", "Bottom Solder Paste") + layer("B.SilkS", "Bottom Silk Screen", 'color "White"')
 open(OUT, "w").write(t.replace("\n\t(setup\n", "\n\t(setup\n\t\t(stackup\n" + stack + '\t\t\t(copper_finish "None")\n\t\t\t(dielectric_constraints no)\n\t\t)\n'))
+import json   # where the plugs go, in mm from the board's top left corner: middle of the pins, for the box drawings and the 3D view
+json.dump({"size": [W, H-TOP], "rail": HB+1.4-17.5-TOP, "clips": HC-TOP, **{r: [[round(p.GetPosition().x/1e6, 2), round(p.GetPosition().y/1e6-TOP, 2)] for p in bd.FindFootprintByReference(r).Pads() if p.GetNumber().isdigit()] for r in "J1 J3 J4 J6 J11 J12 J13 J14".split()}}, open("connectors.json", "w"))

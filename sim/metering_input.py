@@ -6,15 +6,14 @@ short event or 1 mA continuously does no harm.
 Voltage transformer: Magnelab SPT-0375-300, 230 V in, 0.333 V out. ASSUMED: 10 ohm at its output and 100 pF between its two sides. Measure a real one."""
 import subprocess, tempfile, re, math, cmath
 MOD = """.model t43 D(BV=47.8 IBV=1m RS=2.9 CJO=150p)
-.model t5 D(BV=6.4 IBV=10m RS=0.06 CJO=2n)
 .model esd D(IS=1e-15 N=1 RS=5)
 Vdd vdd 0 3.3
 """
 def deck(vsrc, csrc, vals={}, analysis="tran 10u 100m", extra=""):
-    v = {**{f"R{n}": x for n, x in ((1,"10k"),(2,"10k"),(3,"100k"),(4,"100k"),(5,"10k"),(6,"10k"),(7,"1k"),(8,"1k"))}, "C1": "3.3n", "C2": "3.3n", "C3": "33n", "C4": "33n", "D1":1, "D2":1, "D3":1, "D4":1}; v.update(vals)
+    v = {**{f"R{n}": x for n, x in ((1,"10k"),(2,"10k"),(3,"100k"),(4,"100k"),(5,"10k"),(6,"10k"),(7,"10k"),(8,"10k"))}, "C1": "3.3n", "C2": "3.3n", "C3": "3.3n", "C4": "3.3n", "D1":1, "D2":1, "D3":1, "D4":1}; v.update(vals)
     z = lambda n, a, m: f"Da{n} m{n} {a} {m}\nDb{n} m{n} 0 {m}\n" if v[f"D{n}"] else ""
     pin = lambda n: f"Vs{n} {n} x{n} 0\nDu{n} x{n} vdd esd\nDd{n} 0 x{n} esd\n"
-    return f"* metering input\n{MOD}{vsrc}\n{csrc}\n{z(1,'va','t43')}{z(2,'vb','t43')}{z(3,'ca','t5')}{z(4,'cb','t5')}" + f"""R1 va vp {v['R1']}
+    return f"* metering input\n{MOD}{vsrc}\n{csrc}\n{z(1,'va','t43')}{z(2,'vb','t43')}{z(3,'ca','t43')}{z(4,'cb','t43')}" + f"""R1 va vp {v['R1']}
 R2 vb vn {v['R2']}
 R3 vp 0 {v['R3']}
 R4 vn 0 {v['R4']}
@@ -65,6 +64,10 @@ row("CT giving 20 V RMS during a short circuit", ac(240), ct(20), limit=10)
 print("-- wired wrongly: up to 10 mA into a pin")
 row("trunk 28 V DC on a voltage input", "Vt va vb 28\nRf vb 0 1m", ct(.333), limit=10)
 row("trunk 28 V DC, reversed", "Vt va vb -28\nRf vb 0 1m", ct(.333), limit=10)
+row("trunk 28 V DC on a current input", ac(240), "Vz ca cb 28\nRg cb 0 1m", limit=10)
+row("trunk 28 V DC on a current input, reversed", ac(240), "Vz ca cb -28\nRg cb 0 1m", limit=10)
+row("trunk 28 V DC on every sensor wire", "Vt va 0 28\nVu vb 0 28", "Vx ca 0 28\nVy cb 0 28", limit=10)
+row("28 V across the two terminals, voltage + to current -", "Vt va 0 28\nRf vb 0 100meg", "Vx cb 0 1m\nRc ca cb 10", limit=10)
 row("sensors swapped: CT on the voltage input, voltage sensor on the CT input", "Vt va vb SIN(0 .47 60)\nRf vb 0 100meg", ct(.347), inside=True, limit=.01)
 print("-- one part failed, 240 V, grounded sensor, full current: up to 1 mA into a pin")
 for p in [f"R{n}" for n in range(1, 9)]+[f"C{n}" for n in (1,2,3,4)]:
@@ -75,8 +78,8 @@ for d in ("D1","D2","D3","D4"): row(f"{d} open", ac(240, gnd=1), ct(.333), {d: 0
 print("-- timing match between voltage and current, and noise")
 w = 2*math.pi
 def h(a, b, c, f): y = (1/b if b else 0)+1/400e3+1j*w*f*c; return (1/y)/(a+1/y)
-V, I = (10e3, 100e3), (1e3, 0); ph = lambda x: math.degrees(cmath.phase(x))
-print(f"nominal {ph(h(*I,33e-9,60))-ph(h(*V,3.3e-9,60)):+.4f} degrees")
-wc = max(abs(ph(h(*I,33e-9*a,60))-ph(h(*V,3.3e-9*b,60))) for a in (.95,1.05) for b in (.95,1.05)); print(f"worst with 5 % capacitors {wc:.3f} degrees = {100*abs(math.cos(math.pi/3+math.radians(wc))/.5-1):.2f} % in watts at PF 0.5, before calibration")
-for f in (1e4, 1e5, 1e6): print(f"{f:9.0f} Hz: current input {20*math.log10(abs(h(*I,33e-9,f)/h(*I,33e-9,60))):6.1f} dB, voltage input {20*math.log10(abs(h(*V,3.3e-9,f)/h(*V,3.3e-9,60))):6.1f} dB against 60 Hz")
+V, I = (10e3, 100e3), (10e3, 0); ph = lambda x: math.degrees(cmath.phase(x))
+print(f"nominal {ph(h(*I,3.3e-9,60))-ph(h(*V,3.3e-9,60)):+.4f} degrees")
+wc = max(abs(ph(h(*I,3.3e-9*a,60))-ph(h(*V,3.3e-9*b,60))) for a in (.95,1.05) for b in (.95,1.05)); print(f"worst with 5 % capacitors {wc:.3f} degrees = {100*abs(math.cos(math.pi/3+math.radians(wc))/.5-1):.2f} % in watts at PF 0.5, before calibration")
+for f in (1e4, 1e5, 1e6): print(f"{f:9.0f} Hz: current input {20*math.log10(abs(h(*I,3.3e-9,f)/h(*I,3.3e-9,60))):6.1f} dB, voltage input {20*math.log10(abs(h(*V,3.3e-9,f)/h(*V,3.3e-9,60))):6.1f} dB against 60 Hz")
 print("ALL PASS" if not bad else f"{bad} FAILED"); raise SystemExit(bool(bad))
