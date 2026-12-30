@@ -127,11 +127,14 @@ for ref, title, names, y, ty, size in (("J2", "J2 OUTPUTS", "OUT1 OUT2 OUT3 OUT4
                                  ("J1", "J1 TRUNK", "SHLD +24V 0V CANH CANL", 105.4, 106.65, .9), ("J3", "J3 INPUTS   1-4 CONTACTORS   5-8 BUTTONS", "+24V IN1 IN2 IN3 IN4 IN5 IN6 IN7 IN8", 105.4, 106.65, .9)):
     for k, n in enumerate(names.split()): word(n, pin(ref, k+1)[0], y, size)
     word(title, taken[ref][0]+.45, ty, 1.1 if ty < 50 else 1, left=True)
-# the board's own label, all lined up on the left, with one white strip to write the box and serial number on
-LX, LY = X0+.45, 52.2
-word("SHED BOX CONTROLLER", LX, LY+1, 1.5, left=True); word("REV A  24 V DC CLASS 2  1 A MAX", LX, LY+3.5, 1, left=True)
-b = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); b.SetStart(pcbnew.VECTOR2I(mm(LX), mm(LY+5.1))); b.SetEnd(pcbnew.VECTOR2I(mm(LX+27), mm(LY+8.9)))
-b.SetLayer(pcbnew.F_SilkS); b.SetWidth(mm(.15)); b.SetFilled(True); bd.Add(b)
+# the board's own label: a bare copper frame joined to 0 V, the words lined up on the left inside it, and a white strip to write the box and serial number on
+FX, FY, FW, FH = X0+.5, 52.2, 27.8, 9.2   # middle of the copper line
+def rectangle(x, y, w, h, layer, line, fill):
+    b = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); b.SetStart(pcbnew.VECTOR2I(mm(x), mm(y))); b.SetEnd(pcbnew.VECTOR2I(mm(x+w), mm(y+h))); b.SetLayer(layer); b.SetWidth(mm(line)); b.SetFilled(fill); bd.Add(b); return b
+frame = rectangle(FX, FY, FW, FH, pcbnew.F_Cu, .6, False); frame.SetCornerRadius(mm(1)); frame.SetHasSolderMask(True); frame.SetNet(bd.FindNet("GND"))
+LX = FX+1.4
+word("SHED BOX CONTROLLER", LX, FY+1.9, 1.38, left=True); word("REV A  24 V DC CLASS 2  1 A MAX", LX, FY+4.1, .92, left=True)
+rectangle(LX, FY+5.3, FW-2.8, 2.7, pcbnew.F_SilkS, .1, True)
 word("F1   1 A SLOW   125 V", 6.8, mid("F1")[1], 1, 90);
 word("USB", 53.7, 41, 1); word("STATUS", taken["LED1"][0]+.3, 33.1, 1, left=True); word("BOOT", 67.6, mid("S1")[1], 1); word("RESET", 68.1, mid("S2")[1], 1); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
 for k, v in enumerate("1248"): word(v, pin("SW1", k+1)[0], 67.5, 1)
