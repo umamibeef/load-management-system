@@ -11,7 +11,7 @@ The metering board (LS-RU-METER) measures volts, amps, watts and energy on each 
 | 1 | Four circuits, each with its own current and voltage measurement | One metering chip per circuit, with its own CT input and its own voltage input. Circuits on different lines, and any mix of 120 V and 240 V, each use their own voltage |
 | 2 | The board never touches line voltage, so it stays on the Class 2 side | Every input is the isolated 0.333 V output of a sensor. See Isolation |
 | 3 | A fault on this board cannot turn an output on or hold one on | It connects to the controller by 3.3 V, GND and two data wires only |
-| 4 | Repairable | Every solder joint is visible, 0805 parts, plug-in connectors. The chips have 0.65 mm pin spacing, finer than the control board's 0.95 mm rule; no 4-channel or single-channel alternative with coarser visible pins was found |
+| 4 | Repairable | Every solder joint is visible, 0805 parts, plug-in connectors. The chips have 0.65 mm pin spacing, finer than the control board's 0.95 mm rule. The same chip in its 10-pin package has no chip-number pins, so four of those could not share one pair of data wires |
 | 5 | Works from -25 to +55 C in the box | Metering chip is rated -40 to +85 C. The controller plug is rated to +80 C |
 
 ## Isolation
