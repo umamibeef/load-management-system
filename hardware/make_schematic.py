@@ -50,8 +50,7 @@ add("SW_Button", std("Switch", "SW_Push", "SW_Button"), "Button_Switch_SMD:SW_SP
 P5, P9 = [f"Connector_Phoenix_MC:PhoenixContact_MCV_1,5_{n}-G-3.81_1x{n:02d}_P3.81mm_Vertical" for n in (5, 9)]
 add("Phoenix_5", std("Connector", "Screw_Terminal_01x05", "Phoenix_5"), P5, mpn="1803455", value="Phoenix 1803455")
 add("Phoenix_9", std("Connector", "Screw_Terminal_01x09", "Phoenix_9"), P9, mpn="1803497", value="Phoenix 1803497")
-for n, m in ((4, "22-23-2041"), (6, "22-23-2061")):
-    add(f"KK_{n}", std("Connector_Generic", f"Conn_01x{n:02d}", f"KK_{n}"), f"Connector_Molex:Molex_KK-254_AE-6410-{n:02d}A_1x{n:02d}_P2.54mm_Vertical", mpn=m, value=f"Molex {m}")
+add("KK_4", std("Connector_Generic", "Conn_01x04", "KK_4"), "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical", mpn="22-23-2041", value="Molex 22-23-2041")
 add("Jumper_120R", std("Jumper", "Jumper_2_Open", "Jumper_120R"), "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", mpn="PZ254V-11-02P", value="Fit to terminate")
 add("USB_C", std("Connector", "USB_C_Receptacle_USB2.0_16P", "USB_C"), "USB_C_ShouHan_TYPE-C-16PLC-H10.0_Vertical", mpn="TYPE-C 16PLC-H10.0", lcsc="C3151747")
 add("TestPoint", std("Connector", "TestPoint"), "TestPoint:TestPoint_Pad_D1.5mm")
@@ -128,7 +127,7 @@ s.text("PROCESSOR", 4, 4)
 # with the module turned right, pins 1 to 14 face the top connectors, 15 to 26 the outputs and lights, 27 to 40 the inputs
 # the voltage-sensing signals must stay on GPIO1 to 10
 N = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN", "13": "USB_DN", "14": "USB_DP", "27": "BOOT", "36": "UART_RX", "37": "UART_TX",
-     "4": "MTR_IRQ", "5": "LID_SCL", "8": "LID_SDA", "6": "MASTER_SENSE", "7": "OUT1_SENSE", "12": "OUT2_SENSE", "17": "OUT3_SENSE", "18": "OUT4_SENSE", "9": "RGB_R", "10": "RGB_G", "11": "RGB_B",
+     "4": "", "5": "LID_SCL", "8": "LID_SDA", "6": "MASTER_SENSE", "7": "OUT1_SENSE", "12": "OUT2_SENSE", "17": "OUT3_SENSE", "18": "OUT4_SENSE", "9": "RGB_R", "10": "RGB_G", "11": "RGB_B",
      "19": "CMD1", "20": "CMD2", "21": "CMD3", "22": "CMD4", "23": "HEARTBEAT", "24": "BRD_SDA", "25": "BRD_SCL", "28": "CAN_TX", "29": "CAN_RX",
      "30": "IN1", "31": "IN2", "32": "IN3", "33": "IN4", "34": "IN5", "35": "IN6", "38": "IN7", "39": "IN8", "15": "", "26": "", "16": ""}
 s.place("U1", "ESP32-S3-WROOM-1-N8", 34, 26, N, tpos=((2, -11.6), (2, -10.7)))
@@ -235,18 +234,18 @@ for k in range(8): inp(k+1, 12 + 50*(k % 3), 44 + 20*(k//3))
 # ================================================================ address, display, metering
 s = Sheet(pr, "lid", "Address, display and metering", "A4")
 s.text("ADDRESS: on its own wires, so a bad lid cable cannot affect it.", 4, 4)
-s.place("U6", "MCP23008-E_SO", 30, 18, {"1": "BRD_SCL", "2": "BRD_SDA", "3": "GND", "4": "GND", "5": "GND", "6": "+3V3", "7": "", "8": "", "9": "GND", "18": "+3V3", "10": "ADDR0", "11": "ADDR1", "12": "ADDR2", "13": "ADDR3", "14": "MTR_RST", "15": "", "16": "", "17": ""}, quiet=("3", "4", "5", "6"), tpos=((2, -7.6), (2, -6.7)))
+s.place("U6", "MCP23008-E_SO", 30, 18, {"1": "BRD_SCL", "2": "BRD_SDA", "3": "GND", "4": "GND", "5": "GND", "6": "+3V3", "7": "", "8": "", "9": "GND", "18": "+3V3", "10": "ADDR0", "11": "ADDR1", "12": "ADDR2", "13": "ADDR3", "14": "", "15": "", "16": "", "17": ""}, quiet=("3", "4", "5", "6"), tpos=((2, -7.6), (2, -6.7)))
 s.wire((25, 20), (22, 20), (22, 24)); s.wire((25, 21), (22, 21)); s.wire((25, 22), (22, 22)); s.pw("GND", 22, 24); s.wire((25, 14), (22, 14), (22, 13)); s.pw("+3V3", 22, 13)
 s.text("I2C address 0x20", 32, 26, 1.5, False)
 s.place("SW1", "SW_Address", 52, 16, {"1": "ADDR0", "2": "ADDR1", "3": "ADDR2", "4": "ADDR3", "5": "GND", "6": "GND", "7": "GND", "8": "GND"}, quiet="5678")
 s.wire((55, 14), (57, 14), (57, 19)); [s.wire((55, y), (57, y)) for y in (15, 16, 17)]; s.pw("GND", 57, 19)
 s.text("Uses the expander's own pull-ups", 46, 22, 1.5, False)
-two(s, "C_0805", 10, 16, "+3V3", "GND", "100n"); two(s, "R_0805", 68, 16, "+3V3", "BRD_SDA", "4.7k"); two(s, "R_0805", 76, 16, "+3V3", "BRD_SCL", "4.7k"); two(s, "R_0805", 84, 16, "+3V3", "MTR_RST", "10k")
+two(s, "C_0805", 10, 16, "+3V3", "GND", "100n"); two(s, "R_0805", 68, 16, "+3V3", "BRD_SDA", "4.7k"); two(s, "R_0805", 76, 16, "+3V3", "BRD_SCL", "4.7k")
 s.text("DISPLAY AND METERING: share one protected supply and one pair of wires.", 4, 34)
 two(s, "PTC_0A2", 10, 44, "+3V3", "LID_3V3", ref="F4"); two(s, "C_0805", 18, 44, "LID_3V3", "GND", "100n"); two(s, "R_0805", 26, 44, "+3V3", "LID_SDA", "4.7k"); two(s, "R_0805", 34, 44, "+3V3", "LID_SCL", "4.7k")
 s.place("D10", "USBLC6-2SC6", 48, 44, {"1": "LID_SDA", "6": "LID_SDA", "3": "LID_SCL", "4": "LID_SCL", "2": "GND", "5": "+3V3"}, tpos=((3, -3), (3, -2.1)))
 s.place("J4", "KK_4", 68, 44, {"1": "LID_3V3", "2": "GND", "3": "LID_SDA", "4": "LID_SCL"}, val="Display", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((66, 44), (60, 44), (60, 48)); s.pw("GND", 60, 48)
-s.place("J6", "KK_6", 88, 44, {"1": "LID_3V3", "2": "GND", "3": "LID_SDA", "4": "LID_SCL", "5": "MTR_IRQ", "6": "MTR_RST"}, val="Metering", tpos=((-1, -4), (-1, -3.1)), quiet="2"); s.wire((86, 43), (80, 43), (80, 49)); s.pw("GND", 80, 49)
+s.place("J6", "KK_4", 88, 44, {"1": "LID_3V3", "2": "GND", "3": "LID_SDA", "4": "LID_SCL"}, val="Metering", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((86, 44), (80, 44), (80, 48)); s.pw("GND", 80, 48)
 
 for n, src in FPD.items(): shutil.copy(src, f"shedbox.pretty/{n}.kicad_mod")
 # no solder paste under the ESP32's hidden pad, so the module can be replaced with an iron

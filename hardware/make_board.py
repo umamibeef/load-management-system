@@ -8,7 +8,7 @@ import os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; OUT = "shed-controller.kicad_pcb"
-W, H = 80, 107.5; X0, X1, Y0, Y1 = 8.1, 71.9, 2.8, 104.7
+W, H = 80, 107.5; X0, Y0 = 8.1, 3.6
 net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "shed-controller.kicad_sch"], check=True, capture_output=True)
 t = open(net).read(); head, nets = t.split("(nets", 1)
 C = {}
@@ -34,46 +34,43 @@ def free(x, y, w, h): return all(x >= a+c or a >= x+w or y >= b+d or b >= y+h fo
 def line(refs, x, y, dx=0, dy=0, rot=0):
     """several parts in a straight row or column, dx or dy apart"""
     for k, r in enumerate(refs.split()): put(r, x+k*dx, y+k*dy, rot)
-# top and bottom edges
-put("J2", X0, Y0, 180); put("J4", 37.1, Y0); put("J6", 49.3, Y0)   # J2 sits over J1, and J4 starts where J3 does
-put("U1", W-26.7, 11.4, 270)   # antenna to the right, over the cut-out corner, so wireless can work
-put("C11", 68.4, .7); line("R6 C13 C12", 68.95, 4.5, dy=2.3)
-put("D10", 37.1, 10.05); put("F4", 42.5, 9.9)
-put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 37.1, 96.3)   # J3 and the input parts stay over 5 mm from the CAN parts
-# four output channels side by side, then the master switch
+# ---- the grid. Left half: four 7.15 mm columns under J2, all the way down. Right half: starts at XR, under J4 and over J3
+PC, XR, COL = 7.15, 37.1, 60
+put("J2", X0, Y0, 180); put("J4", XR, Y0); put("J6", 49.3, Y0)   # J2 sits over J1, and J4 starts where J3 does
+put("J1", X0, 96.3); put("F3", 30.8, 98, 90); put("J3", XR, 96.3)   # J3 and the input parts stay over 5 mm from the CAN parts
+# four output channels, one column each: the three transistors, then the small parts in one stack
 for i in range(4):
-    x = X0 + 6.8*i; r = 21 + 8*i; n = [f"R{r+k}" for k in range(8)]; q1, q2 = f"Q{8+2*i}", f"Q{9+2*i}"
-    put(f"Q{i+2}", x+.8, 14, 90); put(q1, x+.6, 22.2); put(q2, x+.6, 26.4)
-    small = [n[0], n[1], n[2], n[3], n[4], n[5], n[6], f"C{17+i}", n[7], f"LED{4+i}"]
-    for k, s in enumerate(small[:9]): put(s, x+.2+2.12*(k % 3), 30.7+4.2*(k//3), 90)
-    put(small[9], x+1.4, 43.4); put(f"R{94+i}", x+1.4, 45.6)
-put("Q1", X0, 48.6); put("R16", 15.9, 48.6); put("Q7", 21.5, 48.6); line("R15 R18", 27.4, 48.6, dy=2.3); line("R17 R19", 31.4, 48.6, dy=2.3)
-line("R20 R93 C16", X0, 54.3, dx=4.1); line("TP8 TP9", 22, 54, dx=3.3)
-# power: trunk comes up the left edge, then right through the bulk capacitor and D3 to the converter. USB power joins from above
-put("F1", X0, 84.6, 90); put("D2", X0, 74.9, 90); put("D1", X0+5, 74.9, 90); put("C8", 13.1, 72.6); put("C1", 17.3, 75.4)
-put("D3", 26.1, 76.9, 180); put("C2", 29.7, 73.4); put("C9", 30.2, 71.2); put("U2", 23.8, 71.2); put("C10", 24.4, 69); line("R2 R3", 19.4, 70.8, dy=2.2)
-put("L1", 29.5, 65.3, 90); put("C7", 29.8, 61.8); put("C4", 24.5, 61.8); put("D7", 24.7, 65.5); line("TP3 TP2 TP1 TP4", 22.6, 58.7, dx=3.2)
-put("F2", X0, 58.7); put("C3", 15, 59); put("D4", X0, 63.2, 180); put("R4", 17.8, 64)
-# CAN: clamps right behind J1, then the 120 ohm and its jumper, then the chip and its light
-line("D5 D9", 14.3, 91.6, dx=9.7); put("JP1", 14.3, 87.8, 90); put("R1", 14.9, 85.2); put("U4", 21.6, 85.8)
-put("C14", 25.9, 80.8); put("C15", 31.3, 81.4); put("Q6", 36.6, 63.2); line("R13 R14", 42.8, 64, dx=4.1)   # the CAN light driver, kept over 5 mm from the input wires
+    x = X0 + PC*i; r = 21 + 8*i
+    put(f"Q{i+2}", x, 13, 90); put(f"Q{8+2*i}", x, 20.7); put(f"Q{9+2*i}", x, 24.7)
+    line(" ".join([f"R{r+k}" for k in range(7)] + [f"C{17+i}", f"R{94+i}", f"R{r+7}", f"LED{4+i}"]), x, 28.8, dy=2.1)
+# master switch, in the same four columns
+put("Q1", X0, 53, 90); put("R16", X0+PC, 53); put("Q7", X0+PC, 56.7); line("R15 R17 R18", X0+2*PC, 53, dy=2.1); line("R19 R20 R93 C16", X0+3*PC, 53, dy=2.1)
+# power: trunk comes up the left edge, then right along one row of standing parts, and the converter is above the end of that row
+put("F1", X0, 84.8, 90); put("D2", X0, 74.4, 90); put("D1", 14.4, 74.4, 90); put("C1", 18.1, 75.2); put("D3", 26.9, 74.4, 270); put("C8", 30.9, 75.4)
+put("F2", X0, 62.2); put("D4", X0, 66.5, 180); put("C3", X0, 70.5); put("R4", 15.2, 70.3, 90)
+put("D7", 19, 62.3, 90); put("C4", 22, 62.1, 90); put("C7", 25.7, 62.1, 90); put("L1", 29.5, 62.1, 90)
+put("C10", 24, 67.8); put("U2", 23.4, 70.2); line("R2 R3", 19, 68.8, dy=3.2); put("C9", 29.3, 69, 90); put("C2", 31.8, 68.4, 90)
+# CAN: clamps right behind J1, then the 120 ohm and its jumper, the chip and its capacitors
+line("D5 D9", 14.3, 91.7, dx=9.7); put("JP1", 14.3, 87.1, 90); put("R1", 14.9, 84.75); put("U4", 21.4, 85.4); put("C14", 30.9, 78.6, 90); put("C15", 29.2, 85.9)
 # inputs: one column each
 for i in range(8):
-    x = 37.6 + 4.55*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82, 90)
-    for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
-# power and CAN lights, then the lid bus parts, in rows beside the processor
-line("LED2 R5 LED3 R7", 36.6, 15.8, dx=4.1); line("R91 R92 C31", 36.6, 18.9, dx=4.1)
-# watchdog and its two timing pairs, with the address chip under it
-line("R53 R54", 36.6, 23, dy=2.6); line("C5 C6", 40.7, 22.8, dy=2.6); line("C21 R55", 46.1, 23, dy=2.6); line("TP7 TP5 TP6", 36.9, 28.6, dx=3.3)
-put("U5", 37.65, 33); put("U6", 35.5, 47); line("C30 R88 R89 R90", 48.6, 48.6, dy=2.4)
-# what a person looks at and presses, in one close column centred on COL: status light, BOOT, RESET, address switch
-COL = 63
-put("LED1", COL-3.55, 35.2); line("R10 R11 R12", 67.3, 35, dy=2.05)
-# USB beside the status light, for programming only, with its small parts around it
-put("J5", 48.2, 35.3); put("D6", 47.6, 31.4); put("D8", 53.1, 32); line("R8 R9", 48.6, 41.1, dx=4.2)
-put("S1", COL-5.1, 41.5); put("S2", COL-5.1, 48.9); put("SW1", COL-6.2, 56.3, 90)
+    x = XR + .5 + 4.8*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82.2, 90)
+    line(f"LED{8+i} R{r+2} C{22+i} R{r+3} R{r+1}", x+.2, 69.65, dy=2.63)
+# processor. Antenna to the right, over the cut-out corner, so wireless can work
+put("U1", W-26.7, 11.4, 270); put("C11", 68.4, .7); line("R6 C13 C12", 68.95, 4.5, dy=2.3)
+# two columns under J4: power and CAN lights and the bus pull-ups, then the watchdog's timing parts
+put("D10", XR, 10.7); put("F4", 44.2, 10.6)
+line("LED2 LED3 R90 R88", XR, 15.4, dy=2.2); line("R5 C31 R91 R89", 44.2, 15.4, dy=2.2)
+line("R53 R54 R55", XR, 25.1, dy=2.4); line("C5 C6 C21", 44.2, 24.9, dy=2.4)
+put("U5", XR, 33.6); put("U6", XR, 47.6); put("Q6", XR, 60.2); line("R13 R14", 45, 60, dy=2.2); put("C30", 49.3, 52.8)
+# what a person looks at, plugs in and presses: one close column centred on COL, with USB level with the light
+put("LED1", COL-3.55, 34.2); put("S1", COL-5.1, 40.5); put("S2", COL-5.1, 47.8); put("SW1", COL-6.2, 55.1, 90)
+line("R10 R11 R12", 66.4, 33.6, dy=2.2); put("R7", 66.4, 45.9); line("TP5 TP6 TP7", 69.4, 53.4, dy=2.75)
+put("J5", 45.6, 34.3); put("D6", 45.6, 40.6); put("D8", 45.6, 44.9); line("R8 R9", 49.3, 47.8, dy=2.2)
+# power test points in a column on the left edge, between the clip screws
+line("TP1 TP2 TP3 TP4 TP8 TP9", 3, 39.8, dy=3.6)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
-for k, (x, y) in enumerate((x, H/2 - .6 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
+for k, (x, y) in enumerate((x, H/2 - 2.8 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("shedbox.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("shedbox", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
     f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); f.Reference().SetVisible(False); bd.Add(f); taken[f"H{k+1}"] = (x-3.1, y-3.1, 6.2, 6.2)   # roughly the round keep-clear area; the design rule check tests the exact circle
 for r in F:
@@ -85,7 +82,7 @@ for i, (r, (x, y, w, h)) in enumerate(L):
     for s, (a, b, c, d) in L[i+1:]:
         if x+.02 < a+c and a+.02 < x+w and y+.02 < b+d and b+.02 < y+h: print("overlap", r, s)
 # outline: a plain rectangle with the top right corner cut away around the antenna. The inside corner is rounded for the cutter
-CX, CY, CR = W-6.1, 32.4, 1.5
+CX, CY, CR = W-6.1, 31.6, 1.5
 def edge(kind, *pts):
     e = pcbnew.PCB_SHAPE(bd, kind); q = [pcbnew.VECTOR2I(mm(x), mm(y)) for x, y in pts]; e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(mm(.1))
     if len(q) == 3: e.SetArcGeometry(*q)
@@ -96,9 +93,72 @@ for a, b in zip(P, P[1:]): edge(pcbnew.SHAPE_T_SEGMENT, a, b)
 edge(pcbnew.SHAPE_T_ARC, (CX, CY-CR), (CX+k, CY-k), (CX+CR, CY))
 for r, (x, y, w, h) in taken.items():
     if r != "U1" and x+w > CX-.4 and y < CY+.4: print("in the cut-out corner:", r)
-for f in F.values():   # small neat names; the outlines are too crowded for more
-    f.Reference().SetVisible(f.GetReference()[0] in "JFSU" or f.GetReference() in ("SW1", "C1", "L1"))
-for r, y in (("S1", 44.9), ("S2", 52.3)): F[r].Reference().SetPosition(pcbnew.VECTOR2I(mm(56), mm(y)))
-F["J5"].Reference().SetPosition(pcbnew.VECTOR2I(mm(46.9), mm(38)))
+# ---- printing on the board: first the words a person needs, then every part's name wherever it fits
+def rect(o):
+    b = o.GetBoundingBox(); return (b.GetLeft()/1e6, b.GetTop()/1e6, b.GetRight()/1e6, b.GetBottom()/1e6)
+def ink(t):
+    b = t.GetEffectiveTextShape().BBox(); return (b.GetLeft()/1e6, b.GetTop()/1e6, b.GetRight()/1e6, b.GetBottom()/1e6)
+for d in list(F["U1"].GraphicalItems()):   # the module's outline runs past the board's edge there
+    if d.GetLayer() == pcbnew.F_SilkS and rect(d)[2] > CX-.2: F["U1"].Remove(d)
+solid = []   # everything the printing has to miss: pads, bodies and the lines around parts
+for f in bd.GetFootprints():
+    if f.GetReference()[0] == "H": x, y, w, h = taken[f.GetReference()]; solid.append((x+.6, y+.6, x+w-.6, y+h-.6)); continue
+    solid += [rect(p) for p in f.Pads()]
+    g = [rect(d) for d in f.GraphicalItems() if d.GetLayer() == pcbnew.F_Fab and d.GetClass() != "PCB_TEXT"]
+    if g: solid.append((min(a[0] for a in g), min(a[1] for a in g), max(a[2] for a in g), max(a[3] for a in g)))
+    solid += [rect(d) for d in f.GraphicalItems() if d.GetLayer() == pcbnew.F_SilkS and d.GetClass() != "PCB_TEXT"]
+def clear(b, m=.08): return b[0] > .4 and b[1] > .3 and b[2] < W-.4 and b[3] < H-.3 and not (b[2] > CX-.3 and b[1] < CY+.3) and all(b[2]+m <= a[0] or a[2]+m <= b[0] or b[3]+m <= a[1] or a[3]+m <= b[1] for a in solid)
+def style(t, x, y, size, rot):
+    t.SetLayer(pcbnew.F_SilkS); t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(max(.15, size*.15)) if size > .8 else mm(.13)); t.SetTextAngleDegrees(rot)
+    t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER); t.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+def word(txt, x, y, size=.8, rot=0, left=False):
+    t = pcbnew.PCB_TEXT(bd); t.SetText(txt); style(t, x, y, size, rot)
+    if left: t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+    bd.Add(t); b = ink(t)
+    if not clear(b, .03): print("printing touches something:", txt, [round(v, 1) for v in b])
+    solid.append(b)
+def pin(ref, n):
+    p = next(p for p in F[ref].Pads() if p.GetNumber() == str(n)).GetPosition(); return p.x/1e6, p.y/1e6
+def mid(ref): x, y, w, h = taken[ref]; return x+w/2, y+h/2
+for ref, title, names, y, ty, size in (("J2", "J2 OUTPUTS", "OUT1 OUT2 OUT3 OUT4 0V", 2.8, 1.25, .9), ("J4", "J4 DISPLAY", "3V3 0V SDA SCL", 2.8, 1.25, .8), ("J6", "J6 METERING", "3V3 0V SDA SCL", 2.8, 1.25, .8),
+                                 ("J1", "J1 TRUNK", "SHLD +24V 0V CANH CANL", 105.4, 106.65, .9), ("J3", "J3 INPUTS   1-4 CONTACTORS   5-8 BUTTONS", "+24V IN1 IN2 IN3 IN4 IN5 IN6 IN7 IN8", 105.4, 106.65, .9)):
+    for k, n in enumerate(names.split()): word(n, pin(ref, k+1)[0], y, size)
+    word(title, mid(ref)[0], ty, 1.1 if ty < 50 else 1)
+word("SHED BOX", XR, 65.3, 1.1, left=True); word("CONTROLLER  REV A", XR, 67.2, 1.1, left=True)
+word("F1   1 A SLOW   125 V", 6.8, mid("F1")[1], 1, 90); word("24 V DC CLASS 2   1 A MAX", 4.4, mid("F1")[1], 1, 90)
+word("USB", 53.7, 41, 1); word("STATUS", COL, 33.1, 1); word("BOOT", 67.6, mid("S1")[1], 1); word("RESET", 68.1, mid("S2")[1], 1); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
+for k, v in enumerate("1248"): word(v, pin("SW1", k+1)[0], 67.5, 1)
+word("PWR", 42.3, mid("LED2")[1], 1); word("CAN", 42.3, mid("LED3")[1], 1); word("JP1 TERM", 17.2, 84.25); word("D5", 20.9, 89.8); word("C1", 25.3, 84.2); word("U1", 63.4, 9.9, 1)
+for i in range(4): word(f"OUT{i+1}", X0 + PC*i + 5.45, mid(f"LED{4+i}")[1], .8)
+for i in range(8): word(f"IN{i+1}", taken[f"LED{8+i}"][0]-.58, mid(f"LED{8+i}")[1], .8, 90)
+for t, n in (("TP1", "+24V"), ("TP2", "VIN"), ("TP3", "3V3"), ("TP4", "0V"), ("TP8", "MASTER"), ("TP9", "WD OK")): word(n, mid(t)[0]-.1, mid(t)[1]+1.8, .9)
+for t, n in (("TP7", "BEAT"), ("TP5", "TX"), ("TP6", "RX")): word(n, 72.4, mid(t)[1], 1, left=True)
+for i in range(8): word(f"U{7+i}", mid(f"U{7+i}")[0], pin(f"U{7+i}", 4)[1]-.25, .8, 90)
+UP, DN, LF, RT, LV, RV = (0, -1, 0), (0, 1, 0), (-1, 0, 0), (1, 0, 0), (-1, 0, 90), (1, 0, 90)
+SIDE = {}   # which side of the part its name goes, the same for every part in a group
+for i in range(8):
+    for q in (f"R{56+4*i}", f"R{57+4*i}", f"R{58+4*i}", f"R{59+4*i}", f"C{22+i}"): SIDE[q] = LV
+SIDE.update({q: LF for q in "C11 R6 C13 C12 C10".split()}); SIDE.update({q: UP for q in "C1 U5 U6 R2 R3 C4 C7".split()}); SIDE.update({q: DN for q in "C30 D3 C14".split()})
+SIDE.update({q: RV for q in ["L1", "R4", "U2", "Q1", "R16", "Q7", "D10", "F4", "F3"] + [f"Q{k}" for k in (*range(2, 6), *range(8, 16))]})
+SMALL = {q for q in SIDE if SIDE[q] == LV}   # only the crowded input columns use the smaller print
+missing = []
+NAMED = "C1 D5 JP1 U1 J1 J2 J3 J4 J5 J6 F1 S1 S2 SW1 LED1".split()
+for r in sorted(F, key=lambda r: (r[0] not in "UQL", r)):
+    t = F[r].Reference(); t.SetVisible(False)
+    if r in NAMED or r[:2] in ("TP", "LE") or r in [f"U{7+i}" for i in range(8)]: continue
+    pads = [rect(p) for p in F[r].Pads()]; body = (min(p[0] for p in pads), min(p[1] for p in pads), max(p[2] for p in pads), max(p[3] for p in pads)); x, y, w, h = taken[r]; cx, cy = mid(r); done = False
+    for size in ((.8,) if r in SMALL else (1, .8)):
+        for step in range(0, 14):
+            d = step*.1
+            for dx, dy, rot in ([SIDE[r]] if r in SIDE and step < 8 else []) + ([] if r in SIDE and step < 8 else [RT, UP, DN, RV, LV, LF]):
+                style(t, 0, 0, size, rot); b = ink(t); tw, th = b[2]-b[0], b[3]-b[1]; ox, oy = (b[0]+b[2])/2, (b[1]+b[3])/2
+                gx = (body[2] if dx > 0 else body[0]) + dx*(tw/2+.1+d) if dx else cx; gy = (body[3] if dy > 0 else body[1]) + dy*(th/2+.1+d) if dy else cy
+                q = (gx-tw/2, gy-th/2, gx+tw/2, gy+th/2)
+                if clear(q, .12): style(t, gx-ox, gy-oy, size, rot); solid.append(q); done = True; break
+            if done: break
+        if done: break
+    t.SetVisible(done)
+    if not done: missing.append(r)
+print("no room for the names of:", *missing)
 used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used/(W*H):.0%} of the board covered")
 pcbnew.SaveBoard(OUT, bd)

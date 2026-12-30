@@ -251,7 +251,7 @@ J1 follows the M12 receptacle’s pin numbers, so its five leads land in order.
 |  |  | 3 | SDA |
 |  |  | 4 | SCL |
 | J5 USB | USB-C receptacle |  | Programming and logs |
-| J6 Metering | 6-position locking header |  | See the metering section. Its size keeps it from being swapped with J4. |
+| J6 Metering | 4-position locking header |  | Same connector and same wiring as J4, so swapping the two plugs does no harm. See the metering section. |
 
 Each contact wires between J3 pin 1 and its input. The shield’s drain lead is grounded at the base station only, so J1 pin 1 is just a safe place to park it.
 
@@ -315,7 +315,7 @@ GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because 
 The board has no enclosure. It clips to the DIN rail and sits on the level rail beside the interface relay.
 
 - **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), across the rail, one at each side edge. Four 4.3 mm holes take their #6 screws. Each clip sticks out about 0.7 mm past the board, so the board takes about 82 mm of rail. Keep solder joints, and tracks on the back, out from under them.
-- **Board outline:** 107.5 x 80 mm, with the 80 mm along the rail, two layers. The top right corner is cut away, 6.1 mm wide and 32.4 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
+- **Board outline:** 107.5 x 80 mm, with the 80 mm along the rail, two layers. The top right corner is cut away, 6.1 mm wide and 31.6 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
 - **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides. J2 (outputs), J4 (display) and J6 (metering) are on the top edge. J1 (trunk) and J3 (inputs) are on the bottom edge, with J1 toward the M12 receptacle in the bottom wall. They do not all fit on one edge. With only about 35 mm above and below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J2 lines up with J1 below it, and J4 starts at the same point as J3, with J6 beside it. J5 (USB) is not on an edge, because it is only used for programming.
 - **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 80 x 107.5 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
@@ -326,13 +326,15 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ![The board from above, parts placed at real size, no tracks yet](images/board-top.png)
 
-Placed by `hardware/make_board.py`, which also checks for overlaps. All 205 parts fit. `images/board-3d.png` shows it in 3D.
+Placed by `hardware/make_board.py`, which also checks for overlaps. All 204 parts fit. `images/board-3d.png` shows it in 3D.
 
 - The outputs are at the top left, with their transistors directly below J2 and their driver parts below those.
 - The inputs are at the bottom right. Their resistors, isolators and lights follow in rows above J3. The wetting supply’s fuse, F3, sits between J1 and J3.
 - All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp, the polarity diode, the bulk capacitor and D3 to the 3.3 V converter. USB power comes across from the USB socket, where its clamp D8 sits, through its fuse and D4 at the top of the rectangle.
 - **Keep signals away from the converter:** No signal trace runs through or under the power rectangle, on either layer, and the 0 V copper beneath it stays unbroken. The inputs run up to the processor between the address chip and the switches. The CAN signals leave to the right, below the rectangle, and run up the middle of the board. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
-- The display and metering connectors are side by side on the top edge, with the power and CAN lights below them. The processor is at the top right. The RGB status light, BOOT, RESET and the address switch are stacked in one close column below it, about 11 mm in from the right edge. The watchdog and the address expander are stacked to the left of that column, with the watchdog beside the output drivers it controls.
+- The display and metering connectors are side by side on the top edge, with the power and CAN lights below them. The processor is at the top right. The RGB status light, BOOT, RESET and the address switch are stacked in one close column below it, about 14 mm in from the right edge, with USB level with the light. The watchdog and the address expander are stacked to the left of that column, with the watchdog beside the output drivers it controls.
+- Repeated circuits are laid out as identical columns: four for the outputs and eight for the inputs. The master switch uses the same columns as the outputs.
+- Every part has its name printed beside it. Connectors have a title and a name on every pin. Lights, buttons, the address switch, the fuse and the test points are labelled with what they do. The smallest print is 0.8 mm tall, and most is 1 mm.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
 - USB-C is to the left of the status light, about 15 mm from the antenna, with its protection chip, clamp and two resistors around it. Its two data tracks run around the left side of the processor to pins at the module’s top left. It is an upright socket facing the lid, so the cable plugs in from the front.
 - J1’s power pins are on its left and its CAN pins on its right, so power goes up the left edge and the CAN parts sit toward the middle. They are lined up behind the connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip. The transistor that drives the CAN light is further up, to stay 5 mm from the input wires.
@@ -361,15 +363,23 @@ Power metering is a separate, optional board. The controller carries only an exp
 | 2 | 0 V |  |
 | 3 | SDA | GPIO15, shared with the display bus |
 | 4 | SCL | GPIO5 |
-| 5 | IRQ | GPIO4 |
-| 6 | RESET | From a spare pin on the address expander |
+
+J6 is wired the same as J4. There is no interrupt or reset wire. The controller reads the add-in once a second, and it resets the metering chip with a command over the same two wires.
+
+**How the controller uses it:**
+
+- **At start-up:** it looks for the chip at I2C address 0x38. If nothing answers, it reports “no metering” and carries on.
+- **Each second:** it reads volts, amps and energy for each circuit. The chip has no register for watts or power factor, so the controller works out watts from the change in energy over time, and power factor from watts ÷ (volts x amps).
+- **If the chip stops answering:** it reports a metering fault and marks the readings as missing. Shedding and the outputs don’t depend on metering, so they carry on. If the reset command doesn’t bring the chip back, someone has to turn the box off and on.
 
 **Sensor connector on the add-in:** one pluggable terminal with seven two-wire inputs, six current and one voltage. Each input has a series resistor, a clamp and a resistor-capacitor filter.
 
 **Open points:**
 
 - One voltage input gives exact power for 240 V circuits. A 120 V circuit is computed from half the hot-to-hot voltage. Two ATM90E32AS chips would measure both legs; that part’s temperature rating and price are not checked.
-- The ADE7816’s I2C address has to be checked against the display’s.
+- The display adapter must not use address 0x38, because the ADE7816 does. That rules out a PCF8574A set to its lowest address.
+- The ADE7816 details here come from a published driver and distributor listings. The maker’s data sheet could not be downloaded. Before the add-in is designed, use it to check that the RESET pin can be tied high, that the interrupt pins can be left open, how I2C is selected, and the largest input voltage.
+- A sensor output of 0.333 V may leave little room below the chip’s input limit. Check this, and scale the inputs down if needed.
 - How the add-in mounts: stacked above the controller on standoffs, or beside it on its own clips. Stacking keeps the rail length inside R15 but needs the depth to the cover checked.
 - Where the voltage sensor mounts in the line-voltage compartment, and its fused tap. It has flying leads and no rail mount.
 - Filter and clamp values, taken from the chip maker’s reference design.

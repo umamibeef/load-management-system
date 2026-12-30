@@ -627,281 +627,6 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "shedbox:KK_6"
-		(pin_names
-			(offset 1.016)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "J"
-			(at 0 7.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Molex 22-23-2061"
-			(at 0 -10.16 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "shedbox:Molex_KK-254_AE-6410-06A_1x06_P2.54mm_Vertical"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "connector"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Connector*:*_1x??_*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "22-23-2061" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "KK_6_1_1"
-			(rectangle
-				(start -1.27 6.35)
-				(end 1.27 -8.89)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(rectangle
-				(start -1.27 5.207)
-				(end 0 4.953)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 2.667)
-				(end 0 2.413)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 0.127)
-				(end 0 -0.127)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -2.413)
-				(end 0 -2.667)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -4.953)
-				(end 0 -5.207)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -7.493)
-				(end 0 -7.747)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(pin passive line
-				(at -5.08 5.08 0)
-				(length 3.81)
-				(name "Pin_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 2.54 0)
-				(length 3.81)
-				(name "Pin_2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 0 0)
-				(length 3.81)
-				(name "Pin_3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -2.54 0)
-				(length 3.81)
-				(name "Pin_4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -5.08 0)
-				(length 3.81)
-				(name "Pin_5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -7.62 0)
-				(length 3.81)
-				(name "Pin_6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 (symbol "shedbox:MCP23008-E_SO"
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2490,7 +2215,6 @@
 (wire (pts (xy 96.52 48.26) (xy 99.06 48.26)) (stroke (width 0) (type default)) (uuid "86e79f92-df2f-558e-9fef-c0a6936d2da5"))
 (wire (pts (xy 96.52 50.8) (xy 99.06 50.8)) (stroke (width 0) (type default)) (uuid "6451ecfc-7807-5176-9721-6b6a0e532936"))
 (wire (pts (xy 96.52 53.34) (xy 99.06 53.34)) (stroke (width 0) (type default)) (uuid "e0ba89cd-3fc7-5510-9a29-d17558276487"))
-(wire (pts (xy 96.52 55.88) (xy 99.06 55.88)) (stroke (width 0) (type default)) (uuid "a4e28afb-f992-513c-ab72-3ce48780e4d9"))
 (wire (pts (xy 71.12 60.96) (xy 63.5 60.96)) (stroke (width 0) (type default)) (uuid "53370df7-0eb9-5790-99bd-c79166680740"))
 (wire (pts (xy 63.5 60.96) (xy 63.5 71.12)) (stroke (width 0) (type default)) (uuid "c14a2d23-f9a2-5eeb-a99a-c3f0b53de2cf"))
 (wire (pts (xy 71.12 63.5) (xy 63.5 63.5)) (stroke (width 0) (type default)) (uuid "90fad71c-f14d-5dad-83b2-1e9625c76453"))
@@ -2508,7 +2232,6 @@
 (wire (pts (xy 147.32 53.34) (xy 152.4 53.34)) (stroke (width 0) (type default)) (uuid "02f2bf6d-ebc4-53e8-8780-7bf6b02f112d"))
 (wire (pts (xy 180.34 54.61) (xy 180.34 57.15)) (stroke (width 0) (type default)) (uuid "15019b36-7f48-56d2-9642-ce837705f6a4"))
 (wire (pts (xy 200.66 54.61) (xy 200.66 57.15)) (stroke (width 0) (type default)) (uuid "f74e9187-242a-5ab8-91be-e5b260dc228d"))
-(wire (pts (xy 220.98 54.61) (xy 220.98 57.15)) (stroke (width 0) (type default)) (uuid "0dd9afd7-db4a-582f-8485-1e987f1e2475"))
 (wire (pts (xy 33.02 125.73) (xy 33.02 128.27)) (stroke (width 0) (type default)) (uuid "6cc610c5-4f90-5c4a-b16d-33d180985f89"))
 (wire (pts (xy 53.34 118.11) (xy 53.34 115.57)) (stroke (width 0) (type default)) (uuid "b333ed45-68c1-5f60-bf9f-b06dc91d30fa"))
 (wire (pts (xy 73.66 125.73) (xy 73.66 128.27)) (stroke (width 0) (type default)) (uuid "33533a98-a03d-568b-8951-8d772918f5ed"))
@@ -2522,13 +2245,11 @@
 (wire (pts (xy 175.26 127.0) (xy 172.72 127.0)) (stroke (width 0) (type default)) (uuid "49f25b1d-cdf8-5986-96d5-8c6e4287912d"))
 (wire (pts (xy 175.26 121.92) (xy 160.02 121.92)) (stroke (width 0) (type default)) (uuid "a87a816a-2f5f-5f4a-83a6-c9e2cee94d0f"))
 (wire (pts (xy 160.02 121.92) (xy 160.02 132.08)) (stroke (width 0) (type default)) (uuid "a16dff10-0081-535f-a482-cd23fd00d436"))
-(wire (pts (xy 226.06 116.84) (xy 223.52 116.84)) (stroke (width 0) (type default)) (uuid "acba301b-c408-5dcd-b32c-3440442e0242"))
-(wire (pts (xy 226.06 121.92) (xy 223.52 121.92)) (stroke (width 0) (type default)) (uuid "c07d4283-2df2-5269-b28c-c020ccfe59f5"))
+(wire (pts (xy 226.06 119.38) (xy 223.52 119.38)) (stroke (width 0) (type default)) (uuid "ed392f21-7a75-5494-9437-7d7344fa5519"))
 (wire (pts (xy 226.06 124.46) (xy 223.52 124.46)) (stroke (width 0) (type default)) (uuid "3a2c826d-f2fb-51f8-8998-125f297faed1"))
 (wire (pts (xy 226.06 127.0) (xy 223.52 127.0)) (stroke (width 0) (type default)) (uuid "25058ca7-9b8a-5b38-8634-11a9126a6fda"))
-(wire (pts (xy 226.06 129.54) (xy 223.52 129.54)) (stroke (width 0) (type default)) (uuid "795d5555-af6c-5b15-abac-b6961a6a362b"))
-(wire (pts (xy 226.06 119.38) (xy 210.82 119.38)) (stroke (width 0) (type default)) (uuid "434764f5-d51a-5897-bf3d-c54e78633954"))
-(wire (pts (xy 210.82 119.38) (xy 210.82 134.62)) (stroke (width 0) (type default)) (uuid "48cf2d8c-bfdc-51e4-a488-b9bbc13641a5"))
+(wire (pts (xy 226.06 121.92) (xy 210.82 121.92)) (stroke (width 0) (type default)) (uuid "5b989612-3359-5c5b-948f-df95b1e5d459"))
+(wire (pts (xy 210.82 121.92) (xy 210.82 132.08)) (stroke (width 0) (type default)) (uuid "98f350ba-34c6-509f-9965-7af1415f9a5b"))
 (junction (at 63.5 63.5) (diameter 0) (color 0 0 0 0) (uuid "496802ac-0bdc-512e-b0d1-5056ad955858"))
 (junction (at 63.5 66.04) (diameter 0) (color 0 0 0 0) (uuid "5d1bbb83-07b9-5cb4-98ad-e9699a8a6784"))
 (junction (at 152.4 48.26) (diameter 0) (color 0 0 0 0) (uuid "b74a223f-98a9-5c98-93f3-dc5965e8538c"))
@@ -2544,7 +2265,7 @@
 (global_label "ADDR1" (shape passive) (at 99.06 48.26 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "83371931-fc99-5baf-ab7e-cb17b98d59f9") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "ADDR2" (shape passive) (at 99.06 50.8 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5931e790-227f-5d52-b29a-928eecb46990") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "ADDR3" (shape passive) (at 99.06 53.34 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c69e8de5-db7f-5ef8-8cf1-8f4670d540d3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "MTR_RST" (shape passive) (at 99.06 55.88 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5cd1a886-1026-52cd-98a8-540082786339") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(no_connect (at 96.52 55.88) (uuid "47580fa8-e1c0-584a-8c63-cf6a912d4b29"))
 (no_connect (at 96.52 58.42) (uuid "a52ca65d-6d95-58b5-b49c-052ec01cf85c"))
 (no_connect (at 96.52 60.96) (uuid "7e2f2fc6-65bd-57eb-ac3d-450efe38045f"))
 (no_connect (at 96.52 63.5) (uuid "7fd5d4c3-2277-5168-8e32-74550cc97f12"))
@@ -2569,39 +2290,34 @@
 (symbol (lib_id "shedbox:+3V3") (at 200.66 46.99 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "27abda24-f646-53ea-b5d6-9a87ba4975bc") (property "Reference" "#PWR141" (at 200.66 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 200.66 41.910 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 200.66 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 200.66 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "588312bc-ce4b-5ca4-93bb-529d1430f0cf")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR141") (unit 1)))))
 (global_label "BRD_SCL" (shape passive) (at 200.66 57.15 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a573cb5e-8870-5d6c-9ba9-dcb5a4f73ce2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "shedbox:R_0805") (at 200.66 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e30d9b30-ec30-5dc5-9590-758537d9f5bf") (property "Reference" "R89" (at 203.200 49.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k" (at 203.200 52.070 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 200.660 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 200.660 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "0913e548-3791-5ff5-9428-f42499a5eefb"))(pin "2" (uuid "bdb1ce99-3cc2-5904-b857-20f6eebcede1"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "R89") (unit 1)))))
-(symbol (lib_id "shedbox:+3V3") (at 220.98 46.99 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eed5c1a3-37bd-522e-9f55-0ec8efbf2719") (property "Reference" "#PWR142" (at 220.98 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 220.98 41.910 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 220.98 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 220.98 46.99 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e815321e-28fa-56c5-9007-a8a7ffed3ad1")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR142") (unit 1)))))
-(global_label "MTR_RST" (shape passive) (at 220.98 57.15 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "55e9fb68-d4e8-54c9-bd6a-798167d766fc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "shedbox:R_0805") (at 220.98 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3a6f20af-a675-5d1a-b3ae-451571120c54") (property "Reference" "R90" (at 223.520 49.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 223.520 52.070 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 220.980 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 220.980 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "dfc7b910-3149-556c-8ab7-5dd7a781d644"))(pin "2" (uuid "b1824ad7-05a8-5ce3-8319-6be090f4ec39"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "R90") (unit 1)))))
 (text "DISPLAY AND METERING: share one protected supply and one pair of wires." (exclude_from_sim no) (at 17.780 96.520 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "b0748d9b-313b-5881-a42f-95f85a39f541"))
-(symbol (lib_id "shedbox:+3V3") (at 33.02 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bbf9891d-737a-5b13-99a4-cec60ae43d78") (property "Reference" "#PWR143" (at 33.02 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 33.02 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 33.02 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 33.02 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e912afa0-cc76-5c54-bcfd-e8a834799dfb")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR143") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 33.02 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eed5c1a3-37bd-522e-9f55-0ec8efbf2719") (property "Reference" "#PWR142" (at 33.02 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 33.02 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 33.02 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 33.02 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e815321e-28fa-56c5-9007-a8a7ffed3ad1")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR142") (unit 1)))))
 (global_label "LID_3V3" (shape passive) (at 33.02 128.27 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2acd2687-fd6e-53c5-96c1-bc6f6aff0952") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "shedbox:PTC_0A2") (at 33.02 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1c8416cb-668b-5bee-bce3-079fb877c6d3") (property "Reference" "F4" (at 35.560 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "0.2A 60V" (at 35.560 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder" (at 33.020 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 33.020 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "1812L020/60GR" (at 33.020 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "5a75efb5-c9a3-52a1-913b-c7785fc63d7b"))(pin "2" (uuid "d4aae0ef-429b-5685-91b0-52ed3695d1cf"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "F4") (unit 1)))))
 (global_label "LID_3V3" (shape passive) (at 53.34 115.57 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8b83264b-ad20-526e-864e-d428be18ab45") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "shedbox:GND") (at 53.34 125.73 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "69bf168b-2e39-5a6c-93f1-be68dba8145d") (property "Reference" "#PWR144" (at 53.34 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 53.34 130.810 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 53.34 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 53.34 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "10de0d70-eef5-531b-838f-8674c18aea4d")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR144") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 53.34 125.73 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bbf9891d-737a-5b13-99a4-cec60ae43d78") (property "Reference" "#PWR143" (at 53.34 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 53.34 130.810 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 53.34 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 53.34 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e912afa0-cc76-5c54-bcfd-e8a834799dfb")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR143") (unit 1)))))
 (symbol (lib_id "shedbox:C_0805") (at 53.34 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7ca35826-34af-5c89-9b8d-21eb65c32cd5") (property "Reference" "C31" (at 55.880 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100n" (at 55.880 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 53.340 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 53.340 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "e86fc7e9-bdd6-5693-8a6b-0b5a4191cffb"))(pin "2" (uuid "c9497951-8ce8-53ff-b536-90b0cf1b4573"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "C31") (unit 1)))))
-(symbol (lib_id "shedbox:+3V3") (at 73.66 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "21a25144-9d86-58e3-b291-0603745596ed") (property "Reference" "#PWR145" (at 73.66 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 73.66 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 73.66 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 73.66 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "87adc0e7-ca04-5de9-9106-36ea3e8adee0")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR145") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 73.66 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "69bf168b-2e39-5a6c-93f1-be68dba8145d") (property "Reference" "#PWR144" (at 73.66 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 73.66 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 73.66 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 73.66 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "10de0d70-eef5-531b-838f-8674c18aea4d")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR144") (unit 1)))))
 (global_label "LID_SDA" (shape passive) (at 73.66 128.27 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "514a0399-8125-5e6b-b4d1-31cf8b7bd12e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "shedbox:R_0805") (at 73.66 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f0170ccd-e99d-53d8-8823-90c6d133f6bb") (property "Reference" "R91" (at 76.200 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k" (at 76.200 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 73.660 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 73.660 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "ba24ec0d-de8c-5650-9c06-5369c83b3be6"))(pin "2" (uuid "a2575a7a-8088-5ab6-a7dd-38c2cddf4307"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "R91") (unit 1)))))
-(symbol (lib_id "shedbox:+3V3") (at 93.98 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "52effa8a-d2c1-5349-bf95-3e299c050ceb") (property "Reference" "#PWR146" (at 93.98 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 93.98 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 93.98 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 93.98 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "829e17ee-c61d-5b00-bb15-7d9f9a5dc4a7")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR146") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 73.66 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3a6f20af-a675-5d1a-b3ae-451571120c54") (property "Reference" "R90" (at 76.200 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k" (at 76.200 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 73.660 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 73.660 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "dfc7b910-3149-556c-8ab7-5dd7a781d644"))(pin "2" (uuid "b1824ad7-05a8-5ce3-8319-6be090f4ec39"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "R90") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 93.98 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "21a25144-9d86-58e3-b291-0603745596ed") (property "Reference" "#PWR145" (at 93.98 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 93.98 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 93.98 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 93.98 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "87adc0e7-ca04-5de9-9106-36ea3e8adee0")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR145") (unit 1)))))
 (global_label "LID_SCL" (shape passive) (at 93.98 128.27 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b3d00fc8-0b87-517d-8a43-a1cab1c785e6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "shedbox:R_0805") (at 93.98 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0aa15d9f-a379-5a6e-957e-8e567730ac9f") (property "Reference" "R92" (at 96.520 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k" (at 96.520 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 93.980 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 93.980 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a8da29ee-71c4-5d48-9c83-3bc7ec281abe"))(pin "2" (uuid "2cf5043f-85fb-5c39-8253-0e04f34efbad"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "R92") (unit 1)))))
+(symbol (lib_id "shedbox:R_0805") (at 93.98 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f0170ccd-e99d-53d8-8823-90c6d133f6bb") (property "Reference" "R91" (at 96.520 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k" (at 96.520 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 93.980 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 93.980 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "ba24ec0d-de8c-5650-9c06-5369c83b3be6"))(pin "2" (uuid "a2575a7a-8088-5ab6-a7dd-38c2cddf4307"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "R91") (unit 1)))))
 (global_label "LID_SDA" (shape passive) (at 121.92 121.92 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "9b2f3ee3-14b8-5d6f-baf7-d9d55c3e1f80") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "shedbox:GND") (at 129.54 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ec534cea-b30f-51c6-b857-ff9c45f7048a") (property "Reference" "#PWR147" (at 129.54 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 129.54 134.620 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 129.54 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 129.54 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4763be5c-c029-5a31-be6d-81cbca0c1272")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR147") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 129.54 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "52effa8a-d2c1-5349-bf95-3e299c050ceb") (property "Reference" "#PWR146" (at 129.54 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 129.54 134.620 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 129.54 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 129.54 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "829e17ee-c61d-5b00-bb15-7d9f9a5dc4a7")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR146") (unit 1)))))
 (global_label "LID_SCL" (shape passive) (at 121.92 124.46 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6e5563b9-8aad-515d-8f20-68f875d2acb7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "LID_SCL" (shape passive) (at 137.16 124.46 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "eae7cc77-7614-50cd-b648-d0be62bfa425") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "shedbox:+3V3") (at 129.54 116.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dbb238ca-9a58-524b-9047-aa048f825c91") (property "Reference" "#PWR148" (at 129.54 116.84 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 129.54 111.760 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 129.54 116.84 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 129.54 116.84 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5855a53c-23dd-543c-b64a-3f68c739e760")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR148") (unit 1)))))
+(symbol (lib_id "shedbox:+3V3") (at 129.54 116.84 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ec534cea-b30f-51c6-b857-ff9c45f7048a") (property "Reference" "#PWR147" (at 129.54 116.84 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 129.54 111.760 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 129.54 116.84 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 129.54 116.84 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4763be5c-c029-5a31-be6d-81cbca0c1272")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR147") (unit 1)))))
 (global_label "LID_SDA" (shape passive) (at 137.16 121.92 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "60035fd1-02f4-5736-bd80-934b5faa77fd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "shedbox:USBLC6-2SC6") (at 129.54 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a245d18c-752c-500a-925e-98b793d81602") (property "Reference" "D10" (at 137.160 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "USBLC6-2SC6" (at 137.160 116.586 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:SOT-23-6_Handsoldering" (at 129.540 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 129.540 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "USBLC6-2SC6" (at 129.540 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "2755394c-06b3-5c68-b852-07b630bd55b8"))(pin "2" (uuid "d4857591-9f1c-5267-9e32-ec799dabdd3b"))(pin "3" (uuid "013192d5-0aa4-591e-a286-e2ae61ed49f1"))(pin "4" (uuid "b8d3ebfd-b5a0-5052-84d7-8cf7807a0266"))(pin "5" (uuid "97bc2b67-4068-5f5f-906f-d66d95e96cb3"))(pin "6" (uuid "a28dc934-a9a4-5580-8364-bcf9091148d9"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "D10") (unit 1)))))
 (global_label "LID_3V3" (shape passive) (at 172.72 119.38 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3962fd40-f8a2-5f1a-92ff-7e805cde263e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "LID_SDA" (shape passive) (at 172.72 124.46 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "daef6481-f47f-5fbf-9442-6ff4e502fdde") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "LID_SCL" (shape passive) (at 172.72 127.0 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "20a5f1c0-fe64-581a-b3ad-04ad9d240098") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "shedbox:KK_4") (at 180.34 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6939735f-80d4-5676-82bb-961f2e790b0e") (property "Reference" "J4" (at 177.800 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Display" (at 177.800 116.586 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical" (at 180.340 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 180.340 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "22-23-2041" (at 180.340 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "77fef4d2-4b81-5483-a856-34f4cd9cbbc9"))(pin "2" (uuid "eab7f02a-c197-5306-acba-0743b106a9c9"))(pin "3" (uuid "785aae39-0d90-5846-abe4-82f81efd7209"))(pin "4" (uuid "dae907ab-cc5f-5b02-ad16-4ebaee985a87"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "J4") (unit 1)))))
-(symbol (lib_id "shedbox:GND") (at 160.02 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "60b604fc-98a2-5c0d-9d3e-8a4b66812659") (property "Reference" "#PWR149" (at 160.02 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 160.02 137.160 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 160.02 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 160.02 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c6f31433-aaa3-5088-a20d-9bcc4522e07c")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR149") (unit 1)))))
-(global_label "LID_3V3" (shape passive) (at 223.52 116.84 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d16627c8-8b68-5cd3-ada8-8cf82084d243") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "LID_SDA" (shape passive) (at 223.52 121.92 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cff7d9fe-bcb5-5755-ae47-9e488dd893d6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "LID_SCL" (shape passive) (at 223.52 124.46 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5b054806-9d8e-5fd2-9aea-d6932e16689b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "MTR_IRQ" (shape passive) (at 223.52 127.0 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "af530438-97a8-5a66-81df-fad7aabe7507") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "MTR_RST" (shape passive) (at 223.52 129.54 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a740938c-0d92-5f20-9b49-471e15264659") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "shedbox:KK_6") (at 231.14 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "19e684ce-615c-5ffd-8101-2001c2c2fedf") (property "Reference" "J6" (at 228.600 111.760 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Metering" (at 228.600 114.046 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:Molex_KK-254_AE-6410-06A_1x06_P2.54mm_Vertical" (at 231.140 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 231.140 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "22-23-2061" (at 231.140 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "8ec3b69e-aedf-5701-8dbf-ff7ab66fc89a"))(pin "2" (uuid "ecca99fe-8321-5839-8567-cf4e73f11671"))(pin "3" (uuid "c8af0186-1f34-5e29-9402-8e1cf6ca002b"))(pin "4" (uuid "2a036c17-efa4-5d25-92c8-4bbe1e6f2aa7"))(pin "5" (uuid "26260ea1-43f9-5a88-aa7e-0b8e9e9f1e19"))(pin "6" (uuid "602879b6-660b-53ea-be1b-5661999a3256"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "J6") (unit 1)))))
-(symbol (lib_id "shedbox:GND") (at 210.82 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ce896c3b-11e2-5cd6-b890-6f4afb23e4de") (property "Reference" "#PWR150" (at 210.82 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 210.82 139.700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 210.82 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 210.82 134.62 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "152e1049-f04b-5a0a-b9cc-c47ef92390c1")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR150") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 160.02 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dbb238ca-9a58-524b-9047-aa048f825c91") (property "Reference" "#PWR148" (at 160.02 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 160.02 137.160 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 160.02 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 160.02 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5855a53c-23dd-543c-b64a-3f68c739e760")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR148") (unit 1)))))
+(global_label "LID_3V3" (shape passive) (at 223.52 119.38 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b6636469-70fb-59ed-a651-9897f5f3cdcf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LID_SDA" (shape passive) (at 223.52 124.46 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "70393909-afd6-5fde-b132-4a1f165ce414") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LID_SCL" (shape passive) (at 223.52 127.0 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4cc4b3c9-5af7-5c55-ba85-087aaf79af47") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "shedbox:KK_4") (at 231.14 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "19e684ce-615c-5ffd-8101-2001c2c2fedf") (property "Reference" "J6" (at 228.600 114.300 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Metering" (at 228.600 116.586 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "shedbox:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical" (at 231.140 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 231.140 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "22-23-2041" (at 231.140 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "8ec3b69e-aedf-5701-8dbf-ff7ab66fc89a"))(pin "2" (uuid "ecca99fe-8321-5839-8567-cf4e73f11671"))(pin "3" (uuid "c8af0186-1f34-5e29-9402-8e1cf6ca002b"))(pin "4" (uuid "2a036c17-efa4-5d25-92c8-4bbe1e6f2aa7"))(instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "J6") (unit 1)))))
+(symbol (lib_id "shedbox:GND") (at 210.82 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "60b604fc-98a2-5c0d-9d3e-8a4b66812659") (property "Reference" "#PWR149" (at 210.82 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 210.82 137.160 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 210.82 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 210.82 132.08 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c6f31433-aaa3-5088-a20d-9bcc4522e07c")) (instances (project "shed-controller" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/75860925-333d-5464-8587-bfd8e14212c0" (reference "#PWR149") (unit 1)))))
 )

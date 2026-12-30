@@ -31,7 +31,7 @@ Supply selection,1,SS16 (USB),SMA; two large end pads,No,60 V; 1 A,Any,In stock 
 Resettable fuses,2,Littelfuse 1812L020/60GR (input wetting supply and display supply),1812,No,60 V; 0.2 A hold; -40 to 85 C,Bourns MF-MSMF020/60-2,About 26000 at LCSC
 Lid,1,MMBT3904 (backlight switch on the adapter),SOT-23,No,40 V,Any,Millions at LCSC
 J4,1,Molex 22-23-2041 4-way locking header (display),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
-J6,1,Molex 22-23-2061 6-way locking header (metering),2.54 mm,Plug,-40 to 80 C,Any KK 254,In production; fit only if metering is used
+J6,1,Molex 22-23-2041 4-way locking header (metering),2.54 mm,Plug,80 C maximum,Any KK 254,Same part as J4; fit only if metering is used
 Buttons,2,C&K PTS645SK43SMTR92LFS (BOOT and RESET),6 x 6 mm gull wing,No,-40 to 85 C,Any 6 mm,In stock at LCSC
 Termination,1,PZ254V-11-02P 2-pin header with jumper cap,2.54 mm,Jumper,-40 to 105 C,Any,In stock at LCSC
 CAN protection,2,SMBJ33CA suppressor,SMB; two large end pads,No,33 V standoff; 53.3 V clamp at 11.3 A,SMBJ33CA from others,Over 200000 at LCSC across makers
