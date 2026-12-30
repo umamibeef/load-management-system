@@ -404,7 +404,7 @@ Open `images/box-3d.html` in a browser to turn the box around, open the door and
 - **Rails:** three short pieces: one for the ground terminal, fuses and override switch, one for the relay, and one for the control board.
 - **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, flat on the plate, held by two #8-32 screws from behind into its own threaded holes.
 - **Metering board:** on four 10 mm M3 standoffs below the control board.
-- **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal must take the full-size neutral wire, and the part is not chosen. The second sensor's leads have to pass over L1 to reach the partition, so sleeve them there and tie them down. The metering board PRD explains how the two sensors work together.
+- **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal must take the full-size neutral wire, and the part is not chosen. The two sensors' leads join in two 3-way lever connectors on the back plate, one for + and one for -, and a single pair goes on to the metering board. The size drawn, 18.7 x 18.6 mm, is an estimate. The metering board PRD explains how the two sensors work together.
 - **120 V circuit:** the same box, with the DP30C3P-1 (60 x 92 mm), one fuse instead of two, and a neutral terminal beside the ground terminal. Only the pole next to the partition is used. The neutral is cut with the rest of the cable, joined again at its terminal, and never switched. That terminal also feeds the coil and the voltage sensor, so pick one with at least four wire positions.
 - **Not exact:** the feedback contact's size, the ground and neutral terminals' widths (12 mm each) and the partition's thickness (2 mm) are estimates. Terminal positions are approximate, so follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
 
@@ -433,7 +433,27 @@ One 240 V circuit and one 120 V circuit:
 - **Neutrals:** each circuit has its own neutral terminal. Never join them, because each neutral must return on its own cable. The grounds are joined to each other and to the plate.
 - **Low-voltage wires:** circuit 1's run flat along the back plate, behind the mains wires of circuit 2, to reach the partition. The question for the inspector about sleeving applies here too.
 - **Heat:** not calculated. Two contactors and two loads give off more heat than one, so check the inside temperature with both circuits at full load.
-- **Three or four circuits:** not laid out.
+
+### Inside the four-circuit box
+
+Four circuits use every channel on the control board. `images/make_box4.py` draws four 240 V, four 120 V, or two of each, and `images/box-3d.html` shows all three.
+
+![The box with four 240 V circuits in 3D](images/box-four-3d.png)
+
+![Inside the box with four 240 V circuits](images/box-four-240.png)
+
+![Inside the box with four 120 V circuits](images/box-four-120.png)
+
+![Inside the box with two 240 V and two 120 V circuits](images/box-four-mixed.png)
+
+- **Box:** Bud NBF-32440, 634 x 534 x 180 mm outside and about 593 x 493 x 160 mm inside. Bud lists a steel back plate, NBX-32940, of 575 x 465 mm. Its site does not say which box each plate fits, so confirm the pair before ordering.
+- **Layout:** every circuit is the same column, 118 mm wide: contactor, current sensors, voltage sensor, then a rail with its fuses, override switch, relay, neutral and ground terminals. An installer learns one column and repeats it. A 120 V column has a smaller contactor, one fuse and one current sensor.
+- **Cables:** each is cut once and runs straight through. About 493 mm of cable crosses the box. The longest wire needs 450 mm.
+- **Wiring duct:** all low-voltage wires run in a 25 x 25 mm duct with a lid, straight through the partition. Mains wires cross over the lid and never share the duct.
+- **Boards:** one control board and four metering boards with their dials at 1 to 4, linked by Qwiic cables.
+- **Neutrals:** four separate terminals, never joined.
+- **Heat:** not calculated. This is the hottest version, with four contactors and four loads.
+- **Three circuits:** use this box and leave one column empty.
 
 ## Rough placement
 

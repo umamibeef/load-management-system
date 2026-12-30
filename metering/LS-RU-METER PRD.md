@@ -96,7 +96,10 @@ The voltage sensor is specified at 1 %, from about 23 to 299 V, with a timing sh
 - **Tap before the contactor:** the coil and the voltage sensor connect on the breaker side, so volts still read while the circuit is shed.
 - **240 V:** both hot wires are live, so each tap has a fuse. On a 120 V circuit only the hot tap has one. Never fuse the neutral.
 - **CT:** each one goes around one hot wire only. Around both hots, or hot and neutral together, it reads close to zero.
-- **Range or dryer with a neutral:** these also use 120 V inside, so L1 and L2 carry different currents. Use two CTs of the same part number and rating: one on L1 with its "Label Toward Source" side facing the breaker, one on L2 with that side facing the load. Wire them in parallel into CURRENT + and −. [Continental allows this](https://ctlsys.com/support/paralleling_current_transformers/) and says the effect on accuracy is negligible.
+- **Range or dryer with a neutral:** these also use 120 V inside, so L1 and L2 carry different currents. Use two CTs of the same part number and rating: one on L1 with its "Label Toward Source" side facing the breaker, one on L2 with that side facing the load. Join white to white and black to black in two lever connectors, then run one pair to CURRENT + and −. [Continental allows this](https://ctlsys.com/support/paralleling_current_transformers/) and says the effect on accuracy is negligible.
+  - Why: L1 and L2 currents flow in opposite directions, so turning one CT around makes both read the same way.
+
+    ![How the two current sensors connect](../images/two-current-sensors.png)
   - The board then sees the average of the two currents. Times the L1 to L2 voltage, that is the total power, including the 120 V parts. No change to the board, its scaling or its channel count.
   - The extra error is at most about half the percentage difference between the L1 and L2 voltages. If they differ by 2 %, that is about 1 %.
   - The amps shown are the average of L1 and L2, not the higher one.
@@ -116,7 +119,7 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 ## Open points
 
-1. **Space:** the voltage sensor and one of these boards fit in the single-circuit box, the Bud NBF-32422, both screwed to its back plate. See the box drawing in the control board PRD. Two of each fit in the two-circuit box, the Bud NBF-32428. A box with three or four circuits is not laid out.
+1. **Space:** the voltage sensor and one of these boards fit in the single-circuit box, the Bud NBF-32422, both screwed to its back plate. See the box drawing in the control board PRD. Two of each fit in the two-circuit box, the Bud NBF-32428. Four of each fit in the four-circuit box, the Bud NBF-32440.
 2. **Supply at the far end:** four boards and the display draw about 76 mA through fuse F4 on the control board. At F4's highest resistance, 4.4 ohm, that leaves about 2.97 V. The chip runs down to 2.8 V, but its accuracy is only guaranteed from 3.0 V. Measure it with four boards.
 3. **Chip select timing:** the metering chip needs its select line held for about 3.7 microseconds after the last clock. The converter's data sheet does not give this figure. If it is too short, firmware can hold the line itself by using that pin as a general output.
 4. **Shared bus:** the display and metering boards share the two data wires, so a shorted link cable also stops the display. Keep the total cable length under about 1 m until it is tested.
