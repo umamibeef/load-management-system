@@ -48,10 +48,12 @@ def pack(refs, zone, up=False, gap=0):
         if not best: print("NO ROOM for", ref, "in", zone); continue
         put(ref, *best[1:])
 # top and bottom edges
-put("J2", 1, Y0, 180); put("J5", 23.9, Y0, 90); put("J4", 30.4, Y0); put("J6", 42.1, Y0)
-put("U1", W-26.7, 10.2, 270)   # antenna to the right, over the cut-out corner, so wireless can work
-put("D6", 30.2, 9.9); put("D8", 35.3, 9.9); put("R8", 35.6, 12.5); put("R9", 35.6, 14.6)   # beside the USB socket
-put("D10", 40.3, 9.9); put("F4", 45.6, 9.95); put("C12", 69, 7.7); put("C11", 63.4, 6.5); pack("C13 R6", (59.2, 1, 73, 9.9), gap=.2)
+put("J2", 1, Y0, 180); put("J4", 23.6, Y0); put("J6", 35.6, Y0)
+put("U1", W-26.7, 4.4, 270)   # antenna to the right, over the cut-out corner, so wireless can work
+put("C12", 68.5, 2.1); put("C11", 63, .7); pack("C13 R6", (54, .7, 62.8, 4.3), gap=.1)
+put("D10", 30.4, 9.9); put("F4", 36.4, 9.95)
+# USB on the right edge for programming, its small parts beside it, the address switch below it lying sideways
+put("J5", 73.9, 38.6, 90); put("D6", 68.3, 41); put("D8", 68.6, 45.1); put("R8", 69.4, 48.2); put("R9", 65.3, 48.2); put("SW1", 67.1, 50.8, 90)
 put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 35.1, 96.3)
 # four output channels side by side, then the master switch
 for i in range(4):
@@ -71,11 +73,11 @@ for i in range(8):
     for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
 # processor, USB, lights, buttons, address, watchdog
 put("LED1", 37, 17); put("LED2", 44.8, 15, 90); put("LED3", 44.8, 19, 90)
-put("S1", 37, 23.6); put("S2", 37, 31.2); put("SW1", 36.5, 38.8); put("U6", 57.5, 32); put("U5", 58, 48.2, 90)
-pack("R7 R10 R11 R12 R5", (48.6, 15, 53.2, 45), gap=.3); pack("C30 R88 R89 R90", (52, 44, X1, 60), gap=.3)
-pack("C5 C6 R53 R54 R55 C21 C31 R91 R92 TP5 TP6 TP7", (35.8, 51, X1, 70), gap=.3)
+put("S1", 36.3, 61.2); put("S2", 47.2, 61.2); put("U6", 53, 48.4); put("U5", 38, 36)
+pack("R7 R10 R11 R12 R5", (48.4, 14, 53, 36), gap=.3); pack("C30 R88 R89 R90", (53.5, 40, 62.6, 48.2), gap=.3)
+pack("R53 C5 R54 C6 R55 C21 C31 R91 R92 TP5 TP6 TP7", (36, 24, 53.5, 60), gap=.3)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
-for k, (x, y) in enumerate((x, H/2 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
+for k, (x, y) in enumerate((x, H/2 - 2 + d) for x in (4.3, 66.5) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("shedbox.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("shedbox", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
     f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); f.Reference().SetVisible(False); bd.Add(f); taken[f"H{k+1}"] = (x-3.7, y-3.7, 7.4, 7.4)
 for r in F:
@@ -87,7 +89,7 @@ for i, (r, (x, y, w, h)) in enumerate(L):
     for s, (a, b, c, d) in L[i+1:]:
         if x+.02 < a+c and a+.02 < x+w and y+.02 < b+d and b+.02 < y+h: print("overlap", r, s)
 # outline: a plain rectangle with the top right corner cut away around the antenna. The inside corner is rounded for the cutter
-CX, CY, CR = W-6.1, 31.2, 1.5
+CX, CY, CR = W-6.1, 25.4, 1.5
 def edge(kind, *pts):
     e = pcbnew.PCB_SHAPE(bd, kind); q = [pcbnew.VECTOR2I(mm(x), mm(y)) for x, y in pts]; e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(mm(.1))
     if len(q) == 3: e.SetArcGeometry(*q)

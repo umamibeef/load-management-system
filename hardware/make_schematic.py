@@ -125,10 +125,12 @@ flag(s, "GND", 100, 34); s.wire((100, 34), (100, 35)); s.pw("GND", 100, 35)
 # ================================================================ processor
 s = Sheet(pr, "processor", "Processor and USB", "A4")
 s.text("PROCESSOR", 4, 4)
-N = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN", "27": "BOOT", "36": "UART_RX", "37": "UART_TX", "13": "USB_DN", "14": "USB_DP",
-     "10": "CAN_TX", "11": "CAN_RX", "12": "LID_SDA", "17": "LID_SCL", "18": "HEARTBEAT", "19": "CMD1", "20": "CMD2", "21": "CMD3", "22": "CMD4",
-     "38": "OUT1_SENSE", "4": "OUT2_SENSE", "5": "OUT3_SENSE", "6": "OUT4_SENSE", "39": "MASTER_SENSE", "7": "IN1", "8": "IN2", "9": "IN3", "23": "IN4",
-     "31": "IN5", "32": "IN6", "33": "IN7", "34": "IN8", "35": "BRD_SDA", "29": "BRD_SCL", "30": "RGB_R", "24": "RGB_G", "25": "RGB_B", "28": "MTR_IRQ", "15": "", "26": "", "16": ""}
+# with the module turned right, pins 1 to 14 face the top connectors, 15 to 26 the outputs and lights, 27 to 40 the inputs
+# the voltage-sensing signals must stay on GPIO1 to 10
+N = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN", "13": "USB_DN", "14": "USB_DP", "27": "BOOT", "36": "UART_RX", "37": "UART_TX",
+     "4": "MTR_IRQ", "5": "LID_SCL", "8": "LID_SDA", "6": "MASTER_SENSE", "7": "OUT1_SENSE", "12": "OUT2_SENSE", "17": "OUT3_SENSE", "18": "OUT4_SENSE", "9": "RGB_R", "10": "RGB_G", "11": "RGB_B",
+     "19": "CMD1", "20": "CMD2", "21": "CMD3", "22": "CMD4", "23": "HEARTBEAT", "24": "BRD_SDA", "25": "BRD_SCL", "28": "CAN_TX", "29": "CAN_RX",
+     "30": "IN1", "31": "IN2", "32": "IN3", "33": "IN4", "34": "IN5", "35": "IN6", "38": "IN7", "39": "IN8", "15": "", "26": "", "16": ""}
 s.place("U1", "ESP32-S3-WROOM-1-N8", 34, 26, N, tpos=((2, -11.6), (2, -10.7)))
 s.text("Pins IO3, IO45 and IO46 set the start-up mode. Leave them open.", 22, 42, 1.5, False)
 two(s, "C_10u", 50, 12, "+3V3", "GND", "10u"); two(s, "C_0805", 57, 12, "+3V3", "GND", "100n")

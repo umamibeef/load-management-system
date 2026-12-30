@@ -275,7 +275,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Inputs | One optocoupler per input, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a 0.5 W part in 1210. Filter on the collector, pull-up to 3.3 V. The input’s light is on this side too, because in series with the contact it would cut the current below 5 mA. | Lite-On LTV-354T-A, SOP-4 with 2.54 mm pitch | -55 to 110 C, AC input, 3.75 kV, per LCSC’s listing |
 | Display port | 3.3 V I2C on its own bus, shared only with the metering header, so a bad display cable cannot affect the address switch. Pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display adapter | Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and an MMBT3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Same chip as the one on the main board, which is at 0x20 |
-| USB | Upright through-hole USB-C receptacle facing the lid, on the top edge with its slot running up and down the board, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -30 to 80 C per its drawing. Pinout and footprint made from the drawing and checked. USB data is on GPIO19 and GPIO20 of the module. |
+| USB | Upright through-hole USB-C receptacle facing the lid, at the right edge with its slot running up and down the board, 5.1 k resistors on both CC pins. A protection array sits beside the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s 0 V. | TYPE-C 16PLC-H10.0 (LCSC C3151747), USBLC6-2SC6 | -30 to 80 C per its drawing. Pinout and footprint made from the drawing and checked. USB data is on GPIO19 and GPIO20 of the module. |
 | Address | 4-position switch read through an I2C expander, on a bus that never leaves the board. An address that cannot be read keeps every output off. | Microchip MCP23008-E/SO, SOIC-18 | -40 to 125 C, 25 mA per pin |
 | Status LED | Surface-mount 5 x 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. | GL5050RGB01-A | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Termination | 120 ohm across the CAN pair through a 2-pin jumper, next to J1 |  |  |
@@ -285,23 +285,23 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 
 ## GPIO allocation
 
-This is a proposed allocation for the ESP32-S3-WROOM-1-N8. It avoids the four strapping pins (GPIO0, GPIO3, GPIO45, GPIO46), the USB pins and the console UART. Check it against the pin table in the Espressif data sheet when placing the symbol.
+This is the allocation for the ESP32-S3-WROOM-1-N8, arranged so each signal leaves the module on the side facing its parts. Do not substitute an R8 module: its memory uses GPIO35 to 37. The voltage-sensing pins must stay on GPIO1 to 10, which can still measure while wireless is on. It avoids the four strapping pins (GPIO0, GPIO3, GPIO45, GPIO46), the USB pins and the console UART.
 
 | Function | Pin | Direction | Note |
 | --- | --- | --- | --- |
-| CAN transmit | GPIO17 | Out | The CAN controller can be routed to any pin |
-| CAN receive | GPIO18 | In |  |
-| Lid I2C data | GPIO8 | Both | Display and metering header |
-| Lid I2C clock | GPIO9 | Out |  |
-| Board I2C data | GPIO42 | Both | Address expander only |
-| Board I2C clock | GPIO36 | Out |  |
-| Heartbeat | GPIO10 | Out | Feeds the watchdog chip; toggled by the control loop |
+| CAN transmit | GPIO35 | Out | The CAN controller can be routed to any pin |
+| CAN receive | GPIO36 | In |  |
+| Lid I2C data | GPIO15 | Both | Display and metering header |
+| Lid I2C clock | GPIO5 | Out |  |
+| Board I2C data | GPIO47 | Both | Address expander only |
+| Board I2C clock | GPIO48 | Out |  |
+| Heartbeat | GPIO21 | Out | Feeds the watchdog chip; toggled by the control loop |
 | OUT1 to OUT4 command | GPIO11, 12, 13, 14 | Out | Pull-down on each |
-| Output voltage 1 to 4 | GPIO2, 4, 5, 6 | Analog in | Low while commanded on means a short or overload. High while commanded off means a shorted switch. |
-| Master rail sense | GPIO1 | Analog in | Divider from the master rail through its own 10 k protection resistor, read at start-up and while running |
-| IN1 to IN4 | GPIO7, 15, 16, 21 | In | Contactor feedback, low when the normally closed contact is closed, meaning the contactor is open |
-| IN5 to IN8 | GPIO38, 39, 40, 41 | In | Door buttons |
-| RGB status LED | GPIO37, 47, 48 | Out | Red, green, blue. The CAN LED is driven by hardware. |
+| Output voltage 1 to 4 | GPIO7, 8, 9, 10 | Analog in | Low while commanded on means a short or overload. High while commanded off means a shorted switch. |
+| Master rail sense | GPIO6 | Analog in | Divider from the master rail through its own 10 k protection resistor, read at start-up and while running |
+| IN1 to IN4 | GPIO37, 38, 39, 40 | In | Contactor feedback, low when the normally closed contact is closed, meaning the contactor is open |
+| IN5 to IN8 | GPIO41, 42, 2, 1 | In | Door buttons |
+| RGB status LED | GPIO16, 17, 18 | Out | Red, green, blue. The CAN LED is driven by hardware. |
 | USB | GPIO19, GPIO20 |  | D- and D+ |
 | BOOT button | GPIO0 | In | Strapping pin, pull-up |
 | Console | GPIO43, GPIO44 |  | To test pads only |
@@ -312,9 +312,9 @@ GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because 
 
 The board has no enclosure. It clips to the DIN rail and sits on the level rail beside the interface relay.
 
-- **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), one at each side, across the rail. Four 4.3 mm holes take their #6 screws. The clips stick out about 0.7 mm past the board, so it takes about 81.5 mm of rail. Keep solder joints, and tracks on the back, out from under them.
-- **Board outline:** 107.5 x 80 mm, with the 80 mm along the rail, two layers. The top right corner is cut away, 6.1 mm wide and 31.2 mm tall, so the antenna has no board under it. The clips and their screws use a strip about 8 mm wide at each side.
-- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides. J2 (outputs), J4 (display) and J6 (metering) are on the top edge. J1 (trunk) and J3 (inputs) are on the bottom edge, with J1 toward the M12 receptacle in the bottom wall. They do not all fit on one edge. With only about 35 mm above and below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J4 and J6 sit side by side. J5 (USB) is also on the top edge, between J2 and J4.
+- **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), across the rail: one at the left edge, and one 13.5 mm in from the right edge so it misses the USB socket’s solder pins. Four 4.3 mm holes take their #6 screws. The left clip sticks out about 0.7 mm past the board, so it takes about 81 mm of rail. Keep solder joints, and tracks on the back, out from under them.
+- **Board outline:** 107.5 x 80 mm, with the 80 mm along the rail, two layers. The top right corner is cut away, 6.1 mm wide and 25.4 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
+- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides. J2 (outputs), J4 (display) and J6 (metering) are on the top edge. J1 (trunk) and J3 (inputs) are on the bottom edge, with J1 toward the M12 receptacle in the bottom wall. They do not all fit on one edge. With only about 35 mm above and below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J4 and J6 sit side by side. J5 (USB) is at the right edge, because it is only used for programming.
 - **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 80 x 107.5 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
@@ -328,11 +328,11 @@ Placed by `hardware/make_board.py`, which also checks for overlaps. All 205 part
 
 - The outputs are at the top left, with their transistors directly below J2 and their driver parts below those.
 - The inputs are at the bottom right. Their resistors, isolators and lights follow in rows above J3. The wetting supply’s fuse, F3, sits between J1 and J3.
-- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp and polarity diode, and back left through the bulk capacitor and D3 to the 3.3 V converter by the left edge. USB power comes down from the USB socket, where its clamp D8 sits, through its fuse and D4.
+- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp and polarity diode, and back left through the bulk capacitor and D3 to the 3.3 V converter by the left edge. USB power comes across from the USB socket, where its clamp D8 sits, through its fuse and D4.
 - **Keep signals away from the converter:** No signal trace runs through or under the power rectangle, on either layer, and the 0 V copper beneath it stays unbroken. The inputs have a clear path straight up to the processor, and the CAN signals pass below the rectangle. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
-- The display and metering connectors are side by side on the top edge, with the lights, the two buttons and the address switch in a column below them. The processor is at the right edge, just below the connectors, with the expander and the watchdog below it.
+- The display and metering connectors are side by side on the top edge, with the status lights below them. The processor is at the top right. The two buttons are in the middle of the board, and the address switch lies sideways toward the right edge, next to its expander. The watchdog sits beside the output drivers it controls.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
-- USB-C is on the top edge between J2 and J4, away from the antenna, with its protection chip, its clamp and its two resistors beside it. It is an upright socket facing the lid, so the cable plugs in from the front.
+- USB-C is at the right edge below the processor, about 14 mm clear of the antenna, with its protection chip, its clamp and its two resistors beside it. It is an upright socket facing the lid, so the cable plugs in from the front.
 - J1’s power pins are on its left and its CAN pins on its right, so power goes up the left edge and the CAN parts sit toward the middle. They are lined up behind the connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip.
 - The layout borrows from two Adafruit open designs, the [Metro ESP32-S3](https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB) and the [RP2040 CAN Bus Feather](https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB). Protection and termination sit right behind their connector, power parts follow the order the current flows, each regulator has its capacitors against it, and BOOT and RESET sit side by side. As on their boards, print a label at every terminal, button and light.
 
@@ -357,9 +357,9 @@ Power metering is a separate, optional board. The controller carries only an exp
 | --- | --- | --- |
 | 1 | 3.3 V | Current limited, for the add-in only |
 | 2 | 0 V |  |
-| 3 | SDA | GPIO8, shared with the display bus |
-| 4 | SCL | GPIO9 |
-| 5 | IRQ | GPIO35 \[to confirm free on the N8 module\] |
+| 3 | SDA | GPIO15, shared with the display bus |
+| 4 | SCL | GPIO5 |
+| 5 | IRQ | GPIO4 |
 | 6 | RESET | From a spare pin on the address expander |
 
 **Sensor connector on the add-in:** one pluggable terminal with seven two-wire inputs, six current and one voltage. Each input has a series resistor, a clamp and a resistor-capacitor filter.
