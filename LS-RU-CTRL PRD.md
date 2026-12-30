@@ -376,7 +376,15 @@ The board has no enclosure. It clips to the DIN rail and sits on the level rail 
 
 ### Inside the single-circuit box
 
-Open `images/box-3d.html` in a browser to turn the box around, open the door and pick out wires. `images/make_box_3d.py` builds it from the same positions as the drawings and from the real boards. Depths of the fuse holder, switch, terminals, feedback contact and wires are estimates, and so are the cover and door display.
+Open `images/box-3d.html` in a browser to turn the box around, open the door and pick out wires. `images/make_box_3d.py` builds it from the same positions as the drawings and from the real boards. The bought parts have their real shapes, from `images/make_models.py`:
+
+| Where the shape comes from | Parts |
+|---|---|
+| The maker's own 3D file | Fuse holders, ground terminal, full-size neutral terminal, end brackets, control board clip |
+| Built from the maker's dimension drawing | Box and door, contactors, override switch, four-wire neutral terminal, current sensor, voltage sensor, lever connectors, cable glands, DIN rail |
+| Outline only, details guessed | Relay, feedback contact, M12 socket |
+
+ABB calls its own contactor drawings approximate, and some depths were scaled off the drawings, good to about 1 mm. Steel plate corners, wire paths and the door display's position are ours. `images/check_fit.py` looks for parts or wires that run into each other in all nine versions, and finds none. `images/get_models.sh` downloads the makers' files, which stay out of git because no licence is stated for them.
 
 ![The box in 3D, range or dryer version](images/box-3d.png)
 
@@ -392,23 +400,25 @@ Open `images/box-3d.html` in a browser to turn the box around, open the door and
 
 ![Inside the box with a 120 V circuit](images/box-120v.png)
 
-- **Box:** Bud NBF-32422, 350 x 250 x 150 mm outside and about 326 x 226 x 135 mm inside, with Bud's steel back plate NBX-32924, 324 x 223 mm. It is the outdoor version, UV-stabilized with a clear door, rated -40 to +75 C, NEMA 4X, UL 508. Bud's NBF-322xx boxes are for indoor use only. The next size down, about 280 x 178 mm inside, is too small. The NBF-32424 is the same box 30 mm deeper, if the door display needs the room. The plate is joined to the ground terminal. Everything fixes to the plate, so the only holes in the box are for cable glands and the M12 socket.
+- **Box:** Bud NBF-32422, 350 x 250 x 150 mm outside and about 326 x 226 x 135 mm inside, with Bud's steel back plate NBX-32924, 324 x 223 mm. It is the outdoor version, UV-stabilized with a clear door, rated -40 to +75 C, NEMA 4X, UL 508. Bud's NBF-322xx boxes are for indoor use only. The next size down, about 280 x 178 mm inside, is too small. The NBF-32424 is the same box 30 mm deeper, if the door display needs the room. The ground terminal's metal foot joins the plate through its rail, so put lock washers under that rail's screws and check the joint with a meter. The door hinges along the bottom edge and latches at the top. Everything fixes to the plate, so the only holes in the box are for cable glands and the M12 socket.
 - **Heat:** not calculated for this box. The contactor's coil alone gives off heat whenever the circuit is on, so check the inside temperature at full load before relying on the +55 C limit.
-- **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, about 226 mm of it crosses the inside of the box. L1 needs 189 mm of that, L2 142 mm, ground up to 202 mm and a neutral up to 196 mm, so trim the hots and keep the ground long. `images/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 226 mm, and are not counted.
+- **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, about 226 mm of it crosses the inside of the box. L1 needs up to 220 mm of that, L2 155 mm, ground up to 201 mm and a neutral up to 194 mm, so trim each wire to its own length. L1 in the 120 V box has only about 5 mm to spare. `images/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 226 mm, and are not counted.
 - **Top entry:** outdoors, the top gland must be rated for the same weather as the box, because rain runs down the cable onto it.
-- **Contactor:** 70 x 96 mm, screwed to the plate by its own base, not on a rail. It has about 50 mm above it for bending the full-size wires; the electrician confirms that is enough for the largest wire. Its terminals are live and exposed, so a clear cover goes over them. ABB's catalogue lists a cover only for the small 2-pole models, so this one is cut to size (see Covers and labels).
+- **Contactor:** 70 x 96 mm, screwed to the plate by its own base, not on a rail. It has about 50 mm above it, and 62 mm to the opening of its lug, for bending the full-size wires; the electrician confirms that is enough for the largest wire. Its terminals are live and exposed, so a clear cover goes over them. ABB's catalogue lists a cover only for the small 2-pole models, so this one is cut to size (see Covers and labels).
 - **Taps:** 12 AWG wires push onto the contactor's own tabs with insulated crimp connectors, then go to the fuses. Keep them short, because only the circuit breaker protects them up to the fuse. After the fuses, the thin wires are 14 AWG. The electrician confirms both sizes.
-- **No splits in a wire:** every wire runs from one terminal to another. Where three points connect, two wires share a terminal: at the fuse outputs, at both ends of the override switch, and at the neutral terminal in 120 V circuits. Choose parts whose terminals are rated for two wires, or use a twin ferrule the terminal accepts. Not checked yet for the fuse holder and switch.
+- **No splits in a wire:** every wire runs from one terminal to another. Where three points connect, two wires share a terminal: at the fuse outputs, at both ends of the override switch, and at the neutral terminal in 120 V circuits. Choose parts whose terminals are rated for two wires, or use a twin ferrule the terminal accepts. The fuse holder's family sheet allows two 14 to 10 AWG wires per terminal, but the 2-pole part's own sheet says no, so ask Eaton. Not checked yet for the switch.
 - **Partition:** one straight, flat sheet from top to bottom, 2.4 mm Formex-94BK (UL 94 V-0). The only opening is the one the wiring duct fills.
 - **Wiring duct:** every low-voltage wire drops into one duct, 17 mm wide and about 25 mm deep, that passes through the partition. Mains wires cross over its lid and never go inside. It is a channel bent from 1.5 mm steel with a screw-on steel lid, screwed to the plate so it is grounded. Line the wire openings with edge trim. Ready-made plastic duct was ruled out for now: the thickest wall found is 1.52 mm, and the older rule text asks for 1.6 mm.
 - **Wires sharing the duct:** the relay, feedback and sensor wires are all isolated from mains and each keeps its own insulation, so they can run together. Keep each sensor pair twisted. Relay and feedback wires need 600 V insulation, because they start beside mains.
 - **Current sensor:** around L1, on the pole next to the partition.
 - **Rails:** three short pieces: one for the ground terminal, fuses and override switch, one for the relay, and one for the control board.
+- **Rail parts:** Edison EHCC2DU fuse holder (EHCC1DU for 120 V), ABB E211-16-10 override switch, Konnect-It KN-G4 ground terminal and KN-EB3 end brackets. The KN-G4 takes one 12 to 4 AWG wire on each side: supply on top, load below.
+- **Contactor tabs:** the full-size wire enters its lug between two push-on tabs, with under 1 mm to spare on each side for a 6 AWG wire. Try the insulated push-on connectors on a real contactor before ordering a quantity.
 - **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, flat on the plate, held by two #8-32 screws from behind into its own threaded holes.
 - **Metering board:** on four 10 mm M3 standoffs below the control board.
-- **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal must take the full-size neutral wire, and the part is not chosen. The two sensors' leads join in two 3-way lever connectors on the back plate, one for + and one for -, and a single pair goes on to the metering board. The size drawn, 18.7 x 18.6 mm, is an estimate. The metering board PRD explains how the two sensors work together.
-- **120 V circuit:** the same box, with the DP30C3P-1 (60 x 92 mm), one fuse instead of two, and a neutral terminal beside the ground terminal. Only the pole next to the partition is used. The neutral is cut with the rest of the cable, joined again at its terminal, and never switched. That terminal also feeds the coil and the voltage sensor, so pick one with at least four wire positions.
-- **Not exact:** the feedback contact's size, the ground and neutral terminals' widths (12 mm each) and the partition's thickness (2 mm) are estimates. Terminal positions are approximate, so follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
+- **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal is a Konnect-It KN-T4, 12 to 4 AWG, one wire on each side. The two sensors' leads join in two 3-way lever connectors on the back plate, one for + and one for -, and a single pair goes on to the metering board. They are WAGO 221-413, 18.8 x 18.6 mm. The metering board PRD explains how the two sensors work together.
+- **120 V circuit:** the same box, with the DP30C3P-1 (60 x 92 mm), one fuse instead of two, and a neutral terminal beside the ground terminal. Only the pole next to the partition is used. The neutral is cut with the rest of the cable, joined again at its terminal, and never switched. That terminal also feeds the coil and the voltage sensor, so it is a four-wire block, Konnect-It KN-P4-2-2, 28 to 10 AWG and 30 A. Its wires push in from the front.
+- **Not confirmed:** ABB's documents disagree on whether the CADP40-11 feedback contact fits the DP60 contactor, so ask ABB. Its shape and the relay's are approximate. The Konnect-It terminals are UL Recognized, with no CSA file listed, so the evaluator has to accept them. Follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
 
 ### Inside the two-circuit box
 
@@ -428,11 +438,11 @@ One 240 V circuit and one 120 V circuit:
 
 ![Inside the box with a 240 V and a 120 V circuit](images/box-two-mixed.png)
 
-- **Box:** Bud NBF-32428, 450 x 350 x 163 mm outside and about 419 x 319 x 145 mm inside. Same outdoor type and ratings as the single-circuit box. Bud lists its steel back plate, NBX-32928, as 420 x 307 mm, slightly longer than the inside of the box, so check the fit before ordering.
+- **Box:** Bud NBF-32428, 450 x 350 x 163 mm outside and about 419 x 319 x 145 mm inside. Same outdoor type and ratings as the single-circuit box. Bud lists its steel back plate, NBX-32928, as 420 x 307 mm, about 1 mm longer than the inside of the box in Bud's own drawing. That is within the drawing's tolerance, so ask Bud or measure before ordering.
 - **Boards:** one control board, using CHANNEL 1 and CHANNEL 2, and two metering boards with their dials at 1 and 2. A Qwiic cable runs from J6 to one metering board, and a second one links the two.
 - **Each circuit has its own** contactor, feedback contact, relay, fuses, override switch, voltage sensor and current sensors, chosen as in the single-circuit box.
-- **Cables:** each is cut once and runs straight through, in at the top and out at the bottom. About 319 mm of cable crosses the box. The tightest wire is L2 of the second 240 V circuit, which needs 301 mm. In the other two versions it is L2 or ground of the first circuit, at 290 and 287 mm.
-- **Neutrals:** each circuit has its own neutral terminal. Never join them, because each neutral must return on its own cable. The grounds are joined to each other and to the plate.
+- **Cables:** each is cut once and runs straight through, in at the top and out at the bottom. About 319 mm of cable crosses the box. The tightest wire is L2 of the second 240 V circuit, which needs 312 mm. In the other two versions it is ground or L2 of the first circuit, at 291 and 303 mm.
+- **Neutrals:** each circuit has its own neutral terminal. Never join them, because each neutral must return on its own cable. The grounds are joined to each other and to the plate through the rail.
 - **Wiring duct:** the same 17 mm steel channel as in the single-circuit box, running the width of the box. Sensor signals from the two circuits share the duct but are never joined.
 - **Heat:** not calculated. Two contactors and two loads give off more heat than one, so check the inside temperature with both circuits at full load.
 
@@ -450,7 +460,7 @@ Four circuits use every channel on the control board. `images/make_box4.py` draw
 
 - **Box:** Bud NBF-32440, 634 x 534 x 180 mm outside and about 593 x 493 x 160 mm inside. Bud lists a steel back plate, NBX-32940, of 575 x 465 mm. Its site does not say which box each plate fits, so confirm the pair before ordering.
 - **Layout:** every circuit is the same column, 118 mm wide: contactor, current sensors, voltage sensor, then a rail with its fuses, override switch, relay, neutral and ground terminals. An installer learns one column and repeats it. A 120 V column has a smaller contactor, one fuse and one current sensor.
-- **Cables:** each is cut once and runs straight through. About 493 mm of cable crosses the box. The longest wire needs 450 mm.
+- **Cables:** each is cut once and runs straight through. About 493 mm of cable crosses the box. The longest wire needs 462 mm.
 - **Wiring duct:** all low-voltage wires run in a 26 mm wide, 25 mm deep steel channel with a lid, made like the one in the single-circuit box, straight through the partition. Mains wires cross over the lid and never share the duct.
 - **Boards:** one control board and four metering boards with their dials at 1 to 4, linked by Qwiic cables.
 - **Neutrals:** four separate terminals, never joined.
@@ -462,7 +472,7 @@ Four circuits use every channel on the control board. `images/make_box4.py` draw
 ![Cutting drawing for the clear covers](images/covers.png)
 
 - **Cover:** 3 mm clear polycarbonate rated UL 94 V-0, one per contactor. TUFFAK LF or FI are candidates. Neither data sheet states a lowest temperature, so ask before ordering. Lexan 9034 is only rated HB. The sheet covers the terminals and current sensors from the front, and its edges are open.
-- **Posts:** four M4 nylon posts, 95 mm, stacked from 50, 35 and 10 mm pieces, such as Wurth 971500485 for the 50 mm one. Nylon keeps metal away from the live terminals. That nylon is rated UL 94 HB and -30 to +110 C. Each post clears the drawn parts and wires by at least 1 mm, so tie nearby wires back.
+- **Posts:** four M4 nylon posts, 95 mm, stacked from 50, 35 and 10 mm pieces, such as Wurth 971500485 for the 50 mm one. Nylon keeps metal away from the live terminals. That nylon is rated UL 94 HB and -30 to +110 C. Each post clears the parts and wires in the 3D model by at least 1.3 mm, so tie nearby wires back.
 
 ![Warning labels and nameplate](images/labels.png)
 

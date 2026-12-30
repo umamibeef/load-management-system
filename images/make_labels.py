@@ -16,7 +16,7 @@ for i, (name, k, c) in enumerate(P):
     box(X, Y, w*S, h*S, "#e1f1fa", "#33691e", 2.5, 'rx="6"')
     t(X+w*S/2, Y-12, f"{w:g}", 19, "middle"); o.append(f'<text transform="translate({X+w*S+24:.1f} {Y+h*S/2:.1f}) rotate(-90)" font-size="19" text-anchor="middle">{h:g}</text>')
     for a, b in D[k]["covers"][c]:
-        q, r = round(a-x, 1), round(b-y, 1); o.append(f'<circle cx="{X+q*S:.1f}" cy="{Y+r*S:.1f}" r="{2.25*S:.1f}" fill="#fff" stroke="#212121" stroke-width="2"/>'); rt = q > w/2; t(X+q*S+(-12 if rt else 12), Y+r*S+(24 if r < h/2 else -12), f"{q:g}, {r:g}", 17, "end" if rt else "start")
+        q, r = round(a-x, 1), round(b-y, 1); o.append(f'<circle cx="{X+q*S:.1f}" cy="{Y+r*S:.1f}" r="{2.25*S:.1f}" fill="#fff" stroke="#212121" stroke-width="2"/>'); rt = q > w/2; t(X+q*S+(-12 if rt else 12), Y+r*S+(24 if r < h/2 else -34 if rt else -12), f"{q:g}, {r:g}", 17, "end" if rt else "start")
 t(50, 1345, "Posts: nylon M4, 95 mm from the steel plate to the cover, stacked from 50, 35 and 10 mm pieces. Nylon does not conduct, so a post beside a live terminal is not a hazard.", 19); t(50, 1375, "The cover stops hands from the front only. Its edges are open, so turn the breaker off before reaching around it.", 19)
 save("covers.svg", 1980, 1410)
 

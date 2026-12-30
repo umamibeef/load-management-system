@@ -5,3 +5,4 @@ __pycache__/
 *.raw
 ~*.lck
 fp-info-cache
+images/models/
