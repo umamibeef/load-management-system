@@ -295,6 +295,307 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "LS-parts:Channel_Dial"
+		(pin_names
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at -7.62 8.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Channel"
+			(at -7.62 -8.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LS-parts:Nidec_Copal_SH-7010C"
+			(at -7.62 -11.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.nidec-copal-electronics.com/e/catalog/switch/sh-7000.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Rotary switch, 4-bit encoding, 10 positions, Real code"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "rotary bcd Real"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Nidec*Copal*SH*7010*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SH-7010MC" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "Channel_Dial_0_0"
+			(text "5"
+				(at -5.715 0 900)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "6"
+				(at -4.6228 3.3528 540)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "4"
+				(at -4.6228 -3.3528 1260)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "7"
+				(at -1.778 5.4356 180)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "3"
+				(at -1.778 -5.4356 1620)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "8"
+				(at 1.778 5.4356 3420)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "2"
+				(at 1.778 -5.4356 1980)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "9"
+				(at 4.6228 3.3528 3060)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "1"
+				(at 4.6228 -3.3528 2340)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(text "0"
+				(at 5.715 0 2700)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(symbol "Channel_Dial_0_1"
+			(polyline
+				(pts
+					(xy -0.254 -2.54) (xy -0.254 2.032) (xy -0.762 1.524) (xy -1.27 1.524) (xy 0 2.794) (xy 1.27 1.524)
+					(xy 0.762 1.524) (xy 0.254 2.032) (xy 0.254 -2.54) (xy -0.254 -2.54) (xy -0.254 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 3.81)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 7.62 7.62)
+				(end -7.62 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "Channel_Dial_1_1"
+			(pin passive line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 -2.54 180)
+				(length 2.54)
+				(name "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 -5.08 180)
+				(length 2.54)
+				(name "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 10.16 5.08 180)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "LS-parts:GND"
 		(power global)
 		(pin_numbers
@@ -400,223 +701,6 @@
 					)
 				)
 				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-(symbol "LS-parts:Jumper_Channel"
-		(pin_names
-			(offset 1.016)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "J"
-			(at 1.27 2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Jumper_Channel"
-			(at 1.27 -5.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LS-parts:PinHeader_2x02_P2.54mm_Vertical"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, double row, 02x02, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "connector"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Connector*:*_2x??_*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PZ254V-12-04P" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "Jumper_Channel_1_1"
-			(rectangle
-				(start -1.27 1.27)
-				(end 3.81 -3.81)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(rectangle
-				(start -1.27 0.127)
-				(end 0 -0.127)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -2.413)
-				(end 0 -2.667)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 0.127)
-				(end 2.54 -0.127)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 -2.413)
-				(end 2.54 -2.667)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(pin passive line
-				(at -5.08 0 0)
-				(length 3.81)
-				(name "Pin_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 0 180)
-				(length 3.81)
-				(name "Pin_2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -2.54 0)
-				(length 3.81)
-				(name "Pin_3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 -2.54 180)
-				(length 3.81)
-				(name "Pin_4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1174,12 +1258,13 @@
 (wire (pts (xy 88.9 40.64) (xy 78.74 40.64)) (stroke (width 0) (type default)) (uuid "f0f48d03-4371-564d-af79-2cfbd2c0c9b5"))
 (wire (pts (xy 78.74 40.64) (xy 78.74 50.8)) (stroke (width 0) (type default)) (uuid "5c5f18b7-aa94-58cd-bbdf-03f51e1cad0a"))
 (wire (pts (xy 124.46 43.18) (xy 124.46 45.72)) (stroke (width 0) (type default)) (uuid "5146a907-0bb6-5996-9ec2-4a9725ddd938"))
-(wire (pts (xy 185.42 43.18) (xy 182.88 43.18)) (stroke (width 0) (type default)) (uuid "b6db2eb9-8a63-5247-ba64-0d68a89eaf1a"))
-(wire (pts (xy 198.12 43.18) (xy 200.66 43.18)) (stroke (width 0) (type default)) (uuid "e3e795f7-6540-5bec-8b8b-2c774553c15e"))
-(wire (pts (xy 185.42 45.72) (xy 182.88 45.72)) (stroke (width 0) (type default)) (uuid "3a48d5dc-bb15-56e0-ace9-37e71dc20bcf"))
-(wire (pts (xy 198.12 43.18) (xy 198.12 45.72)) (stroke (width 0) (type default)) (uuid "5874e43c-13d0-554c-8b33-f01fa3faf44f"))
-(wire (pts (xy 220.98 41.91) (xy 220.98 39.37)) (stroke (width 0) (type default)) (uuid "fbddd588-9e50-5ec2-85ef-bf69043ad020"))
-(wire (pts (xy 241.3 41.91) (xy 241.3 39.37)) (stroke (width 0) (type default)) (uuid "7a2600cb-e0f9-5ec6-8350-e3908a0e75cd"))
+(wire (pts (xy 200.66 40.64) (xy 203.2 40.64)) (stroke (width 0) (type default)) (uuid "5a181eba-d620-59ff-9653-b3d598c81acb"))
+(wire (pts (xy 200.66 43.18) (xy 203.2 43.18)) (stroke (width 0) (type default)) (uuid "7804e305-1db5-59ce-bbbd-fb592397460a"))
+(wire (pts (xy 200.66 45.72) (xy 203.2 45.72)) (stroke (width 0) (type default)) (uuid "ae933c1b-5dee-5915-9099-15c29fe0c4d2"))
+(wire (pts (xy 200.66 38.1) (xy 203.2 38.1)) (stroke (width 0) (type default)) (uuid "86d7de03-2750-5915-a11c-c197b0d249b0"))
+(wire (pts (xy 226.06 41.91) (xy 226.06 39.37)) (stroke (width 0) (type default)) (uuid "056e81b2-9c19-50ca-aea6-a2864ee126f2"))
+(wire (pts (xy 246.38 41.91) (xy 246.38 39.37)) (stroke (width 0) (type default)) (uuid "b8f821c2-83c0-5e3e-a662-7feb2efd5156"))
+(wire (pts (xy 266.7 41.91) (xy 266.7 39.37)) (stroke (width 0) (type default)) (uuid "9194587a-1a43-58fd-82f1-b5d9a056903f"))
 (wire (pts (xy 45.72 88.9) (xy 43.18 88.9)) (stroke (width 0) (type default)) (uuid "d7fd3f6e-3c16-5852-a580-3d798670dbf2"))
 (wire (pts (xy 45.72 91.44) (xy 43.18 91.44)) (stroke (width 0) (type default)) (uuid "d725c6b1-e683-5a03-91e8-fc4c725a8986"))
 (wire (pts (xy 45.72 96.52) (xy 43.18 96.52)) (stroke (width 0) (type default)) (uuid "0d9853b7-3680-5d74-8473-859fbfd040e6"))
@@ -1194,7 +1279,6 @@
 (wire (pts (xy 144.78 95.25) (xy 144.78 92.71)) (stroke (width 0) (type default)) (uuid "a0bd251a-720a-5d2b-a560-85e90ee81590"))
 (wire (pts (xy 165.1 102.87) (xy 165.1 105.41)) (stroke (width 0) (type default)) (uuid "062425cf-f0f7-5081-ae69-34b74146663c"))
 (wire (pts (xy 185.42 102.87) (xy 185.42 105.41)) (stroke (width 0) (type default)) (uuid "22b8e030-6a11-53bc-8562-13759a70d4cf"))
-(junction (at 198.12 43.18) (diameter 0) (color 0 0 0 0) (uuid "8c7ec0d6-381c-50a6-a659-a326f10e6034"))
 (text "LINK: from J6 on the control board, and on to the next metering board" (exclude_from_sim no) (at 17.780 20.320 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "e346543f-f6f7-52cf-a590-bb7e4e0ae742"))
 (symbol (lib_id "LS-parts:+3V3") (at 35.56 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5842b7f9-e755-56cd-abc7-ccb8bc5e992b") (property "Reference" "#PWR001" (at 35.56 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 35.56 38.100 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 35.56 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 35.56 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cd6e0f8a-bcee-5d7a-a3d6-361904bea18e")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR001") (unit 1)))))
 (global_label "LINK_SDA" (shape passive) (at 35.56 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c6642d8e-c2b4-5712-8e03-6846b9cbc21b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
@@ -1212,26 +1296,31 @@
 (symbol (lib_id "LS-parts:PWR_FLAG") (at 124.46 43.18 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "594d52d1-b8df-57d0-91a2-9aaeddaac259") (property "Reference" "#FLG007" (at 119.380 36.576 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "PWR_FLAG" (at 119.380 36.576 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "" (at 124.460 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 124.460 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "38247677-4203-5555-bd07-7a8e33123385"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#FLG007") (unit 1)))))
 (symbol (lib_id "LS-parts:GND") (at 139.7 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5c12574b-eb6f-5589-8c24-eafdebd10f0f") (property "Reference" "#PWR010" (at 139.7 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 139.7 48.260 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 139.7 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 139.7 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "70a641de-04ad-5475-8aa9-6f6b5de300eb")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR010") (unit 1)))))
 (symbol (lib_id "LS-parts:PWR_FLAG") (at 139.7 43.18 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "d253100d-aa75-50d3-a72a-078084242dbb") (property "Reference" "#FLG009" (at 134.620 36.576 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "PWR_FLAG" (at 134.620 36.576 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "" (at 139.700 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 139.700 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "776c9bf3-247d-5941-8742-cb5cd6cbcd80"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#FLG009") (unit 1)))))
-(text "CHANNEL NUMBER: no caps is 1, +1 is 2, +2 is 3, both is 4" (exclude_from_sim no) (at 165.100 20.320 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "13061ca1-72ea-5c03-b4cd-88d73d487d85"))
-(global_label "CHAN_ADD1" (shape passive) (at 182.88 43.18 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "14243f26-57bb-5ae3-b9d1-6424ad45641e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:+3V3") (at 200.66 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "007c7f33-e500-5140-bfee-80f017417585") (property "Reference" "#PWR011" (at 200.66 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 200.66 38.100 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 200.66 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 200.66 43.18 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "55f2c6be-50e2-5fec-af39-ebeb97e9c150")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR011") (unit 1)))))
-(global_label "CHAN_ADD2" (shape passive) (at 182.88 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bf1240b7-be43-5686-93ad-182b240652b1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:Jumper_Channel") (at 190.5 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bc81ebd7-2662-534c-8553-b82ded189606") (property "Reference" "JP1" (at 187.960 34.036 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Channel" (at 187.960 36.322 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:PinHeader_2x02_P2.54mm_Vertical" (at 190.500 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 190.500 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "PZ254V-12-04P" (at 190.500 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "99a4b2ba-71b7-59b6-9cd5-25cbd3661d9f"))(pin "2" (uuid "9dbaaa6c-97a2-5295-a329-9b88e178bcc2"))(pin "3" (uuid "5c241eb7-acb4-5a8f-b408-2497f5d0442f"))(pin "4" (uuid "9d287c18-ea08-5ca3-8c12-2d4b9266fdfc"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "JP1") (unit 1)))))
-(global_label "CHAN_ADD1" (shape passive) (at 220.98 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e61d59c1-5c27-5965-ad37-2669d6838d13") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 220.98 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6b1b146a-5805-5293-a783-23057ec4be44") (property "Reference" "#PWR012" (at 220.98 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 220.98 54.610 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 220.98 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 220.98 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "da6097e7-390a-5525-b177-7cf70819cc1f")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR012") (unit 1)))))
-(symbol (lib_id "LS-parts:R_0805") (at 220.98 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e4100e66-cda2-5b34-a406-6a6d1c7a579d") (property "Reference" "R12" (at 223.520 44.450 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 223.520 46.990 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 220.980 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 220.980 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "4765b624-117c-50ed-a344-54adb642e339"))(pin "2" (uuid "8055e20f-06df-5963-990a-e47c6107e74c"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "R12") (unit 1)))))
-(global_label "CHAN_ADD2" (shape passive) (at 241.3 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8bdbd102-2430-5789-bd2a-44d755647440") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 241.3 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6e128cd3-aa85-5e16-880e-2a04a8c09bc5") (property "Reference" "#PWR013" (at 241.3 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 241.3 54.610 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 241.3 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 241.3 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e593655e-5882-54bc-a413-3c614a4e4a78")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR013") (unit 1)))))
-(symbol (lib_id "LS-parts:R_0805") (at 241.3 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dcad7326-024f-57c2-99b4-811180a4bdc2") (property "Reference" "R13" (at 243.840 44.450 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 243.840 46.990 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 241.300 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 241.300 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "73e43cde-76de-5e81-a6ab-c5d1362a5ced"))(pin "2" (uuid "8184319c-8720-572d-a18d-49a53d8a5778"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "R13") (unit 1)))))
-(text "CONVERTER: I2C from the remote unit to SPI for the metering chip. Address 0x28 to 0x2B, set by the channel number" (exclude_from_sim no) (at 17.780 71.120 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "2225c3b2-5c3a-573b-8a92-3a73ddb2d059"))
-(symbol (lib_id "LS-parts:+3V3") (at 58.42 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "97906249-b9d0-5aa4-b8c0-9133df8dad64") (property "Reference" "#PWR014" (at 58.42 83.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 58.42 78.740 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 58.42 83.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 58.42 83.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f4476f26-f1e2-56de-b423-94a9a97d6770")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR014") (unit 1)))))
-(symbol (lib_id "LS-parts:GND") (at 58.42 114.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "04c530c8-2b82-5aed-bb49-ace0478b4035") (property "Reference" "#PWR015" (at 58.42 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 58.42 119.380 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 58.42 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 58.42 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b61b7168-3d1f-57b5-b5be-b5853cff83b9")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR015") (unit 1)))))
+(text "CHANNEL NUMBER: turn the dial to 1, 2, 3 or 4" (exclude_from_sim no) (at 165.100 20.320 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "c98dccf8-786f-526d-8393-47564e448512"))
+(global_label "CHANNEL_1" (shape passive) (at 203.2 40.64 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4e5346e6-0ee9-58d5-b492-60cfa5400352") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CHANNEL_2" (shape passive) (at 203.2 43.18 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3d607e50-ac50-55d8-8d25-c47907c3eafa") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CHANNEL_4" (shape passive) (at 203.2 45.72 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "06226234-4fbb-5574-84e4-946a2b51d1d0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(no_connect (at 200.66 48.26) (uuid "6ad56675-7286-51d0-8389-325fbf34ba9b"))
+(symbol (lib_id "LS-parts:+3V3") (at 203.2 38.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "007c7f33-e500-5140-bfee-80f017417585") (property "Reference" "#PWR011" (at 203.2 38.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 203.2 33.020 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 203.2 38.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 203.2 38.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "55f2c6be-50e2-5fec-af39-ebeb97e9c150")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR011") (unit 1)))))
+(symbol (lib_id "LS-parts:Channel_Dial") (at 190.5 43.18 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "19614a5b-5e04-509b-9f1a-9acb803f34ca") (property "Reference" "SW1" (at 182.880 30.480 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Channel" (at 182.880 32.766 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:Nidec_Copal_SH-7010C" (at 190.500 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 190.500 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "SH-7010MC" (at 190.500 43.180 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "560ed7e3-6b45-568e-a28c-6560defd4ac6"))(pin "2" (uuid "44f1e29b-c32e-591e-b3fa-1e3587b0c2b3"))(pin "4" (uuid "96af5c82-fac2-5e73-a4a3-cda355e64602"))(pin "8" (uuid "27e0ab45-74b6-56a3-9ead-0266cbe3cb05"))(pin "C" (uuid "b27f5268-5ea4-5b90-ab91-8f2e2b2d225f"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "SW1") (unit 1)))))
+(global_label "CHANNEL_1" (shape passive) (at 226.06 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "54362288-8aa9-59f1-b080-2418d08ff65b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 226.06 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6b1b146a-5805-5293-a783-23057ec4be44") (property "Reference" "#PWR012" (at 226.06 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 226.06 54.610 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 226.06 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 226.06 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "da6097e7-390a-5525-b177-7cf70819cc1f")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR012") (unit 1)))))
+(symbol (lib_id "LS-parts:R_0805") (at 226.06 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e4100e66-cda2-5b34-a406-6a6d1c7a579d") (property "Reference" "R12" (at 228.600 44.450 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 228.600 46.990 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 226.060 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 226.060 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "4765b624-117c-50ed-a344-54adb642e339"))(pin "2" (uuid "8055e20f-06df-5963-990a-e47c6107e74c"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "R12") (unit 1)))))
+(global_label "CHANNEL_2" (shape passive) (at 246.38 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c224df65-ebd4-576f-ac00-06aacc976adc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 246.38 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6e128cd3-aa85-5e16-880e-2a04a8c09bc5") (property "Reference" "#PWR013" (at 246.38 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 246.38 54.610 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 246.38 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 246.38 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e593655e-5882-54bc-a413-3c614a4e4a78")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR013") (unit 1)))))
+(symbol (lib_id "LS-parts:R_0805") (at 246.38 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dcad7326-024f-57c2-99b4-811180a4bdc2") (property "Reference" "R13" (at 248.920 44.450 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 248.920 46.990 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 246.380 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 246.380 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "73e43cde-76de-5e81-a6ab-c5d1362a5ced"))(pin "2" (uuid "8184319c-8720-572d-a18d-49a53d8a5778"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "R13") (unit 1)))))
+(global_label "CHANNEL_4" (shape passive) (at 266.7 39.37 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a331c569-3b21-549c-a1bb-62baa19643ed") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 266.7 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "97906249-b9d0-5aa4-b8c0-9133df8dad64") (property "Reference" "#PWR014" (at 266.7 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 266.7 54.610 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 266.7 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 266.7 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f4476f26-f1e2-56de-b423-94a9a97d6770")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR014") (unit 1)))))
+(symbol (lib_id "LS-parts:R_0805") (at 266.7 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "71374c4a-2d92-561f-ac35-17f271e68d52") (property "Reference" "R14" (at 269.240 44.450 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 269.240 46.990 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 266.700 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 266.700 45.720 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "96da5e9c-e028-5a0e-8c63-28ce17490e01"))(pin "2" (uuid "d2e8a494-0c8b-52d6-8df3-35ee771853cd"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "R14") (unit 1)))))
+(text "CONVERTER: I2C from the remote unit to SPI for the metering chip. Address is 0x28 plus the channel number, so 0x29 to 0x2C" (exclude_from_sim no) (at 17.780 71.120 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "ed668329-81d1-50ac-b70a-21808185221a"))
+(symbol (lib_id "LS-parts:+3V3") (at 58.42 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "04c530c8-2b82-5aed-bb49-ace0478b4035") (property "Reference" "#PWR015" (at 58.42 83.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 58.42 78.740 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 58.42 83.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 58.42 83.82 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b61b7168-3d1f-57b5-b5be-b5853cff83b9")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR015") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 58.42 114.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "279c628d-d0d8-522d-bea2-3624216839a4") (property "Reference" "#PWR016" (at 58.42 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 58.42 119.380 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 58.42 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 58.42 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "eced095d-a7d8-5fb3-8ee4-f9fc1ceb7550")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR016") (unit 1)))))
 (global_label "LINK_SDA" (shape passive) (at 43.18 88.9 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4b3bf422-864f-5c79-a325-867baaf02fff") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "LINK_SCL" (shape passive) (at 43.18 91.44 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6ca18b0f-ef4e-5185-945c-93f901d5d870") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "RESET" (shape passive) (at 43.18 96.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "79a30ec0-784a-54c1-b08b-3430ee5a240f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CHAN_ADD1" (shape passive) (at 43.18 101.6 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cdaf2c3f-e368-5455-9c47-94a7aed7fa30") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CHAN_ADD2" (shape passive) (at 43.18 104.14 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "55fc0804-942d-586d-850a-add40c19029a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 43.18 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "279c628d-d0d8-522d-bea2-3624216839a4") (property "Reference" "#PWR016" (at 43.18 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 43.18 111.760 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 43.18 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 43.18 106.68 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "eced095d-a7d8-5fb3-8ee4-f9fc1ceb7550")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/7d731f1a-3988-5169-b0b4-96664c50e186" (reference "#PWR016") (unit 1)))))
+(global_label "CHANNEL_1" (shape passive) (at 43.18 101.6 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dddb2fc8-fa33-5615-b627-703fcc51cb2d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CHANNEL_2" (shape passive) (at 43.18 104.14 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a5209ff3-a188-5457-8c60-c0bff787281f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CHANNEL_4" (shape passive) (at 43.18 106.68 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8594d782-190f-506a-878b-3afed658ebe6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "CS" (shape passive) (at 73.66 88.9 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9382f8b0-44c7-5cee-bd1d-e3ca31eb75e0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (no_connect (at 71.12 91.44) (uuid "c7b9ffd2-f3fa-5a17-8c4a-1a2203733d31"))
 (global_label "SCLK" (shape passive) (at 73.66 93.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "89a95d05-e309-5a83-834c-f8f0e5193327") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))

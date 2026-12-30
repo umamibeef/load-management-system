@@ -397,7 +397,7 @@ Placed by `hardware/make_board.py`, which also checks for overlaps. All 194 part
 
 Power metering is a separate, optional board with its own document: [LS-RU-METER PRD](metering/LS-RU-METER%20PRD.md). It measures volts, amps, watts and energy, and it never touches line voltage.
 
-Each metering board covers one circuit. The first connects to J6 with a ready-made Qwiic cable, and up to four are linked in a row. A jumper on each one sets its channel number. They use I2C addresses 0x28 to 0x2B, clear of the display at 0x21.
+Each metering board covers one circuit. The first connects to J6 with a ready-made Qwiic cable, and up to four are linked in a row. A numbered dial on each one sets its channel. They use I2C addresses 0x29 to 0x2C, clear of the display at 0x21.
 
 ## Schematic
 

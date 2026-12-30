@@ -5,7 +5,7 @@ import json, os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; OUT = "LS-RU-METER.kicad_pcb"
-W, H = 32, 48.6                          # board size
+W, H = 32, 52                          # board size
 net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LS-RU-METER.kicad_sch"], check=True, capture_output=True)
 head, nets = open(net).read().split("(nets", 1); bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; V = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y)); F = {}
 for b in re.split(r'\(comp\s+\(ref ', head)[1:]:
@@ -34,8 +34,8 @@ for k, r in enumerate(("R11", "R9", "C5")): put(r, W-.55-2.05-2.2*(2-k), 24.31 i
 put("U2", 16.6, 28.5, 180)
 for k, r in enumerate(("C10", "C11", "C9", "C8", "C7")): put(r, W-1.4-3.85, 28.6+2.15*k)
 put("Y1", .6, 28.5); put("U1", .6, 34.4)
-for k, r in enumerate(("C12", "C13", "C6")): put(r, 12.6, 34.4+2.15*k)
-put("JP1", 19.2, 42.1, 90)
+for k, r in enumerate(("C12", "C13", "C6", "R14")): put(r, 12.6, 34.4+2.15*k)
+put("SW1", 17.65, 41.3, 90)
 HOLES = [(x, y) for x in (3, W-3) for y in (3, H-3)]
 for k, (x, y) in enumerate(HOLES):
     f = pcbnew.FootprintLoad("LS-parts.pretty", "MountingHole_3.2mm_M3"); f.SetFPID(pcbnew.LIB_ID("LS-parts", "MountingHole_3.2mm_M3")); f.SetReference(f"H{k+1}"); f.SetValue("M3 screw"); f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(V(x, y)); f.Reference().SetVisible(False); bd.Add(f)
@@ -55,11 +55,10 @@ def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
 for k, t in enumerate("+-+-"): word(t, pin("J3", k+1)[0], 11.1, .9)
 for k, t in enumerate(("VOLTAGE", "CURRENT")): word(t, (pin("J3", 2*k+1)[0]+pin("J3", 2*k+2)[0])/2, 9.8, .85)
 for r in ("J1", "J2"): word("LINK", 3.6 if r == "J1" else W-3.6, 13.2, .9)
-for k, t in enumerate(("+1", "+2")): word(t, pin("JP1", 1+2*k)[0], 41.6, .9)
-word("CHANNEL", mid("JP1")[0], 40.2, .9)
-FX, FY, FW, FH = 7, 41.6, 11.8, 6.2
+word("CHANNEL", mid("SW1")[0], 40.5, .9)
+FX, FY, FW, FH = 5.9, 45, 11.3, 6.2
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.F_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
-word("LOAD SHEDDER", FX+.7, FY+1.3, .85, left=True); word("METERING BOARD", FX+.7, FY+2.8, .8, left=True); word("REV A", FX+.7, FY+4.7, .85, left=True); rect(FX+4.8, FY+3.8, FW-5.5, 1.8, pcbnew.F_SilkS)
+word("LOAD SHEDDER", FX+.4, FY+1.3, .85, left=True); word("METERING BOARD", FX+.4, FY+2.8, .8, left=True); word("REV A", FX+.4, FY+4.7, .85, left=True); rect(FX+4.6, FY+3.8, FW-5.2, 1.8, pcbnew.F_SilkS)
 # ---- tracks and the GND areas, which fill both sides
 if "bare" not in sys.argv and os.path.exists("tracks.json"):
     for t in json.load(open("tracks.json")):

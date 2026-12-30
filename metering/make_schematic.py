@@ -23,7 +23,7 @@ add("SC18IS602B", custom("SC18IS602B", "U", 10.16, 12.7, [("12","VDD","power_in"
     ("1","~{SS0}","output",R,10.16,180), ("2","~{SS1}","output",R,7.62,180), ("11","SPICLK","output",R,5.08,180), ("6","MOSI","output",R,2.54,180), ("5","MISO","input",R,0,180), ("9","~{INT}","open_collector",R,-5.08,180), ("10","SS2","output",R,-7.62,180), ("13","SS3","output",R,-10.16,180)]),
     "Package_SO:TSSOP-16_4.4x5mm_P0.65mm", mpn="SC18IS602BIPW,128")
 add("Phoenix_4", std("Connector_Generic", "Conn_01x04", "Phoenix_4"), "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_4-G-3.81_1x04_P3.81mm_Vertical", mpn="1803442")
-add("Jumper_Channel", std("Connector_Generic", "Conn_02x02_Odd_Even", "Jumper_Channel"), "Connector_PinHeader_2.54mm:PinHeader_2x02_P2.54mm_Vertical", mpn="PZ254V-12-04P")
+add("Channel_Dial", std("Switch", "SW_Coded_SH-7010", "Channel_Dial"), "Button_Switch_THT:Nidec_Copal_SH-7010C", mpn="SH-7010MC", value="Channel")
 def two(s, sym, ref, x, y, a, b, val=None, rot=0, q=()): s.place(ref, sym, x, y, {"1": a, "2": b}, rot=rot, val=val, quiet=q)
 
 # ---------------------------------------------------------------- the link sockets, the channel number and the I2C to SPI converter
@@ -32,11 +32,11 @@ s.text("LINK: from J6 on the control board, and on to the next metering board", 
 for k, n in enumerate(("J1", "J2")):
     x = 14+20*k; s.place(n, "Link_Socket", x, 13, {"1": "GND", "2": "+3V3", "3": "LINK_SDA", "4": "LINK_SCL", "MP": "GND"}, val="Link", tpos=((2.2, -2), (2.2, -1.1)), quiet="1"); s.wire((x-2, 12), (x-6, 12), (x-6, 16)); s.pw("GND", x-6, 16)
 for i, n in enumerate(("+3V3", "GND")): pr.pwr += 1; s.place(f"#FLG{pr.pwr:03d}", "PWR_FLAG", 46+6*i, 13, {"1": n}, hide=True, tpos=((-2, -2.6), (-2, -2.6)))
-s.text("CHANNEL NUMBER: no caps is 1, +1 is 2, +2 is 3, both is 4", 62, 4)
-s.place("JP1", "Jumper_Channel", 72, 13, {"1": "CHAN_ADD1", "3": "CHAN_ADD2", "2": "+3V3", "4": "+3V3"}, val="Channel", quiet="4", tpos=((-1, -3.6), (-1, -2.7))); s.wire((75, 13), (75, 14))
-two(s, "R_0805", "R12", 84, 14, "CHAN_ADD1", "GND", "10k"); two(s, "R_0805", "R13", 92, 14, "CHAN_ADD2", "GND", "10k")
-s.text("CONVERTER: I2C from the remote unit to SPI for the metering chip. Address 0x28 to 0x2B, set by the channel number", 4, 24)
-s.place("U1", "SC18IS602B", 20, 35, {"12": "+3V3", "4": "GND", "7": "LINK_SDA", "8": "LINK_SCL", "3": "RESET", "14": "CHAN_ADD1", "15": "CHAN_ADD2", "16": "GND", "1": "CS", "2": "", "11": "SCLK", "6": "MOSI", "5": "MISO", "9": "", "10": "", "13": ""}, tpos=((1.5, -7.2), (1.5, -6.3)))
+s.text("CHANNEL NUMBER: turn the dial to 1, 2, 3 or 4", 62, 4)
+s.place("SW1", "Channel_Dial", 72, 13, {"C": "+3V3", "1": "CHANNEL_1", "2": "CHANNEL_2", "4": "CHANNEL_4", "8": ""}, tpos=((-3, -5), (-3, -4.1)))
+for k, n in enumerate(("CHANNEL_1", "CHANNEL_2", "CHANNEL_4")): two(s, "R_0805", f"R{12+k}", 86+8*k, 14, n, "GND", "10k")
+s.text("CONVERTER: I2C from the remote unit to SPI for the metering chip. Address is 0x28 plus the channel number, so 0x29 to 0x2C", 4, 24)
+s.place("U1", "SC18IS602B", 20, 35, {"12": "+3V3", "4": "GND", "7": "LINK_SDA", "8": "LINK_SCL", "3": "RESET", "14": "CHANNEL_1", "15": "CHANNEL_2", "16": "CHANNEL_4", "1": "CS", "2": "", "11": "SCLK", "6": "MOSI", "5": "MISO", "9": "", "10": "", "13": ""}, tpos=((1.5, -7.2), (1.5, -6.3)))
 two(s, "C_0805", "C6", 38, 35, "+3V3", "GND", "100n"); two(s, "R_0805", "R9", 46, 35, "+3V3", "RESET", "10k"); two(s, "C_0805", "C5", 54, 35, "RESET", "GND", "100n")
 for k, n in enumerate(("CS", "MISO")): two(s, "R_0805", f"R{10+k}", 62+8*k, 35, "+3V3", n, "10k")
 

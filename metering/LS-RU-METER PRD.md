@@ -8,7 +8,7 @@ The metering board (LS-RU-METER) measures volts, amps, watts and energy on one c
 
 | # | Requirement | How it is met |
 | --- | --- | --- |
-| 1 | One channel per board, linked, up to four | Two identical LINK sockets, and a jumper that sets the channel number |
+| 1 | One channel per board, linked, up to four | Two identical LINK sockets, and a numbered dial that sets the channel |
 | 2 | Current and voltage for each circuit, on any line | Each board has its own CT input and its own voltage input |
 | 3 | The board never touches line voltage, so it stays on the Class 2 side | Every input comes from the isolated side of a Class 2 transformer or a CT. See Isolation |
 | 4 | Connects to the remote unit as it is | Uses the I2C bus on J6, which has the same socket |
@@ -32,19 +32,19 @@ The metering board (LS-RU-METER) measures volts, amps, watts and energy on one c
 | --- | --- | --- |
 | J1, J2 | JST SM04B-SRSS-TB, 4-way 1 mm, the Qwiic / STEMMA QT socket | LINK. 1: GND, 2: 3.3 V, 3: SDA, 4: SCL. The two are joined pin to pin, so either can be the way in |
 | J3 | Phoenix 1803442, 4-way 3.81 mm | VOLTAGE + and - from the transformer, CURRENT + and - from the CT |
-| JP1 | 2 x 2 pin header | CHANNEL number. No caps is 1, +1 is 2, +2 is 3, both is 4 |
+| SW1 | Nidec SH-7010MC, rotary switch marked 0 to 9 | CHANNEL. Turn it to 1, 2, 3 or 4 with a small screwdriver, with the power off |
 
 **Cables**
 
 - **All links:** any ready-made Qwiic or STEMMA QT cable, sold from 50 to 400 mm, from J6 to the first board and from each board to the next.
 - **Only 3.3 V boards:** the connector is common, and some boards that use it run on 5 V. Connect nothing else to it.
 
-The last board's second socket stays empty. Two boards must not have the same number. If two circuits are on the same line, one transformer can feed both boards.
+The last board's second socket stays empty. Two boards must not have the same number. The other positions are not used. If two circuits are on the same line, one transformer can feed both boards.
 
 ## Circuit
 
 - **Metering chip, U2:** Microchip ATM90E26. It follows Microchip application note 46102, and was compared with the open-source ATM90E26 breakout board by whatnick. The CT uses the chip's second current input, the one the note uses for CTs.
-- **Converter, U1:** NXP SC18IS602B. The metering chip speaks SPI and the remote unit's plug is I2C. The jumper sets its address, 0x28 to 0x2B. The display board is at 0x21, so they do not clash.
+- **Converter, U1:** NXP SC18IS602B. The metering chip speaks SPI and the remote unit's plug is I2C. The dial sets its address, 0x28 plus the channel number, so 0x29 to 0x2C. The converter reads the dial only at power-up. The display board is at 0x21, so they do not clash.
 - **Voltage input:** each wire goes through 100 k to a 1 k resistor and a 33 nF filter. 24 V AC gives the chip 0.24 V. Its limit is 0.6 V, so the chip has plenty of room. The surge clamps set the real maximum, 30 V AC, which covers a 24 V transformer with a light load and high mains. Neither wire is joined to GND, so a transformer with one side grounded also works.
 - **Current input:** each wire goes through 1 k to a 33 nF filter. 0.333 V CTs read correctly up to 1.8 times their rating. Do not use CTs with a current output, because there is no load resistor for them.
 - **Surge clamps:** one on each sensor wire, SMF4L43CA on the voltage side and SMF4L5.0CA on the CT side.
@@ -73,7 +73,9 @@ The transformer is not made for measuring. It shifts the timing of the voltage s
 
 ## Firmware
 
-- Run the bus at 100 kHz. Look for boards at 0x28 to 0x2B at start-up, for channels 1 to 4, and report which ones answer.
+- Run the bus at 100 kHz. Look for boards at 0x29 to 0x2C at start-up, for channels 1 to 4, and report which ones answer.
+- A board that answers at 0x28, 0x2D, 0x2E or 0x2F has its dial in a wrong position. Report it. Position 9 reads as channel 1 and cannot be told apart.
+- Two boards set to the same channel share an address. Report a fault if the number of boards found is lower than at commissioning.
 - Set the converter to SPI mode 3 and 115 kHz. The chip's limit is 160 kHz, so the default of 1843 kHz does not work.
 - Each read or write is 3 bytes: a 7-bit register address with a read or write bit, then 16 bits of data.
 - Set LNSel in the MMode register to the N line, with a gain of 1. That selects the CT input.
@@ -82,7 +84,7 @@ The transformer is not made for measuring. It shifts the timing of the voltage s
 
 ## Mechanical
 
-32 x 48.6 mm, 2 layers, black solder mask, 37 parts. Four 3.2 mm holes for M3 screws, 3 mm in from each corner.
+32 x 52 mm, 2 layers, black solder mask, 38 parts. Four 3.2 mm holes for M3 screws, 3 mm in from each corner.
 
 ## Sensors
 
@@ -113,5 +115,6 @@ The transformer is not made for measuring. It shifts the timing of the voltage s
 - [Application note 46102, Microchip](https://www.microchip.com/en-us/application-notes/an46102)
 - [ATM90E26 breakout, whatnick](https://github.com/whatnick/ATM90E26_Breakout)
 - [SC18IS602B data sheet, NXP](https://www.nxp.com/docs/en/data-sheet/SC18IS602B.pdf)
+- [SH-7000 rotary switch data sheet, Nidec](https://docs.rs-online.com/daf7/A700000009076952.pdf)
 - [TR40VA040 data sheet, Functional Devices](https://hosted.functionaldevices.com/downloads/datasheets/TR40VA040.pdf)
 - [Non-contact voltage measurement errors, IEEE TIM 2018](https://doi.org/10.1109/TIM.2018.2809079) and [2026 comparison](https://www.sciencedirect.com/science/article/abs/pii/S0263224126009358), read as search results
