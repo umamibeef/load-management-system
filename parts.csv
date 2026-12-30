@@ -6,6 +6,7 @@ USB and display,2,ST USBLC6-2SC6,SOT-23-6 with 0.95 mm pitch,No,USB ESD protecti
 3.3 V supply,1,Murata GRM32ER72A225KA35L 2.2 uF 100 V X7R,1210,No,100 V,Any,About 32000 at LCSC
 3.3 V supply,2,Samsung CL32B226KAJNNNE 22 uF 25 V X7R,1210,No,25 V,Any,About 113000 at LCSC
 Over-voltage clamps,2,SMF5.0A (3.3 V rail and USB supply),SOD-123FL,No,5 V standoff; 9.2 V clamp,SMBJ5.0A,In stock at LCSC
+Watchdog clamp,1,BZT52C5V1 5.1 V zener,SOD-123,No,5.4 V maximum at 5 mA,Any 5.1 V zener in SOD-123,Stock not checked
 USB,1,Littelfuse 1812L050/60GR resettable fuse,1812,No,60 V; 0.5 A hold; -40 to 85 C,,About 84000 at LCSC
 CAN,1,TI TCAN3414DR,SOIC-8,No,3.3 V; bus pins +/-58 V; -40 to 125 C,TI TCAN3413DR,About 10300 at LCSC
 Input protection,1,Littelfuse 0154001.DRT 1 A slow fuse with holder,SMD 9.7 x 5 mm,Fuse,125 V; -55 to 125 C,Newark and Mouser stock it,About 1300 at LCSC; one seller lists it as fast-acting so check the data sheet

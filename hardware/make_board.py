@@ -63,9 +63,9 @@ for i in range(8):
 put("U1", W-26.7, 11.4, 270); put("C11", 68.4, .7); line("R6 C13 C12", 68.95, 4.5, dy=2.3)
 # two columns under J4: power and CAN lights and the bus pull-ups, then the watchdog's timing parts
 put("D10", XR, 10.7); put("F4", 44.2, 10.6)
-line("LED2 LED3 R90 R88", XR, 15.4, dy=2.2); line("R5 C31 R91 R89", 44.2, 15.4, dy=2.2)
-line("R53 R54 R55", XR, 25.1, dy=2.4); line("C5 C6 C21", 44.2, 24.9, dy=2.4)
-put("U5", XR, 33.6); put("U6", XR, 47.6); put("Q6", XR, 60.2); line("R13 R14", 45, 60, dy=2.2); put("C30", 49.3, 52.8)
+line("LED2 LED3 R90", XR, 15.4, dy=2.2); line("R5 C31 R91", 44.2, 15.4, dy=2.2)
+line("R53 R54 R55 R98", XR, 23, dy=2.4); line("C5 C6 C21 R92", 44.2, 22.8, dy=2.4); put("D11", 49.6, 26, 90)
+put("U5", XR, 33.6); put("U6", XR, 47.6); put("Q6", XR, 60.2); line("R13 R14", 45, 60, dy=2.2); put("C30", 49.3, 52.8); line("R88 R89", XR, 64.6, dx=6.2)
 # what a person looks at, plugs in and presses: one close column centred on COL, with USB level with the light
 put("LED1", COL-3.55, 34.2); put("S1", COL-5.1, 40.5); put("S2", COL-5.1, 47.8); put("SW1", COL-6.2, 55.1, 90)
 line("R10 R11 R12 R7", 65, 33.6, dy=2.2); line("TP5 TP6 TP7", 71.1, 41.6, dy=2.75); put("JP2", 65, 55.8)

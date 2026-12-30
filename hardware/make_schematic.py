@@ -31,7 +31,7 @@ dev("C_100u_63V", "C_Polarized", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm", mpn="
 dev("L_33u", "L", "Inductor_SMD:L_Sunlord_SWPA5040S", mpn="SMNR5040-330MT", lcsc="C9390", value="33u")
 SMA, SMB = "Diode_SMD:D_SMA_Handsoldering", "Diode_SMD:D_SMB_Handsoldering"
 dev("SS110", "D_Schottky", SMA, mpn="SS110"); dev("SS16", "D_Schottky", SMA, mpn="SS16")
-dev("SMBJ28CA", "D_TVS", SMB, mpn="SMBJ28CA"); dev("SMBJ33CA", "D_TVS", SMB, mpn="SMBJ33CA"); dev("SMF5.0A", "D_Zener", "Diode_SMD:D_SOD-123F", mpn="SMF5.0A")
+dev("SMBJ28CA", "D_TVS", SMB, mpn="SMBJ28CA"); dev("SMBJ33CA", "D_TVS", SMB, mpn="SMBJ33CA"); dev("SMF5.0A", "D_Zener", "Diode_SMD:D_SOD-123F", mpn="SMF5.0A"); dev("BZT52C5V1", "D_Zener", "Diode_SMD:D_SOD-123", mpn="BZT52C5V1", value="5.1 V")
 dev("LED_YG", "LED", "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder", mpn="XL-2012SYGC", lcsc="C965816", value="yellow-green")
 dev("Fuse_1A", "Fuse", "Fuse:Fuseholder_Littelfuse_Nano2_154x", mpn="0154001.DRT", lcsc="C206909", value="1A slow")
 P18 = "Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"
@@ -207,15 +207,17 @@ s.text("WATCHDOG: WD_OK stays high only while HEARTBEAT keeps changing. Times ou
 s.text("Either half timing out turns the outputs off, so one bad timing part cannot hold them on.", 4, 7, 1.5, False)
 def half(ref, unit, x, y, ps, clr, q, C, a, b):
     A, B, CLR, QN, Q, CX, RC = ps
-    s.place(ref, "74HC123D", x, y, {A: "GND", B: "HEARTBEAT", CLR: clr, QN: "", Q: q, CX: a, RC: b}, unit=unit, quiet=(CX, RC, A, B) + ((CLR,) if clr == "+3V3" else ()), tpos=((-3, -4.7), (-3, -3.8)))
+    s.place(ref, "74HC123D", x, y, {A: "GND", B: "HEARTBEAT_WD", CLR: clr, QN: "", Q: q, CX: a, RC: b}, unit=unit, quiet=(CX, RC, A, B) + ((CLR,) if clr == "WD_3V3" else ()), tpos=((-3, -4.7), (-3, -3.8)))
     s.wire((x-5, y-1), (x-14, y-1)); s.wire((x-5, y-2), (x-7, y-2), (x-7, y-4), (x-14, y-4))
-    two(s, "C_1u_50V", x-14, y-2.5, b, a, ref=C, q="12"); two(s, "R_0805", x-14, y-6.5, "+3V3", b, "110k 1%", q="2"); s.wire((x-14, y-5), (x-14, y-4))
-    s.wire((x-5, y+1), (x-14, y+1), (x-14, y+3)); s.pw("GND", x-14, y+3); s.wire((x-5, y+2), (x-7, y+2)); s.label("HEARTBEAT", x-7, y+2, 180)
-    if clr == "+3V3": s.wire((x, y+5), (x, y+6), (x+4, y+6), (x+4, y+5)); s.pw("+3V3", x+4, y+5)
-half("U5", 1, 26, 24, ("1", "2", "3", "4", "13", "14", "15"), "+3V3", "WD_FIRST", "C5", "WD_C1", "WD_RC1")
+    two(s, "C_1u_50V", x-14, y-2.5, b, a, ref=C, q="12"); two(s, "R_0805", x-14, y-6.5, "WD_3V3", b, "110k 1%", q="2"); s.wire((x-14, y-5), (x-14, y-4))
+    s.wire((x-5, y+1), (x-14, y+1), (x-14, y+3)); s.pw("GND", x-14, y+3); s.wire((x-5, y+2), (x-7, y+2)); s.label("HEARTBEAT_WD", x-7, y+2, 180)
+    if clr == "WD_3V3": s.wire((x, y+5), (x, y+6), (x+4, y+6)); s.label("WD_3V3", x+4, y+6, 0)
+half("U5", 1, 26, 24, ("1", "2", "3", "4", "13", "14", "15"), "WD_3V3", "WD_FIRST", "C5", "WD_C1", "WD_RC1")
 half("U5", 2, 66, 24, ("9", "10", "11", "12", "5", "6", "7"), "WD_FIRST", "WD_OK", "C6", "WD_C2", "WD_RC2")
-s.place("U5", "74HC123D", 24, 48, {"16": "+3V3", "8": "GND"}, unit=3, tpos=((2.5, -.5), (2.5, .5))); two(s, "C_0805", 36, 48, "+3V3", "GND", "100n")
-two(s, "R_0805", 48, 48, "HEARTBEAT", "GND", "10k"); s.text("Holds HEARTBEAT low during reset", 44, 53, 1.5, False)
+s.place("U5", "74HC123D", 24, 48, {"16": "WD_3V3", "8": "GND"}, unit=3, tpos=((2.5, -.5), (2.5, .5))); two(s, "C_0805", 36, 48, "WD_3V3", "GND", "100n")
+two(s, "R_0805", 46, 48, "HEARTBEAT_WD", "GND", "10k"); s.text("Holds the heartbeat low during reset", 34, 55, 1.5, False)
+two(s, "R_0805", 60, 48, "+3V3", "WD_3V3", "220", ref="R92"); two(s, "BZT52C5V1", 70, 48, "WD_3V3", "GND", ref="D11", rot=270); flag(s, "WD_3V3", 24, 44); two(s, "R_0805", 84, 48, "HEARTBEAT", "HEARTBEAT_WD", "1k", ref="R98")
+s.text("R92, D11 and R98 keep this chip alive if the 3.3 V supply fails high,", 56, 58, 1.5, False); s.text("so it still turns the outputs off when the processor dies.", 56, 60, 1.5, False)
 
 # ================================================================ inputs
 s = Sheet(pr, "inputs", "Inputs", "A3")

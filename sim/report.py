@@ -44,7 +44,7 @@ def curve(temp):
 
 if __name__ == "__main__":
     ex = ThreadPoolExecutor(5); run = lambda f: subprocess.run([sys.executable, f"{H}/{f}"], capture_output=True, text=True)
-    jt, jw = ex.submit(run, "transistors.py"), ex.submit(run, "watchdog.py"); jc = [ex.submit(curve, t) for t in (-40, 25, 85)]
+    jt, jw = ex.submit(run, "transistors.py"), ex.submit(run, "watchdog.py"); jf = ex.submit(run, "supply_fault.py"); jc = [ex.submit(curve, t) for t in (-40, 25, 85)]
     sh = "Lw x1 y1 0.7u\nRw y1 z1 0.1\nSsh z1 0 c 0 SW\n.model SW SW(VT=0.5 RON=0.1 ROFF=1e9)\nVk c 0 PULSE(0 1 5u 10n 10n 100u 1m)"
     ws = ex.submit(wave, sh, "i(Vm1)", ".tran 2n 11u"); wo = ex.submit(wave, "", "v(o1)", ".tran 0.05u 80u", "Vwd wd 0 PULSE(0 3.3 10u 0.1u 0.1u 30u 1m)")
     chart("current_limit", "Current an output can deliver", list(zip(("-40 °C", "25 °C", "85 °C"), [j.result() for j in jc])), (0, 28), (0, 25), range(0, 29, 4), range(0, 26, 5), "Output voltage, V (0 is a dead short). Trunk at 28 V.", "Current, mA", ((14, 7.5, "The relay needs about 10 mA", "middle"),), (" V", " mA"))
@@ -97,7 +97,7 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 </ul>
 <h2>What was simulated</h2>
 {table(("Circuit", "Method", "Limits"), [("Master switch and four outputs", "ngspice, with Diodes Inc's models of the three transistor types", "The relay is modelled as 2.7 kΩ, which draws 9 mA at 24 V. The MMBT5551 on the parts list is made by onsemi, so its model is a near match."), ("CAN light", "ngspice, same models", "The LED model is generic."), ("Watchdog timing", "Worst-case calculation from TI's data for the same type of chip", "The chip itself is not simulated, so its behaviour at power-up is unknown.")])}
-<p>The 3.3 V converter, the switchover between trunk and USB power, the inputs, the CAN signals and surges were not simulated. Neither were faults in the watchdog chip or the 3.3 V supply.</p>
+<p>The 3.3 V converter, the switchover between trunk and USB power, the inputs, the CAN signals and surges were not simulated. Faults in the watchdog chip, the 3.3 V supply and the processor were reviewed by hand. That review is in the PRD.</p>
 <h2>Outputs on, off and shorted</h2>
 <p>Covers {len(S)} combinations of supply voltage, temperature from -40 to 85 °C, and weak or typical transistors.</p>
 {table(("Check", "Worst result", "Limit", ""), [
@@ -126,6 +126,9 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 <p class="note">Every other fault puts less than 0.05 mA into a pin.</p>
 <h2>Watchdog timing</h2>
 {table(("What", "Calculated"), [("Time from the last heartbeat pulse to the watchdog timing out", f"{tmo[0]} to {tmo[1]} ms, {tmo[2]} ms typical"), ("Longest time until the outputs are off", f"{late} ms, against a limit of 100 ms"), ("Longest processor stall that never trips it", f"{stall} ms")])}
+<h2>3.3 V supply failing high</h2>
+<p>If the 3.3 V supply fails high, the processor is probably destroyed. The watchdog has its own clamp (R92, D11 and R98), so it survives and turns the outputs off.</p>
+{table(("Case", "Calculated", ""), [(l.split(": ", 2)[1], l.split(": ", 2)[2], '<span class="ok">Pass</span>' if l.startswith("pass") else '<span class="bad">FAIL</span>') for l in jf.result().stdout.strip().splitlines()])}
 <h2>CAN light</h2>
 {table(("Temperature", "Current when lit", ""), [(f"{a} °C", f"{b} mA", ok(f"] {int(a):3} C: {b} mA on")) for a, b in can])}
 <h2>To measure on the first board</h2>
