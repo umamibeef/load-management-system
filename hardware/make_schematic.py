@@ -42,19 +42,17 @@ add("MMBT5551", std("Transistor_BJT", "MMBT5551L", "MMBT5551"), S23, mpn="MMBT55
 add("MMBT5401", std("Transistor_BJT", "MMBT3906", "MMBT5401"), S23, mpn="MMBT5401")
 add("ESP32-S3-WROOM-1-N8", std("RF_Module", "ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1-N8"), "RF_Module:ESP32-S3-WROOM-1", mpn="ESP32-S3-WROOM-1-N8")
 add("74HC123D", std("74xx", "74HC123", "74HC123D"), "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm", mpn="74HC123D")
-add("MCP23008-E_SO", std("Interface_Expansion", "MCP23008-xSO", "MCP23008-E_SO"), "Package_SO:SOIC-18W_7.5x11.6mm_P1.27mm", mpn="MCP23008-E/SO", value="MCP23008-E/SO")
 add("USBLC6-2SC6", std("Power_Protection", "USBLC6-2SC6"), "Package_TO_SOT_SMD:SOT-23-6_Handsoldering", mpn="USBLC6-2SC6")
 add("LTV-354T-A", std("Isolator", "LTV-354T", "LTV-354T-A"), "Package_SO:SO-4_4.4x3.6mm_P2.54mm", mpn="LTV-354T-A", lcsc="C10802")
-add("SW_Address", std("Switch", "SW_DIP_x04", "SW_Address"), "Button_Switch_SMD:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile", mpn="DSIC04LSGET", lcsc="C54950", value="Address")
 add("SW_Button", std("Switch", "SW_Push", "SW_Button"), "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92", mpn="PTS645SK43SMTR92LFS")
 P5, P9 = [f"Connector_Phoenix_MC:PhoenixContact_MCV_1,5_{n}-G-3.81_1x{n:02d}_P3.81mm_Vertical" for n in (5, 9)]
 add("Phoenix_5", std("Connector", "Screw_Terminal_01x05", "Phoenix_5"), P5, mpn="1803455", value="Phoenix 1803455")
 add("Phoenix_9", std("Connector", "Screw_Terminal_01x09", "Phoenix_9"), P9, mpn="1803497", value="Phoenix 1803497")
+add("Link_Socket", std("Connector_Generic_MountingPin", "Conn_01x04_MountingPin", "Link_Socket"), "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", mpn="SM04B-SRSS-TB(LF)(SN)", value="Qwiic socket")
 add("KK_4", std("Connector_Generic", "Conn_01x04", "KK_4"), "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical", mpn="22-23-2041", value="Molex 22-23-2041")
 add("Jumper_120R", std("Jumper", "Jumper_2_Open", "Jumper_120R"), "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", mpn="PZ254V-11-02P", value="Fit to terminate")
-add("Jumper_Channels", std("Connector_Generic", "Conn_02x02_Odd_Even", "Jumper_Channels"), "Connector_PinHeader_2.54mm:PinHeader_2x02_P2.54mm_Vertical", mpn="PZ254V-12-04P", value="Channels in use")
-add("USB_C", std("Connector", "USB_C_Receptacle_USB2.0_16P", "USB_C"), "USB_C_ShouHan_TYPE-C-16PLC-H10.0_Vertical", mpn="TYPE-C 16PLC-H10.0", lcsc="C3151747")
-add("TestPoint", std("Connector", "TestPoint"), "TestPoint:TestPoint_Pad_D1.5mm")
+add("USB_C", std("Connector", "USB_C_Receptacle_USB2.0_16P", "USB_C"), "Connector_USB:USB_C_Receptacle_GCT_USB4085", mpn="USB4085-GF-A")
+add("Header_Test", std("Connector_Generic", "Conn_01x06", "Header_Test"), "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", mpn="PZ254V-11-06P", value="Test header, not fitted")
 for n in ("GND", "+3V3", "+24V", "PWR_FLAG"): add(n, std("power", n))
 add("LMR51606XFDBVR", custom("LMR51606XFDBVR", "U", 7.62, 10.16, [("5","VIN","power_in",-10.16,5.08,0),("4","EN","input",-10.16,0,0),("2","GND","power_in",0,-12.7,90),("1","CB","passive",10.16,7.62,180),("6","SW","power_out",10.16,0,180),("3","FB","input",10.16,-7.62,180)]), "Package_TO_SOT_SMD:SOT-23-6_Handsoldering", mpn="LMR51606XFDBVR")
 add("TCAN3414DR", custom("TCAN3414DR", "U", 7.62, 7.62, [("1","TXD","input",-10.16,5.08,0),("4","RXD","output",-10.16,0,0),("8","STB","input",-10.16,-5.08,0),("5","SHDN","input",-10.16,-2.54,0),("3","VCC","power_in",0,10.16,270),("2","GND","power_in",0,-10.16,90),("7","CANH","bidirectional",10.16,2.54,180),("6","CANL","bidirectional",10.16,-2.54,180)]), "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", mpn="TCAN3414DR")
@@ -72,10 +70,6 @@ def fp(name, descr, pads, body, court, kind):
         if d: t += f'(pad "{n}" thru_hole {"oval" if len(d)>1 else "circle"} (at {x} {y}) (size {w} {h}) (drill {"oval "+str(d[0])+" "+str(d[1]) if len(d)>1 else d[0]}) (layers "*.Cu" "*.Mask") (uuid "{q(i)}"))\n'
         else: t += f'(pad "{n}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "{q(i)}"))\n'
     open(f"LS-parts.pretty/{name}.kicad_mod", "w").write(t + ")\n")
-XS = (-3.25, -2.3, -1.35, -0.45, 0.45, 1.35, 2.3, 3.25)
-usb = [(n, x, -0.7, 0.6, 0.6, 0.4) for n, x in zip(("A1","A4","A5","A6","A7","A8","A9","A12"), XS)] + [(n, x, 0.7, 0.6, 0.6, 0.4) for n, x in zip(("B12","B9","B8","B7","B6","B5","B4","B1"), XS)]
-usb += [("SH", x, y, 1.8, 0.9, 1.4, 0.5) for x in (-2, 2) for y in (-1.93, 1.93)]
-fp("USB_C_ShouHan_TYPE-C-16PLC-H10.0_Vertical", "Upright USB-C socket, 16 pin, from drawing 1016-FXXXXX rev A, recommended PCB layout, LCSC C3151747", usb, (4.75, 1.9), (5.1, 2.7), "through_hole")
 fp("LED_RGB_Guiguang_GL5050RGB01-A", "5050 RGB LED. Pins 1 3 5 left, 2 4 6 right, from the data sheet page 2. Pads 0.4 mm longer outward for hand soldering, LCSC C51933351",
    [(n, x, y, 1.7, h) for n, x, y, h in (("1",-2.4,-1.6,1.4),("3",-2.4,0,1.3),("5",-2.4,1.6,1.4),("2",2.4,-1.6,1.4),("4",2.4,0,1.3),("6",2.4,1.6,1.4))], (2.7, 2.5), (3.5, 2.8), "smd")
 
@@ -86,7 +80,6 @@ def two(s, sym, x, y, a, b, val=None, ref=None, rot=0, q=(), pre=None):
     ref = ref or nx(pre or sym[0]); s.place(ref, sym, x, y, {"1": a, "2": b}, rot=rot, val=val, quiet=q); return ref
 n_ref.update(R=1, C=7, LED=1)
 def flag(s, net, x, y): pr.pwr += 1; s.place(f"#FLG{pr.pwr:03d}", "PWR_FLAG", x, y, {"1": net}, quiet="1", hide=True, tpos=((-2, -2.6), (-2, -2.6)))
-def tp(s, net, x, y): s.place(nx("TP"), "TestPoint", x, y, {"1": net}, val=net, rot=180 if net[0] == "+" else 0, tpos=((1, .5), (1, 1.4)) if net[0] == "+" else ((1, -1.9), (1, -1)))
 
 # ================================================================ power
 s = Sheet(pr, "power", "Power", "A4")
@@ -119,7 +112,6 @@ s.place("D4", "SS16", 42, 34, {"2": "VBUS_F", "1": "VIN"}, rot=180, quiet="12");
 s.text("Drains D4 leakage", 32, 40, 1.5, False)
 s.text("POWER LIGHT AND TEST PADS", 58, 28)
 two(s, "R_0805", 62, 34, "+3V3", "LED_PWR", "1k", q="2"); s.place("LED2", "LED_YG", 62, 37, {"2": "LED_PWR", "1": "GND"}, rot=90, quiet="2", val="PWR"); n_ref["LED"] = 2
-for i, n in enumerate(("+24V", "VIN", "+3V3", "GND")): tp(s, n, 72+7*i, 34)
 flag(s, "GND", 100, 34); s.wire((100, 34), (100, 35)); s.pw("GND", 100, 35)
 
 # ================================================================ processor
@@ -129,7 +121,7 @@ s.text("PROCESSOR", 4, 4)
 # the voltage-sensing signals must stay on GPIO1 to 10
 N = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN", "13": "USB_DN", "14": "USB_DP", "27": "BOOT", "36": "UART_RX", "37": "UART_TX",
      "4": "", "5": "LID_SCL", "8": "LID_SDA", "6": "MASTER_SENSE", "7": "OUT1_SENSE", "12": "OUT2_SENSE", "17": "OUT3_SENSE", "18": "OUT4_SENSE", "9": "RGB_R", "10": "RGB_G", "11": "RGB_B",
-     "19": "CMD1", "20": "CMD2", "21": "CMD3", "22": "CMD4", "23": "HEARTBEAT", "24": "BRD_SDA", "25": "BRD_SCL", "28": "CAN_TX", "29": "CAN_RX",
+     "19": "CMD1", "20": "CMD2", "21": "CMD3", "22": "CMD4", "23": "HEARTBEAT", "24": "", "25": "", "28": "CAN_TX", "29": "CAN_RX",
      "30": "IN1", "31": "IN2", "32": "IN3", "33": "IN4", "34": "IN5", "35": "IN6", "38": "IN7", "39": "IN8", "15": "", "26": "", "16": ""}
 s.place("U1", "ESP32-S3-WROOM-1-N8", 34, 26, N, tpos=((2, -11.6), (2, -10.7)))
 s.text("Pins IO3, IO45 and IO46 set the start-up mode. Leave them open.", 22, 42, 1.5, False)
@@ -150,7 +142,8 @@ for (net, a, v), y in zip((("RGB_R", "RGB_RA", "470"), ("RGB_G", "RGB_GA", "150"
 s.wire((14.5, 52), (18, 52), (18, 55), (23, 55)); s.wire((14.5, 56), (23, 56)); s.wire((14.5, 60), (18, 60), (18, 57), (23, 57))
 s.wire((29, 55), (31, 55), (31, 58)); s.wire((29, 56), (31, 56)); s.wire((29, 57), (31, 57)); s.pw("GND", 31, 58)
 s.text("Green and blue have little headroom at 3.3 V: check brightness", 6, 64, 1.5, False)
-for i, n in enumerate(("UART_TX", "UART_RX", "HEARTBEAT")): tp(s, n, 48+9*i, 54)
+s.text("TEST HEADER: fit one if you need it", 52, 48)
+s.place("J7", "Header_Test", 62, 56, dict(zip("123456", ("+3V3", "UART_TX", "UART_RX", "HEARTBEAT", "GND", "MASTER"))), tpos=((2, -.5), (2, .4)))
 
 # ================================================================ CAN
 s = Sheet(pr, "can", "CAN", "A4")
@@ -181,7 +174,6 @@ s.wire((ox, oy+5.5), (ox, oy+7.5), (ox-3, oy+7.5)); s.label("MASTER", ox-3, oy+7
 two(s, "R_0805", ox+16, oy+2, "MASTER", "MASTER_DIV", "100k", q="2"); two(s, "R_0805", ox+16, oy+6, "MASTER_DIV", "GND", "10k", q="1"); s.wire((ox+16, oy+3.5), (ox+16, oy+4.5)); s.wire((ox+16, oy+4), (ox+18.5, oy+4)); two(s, "R_0805", ox+20, oy+4, "MASTER_DIV", "MASTER_SENSE", "10k", ref="R93", rot=90, q="12"); s.wire((ox+21.5, oy+4), (ox+26, oy+4)); s.label("MASTER_SENSE", ox+26, oy+4, 0)
 two(s, "C_0805", ox+24, oy+6, "MASTER_SENSE", "GND", "100n", q="1"); s.wire((ox+24, oy+4), (ox+24, oy+4.5))
 s.text("R93 to R97 protect the processor if a 100k resistor shorts", ox+3, oy+19)
-tp(s, "MASTER", ox+27, oy+10); tp(s, "WD_OK", ox+17, oy+12)
 def channel(i, ox, oy):
     M, E, B, D, O = "MASTER", f"CH{i}_E", f"CH{i}_B", f"CH{i}_D", f"OUT{i}"
     s.text(f"OUTPUT {i}: 0.6 V across 33 ohm limits a short to about 20 mA", ox-10, oy-6)
@@ -216,14 +208,14 @@ half("U5", 1, 26, 24, ("1", "2", "3", "4", "13", "14", "15"), "WD_3V3", "WD_FIRS
 half("U5", 2, 66, 24, ("9", "10", "11", "12", "5", "6", "7"), "WD_FIRST", "WD_OK", "C6", "WD_C2", "WD_RC2")
 s.place("U5", "74HC123D", 24, 48, {"16": "WD_3V3", "8": "GND"}, unit=3, tpos=((2.5, -.5), (2.5, .5))); two(s, "C_0805", 36, 48, "WD_3V3", "GND", "100n")
 two(s, "R_0805", 46, 48, "HEARTBEAT_WD", "GND", "10k"); s.text("Holds the heartbeat low during reset", 34, 55, 1.5, False)
-two(s, "R_0805", 60, 48, "+3V3", "WD_3V3", "220", ref="R92"); two(s, "BZT52C5V1", 70, 48, "WD_3V3", "GND", ref="D11", rot=270); flag(s, "WD_3V3", 24, 44); two(s, "R_0805", 84, 48, "HEARTBEAT", "HEARTBEAT_WD", "1k", ref="R98")
+two(s, "R_0805", 60, 48, "+3V3", "WD_3V3", "220", ref="R92"); two(s, "BZT52C5V1", 70, 48, "WD_3V3", "GND", ref="D11", rot=270); flag(s, "WD_3V3", 24, 43); two(s, "R_0805", 84, 48, "HEARTBEAT", "HEARTBEAT_WD", "1k", ref="R98")
 s.text("R92, D11 and R98 keep this chip alive if the 3.3 V supply fails high,", 56, 58, 1.5, False); s.text("so it still turns the outputs off when the processor dies.", 56, 60, 1.5, False)
 
 # ================================================================ inputs
 s = Sheet(pr, "inputs", "Inputs", "A3")
 s.text("INPUTS: each contact connects J3 pin 1 to its input. IN1 to IN4 contactor feedback, IN5 to IN8 lid buttons.", 4, 4)
-s.place("J3", "Phoenix_9", 24, 18, {"1": "WET_24V", **{str(k+1): f"IN{k}_WIRE" for k in range(1, 9)}}, val="Inputs", mir="y", tpos=((-2, -6.4), (-2, -5.5)))
-two(s, "PTC_0A2", 42, 15, "+24V", "WET_24V", ref="F3")
+s.place("J3", "Phoenix_9", 24, 18, {"1": "IN_COM", **{str(k+1): f"IN{k}_WIRE" for k in range(1, 9)}}, val="Inputs", mir="y", tpos=((-2, -6.4), (-2, -5.5)))
+two(s, "PTC_0A2", 42, 15, "+24V", "IN_COM", ref="F3")
 s.text("Low at the processor means the contact is closed. About 10 ms of filtering.", 4, 28, 1.5, False)
 def inp(i, x, y):
     X = f"IN{i}_RAW"; s.text(f"IN{i}: " + (f"contactor {i} feedback" if i < 5 else f"button {i-4}"), x-6, y-11, 1.8)
@@ -235,23 +227,13 @@ def inp(i, x, y):
 for k in range(8): inp(k+1, 12 + 50*(k % 3), 44 + 20*(k//3))
 
 # ================================================================ address, display, metering
-s = Sheet(pr, "lid", "Address, display and metering", "A4")
-s.text("ADDRESS: on its own wires, so a bad lid cable cannot affect it.", 4, 4)
-s.place("U6", "MCP23008-E_SO", 30, 18, {"1": "BRD_SCL", "2": "BRD_SDA", "3": "GND", "4": "GND", "5": "GND", "6": "+3V3", "7": "", "8": "", "9": "GND", "18": "+3V3", "10": "ADDR0", "11": "ADDR1", "12": "ADDR2", "13": "ADDR3", "14": "CHAN_ADD1", "15": "CHAN_ADD2", "16": "", "17": ""}, quiet=("3", "4", "5", "6"), tpos=((2, -7.6), (2, -6.7)))
-s.wire((25, 20), (22, 20), (22, 24)); s.wire((25, 21), (22, 21)); s.wire((25, 22), (22, 22)); s.pw("GND", 22, 24); s.wire((25, 14), (22, 14), (22, 13)); s.pw("+3V3", 22, 13)
-s.text("I2C address 0x20", 32, 26, 1.5, False)
-s.place("SW1", "SW_Address", 52, 16, {"1": "ADDR0", "2": "ADDR1", "3": "ADDR2", "4": "ADDR3", "5": "GND", "6": "GND", "7": "GND", "8": "GND"}, quiet="5678")
-s.wire((55, 14), (57, 14), (57, 19)); [s.wire((55, y), (57, y)) for y in (15, 16, 17)]; s.pw("GND", 57, 19)
-s.text("Uses the expander's own pull-ups", 46, 22, 1.5, False)
-s.place("JP2", "Jumper_Channels", 52, 27, {"1": "CHAN_ADD1", "3": "CHAN_ADD2", "2": "GND", "4": "GND"}, quiet="24", tpos=((-1, -2), (-1, -1.1)))
-[s.wire((55, y), (57, y)) for y in (27, 28)]; s.wire((57, 27), (57, 30)); s.pw("GND", 57, 30)
-s.text("Channels in use = 1, plus 1 and plus 2 for the caps fitted", 60, 28, 1.5, False)
-two(s, "C_0805", 10, 16, "+3V3", "GND", "100n"); two(s, "R_0805", 68, 16, "+3V3", "BRD_SDA", "4.7k"); two(s, "R_0805", 76, 16, "+3V3", "BRD_SCL", "4.7k")
+s = Sheet(pr, "lid", "Display and metering", "A4")
+nx("C"); nx("R"); nx("R")   # C30, R88 and R89 are no longer used, and the parts after them keep their numbers
 s.text("DISPLAY AND METERING: share one protected supply and one pair of wires.", 4, 34)
 two(s, "PTC_0A2", 10, 44, "+3V3", "LID_3V3", ref="F4"); two(s, "C_0805", 18, 44, "LID_3V3", "GND", "100n"); two(s, "R_0805", 26, 44, "+3V3", "LID_SDA", "4.7k"); two(s, "R_0805", 34, 44, "+3V3", "LID_SCL", "4.7k")
 s.place("D10", "USBLC6-2SC6", 48, 44, {"1": "LID_SDA", "6": "LID_SDA", "3": "LID_SCL", "4": "LID_SCL", "2": "GND", "5": "+3V3"}, tpos=((3, -3), (3, -2.1)))
 s.place("J4", "KK_4", 68, 44, {"1": "LID_3V3", "2": "GND", "3": "LID_SDA", "4": "LID_SCL"}, val="Display", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((66, 44), (60, 44), (60, 48)); s.pw("GND", 60, 48)
-s.place("J6", "KK_4", 88, 44, {"1": "LID_3V3", "2": "GND", "3": "LID_SDA", "4": "LID_SCL"}, val="Metering", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((86, 44), (80, 44), (80, 48)); s.pw("GND", 80, 48)
+s.place("J6", "Link_Socket", 88, 44, {"1": "GND", "2": "LID_3V3", "3": "LID_SDA", "4": "LID_SCL", "MP": "GND"}, val="Metering link", tpos=((2.2, -2), (2.2, -1.1)), quiet="1"); s.wire((86, 43), (80, 43), (80, 48)); s.pw("GND", 80, 48)
 
 for n, src in FPD.items(): shutil.copy(src, f"LS-parts.pretty/{n}.kicad_mod")
 # no solder paste under the ESP32's hidden pad, so the module can be replaced with an iron

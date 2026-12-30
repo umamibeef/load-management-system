@@ -1,0 +1,17 @@
+(version 1)
+# The eight input wires come from the line-voltage compartment, so other tracks and copper areas stay 5 mm away.
+# Exceptions: their own 24 V supply, and the GND return of each optocoupler.
+(rule "input wires to other tracks"
+  (constraint clearance (min 5mm))
+  (condition "A.hasNetclass('INPUT_WIRE') && !B.hasNetclass('INPUT_WIRE') && (B.Type == 'Track' || B.Type == 'Via') && B.NetName != '/+24V' && B.NetName != '+24V' && B.NetName != '/IN_COM' && B.NetName != 'IN_COM' && B.NetName != '/GND' && B.NetName != 'GND'"))
+(rule "input wires to copper areas"
+  (constraint clearance (min 5mm))
+  (condition "A.hasNetclass('INPUT_WIRE') && B.Type == 'Zone'"))
+# The USB socket's own pins are 0.15 mm apart in its maker's drawing
+(rule "USB socket pins"
+  (constraint clearance (min 0.14mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'J5' && B.Reference == 'J5'"))
+# Some GND pins of the connectors reach the front copper by one bridge only. They also join the back.
+(rule "connector GND pins"
+  (constraint min_resolved_spokes 1)
+  (condition "A.Reference == 'J2' || A.Reference == 'J5' || A.Reference == 'J6'"))

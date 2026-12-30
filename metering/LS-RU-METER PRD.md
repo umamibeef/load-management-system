@@ -11,7 +11,7 @@ The metering board (LS-RU-METER) measures volts, amps, watts and energy on one c
 | 1 | One channel per board, linked, up to four | Two identical LINK sockets, and a jumper that sets the channel number |
 | 2 | Current and voltage for each circuit, on any line | Each board has its own CT input and its own voltage input |
 | 3 | The board never touches line voltage, so it stays on the Class 2 side | Every input comes from the isolated side of a Class 2 transformer or a CT. See Isolation |
-| 4 | Connects to the remote unit as it is | Uses the I2C bus on J6. No change to the control board |
+| 4 | Connects to the remote unit as it is | Uses the I2C bus on J6, which has the same socket |
 | 5 | A fault on this board cannot turn an output on or hold one on | It connects by 3.3 V, GND and the two data wires it shares with the display |
 | 6 | Based on proven circuits | See Circuit |
 | 7 | Repairable | Every solder joint is visible, 0805 parts, plug-in connectors. The LINK sockets are surface mount, an exception to the through-hole connector rule, so that ready-made cables fit. The two chips have 0.65 mm pin spacing, finer than the control board's 0.95 mm rule |
@@ -32,12 +32,11 @@ The metering board (LS-RU-METER) measures volts, amps, watts and energy on one c
 | --- | --- | --- |
 | J1, J2 | JST SM04B-SRSS-TB, 4-way 1 mm, the Qwiic / STEMMA QT socket | LINK. 1: GND, 2: 3.3 V, 3: SDA, 4: SCL. The two are joined pin to pin, so either can be the way in |
 | J3 | Phoenix 1803442, 4-way 3.81 mm | VOLTAGE + and - from the transformer, CURRENT + and - from the CT |
-| JP1 | 2 x 2 pin header | CHANNEL number. No caps is 1, +1 is 2, +2 is 3, both is 4. Same scheme as the channel jumpers on the control board |
+| JP1 | 2 x 2 pin header | CHANNEL number. No caps is 1, +1 is 2, +2 is 3, both is 4 |
 
 **Cables**
 
-- **Board to board:** any ready-made Qwiic or STEMMA QT cable, sold from 50 to 400 mm.
-- **J6 to the first board:** J6 is a 2.54 mm locking header with 3.3 V on pin 1 and GND on pin 2, the other way round from LINK. Crimp a J6 plug onto a Qwiic cable that has one free end. Black goes to J6 pin 2, red to pin 1, blue to pin 3 and yellow to pin 4. Some makers use other colours, so check with a meter first. Swapping red and black would reverse the supply.
+- **All links:** any ready-made Qwiic or STEMMA QT cable, sold from 50 to 400 mm, from J6 to the first board and from each board to the next.
 - **Only 3.3 V boards:** the connector is common, and some boards that use it run on 5 V. Connect nothing else to it.
 
 The last board's second socket stays empty. Two boards must not have the same number. If two circuits are on the same line, one transformer can feed both boards.
