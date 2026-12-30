@@ -23,8 +23,8 @@ def put(ref, x, y, rot=0):
 def taken_w(ref): F[ref].SetPosition(V(0, 0)); return box(F[ref])[2]
 def mid(ref): x, y, w, h = taken[ref]; return x+w/2, y+h/2
 def pin(ref, n): p = next(p for p in F[ref].Pads() if p.GetNumber() == str(n)).GetPosition(); return p.x/1e6, p.y/1e6
-# sensor plug at the top, a chain plug on each side, and one straight column of parts under each sensor wire
-CX = W/2; put("J3", CX-taken_w("J3")/2, .7); put("J1", .5, 12, 270); put("J2", W-.5-6.89, 12, 270)
+# sensor plug at the top, a link socket on each side, and one straight column of parts under each sensor wire
+CX = W/2; put("J3", CX-taken_w("J3")/2, .7); put("J1", 0, 14.2, 270); put("J2", W-6.65, 14.2, 90)
 for k, col in enumerate((("D1", "R1", "R3", "C1"), ("D2", "R2", "R4", "C2"), ("D3", "R5", "R7", "C3"), ("D4", "R6", "R8", "C4"))):
     x = pin("J3", k+1)[0]
     for r, y in zip(col, (12, 16.55, 20.4, 24.25)): F[r].SetOrientationDegrees(90); w = box(F[r])[2]; put(r, x-w/2, y, 90)
@@ -53,13 +53,13 @@ def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
     o = pcbnew.PCB_TEXT(bd); o.SetText(t); o.SetLayer(layer); o.SetTextSize(V(size, size)); o.SetTextThickness(mm(max(.15, size*.15)) if size > .8 else mm(.13)); o.SetTextAngleDegrees(rot); o.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
     o.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_CENTER); o.SetPosition(V(x, y)); o.SetMirrored(layer == pcbnew.B_SilkS); bd.Add(o)
 for k, t in enumerate("+-+-"): word(t, pin("J3", k+1)[0], 11.1, .9)
-for k, t in enumerate(("VOLTS", "CT")): word(t, (pin("J3", 2*k+1)[0]+pin("J3", 2*k+2)[0])/2, 9.8, .9)
-for r in ("J1", "J2"): word("3V3", pin(r, 1)[0], 11.1, .8); word("CHAIN", mid(r)[0], 23.8, .8)
+for k, t in enumerate(("VOLTAGE", "CURRENT")): word(t, (pin("J3", 2*k+1)[0]+pin("J3", 2*k+2)[0])/2, 9.8, .85)
+for r in ("J1", "J2"): word("LINK", 3.6 if r == "J1" else W-3.6, 13.2, .9)
 for k, t in enumerate(("+1", "+2")): word(t, pin("JP1", 1+2*k)[0], 41.6, .9)
-word("CIRCUIT", mid("JP1")[0], 40.2, .9)
+word("CHANNEL", mid("JP1")[0], 40.2, .9)
 FX, FY, FW, FH = 7, 41.6, 11.8, 6.2
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.F_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
-word("LOAD SHEDDER", FX+.7, FY+1.3, .85, left=True); word("METER  REV A", FX+.7, FY+2.8, .85, left=True); rect(FX+.7, FY+3.8, FW-1.4, 1.8, pcbnew.F_SilkS)
+word("LOAD SHEDDER", FX+.7, FY+1.3, .85, left=True); word("METERING BOARD", FX+.7, FY+2.8, .8, left=True); word("REV A", FX+.7, FY+4.7, .85, left=True); rect(FX+4.8, FY+3.8, FW-5.5, 1.8, pcbnew.F_SilkS)
 # ---- tracks and the GND areas, which fill both sides
 if "bare" not in sys.argv and os.path.exists("tracks.json"):
     for t in json.load(open("tracks.json")):

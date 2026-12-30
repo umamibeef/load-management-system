@@ -2,20 +2,20 @@
 
 ![Metering board](../images/metering-top.png)
 
-The metering board (LS-RU-METER) measures volts, amps, watts and energy on one circuit. Use one board per circuit and chain up to four. The first board plugs into J6 on the control board, and each board plugs into the next. Metering is optional.
+The metering board (LS-RU-METER) measures volts, amps, watts and energy on one circuit. Use one board per channel and link up to four. The first board plugs into J6 on the control board, and each board plugs into the next. Metering is optional.
 
 ## Requirements
 
 | # | Requirement | How it is met |
 | --- | --- | --- |
-| 1 | One circuit per board, chained, up to four | Two identical chain plugs, and a jumper that sets the circuit number |
+| 1 | One channel per board, linked, up to four | Two identical LINK sockets, and a jumper that sets the channel number |
 | 2 | Current and voltage for each circuit, on any line | Each board has its own CT input and its own voltage input |
 | 3 | The board never touches line voltage, so it stays on the Class 2 side | Every input comes from the isolated side of a Class 2 transformer or a CT. See Isolation |
-| 4 | Plugs into the remote unit as it is | Same plug, pins and I2C bus as J6. No change to the control board |
+| 4 | Connects to the remote unit as it is | Uses the I2C bus on J6. No change to the control board |
 | 5 | A fault on this board cannot turn an output on or hold one on | It connects by 3.3 V, GND and the two data wires it shares with the display |
 | 6 | Based on proven circuits | See Circuit |
-| 7 | Repairable | Every solder joint is visible, 0805 parts, plug-in connectors. The two chips have 0.65 mm pin spacing, finer than the control board's 0.95 mm rule |
-| 8 | Works from -25 to +55 C in the box | Both chips and the crystal are rated -40 to +85 C. The chain plugs are rated to +80 C |
+| 7 | Repairable | Every solder joint is visible, 0805 parts, plug-in connectors. The LINK sockets are surface mount, an exception to the through-hole connector rule, so that ready-made cables fit. The two chips have 0.65 mm pin spacing, finer than the control board's 0.95 mm rule |
+| 8 | Works from -25 to +55 C in the box | Both chips and the crystal are rated -40 to +85 C. The LINK sockets are believed to be rated -25 to +85 C; confirm on the JST data sheet |
 
 ## Isolation
 
@@ -30,11 +30,17 @@ The metering board (LS-RU-METER) measures volts, amps, watts and energy on one c
 
 | Ref | Part | Connections |
 | --- | --- | --- |
-| J1, J2 | Molex 22-23-2041, 4-way | Chain. 1: 3.3 V, 2: GND, 3: SDA, 4: SCL. The two are joined pin to pin, so either can be the way in |
-| J3 | Phoenix 1803442, 4-way 3.81 mm | VOLTS + and -, CT + and - |
-| JP1 | 2 x 2 pin header | Circuit number. No caps is 1, +1 is 2, +2 is 3, both is 4. Same scheme as the channel jumpers on the control board |
+| J1, J2 | JST SM04B-SRSS-TB, 4-way 1 mm, the Qwiic / STEMMA QT socket | LINK. 1: GND, 2: 3.3 V, 3: SDA, 4: SCL. The two are joined pin to pin, so either can be the way in |
+| J3 | Phoenix 1803442, 4-way 3.81 mm | VOLTAGE + and - from the transformer, CURRENT + and - from the CT |
+| JP1 | 2 x 2 pin header | CHANNEL number. No caps is 1, +1 is 2, +2 is 3, both is 4. Same scheme as the channel jumpers on the control board |
 
-Chain cables are straight through: pin 1 to pin 1. The last board's second plug stays empty. Two boards must not have the same number. If two circuits are on the same line, one transformer can feed both boards.
+**Cables**
+
+- **Board to board:** any ready-made Qwiic or STEMMA QT cable, sold from 50 to 400 mm.
+- **J6 to the first board:** J6 is a 2.54 mm locking header with 3.3 V on pin 1 and GND on pin 2, the other way round from LINK. Crimp a J6 plug onto a Qwiic cable that has one free end. Black goes to J6 pin 2, red to pin 1, blue to pin 3 and yellow to pin 4. Some makers use other colours, so check with a meter first. Swapping red and black would reverse the supply.
+- **Only 3.3 V boards:** the connector is common, and some boards that use it run on 5 V. Connect nothing else to it.
+
+The last board's second socket stays empty. Two boards must not have the same number. If two circuits are on the same line, one transformer can feed both boards.
 
 ## Circuit
 
@@ -68,7 +74,7 @@ The transformer is not made for measuring. It shifts the timing of the voltage s
 
 ## Firmware
 
-- Run the bus at 100 kHz. Look for boards at 0x28 to 0x2B at start-up and report which circuits have one.
+- Run the bus at 100 kHz. Look for boards at 0x28 to 0x2B at start-up, for channels 1 to 4, and report which ones answer.
 - Set the converter to SPI mode 3 and 115 kHz. The chip's limit is 160 kHz, so the default of 1843 kHz does not work.
 - Each read or write is 3 bytes: a 7-bit register address with a read or write bit, then 16 bits of data.
 - Set LNSel in the MMode register to the N line, with a gain of 1. That selects the CT input.
@@ -92,7 +98,7 @@ The transformer is not made for measuring. It shifts the timing of the voltage s
 1. **Space:** four transformers at 69 x 55 x 73 mm have to fit in the line-voltage compartment, and four of these boards on the low-voltage side. Not checked against the box.
 2. **Supply at the far end:** four boards and the display draw about 76 mA through fuse F4 on the control board. At F4's highest resistance, 4.4 ohm, that leaves about 2.97 V. The chip runs down to 2.8 V, but its accuracy is only guaranteed from 3.0 V. Measure it with four boards.
 3. **Chip select timing:** the metering chip needs its select line held for about 3.7 microseconds after the last clock. The converter's data sheet does not give this figure. If it is too short, firmware can hold the line itself by using that pin as a general output.
-4. **Shared bus:** the display and metering boards share the two data wires, so a shorted chain cable also stops the display. Keep the total cable length under about 1 m until it is tested.
+4. **Shared bus:** the display and metering boards share the two data wires, so a shorted link cable also stops the display. Keep the total cable length under about 1 m until it is tested.
 5. **Parts:** stock changes, and the sources for the SC18IS602B disagreed. Check it before ordering. Confirm the crystal's pads against its drawing.
 6. **Fuse and approval:** the electrician or inspector confirms the transformer's fuse and the installation.
 7. Nothing has been built or measured. The figures above are calculated or simulated.

@@ -1205,7 +1205,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Jumper_Circuit"
+(symbol "Jumper_Channel"
 		(pin_names
 			(offset 1.016)
 			(hide yes)
@@ -1225,7 +1225,7 @@
 				)
 			)
 		)
-		(property "Value" "Jumper_Circuit"
+		(property "Value" "Jumper_Channel"
 			(at 1.27 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1291,7 +1291,7 @@
 			)
 		)
 		(property "MPN" "PZ254V-12-04P" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "Jumper_Circuit_1_1"
+		(symbol "Jumper_Channel_1_1"
 			(rectangle
 				(start -1.27 1.27)
 				(end 3.81 -3.81)
@@ -1422,7 +1422,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "KK_4"
+(symbol "Link_Socket"
 		(pin_names
 			(offset 1.016)
 			(hide yes)
@@ -1442,17 +1442,18 @@
 				)
 			)
 		)
-		(property "Value" "KK_4"
-			(at 0 -7.62 0)
+		(property "Value" "Link_Socket"
+			(at 1.27 -7.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "LS-parts:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical"
+		(property "Footprint" "LS-parts:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1474,7 +1475,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1496,7 +1497,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "Connector*:*_1x??_*"
+		(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1507,8 +1508,8 @@
 				)
 			)
 		)
-		(property "MPN" "22-23-2041" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "KK_4_1_1"
+		(property "MPN" "SM04B-SRSS-TB(LF)(SN)" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "Link_Socket_1_1"
 			(rectangle
 				(start -1.27 3.81)
 				(end 1.27 -6.35)
@@ -1562,6 +1563,26 @@
 				)
 				(fill
 					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.016 -7.112) (xy 1.016 -7.112)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(text "Mounting"
+				(at 0 -6.731 0)
+				(effects
+					(font
+						(size 0.381 0.381)
+					)
 				)
 			)
 			(pin passive line
@@ -1629,6 +1650,24 @@
 					)
 				)
 				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -10.16 90)
+				(length 3.048)
+				(name "MountPin"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "MP"
 					(effects
 						(font
 							(size 1.27 1.27)
