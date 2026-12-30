@@ -70,8 +70,8 @@
 <text x="815" y="225" font-size="14" text-anchor="middle" fill="#222222" font-weight="normal">SPT-0375-300</text>
 <ellipse cx="180" cy="650" rx="44" ry="15" fill="none" stroke="#37474f" stroke-width="9"/>
 <text x="330" y="628" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">Current sensor (CT) around L1 only, arrow pointing to the load</text>
-<text x="330" y="700" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">If the load also has a neutral (most ranges and dryers), one CT</text>
-<text x="330" y="720" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">around L1 misses current that flows only in L2.</text>
+<text x="330" y="700" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">If the load also has a neutral (most ranges and dryers),</text>
+<text x="330" y="720" font-size="15" text-anchor="start" fill="#222222" font-weight="normal">use the version with two current sensors instead.</text>
 <polyline points="910,190 1190,190" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="910,250 1160,250 1160,220 1190,220" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="224,645 1110,645 1110,270 1190,270" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>

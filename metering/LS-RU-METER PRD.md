@@ -89,11 +89,18 @@ The voltage sensor is specified at 1 %, from about 23 to 299 V, with a timing sh
 
 ![Wiring of a 240 V circuit](../images/wiring-240v.png)
 
+![Wiring of a 240 V range or dryer circuit](../images/wiring-240v-neutral.png)
+
 ![Wiring of a 120 V circuit](../images/wiring-120v.png)
 
 - **Tap before the contactor:** the coil and the voltage sensor connect on the breaker side, so volts still read while the circuit is shed.
 - **240 V:** both hot wires are live, so each tap has a fuse. On a 120 V circuit only the hot tap has one. Never fuse the neutral.
-- **CT:** around one hot wire only. Around both hots, or hot and neutral together, it reads close to zero.
+- **CT:** each one goes around one hot wire only. Around both hots, or hot and neutral together, it reads close to zero.
+- **Range or dryer with a neutral:** these also use 120 V inside, so L1 and L2 carry different currents. Use two CTs of the same part number and rating: one on L1 with its arrow toward the load, one on L2 with its arrow toward the breaker. Wire them in parallel into CURRENT + and −. [Continental allows this](https://ctlsys.com/support/paralleling_current_transformers/) and says the effect on accuracy is negligible.
+  - The board then sees the average of the two currents. Times the L1 to L2 voltage, that is the total power, including the 120 V parts. No change to the board, its scaling or its channel count.
+  - The extra error is at most about half the percentage difference between the L1 and L2 voltages. If they differ by 2 %, that is about 1 %.
+  - The amps shown are the average of L1 and L2, not the higher one.
+  - If one CT comes loose or faces the wrong way, the reading is wrong with no fault reported. At commissioning, compare it with a clamp meter on each hot.
 - **Low-voltage wires on the line side:** the two sensor outputs and the feedback pair start there. Keep them away from the line conductors, or use line-rated insulation, and take them through the partition by the shortest route.
 - **Polarity:** if the watts read negative, swap the two CURRENT wires.
 
@@ -103,7 +110,7 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 | Sensor | Part | Notes |
 | --- | --- | --- |
-| Current, one per circuit | Continental Control Systems CTML-0350 | 0.333 V, UL Listed to UL 2808, about US$45. Pick a rating at or above the breaker's |
+| Current, one per circuit, two for a range or dryer | Continental Control Systems CTML-0350 | 0.333 V, UL Listed to UL 2808, about US$45. Sold as 5, 20, 50 and 70 A; pick a rating at or above the breaker's. Opening 8.9 mm, up to 3 AWG. Continental says stock is limited, so check before ordering |
 | Current, alternative | Magnelab SCT-0750-050 | 50 A, UL Recognized, about US$41. Too small for a 60 A breaker |
 | Voltage, one per circuit | Magnelab SPT-0375-300 | 230 V in, 0.333 V out. Covers 120, 208 and 240 V with the same two wires. UL Recognized, 57 x 46 x 37 mm, about 490 g, two #8-32 mounting holes, 8 ft leads, about US$75. Temperature rating not found |
 
@@ -116,7 +123,7 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 5. **Parts:** stock changes, and the sources for the SC18IS602B disagreed. Check it before ordering. Confirm the crystal's pads against its drawing.
 6. **Fuse and approval:** the electrician or inspector confirms the voltage sensor's fuse and the installation.
 7. **Voltage sensor:** ask Magnelab for its operating temperature (this box needs -25 to +55 C), and whether its output counts as Class 2.
-8. **240 V loads with a neutral:** most ranges and dryers also use 120 V inside, so L1 and L2 carry different currents. One CT around L1 misses part of that.
+8. **Two CTs in parallel:** calculated, not tested. Check it on the bench with a load on L1 only, on L2 only, and on both.
 9. Nothing has been built or measured. The figures above are calculated or simulated.
 
 ## Files
