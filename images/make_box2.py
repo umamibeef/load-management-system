@@ -7,25 +7,40 @@ make_box_3d.py reads the same parts and wires. z is a wire's distance from the b
 import math, os, subprocess, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 KIND = (sys.argv[1:] or ["240"])[0]; V = {"240": (True, True), "120": (False, False), "mixed": (True, False)}[KIND]; VOLT = ["240 V" if v else "120 V" for v in V]  # which half of the box is 240 V
-S = 5; OX, OY = 60, 175; o = []; RED, PUR, GRN, SIG, GND_, ORG, BRN, TEA, TEB, NEU = "#d32f2f", "#7b1fa2", "#388e3c", "#0277bd", "#37474f", "#ef6c00", "#8d3b00", "#00897b", "#004d40", "#757575"
-IW, IH, DEEP = 418.8, 319.0, 145.5
+S = 5; OX, OY = 60, 175; o = []; RED, PUR, GRN, SIG, GND_, ORG, BRN, TEA, TEB, NEU = "#d32f2f", "#7b1fa2", "#388e3c", "#0277bd", "#37474f", "#ef6c00", "#8d3b00", "#00897b", "#004d40", "#ffffff"
+IW, IH, DEEP = 418.8, 319.0, 145.5; DY, DH = 202, 17
 X = lambda x: OX+x*S; Y = lambda y: OY+y*S
 tags, dots = [], []; PARTS, WIRES, SCREWS, RINGS, JOINS = [], [], [], [], []
 def t(x, y, s, size=16, a="start", w="normal", c="#222", rot=0): o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{a}" font-weight="{w}" fill="{c}"' + (f' transform="rotate({rot} {x:.1f} {y:.1f})"' if rot else "") + f'>{s}</text>')
 def box(x, y, w, h, f, c="#333", e=""): o.append(f'<rect x="{X(x):.1f}" y="{Y(y):.1f}" width="{w*S:.1f}" height="{h*S:.1f}" fill="{f}" stroke="{c}" stroke-width="1.6" {e}/>')
 def wire(c, *q, n, z=None, w=3, at=None):
     WIRES.append((c, q, w, n, z)); p = " ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in q)
-    o.append(f'<polyline points="{p}" fill="none" stroke="#fff" stroke-width="{w+3}" stroke-linejoin="round"/><polyline points="{p}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
-    if at: tags.append((n, c, *at))
+    hc, hw = ("#555", 2) if c == NEU else ("#fff", 3)  # white wires get a dark edge
+    o.append(f'<polyline points="{p}" fill="none" stroke="{hc}" stroke-width="{w+hw}" stroke-linejoin="round"/><polyline points="{p}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+    for p_ in ((at,) if at and not isinstance(at[0], tuple) else at or ()): tags.append((n, c, *p_))
 def join(x, y, s):  # 3-way lever connector, wires enter at the top
     JOINS.append((x, y, 18.7, 18.6, s)); box(x, y, 18.7, 18.6, "#ffe0b2", "#e65100"); box(x+1, y+7, 16.7, 8, "#fb8c00", "#e65100"); t(X(x+9.35), Y(y+13.6), s, 22, "middle", "bold", "#fff")
-def dot(x, y, c): dots.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="5.5" fill="{c}"/>')
+def dot(x, y, c): c = "#555" if c == NEU else c; dots.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="5.5" fill="{c}"/>')
+def lv(c, n, src, lane, layer, *dst, z=22, at=()):  # one low-voltage wire: into the duct, along it through the partition, and out on the other side
+    y, q = DY+3.2+3.6*lane, 9+4*layer; a = [*src, (src[-1][0], y)]; b = [(dst[0][0], y), *dst]
+    wire(c, *a, *b, n=n, z=[q]*(len(a)-1)+[q, q]+[z]*(len(b)-2))
+    for p in at: tags.append((n, c, *p))
+def duct(x0, x1, mid):  # drawn over the wires inside it, then the mains wires that cross the lid are drawn again
+    box(x0, DY, x1-x0, DH, "#b0bec5", "#546e7a", 'fill-opacity="0.72"')
+    for i, (c, q, w, n, z) in enumerate(WIRES):
+        if n and int(n) >= 9: continue
+        for a, b in zip(q, q[1:]):
+            lo, hi = min(a[1], b[1]), max(a[1], b[1])
+            if hi < DY-1 or lo > DY+DH+1 or max(a[0], b[0]) < x0 or min(a[0], b[0]) > x1: continue
+            e = (a, b) if lo == hi else [(a[0]+(b[0]-a[0])*(yy-a[1])/(b[1]-a[1]), yy) for yy in (max(lo, DY-1), min(hi, DY+DH+1))]
+            for cc, ww in (("#555" if c == NEU else "#fff", w+(2 if c == NEU else 3)), (c, w)): o.append(f'<path d="M{X(e[0][0]):.1f} {Y(e[0][1]):.1f}L{X(e[1][0]):.1f} {Y(e[1][1]):.1f}" stroke="{cc}" stroke-width="{ww}"/>')
+    t(X(mid), Y(DY+DH/2)+5, "wiring duct", 15, "middle", "bold", "#263238")
 def screw(x, y, c=ORG): SCREWS.append((x, y)); o.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="9" fill="#fff" stroke="{c}" stroke-width="3"/><path d="M{X(x)-5:.1f} {Y(y):.1f}h10M{X(x):.1f} {Y(y)-5:.1f}v10" stroke="{c}" stroke-width="2.5"/>')
 def part(x, w, h, f, *s, y, rot=True):
     PARTS.append((x, y-h/2, w, h, f, s)); box(x, y-h/2, w, h, f)
     for k, q in enumerate(s): t(X(x+w/2)+(5 if rot else 0), Y(y)+(0 if rot else 20*k-6), q, 14 if k == 0 else 13, "middle", "bold" if k == 0 else "normal", rot=-90 if rot else 0)
 t(OX, 45, {"240": "Two 240 V circuits in one box, such as a range and a dryer", "120": "Two 120 V circuits in one box", "mixed": "One 240 V circuit, such as a range or dryer, and one 120 V circuit in one box"}[KIND] + ", with metering, to scale", 28, w="bold")
-t(OX, 76, "Bud NBF-32428, door open, covers off. Each cable is cut once and the box goes over both cuts. Heavy wires are drawn thinner than they are. Dot = joined. Lines that cross without a dot are not joined.", 17)
+t(OX, 76, "Bud NBF-32428, door open, covers off. Each cable is cut once and the box goes over both cuts. Heavy wires are drawn thinner than they are. Lines that cross are not joined: wires only meet at terminals.", 17)
 box(0, 0, IW, IH, "#fafafa", "#222", 'rx="14"'); box(0.4, 6, 418, 307, "#e4e8ea", "#90a4ae")
 C1, C2 = 104, 262  # centre lines: contactors, terminals and relays above, fuses and switches below
 RAILS = [(102, 71, C1), (278.5, 25, C1), (6, 67 if V[0] else 49.5, C2), (182, 67 if V[1] else 49.5, C2), (311.5, 100, 73.25)]
@@ -70,30 +85,30 @@ for x, _ in GL:
 for (n, i), (c, w, q) in CUT.items():
     f = {"Ground": .3, "Neutral": .55}.get(n, .5)
     for g in (0, 1): u, v = q[g][1:3]; wire(c, *q[g], w=w, n="3" if n == "Ground" else "12"[g], at=(u[0]+(v[0]-u[0])*f, u[1]+(v[1]-u[1])*f) if g == 0 or n != "L1" and n != "L2" else (q[g][3][0], 224 if n == "L1" else 232))
-wire(GRN, (137.5, 131.5), (137.5, 206), n="3", w=3); screw(137.5, 206, GRN)
+wire(GRN, (137.5, 131.5), (137.5, 193), n="3", w=3); screw(137.5, 193, GRN)
 ft, fb, st, sb = C2-37, C2+37, C2-40.5, C2+40.5; F = [x+18.25 for x in FX]; G = [x+35.75 for x in FX]; SW = [x+14+f for x, f in zip(FX, FW)]; TY = [50 if v else 52 for v in V]; ry, rz = 66, 142
-r11, r14 = (RX+1.5, RX+7.7), (RX+4.7, RX+10.9)
-# circuit 1: taps, fused wires, switched wire
+r11, r14 = (RX+1.5, RX+7.7), (RX+4.7, RX+10.9); a1, a2 = CONT[0][6], CONT[1][6]
+# thin mains wires: each one runs from terminal to terminal. Where three meet, two wires share a screw
+# circuit 1
 wire(RED, (69.5, TY[0]), (69.5, 40), (4.5, 40), (4.5, 216.5), (F[0], 216.5), (F[0], ft), n="4", z=12, at=(4.5, 130))
-wire(RED, (F[0], fb), (F[0], 310.5), (250.5, 310.5), (250.5, 191), (270.5, 191), (270.5, 28), (r11[0], 28), (r11[0], ry), n="6", z=12, at=(250.5, 280)); wire(RED, (SW[0], sb), (SW[0], 310.5), n="6", z=12); dot(SW[0], 310.5, RED)
-wire(RED, (116, 310.5), (116, 292.6), n="5", z=12, at=(116, 301)); dot(116, 310.5, RED)
-a1, a2 = CONT[0][6], CONT[1][6]
+wire(RED, (F[0]+1.4, fb), (F[0]+1.4, 306), (SW[0]-1.4, 306), (SW[0]-1.4, sb), n="6", z=12, at=(F[0]+10, 306)); wire(RED, (F[0]-1.4, fb), (F[0]-1.4, 308.7), (116, 308.7), (116, 292.6), n="5", z=16, at=(116, 301))
+wire(RED, (SW[0]+1.4, sb), (SW[0]+1.4, 316.3), (250.5, 316.3), (250.5, 191), (270.5, 191), (270.5, 28), (r11[0], 28), (r11[0], ry), n="6", z=28, at=(250.5, 280))
 if V[0]:
     wire(PUR, (23.5, 50), (23.5, 44), (8.5, 44), (8.5, 212.5), (G[0], 212.5), (G[0], ft), n="4", z=16, at=(8.5, 142))
-    wire(PUR, (G[0], fb), (G[0], 314.3), (127, 314.3), (127, 292.6), n="5", z=16, at=(127, 302)); wire(PUR, (100, 314.3), (100, 47), (a1[0], 47), (a1[0], 53), n="7", z=16, at=(100, 238)); dot(100, 314.3, PUR)
-else:  # the coil and the voltage sensor use the circuit's own neutral
-    wire(NEU, (116, 131), (116, 142), (100, 142), (100, 314.3), (127, 314.3), (127, 292.6), n="5", z=16, at=(127, 302)); wire(NEU, (100, 142), (100, 47), (a1[0], 47), (a1[0], 55), n="7", z=16, at=(100, 90)); dot(100, 142, NEU)
-wire(BRN, (r14[0], ry), (r14[0], 34), (a1[1], 34), (a1[1], TY[0]+3), n="8", z=20, at=(226, 34)); wire(BRN, (103, 34), (103, 218), (SW[0], 218), (SW[0], st), n="8", z=20, at=(103, 202)); dot(103, 34, BRN)
+    wire(PUR, (G[0]-1.4, fb), (G[0]-1.4, 311.3), (127, 311.3), (127, 292.6), n="5", z=20, at=(127, 302)); wire(PUR, (G[0]+1.4, fb), (G[0]+1.4, 313.8), (100, 313.8), (100, 47), (a1[0], 47), (a1[0], 53), n="7", z=24, at=(100, 238))
+else:  # the coil and the voltage sensor use the circuit's own neutral, each on its own wire
+    wire(NEU, (114.6, 131), (114.6, 142.5), (97.3, 142.5), (97.3, 311.3), (127, 311.3), (127, 292.6), n="5", z=20, at=(127, 302)); wire(NEU, (117.4, 131), (117.4, 139.3), (100, 139.3), (100, 47), (a1[0], 47), (a1[0], 55), n="7", z=24, at=(100, 90))
+wire(BRN, (r14[0], ry), (r14[0], 34), (105.6, 34), (105.6, 218), (SW[0]+1.4, 218), (SW[0]+1.4, st), n="8", z=20, at=((226, 34), (105.6, 196))); wire(BRN, (SW[0]-1.4, st), (SW[0]-1.4, 215.3), (103, 215.3), (103, 36.6), (a1[1], 36.6), (a1[1], TY[0]+3), n="8", z=20, at=(84, 36.6))
 # circuit 2
-wire(RED, (PL[1]-3.5, TY[1]), (PL[1]-3.5, 40), (177.4, 40), (177.4, 187.5), (F[1], 187.5), (F[1], ft), n="4", z=20, at=(177.4, 120))
-wire(RED, (F[1], fb), (F[1], 306.5), (253.5, 306.5), (253.5, 194.5), (273.5, 194.5), (273.5, 31), (r11[1], 31), (r11[1], ry), n="6", z=28, at=(273.5, 176)); wire(RED, (SW[1], sb), (SW[1], 306.5), n="6", z=28); dot(SW[1], 306.5, RED)
-wire(RED, (253.5, 306.5), (267, 306.5), (267, 292.6), n="5", z=28, at=(267, 299.5)); dot(253.5, 306.5, RED)
+wire(RED, (PL[1]-3.5, TY[1]), (PL[1]-3.5, 42), (176.4, 42), (176.4, 187.5), (F[1], 187.5), (F[1], ft), n="4", z=16, at=(176.4, 120))
+wire(RED, (F[1]+1.4, fb), (F[1]+1.4, 306), (SW[1]-1.4, 306), (SW[1]-1.4, sb), n="6", z=12, at=(F[1]+(10 if V[1] else 7), 306)); wire(RED, (F[1]-1.4, fb), (F[1]-1.4, 308.7), (267, 308.7), (267, 292.6), n="5", z=16, at=(267, 300))
+wire(RED, (SW[1]+1.4, sb), (SW[1]+1.4, 306), (253.5, 306), (253.5, 194.5), (273.5, 194.5), (273.5, 31), (r11[1], 31), (r11[1], ry), n="6", z=32, at=(273.5, 176))
 if V[1]:
-    wire(PUR, (239.5, 50), (239.5, 44), (180.6, 44), (180.6, 184), (G[1], 184), (G[1], ft), n="4", z=32, at=(180.6, 134))
-    wire(PUR, (G[1], fb), (G[1], 314.3), (280, 314.3), (280, 292.6), n="5", z=36, at=(280, 302)); wire(PUR, (256.3, 314.3), (256.3, 198), (276.5, 198), (276.5, 47), (a2[0], 47), (a2[0], 53), n="7", z=36, at=(276.5, 188)); dot(256.3, 314.3, PUR)
+    wire(PUR, (239.5, 50), (239.5, 45.3), (178.8, 45.3), (178.8, 184), (G[1], 184), (G[1], ft), n="4", z=32, at=(178.8, 134))
+    wire(PUR, (G[1]-1.4, fb), (G[1]-1.4, 311.3), (280, 311.3), (280, 292.6), n="5", z=20, at=(280, 302)); wire(PUR, (G[1]+1.4, fb), (G[1]+1.4, 313.8), (256.3, 313.8), (256.3, 198), (276.5, 198), (276.5, 48), (a2[0], 48), (a2[0], 53), n="7", z=24, at=(276.5, 188))
 else:
-    wire(NEU, (158.3, 131), (158.3, 142), (174.3, 142), (174.3, 47), (a2[0], 47), (a2[0], 55), n="7", z=32, at=(174.3, 90)); wire(NEU, (174.3, 142), (174.3, 198), (280, 198), (280, 236), n="5", z=32, at=(280, 227)); dot(174.3, 142, NEU)
-wire(BRN, (r14[1], ry), (r14[1], 37), (a2[1], 37), (a2[1], TY[1]+3), n="8", z=24, at=(240, 37)); wire(BRN, (a2[1], 37), (183.8, 37), (183.8, 191), (SW[1], 191), (SW[1], st), n="8", z=24, at=(SW[1], 206)); dot(a2[1], 37, BRN)
+    wire(NEU, (159.7, 131), (159.7, 141.5), (173.6, 141.5), (173.6, 47), (a2[0], 47), (a2[0], 55), n="7", z=32, at=(173.6, 90)); wire(NEU, (156.9, 131), (156.9, 145), (173.6, 145), (173.6, 198), (280, 198), (280, 236), n="5", z=36, at=(280, 227))
+wire(BRN, (r14[1], ry), (r14[1], 37), (181.2, 37), (181.2, 193.8), (SW[1]+1.4, 193.8), (SW[1]+1.4, st), n="8", z=24, at=((240, 37), (181.2, 172))); wire(BRN, (SW[1]-1.4, st), (SW[1]-1.4, 190.8), (183.6, 190.8), (183.6, 39.5), (a2[1], 39.5), (a2[1], TY[1]+3), n="8", z=20, at=(SW[1]-1.4, 208))
 # current sensors, just below the contactors
 def ring(x, *label):
     RINGS.append((x, 168)); box(x-15.25, 156.4, 30.5, 23.2, "#263238")
@@ -101,23 +116,19 @@ def ring(x, *label):
 ring(73, "Current sensor 1", "label side up"); ring(PL[1], "Current sensor 2", "label side up")
 if V[0]: ring(27, "Current sensor 1b", "label side down")
 if V[1]: ring(243, "Current sensor 2b", "label side down")
-# low-voltage wires. Circuit 1's run flat along the back plate, behind all the mains wires
-q1, q2 = [M(0, px, 175) for px in (322, 435, 548, 661)], [M(1, px, 175) for px in (322, 435, 548, 661)]; CH = 307*k
-a = [P(px, 1860) for px in (190, 251, 310, 370)]; b = [(x+CH, y) for x, y in a]
-def pair(x, zz, ends):  # two sensors in parallel: x is the left one. Leads meet in two lever connectors, one per polarity
+# low-voltage wires: all of them go into the duct and through the partition inside it
+def pair(x):  # two sensors in parallel: x is the left one. Leads meet in two lever connectors, one per polarity
     for c, *w in ((TEA, (x+15.25, 173), (x+18.7, 173), (x+18.7, 185)), (TEB, (x+15.25, 166), (x+27, 166), (x+27, 185)), (TEA, (x+30.75, 162), (x+22.4, 162), (x+22.4, 182), (x+12.8, 182), (x+12.8, 185)), (TEB, (x+30.75, 173), (x+29.1, 173), (x+29.1, 182), (x+32.8, 182), (x+32.8, 185))): wire(c, *w, n="12", z=12)
-    wire(TEA, (x+7, 185), *ends[0], n="12", z=zz); wire(TEB, (x+38.7, 185), *ends[1], n="12", z=zz-1)
-if V[0]: pair(27, 8, ([(34, 181.5), (28, 181.5), (28, 209), (q1[2][0], 209), q1[2]], [(65.7, 181.5), (71.5, 181.5), (71.5, 212), (q1[3][0], 212), q1[3]])); tags.append(("12", TEA, 296, 210.5))
-else: wire(TEA, (88.25, 166), (110, 166), (110, 209), (q1[2][0], 209), q1[2], n="12", z=8); wire(TEB, (88.25, 170), (106.5, 170), (106.5, 212), (q1[3][0], 212), q1[3], n="12", z=8, at=(296, 210.5))
-wire(SIG, (88.5, 132), (88.5, 151.5), (113.2, 151.5), (113.2, 205.5), (313.5, 205.5), (a[2][0], 205.5), a[2], n="10", z=[8, 8, 8, 8, 66, 66]); wire(SIG, (94.5, 132), (94.5, 148), (116.2, 148), (116.2, 202.5), (313.5, 202.5), (a[3][0], 202.5), a[3], n="10", z=[8, 8, 8, 8, 69, 69], at=(296, 204)); tags.append(("10", SIG, a[3][0], 175))
-wire(SIG, (153.5, 246), (156, 246), (156, 218.3), (q1[0][0], 218.3), q1[0], n="11", z=8); wire(SIG, (153.5, 251), (159, 251), (159, 215.3), (q1[1][0], 215.3), q1[1], n="11", z=8, at=(296, 217))
-wire(GND_, (r11[0], 142), (r11[0], 146.5), (a[0][0], 146.5), a[0], n="9", z=48); wire(GND_, (r14[0], 142), (r14[0], 143.5), (a[1][0], 143.5), a[1], n="9", z=51, at=(313, 145))
-wire(GND_, (r11[1], 142), (r11[1], 140.5), (b[0][0], 140.5), b[0], n="9", z=54); wire(GND_, (r14[1], 142), (r14[1], 137.5), (b[1][0], 137.5), b[1], n="9", z=57, at=(340, 139))
-fx = CONT[1][0]+CONT[1][1]+3.5
-wire(SIG, (fx, 132), (fx, 155), (b[2][0], 155), b[2], n="10", z=60); wire(SIG, (fx+6, 132), (fx+6, 151.5), (b[3][0], 151.5), b[3], n="10", z=63, at=(296, 153.2))
-if V[1]: pair(197, 9, ([(204, 180.4), (244.5, 180.4), (244.5, 196.2), (q2[2][0], 196.2), q2[2]], [(235.7, 182.5), (241.5, 182.5), (241.5, 200.3), (q2[3][0], 200.3), q2[3]])); tags.append(("12", TEA, 296, 196.2))
-else: wire(TEA, (PL[1]+15.25, 166), (q2[2][0], 166), q2[2], n="12", z=40); wire(TEB, (PL[1]+15.25, 170), (q2[3][0], 170), q2[3], n="12", z=43, at=(296, 168))
-wire(SIG, (305, 262), (313, 262), (313, 225), (q2[0][0], 225), q2[0], n="11", z=14, at=(313, 246)); wire(SIG, (305, 268), (316.5, 268), (316.5, 228.3), (q2[1][0], 228.3), q2[1], n="11", z=14)
+    return [(x+7, 185), (x+7, 181.2), (x+1, 181.2)], [(x+38.7, 185), (x+38.7, 181.2), (x+44.5, 181.2)]
+q1, q2 = [M(0, px, 175) for px in (322, 435, 548, 661)], [M(1, px, 175) for px in (322, 435, 548, 661)]; CH = 307*k; fx = CONT[1][0]+CONT[1][1]+3.5
+a = [P(px, 1860) for px in (190, 251, 310, 370)]; b = [(x+CH, y) for x, y in a]
+S1 = pair(27) if V[0] else ([(57.75, 166), (51, 166)], [(57.75, 171), (54.5, 171)]); S2 = pair(197) if V[1] else ([(PL[1]+15.25, 166), (PL[1]+29.5, 166)], [(PL[1]+15.25, 171), (PL[1]+26, 171)])
+for j_, (c, n, p, r_) in enumerate(((GND_, "9", (r11[0], 142), (r11[1], 142)), (GND_, "9", (r14[0], 142), (r14[1], 142)), (SIG, "10", (88.5, 132), (fx, 132)), (SIG, "10", (94.5, 132), (fx+6, 132)))):
+    lv(c, n, [p], j_, 0, (a[j_][0], 198), a[j_], z=48, at=[(p[0], 172 if j_ == 0 else 150), (a[j_][0], 150 if j_ == 0 else 162)] if j_ in (0, 2) else ()); lv(c, n, [r_], j_, 1, (b[j_][0], 198), b[j_], z=48, at=[(r_[0], 185 if j_ == 0 else 150), (b[j_][0], 150 if j_ == 0 else 162)] if j_ in (0, 2) else ())
+for j_ in (0, 1):
+    lv((TEA, TEB)[j_], "12", S1[j_], j_, 2, (q1[2+j_][0], 223), q1[2+j_], at=[(q1[3][0], 227)] if j_ == 0 else ()); lv((TEA, TEB)[j_], "12", S2[j_], j_, 3, (q2[2+j_][0], 223), q2[2+j_], at=[(q2[3][0], 227)] if j_ == 0 else ())
+    lv(SIG, "11", [(153.5, (246, 251)[j_]), ((156, 159.5)[j_], (246, 251)[j_])], 2+j_, 2, (q1[j_][0], 223), q1[j_], at=[(159.5, 232), (q1[1][0], 227)] if j_ else ()); lv(SIG, "11", [((290, 294)[j_], 238)], 2+j_, 3, (q2[j_][0], 223), q2[j_], at=[(290, 228), (q2[1][0], 227)] if j_ == 0 else ())
+DUCT = (26, DY, 370, DH); duct(26, 396, 125)
 j6 = P(978, 60); r2, l2, r1 = M(1, 945, 550), M(1, 60, 550), M(0, 945, 550); wire("#111", j6, (j6[0], 9), (405.5, 9), (405.5, r2[1]), r2, n="13", z=54, w=5, at=(405.5, 190)); wire("#111", l2, r1, n="13", z=22, w=5)
 j = [P(px, 143) for px in (255, 375)]; jx = (j[0][0]+j[1][0])/2; wire("#111", (384, IH), (384, 306), (412, 306), (412, 5.6), (jx, 5.6), (jx, j[0][1]), n="14", z=66, w=8, at=(412, 160))
 for x, w, y in RAILS[:4]: screw(x+1.2, y); x < 270 and screw(x+w-1.2, y)
@@ -127,17 +138,25 @@ for x, y in MET:
     for u in (3, 29):
         for v in (3, 49): screw(x+u, y+v)
 o += dots
-for n, c, x, y in tags: o.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="12" fill="#fff" stroke="{c}" stroke-width="3"/>'); t(X(x), Y(y)+5, n, 14, "middle", "bold")
+for n, c, x, y in tags: c = "#757575" if c == NEU else c; o.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="12" fill="#fff" stroke="{c}" stroke-width="3"/>'); t(X(x), Y(y)+5, n, 14, "middle", "bold")
 for (x, big), s in zip(GL, (f"{VOLT[0]} circuit 1", f"{VOLT[1]} circuit 2")):
     for y in (Y(-7)-24, Y(IH+7)): o.append(f'<rect x="{X(x-7):.1f}" y="{y}" width="{14*S}" height="24" fill="#eceff1" stroke="#555"/>')
     t(X(x+13), Y(0)-28, s, 16, w="bold"); t(X(x+13), Y(0)-9, "from the breaker", 15); t(X(x+13), Y(IH)+20, s, 16, w="bold"); t(X(x+13), Y(IH)+40, "to the load", 15)
 t(X(384), Y(IH)+24, "trunk cable socket (M12)", 15, "middle"); t(X(362), Y(0)-9, "LOW-VOLTAGE SIDE", 18, "middle", "bold", GRN); t(X(20), Y(0)-9, "LINE-VOLTAGE SIDE", 18, "start", "bold", RED)
-COVERS = [[(12, 51), (92, 50), (12, 151), (93, 157.5)], [(188, 51.4), (262 if V[1] else 252, 51), (188, 154.1), (262 if V[1] else 252, 158.5)]]
-SCENE = dict(name="Bud NBF-32428", w=IW, h=IH, deep=DEEP, plate=(418, 307), cont=[(x, C1-h/2, w, h, big, s, p, q) for x, w, h, big, s, p, q in CONT], rails=RAILS, glands=GL, m12=384, px=PX, sens=SENS, met=MET, ctrl=(BX, BY), covers=COVERS, joins=JOINS)
-y0 = Y(IH)+95; t(OX, y0, "Wires", 22, w="bold")
-LIST = (("1", "From each breaker: hots to the contactor, neutral (grey) to its own terminal"), ("2", "To each load: hots from the contactor, neutral from its own terminal"), ("3", "Grounds: both cables and the steel plate, all joined"), ("4", "Taps: thin wires pushed onto the contactor's tabs, to the fuses"), ("5", "To the voltage sensors: fused L1, and " + {"240": "fused L2", "120": "the circuit's own neutral", "mixed": "fused L2 (240 V) or the circuit's own neutral (120 V)"}[KIND]), ("6", "Fused L1 to the override switch and to the relay's contact 11"), ("7", {"240": "Fused L2", "120": "The circuit's own neutral", "mixed": "Fused L2 (240 V) or the circuit's own neutral (120 V)"}[KIND] + " to the contactor's coil A2"),
+COVERS = [[(19, 32), (90, 54), (19, 192), (82, 185)] if V[0] else [(14, 50), (88, 54), (13, 156), (82, 185)], [(169, 45), (260, 55), (169, 166), (283, 152)] if V[1] else [(167, 54), (253, 51), (166, 160), (262, 156)]]  # cover posts, in spots that clear every part and wire
+def hop(z): return 30+(z-12)*.75  # thin mains wires step over the duct's lid
+for i, (c, q, w, n, z) in enumerate(WIRES):
+    if int(n) < 9 and w < 5 and z is not None and n != "3":
+        Q, Z = [q[0]], []
+        for p, r_ in zip(q, q[1:]):
+            lo, hi = DY-4, DY+DH+3; ys = [yy for yy in ((lo, hi) if r_[1] > p[1] else (hi, lo)) if min(p[1], r_[1]) < yy < max(p[1], r_[1])] if p[0] == r_[0] and p[0] > 20 else []
+            for e in [(p[0], yy) for yy in ys]+[r_]: m_ = (Q[-1][1]+e[1])/2; over = lo < m_ < hi and max(Q[-1][0], e[0]) > 20; Z.append(hop(z) if over else z); Q.append(e)
+        WIRES[i] = (c, tuple(Q), w, n, Z)
+SCENE = dict(name="Bud NBF-32428", w=IW, h=IH, deep=DEEP, plate=(418, 307), cont=[(x, C1-h/2, w, h, big, s, p, q) for x, w, h, big, s, p, q in CONT], rails=RAILS, glands=GL, m12=384, px=PX, sens=SENS, met=MET, ctrl=(BX, BY), covers=COVERS, joins=JOINS, duct=DUCT)
+y0 = Y(IH)+95; t(OX, y0, "Wires", 22, w="bold"); t(OX+110, y0, "5 to 8 are 14 AWG. 9 and 10 need 600 V insulation, because they start beside mains.", 17)
+LIST = (("1", "From each breaker: hots to the contactor, neutral (white) to its own terminal"), ("2", "To each load: hots from the contactor, neutral from its own terminal"), ("3", "Grounds: both cables and the steel plate, all joined"), ("4", "Taps: 12 AWG wires pushed onto the contactor's tabs, to the fuses"), ("5", "To the voltage sensors: fused L1, and " + {"240": "fused L2", "120": "the circuit's own neutral", "mixed": "fused L2 (240 V) or the circuit's own neutral (120 V)"}[KIND]), ("6", "Fused L1 to the override switch and to the relay's contact 11"), ("7", {"240": "Fused L2", "120": "The circuit's own neutral", "mixed": "Fused L2 (240 V) or the circuit's own neutral (120 V)"}[KIND] + " to the contactor's coil A2"),
     ("8", "Switched L1: relay contact 14 and override switch to coil A1"), ("9", "Relay coils: relay 1 to CHANNEL 1, relay 2 to CHANNEL 2, OUT and GND"), ("10", "Feedback contacts: 1 to CHANNEL 1, 2 to CHANNEL 2, COM and FB"), ("11", "Voltage sensors to their metering board, VOLTAGE + and −"), ("12", "Current sensors to their metering board, CURRENT + and −" + {"240": ". Each circuit's two sensors join in the orange connectors", "120": "", "mixed": ". 240 V: both sensors join in the orange connectors first"}[KIND]), ("13", "Qwiic cables: J6 to one metering board, then on to the other"), ("14", "Trunk cable to J1"))
 for i, (n, s) in enumerate(LIST): x, y = OX+(i//7)*1000, y0+34+(i%7)*29; t(x, y, n, 17, w="bold"); t(x+34, y, s, 17)
-t(OX, y0+260, "Never join the two neutrals: each goes back to its own breaker's cable. " + ("For a 240 V load without a neutral, leave out its neutral terminal and its second current sensor. " if V[0] else "") + "Parts are held the same way as in the single-circuit box.", 17)
+t(OX, y0+260, "The wiring duct has a lid: only low-voltage wires go inside, mains wires cross over it. Never join the two neutrals. Each goes back to its own breaker's cable. " + ("For a 240 V load without a neutral, leave out its neutral terminal and its second current sensor. " if V[0] else "") + "", 17)
 W, H = 2220, int(y0+290); open(f"box-two-{KIND}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Helvetica, Arial, sans-serif"><rect width="{W}" height="{H}" fill="#fff"/>'+"\n".join(o)+"</svg>\n"); print(W, H); print(LEN, f"mm of the {IH:.0f} mm available", file=sys.stderr)
 if len(sys.argv) < 2: [subprocess.run([sys.executable, "make_box2.py", a], check=True) for a in ("120", "mixed")]

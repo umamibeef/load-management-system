@@ -104,7 +104,7 @@ The voltage sensor is specified at 1 %, from about 23 to 299 V, with a timing sh
   - The extra error is at most about half the percentage difference between the L1 and L2 voltages. If they differ by 2 %, that is about 1 %.
   - The amps shown are the average of L1 and L2, not the higher one.
   - If one CT comes loose or faces the wrong way, the reading is wrong with no fault reported. At commissioning, compare it with a clamp meter on each hot.
-- **Low-voltage wires on the line side:** the two sensor outputs and the feedback pair start there. Keep them away from the line conductors, or use line-rated insulation, and take them through the partition by the shortest route.
+- **Low-voltage wires on the line side:** the sensor outputs and the feedback pair start there. They go into a lidded steel duct that passes through the partition. Voltage and current pairs share the duct but are never joined. Only the two current sensors of one 240 V circuit are joined, in their own connectors.
 - **Polarity:** if the watts read negative, swap the two CURRENT wires.
 
 The drawings show the connections. Wire sizes, fuse sizes and the method are for the electrician. `images/make_wiring.py` draws them.

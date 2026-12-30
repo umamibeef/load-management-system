@@ -396,10 +396,12 @@ Open `images/box-3d.html` in a browser to turn the box around, open the door and
 - **Heat:** not calculated for this box. The contactor's coil alone gives off heat whenever the circuit is on, so check the inside temperature at full load before relying on the +55 C limit.
 - **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, about 226 mm of it crosses the inside of the box. L1 needs 189 mm of that, L2 142 mm, ground up to 202 mm and a neutral up to 196 mm, so trim the hots and keep the ground long. `images/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 226 mm, and are not counted.
 - **Top entry:** outdoors, the top gland must be rated for the same weather as the box, because rain runs down the cable onto it.
-- **Contactor:** 70 x 96 mm, screwed to the plate by its own base, not on a rail. It has about 50 mm above it for bending the full-size wires; the electrician confirms that is enough for the largest wire. Its terminals are live and exposed, so it needs a cover. ABB's catalogue lists a cover only for the small 2-pole models, so this one is a clear sheet on standoffs, still to design.
-- **Taps:** the thin wires push onto the contactor's own tabs with insulated crimp connectors, then go to the fuses. Keep them short, because only the circuit breaker protects them up to the fuse. Rule 14-100 of the Canadian Electrical Code covers this; the electrician confirms the wire size.
-- **Partition:** one straight, flat sheet from top to bottom.
-- **Low-voltage wires:** the feedback contact, relay and current sensor on L1 sit near the partition, so their low-voltage wires leave straight through it. The voltage sensor sits below the fuses, on the far side of the mains wires. Its low-voltage leads run flat along the back plate to the partition, about 40 mm behind the full-size wires. Sleeve them and tie them to the plate. Rule 16-212 asks for a barrier between Class 2 and mains wires in the same box, so ask the inspector whether sleeving is enough.
+- **Contactor:** 70 x 96 mm, screwed to the plate by its own base, not on a rail. It has about 50 mm above it for bending the full-size wires; the electrician confirms that is enough for the largest wire. Its terminals are live and exposed, so a clear cover goes over them. ABB's catalogue lists a cover only for the small 2-pole models, so this one is cut to size (see Covers and labels).
+- **Taps:** 12 AWG wires push onto the contactor's own tabs with insulated crimp connectors, then go to the fuses. Keep them short, because only the circuit breaker protects them up to the fuse. After the fuses, the thin wires are 14 AWG. The electrician confirms both sizes.
+- **No splits in a wire:** every wire runs from one terminal to another. Where three points connect, two wires share a terminal: at the fuse outputs, at both ends of the override switch, and at the neutral terminal in 120 V circuits. Choose parts whose terminals are rated for two wires, or use a twin ferrule the terminal accepts. Not checked yet for the fuse holder and switch.
+- **Partition:** one straight, flat sheet from top to bottom, 2.4 mm Formex-94BK (UL 94 V-0). The only opening is the one the wiring duct fills.
+- **Wiring duct:** every low-voltage wire drops into one duct, 17 mm wide and about 25 mm deep, that passes through the partition. Mains wires cross over its lid and never go inside. It is a channel bent from 1.5 mm steel with a screw-on steel lid, screwed to the plate so it is grounded. Line the wire openings with edge trim. Ready-made plastic duct was ruled out for now: the thickest wall found is 1.52 mm, and the older rule text asks for 1.6 mm.
+- **Wires sharing the duct:** the relay, feedback and sensor wires are all isolated from mains and each keeps its own insulation, so they can run together. Keep each sensor pair twisted. Relay and feedback wires need 600 V insulation, because they start beside mains.
 - **Current sensor:** around L1, on the pole next to the partition.
 - **Rails:** three short pieces: one for the ground terminal, fuses and override switch, one for the relay, and one for the control board.
 - **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, flat on the plate, held by two #8-32 screws from behind into its own threaded holes.
@@ -431,7 +433,7 @@ One 240 V circuit and one 120 V circuit:
 - **Each circuit has its own** contactor, feedback contact, relay, fuses, override switch, voltage sensor and current sensors, chosen as in the single-circuit box.
 - **Cables:** each is cut once and runs straight through, in at the top and out at the bottom. About 319 mm of cable crosses the box. The tightest wire is L2 of the second 240 V circuit, which needs 301 mm. In the other two versions it is L2 or ground of the first circuit, at 290 and 287 mm.
 - **Neutrals:** each circuit has its own neutral terminal. Never join them, because each neutral must return on its own cable. The grounds are joined to each other and to the plate.
-- **Low-voltage wires:** circuit 1's run flat along the back plate, behind the mains wires of circuit 2, to reach the partition. The question for the inspector about sleeving applies here too.
+- **Wiring duct:** the same 17 mm steel channel as in the single-circuit box, running the width of the box. Sensor signals from the two circuits share the duct but are never joined.
 - **Heat:** not calculated. Two contactors and two loads give off more heat than one, so check the inside temperature with both circuits at full load.
 
 ### Inside the four-circuit box
@@ -449,11 +451,24 @@ Four circuits use every channel on the control board. `images/make_box4.py` draw
 - **Box:** Bud NBF-32440, 634 x 534 x 180 mm outside and about 593 x 493 x 160 mm inside. Bud lists a steel back plate, NBX-32940, of 575 x 465 mm. Its site does not say which box each plate fits, so confirm the pair before ordering.
 - **Layout:** every circuit is the same column, 118 mm wide: contactor, current sensors, voltage sensor, then a rail with its fuses, override switch, relay, neutral and ground terminals. An installer learns one column and repeats it. A 120 V column has a smaller contactor, one fuse and one current sensor.
 - **Cables:** each is cut once and runs straight through. About 493 mm of cable crosses the box. The longest wire needs 450 mm.
-- **Wiring duct:** all low-voltage wires run in a 25 x 25 mm duct with a lid, straight through the partition. Mains wires cross over the lid and never share the duct.
+- **Wiring duct:** all low-voltage wires run in a 26 mm wide, 25 mm deep steel channel with a lid, made like the one in the single-circuit box, straight through the partition. Mains wires cross over the lid and never share the duct.
 - **Boards:** one control board and four metering boards with their dials at 1 to 4, linked by Qwiic cables.
 - **Neutrals:** four separate terminals, never joined.
 - **Heat:** not calculated. This is the hottest version, with four contactors and four loads.
 - **Three circuits:** use this box and leave one column empty.
+
+### Covers and labels
+
+![Cutting drawing for the clear covers](images/covers.png)
+
+- **Cover:** 3 mm clear polycarbonate rated UL 94 V-0, one per contactor. TUFFAK LF or FI are candidates. Neither data sheet states a lowest temperature, so ask before ordering. Lexan 9034 is only rated HB. The sheet covers the terminals and current sensors from the front, and its edges are open.
+- **Posts:** four M4 nylon posts, 95 mm, stacked from 50, 35 and 10 mm pieces, such as Wurth 971500485 for the 50 mm one. Nylon keeps metal away from the live terminals. That nylon is rated UL 94 HB and -30 to +110 C. Each post clears the drawn parts and wires by at least 1 mm, so tie nearby wires back.
+
+![Warning labels and nameplate](images/labels.png)
+
+- **Labels:** the warning label names every breaker that feeds the box and says a contactor is not a disconnect. The short-circuit rating and approval on the nameplate stay blank until the evaluator sets them. Have the French text checked.
+
+`images/make_labels.py` draws both.
 
 ### Check against the Canadian Electrical Code
 
@@ -462,17 +477,17 @@ Done from public sources: safety authorities, trade articles and quoted rules. T
 | Topic | Rule | Result |
 |---|---|---|
 | Approval of the finished box | 2-024 | **Not met yet.** Approved parts do not make the box approved. [Ontario](https://esasafe.com/assets/files/esasafe/pdf/amendments/2024/2024-Ontario-Amendments-Final.pdf) says the whole assembly must be. The usual route for a one-off is a field evaluation to SPE-1000. |
-| Low-voltage wires apart from mains | [16-212](https://electricalindustry.ca/latest-articles/guide-to-the-canadian-electrical-code-part-section-16-class-1-class-2-circuits/), 12-3030 | **Likely fails in the one- and two-circuit boxes,** where some low-voltage wires run behind mains wires with no barrier. No source says sleeving is enough. The lidded duct in the four-circuit box is meant to be that barrier. Older rule text asks for flame-retardant plastic at least 1.6 mm thick, or steel at least 1.3 mm, rigidly fixed, so choose the duct and partition to meet that. The last few centimetres at the relay, feedback contact and sensors are a question for the evaluator in every box. |
-| Thin tap wires | [14-100](https://iaeimagazine.org/magazine/2016/may2016/when-is-overcurrent-protection-required-for-current-carrying-conductors) | **Size not set yet.** Control wires must be at least 14 AWG, with a breaker no more than 3 times the wire's rating. By that, 14 AWG suits breakers up to 40 A, and a 50 A circuit needs 12 AWG or larger. The voltage sensor's tap may not count as a control wire. Confirm both. |
-| Four breakers feeding one box | [14-414](https://electricalindustry.ca/latest-articles/guide-to-the-canadian-electrical-code-part-1i-26th-edition-a-road-map-section-14-protection-and-control/) | **Add a warning label** saying every breaker must be off, and naming them. Applies to the two-circuit box too. A contactor does not count as a disconnect. |
+| Low-voltage wires apart from mains | [16-212](https://electricalindustry.ca/latest-articles/guide-to-the-canadian-electrical-code-part-section-16-class-1-class-2-circuits/), 12-3030 | **Fixed in the design.** Every box now has a lidded steel duct for these wires, 1.5 mm thick, and a 2.4 mm flame-retardant partition. Older rule text asks for steel at least 1.3 mm or flame-retardant plastic at least 1.6 mm, rigidly fixed. **Still to ask:** the short open stretch between the duct and the relay, feedback contact and sensors. |
+| Thin tap wires | [14-100](https://iaeimagazine.org/magazine/2016/may2016/when-is-overcurrent-protection-required-for-current-carrying-conductors) | **Size set:** 12 AWG to the fuses, 14 AWG after them. By the rule for control wires, the breaker may be up to 3 times the wire's rating, so 12 AWG covers breakers up to 60 A. The voltage sensor's tap may not count as a control wire, so the electrician confirms. |
+| Several breakers feeding one box | [14-414](https://electricalindustry.ca/latest-articles/guide-to-the-canadian-electrical-code-part-1i-26th-edition-a-road-map-section-14-protection-and-control/) | **Label drawn.** It names every breaker and says to turn them all off. A contactor does not count as a disconnect. |
 | Cable outdoors | Table 19 | **Affects the site.** [NMD90 is for dry or damp places only](https://esasafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Bulletins/12-19-17.pdf). If the existing cable is NMD90, the box goes indoors at the cut, or the outdoor part needs wet-rated cable. |
 | Range and dryer | 26-744 | **Ask first in Ontario.** Its text describes range and dryer wiring as running from the panelboard to the receptacle, and does not mention a controller in between. |
 | Splices passing through | [12-3032](https://support.reliahome.abb.com/support/solutions/articles/72000644643-canadian-restrictions-on-splicing-in-a-load-center) | **Ask.** A controller's box may not be used as a junction box for wires feeding other equipment. Our neutral and ground belong to the switched circuit, but an inspector could raise it. |
-| Neutral | 4-024, 14-016 | Fits: never switched or fused, one terminal per circuit. Real neutral wire must be white. It is grey only in the drawings. |
+| Neutral | 4-024, 14-016 | Fits: never switched or fused, one terminal per circuit. The neutral wire is white, also in the drawings. |
 | Switching 240 V | 14-416 | Fits: the contactor opens both hot wires. |
-| Live parts | 2-202 | Needs the clear cover over the contactor, still to design. |
+| Live parts | 2-202 | **Cover designed.** It protects from the front only. The evaluator decides whether open edges are acceptable behind a door. |
 | Bonding | 10-612, 10-616 | Fits in principle: all grounds and the steel plate are joined. No text found for a plate inside a plastic box. |
-| Nameplate | 2-100 | To add: maker, volts, amps, short-circuit rating and evidence of approval. |
+| Nameplate | 2-100 | **Drawn.** The short-circuit rating and approval are still to come from the evaluator. |
 | Wire temperature | 4-006 | Terminals with no marked temperature are treated as 60 C. Size the full-size wires for that. |
 | Continuous load | 8-104 | Electrician to check: with most breakers, a continuous load is limited to 80 %. |
 | Credit for shedding loads | 8-106 | Outside Ontario, the rule found covers electric vehicle charging only. Do not count on a smaller service because of this system. |
