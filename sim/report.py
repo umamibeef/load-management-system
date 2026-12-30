@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs every simulation and writes sim/report.html, one page with everything in it (needs ngspice). Takes about 20 seconds."""
-import csv, html, json, os, subprocess, sys, tempfile
+import csv, html, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import transistors as T
 H = T.HERE; os.makedirs(H+"/results", exist_ok=True)
@@ -47,24 +47,29 @@ if __name__ == "__main__":
     jt, jw = ex.submit(run, "transistors.py"), ex.submit(run, "watchdog.py"); jc = [ex.submit(curve, t) for t in (-40, 25, 85)]
     sh = "Lw x1 y1 0.7u\nRw y1 z1 0.1\nSsh z1 0 c 0 SW\n.model SW SW(VT=0.5 RON=0.1 ROFF=1e9)\nVk c 0 PULSE(0 1 5u 10n 10n 100u 1m)"
     ws = ex.submit(wave, sh, "i(Vm1)", ".tran 2n 11u"); wo = ex.submit(wave, "", "v(o1)", ".tran 0.05u 80u", "Vwd wd 0 PULSE(0 3.3 10u 0.1u 0.1u 30u 1m)")
-    chart("current_limit", "The current limit: what an output can deliver", list(zip(("-40 C", "25 C", "85 C"), [j.result() for j in jc])), (0, 28), (0, 25), range(0, 29, 4), range(0, 26, 5), "Output voltage, V (0 is a dead short). Trunk at 28 V.", "Current, mA", ((14, 7.5, "The relay needs about 10 mA", "middle"),), (" V", " mA"))
-    chart("short", "A sudden short on one output, 25 C", [("I", [(t*1e6, i*1e3) for t, i in ws.result()])], (4, 10), (0, 600), range(4, 11), range(0, 601, 100), "Time, microseconds. The short happens at 5.", "Current, mA", ((5.2, 500, "Peak lasts about 0.02 microseconds", "start"), (8, 50, "Settles to 19 mA", "middle")), (" us", " mA"))
-    chart("switching", "Turning on and off, 25 C", [("V", [(t*1e6, v) for t, v in wo.result()])], (0, 80), (0, 30), range(0, 81, 10), range(0, 31, 5), "Time, microseconds. Watchdog on at 10, off at 40.", "Output voltage, V", (), (" us", " V"))
-    t, w = jt.result(), jw.result(); S = list(csv.DictReader(open(H+"/results/steady.csv"))); F = list(csv.DictReader(open(H+"/results/faults.csv")))
+    chart("current_limit", "Current an output can deliver", list(zip(("-40 °C", "25 °C", "85 °C"), [j.result() for j in jc])), (0, 28), (0, 25), range(0, 29, 4), range(0, 26, 5), "Output voltage, V (0 is a dead short). Trunk at 28 V.", "Current, mA", ((14, 7.5, "The relay needs about 10 mA", "middle"),), (" V", " mA"))
+    chart("short", "Current when one output is suddenly shorted, 25 °C", [("I", [(t*1e6, i*1e3) for t, i in ws.result()])], (4, 10), (0, 600), range(4, 11), range(0, 601, 100), "Time, microseconds. The short happens at 5.", "Current, mA", ((5.2, 500, "Peak lasts about 0.02 microseconds", "start"), (8, 50, "Settles to 19 mA", "middle")), (" µs", " mA"))
+    chart("switching", "Output voltage as the watchdog turns on and off, 25 °C", [("V", [(t*1e6, v) for t, v in wo.result()])], (0, 80), (0, 30), range(0, 81, 10), range(0, 31, 5), "Time, microseconds. Watchdog on at 10, off at 40.", "Output voltage, V", (), (" µs", " V"))
+    t, w = jt.result(), jw.result(); S = list(csv.DictReader(open(H+"/results/steady.csv"))); F = list(csv.DictReader(open(H+"/results/faults.csv"))); TM = list(csv.DictReader(open(H+"/results/timing.csv")))
     L = [l for l in t.stdout.splitlines()]; npass, nfail = sum("[PASS]" in l for l in L), sum("[FAIL]" in l for l in L)
     if not L or w.stderr: raise SystemExit(t.stderr + w.stderr)
     f = lambda r, k: float(r[k])
     esc = html.escape
     def table(head, rows): return '<div class="scroll"><table><tr>' + "".join(f"<th>{h}</th>" for h in head) + "</tr>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table></div>"
-    def checks(a, b):
-        i = next(k for k, l in enumerate(L) if l.startswith(a)); j = next((k for k, l in enumerate(L) if b and l.startswith(b)), len(L)); out = []
-        for l in L[i:j]:
-            if l.startswith("["): m = l.split("] ", 1)[1].strip(); out.append(('<span class="ok">&#10003; Pass</span>' if "[PASS]" in l else '<span class="bad">&#10007; FAIL</span>', esc(m[0].upper() + m[1:])))
-        return table(("Result", "Check"), out)
+    OK, BAD = '<span class="ok">&#10003; Pass</span>', '<span class="bad">&#10007; FAIL</span>'
+    def ok(*words):   # pass only if every check whose line holds one of these words passed
+        k = [l for l in L if l.startswith("[") and any(w in l for w in words)]
+        if not k: raise SystemExit(f"no check matches {words}")
+        return BAD if any("[FAIL]" in l for l in k) else OK
+    span = lambda rows, k, d=0: f"{min(f(r, k) for r in rows):.{d}f} to {max(f(r, k) for r in rows):.{d}f}"
+    lo = [r for r in S if r["rail V"] == "19.5"]; hot = max(min(f(r, "temp C"), 55) + 125*f(r, "short W") for r in S)
+    can = [re.search(r"\] +(-?\d+) C: ([\d.]+) mA", l).groups() for l in L if "mA on," in l]; tmo = re.search(r"timeout (\d+) to (\d+) ms, typical (\d+)", w.stdout).groups(); late = re.search(r"within (\d+) ms", w.stdout)[1]; stall = re.search(r"stall of (\d+)", w.stdout)[1]
+    name = lambda r: f"{r['part']} {r['fault']}"
+    keepcmd = [name(r) for r in F if f(r, "command off V") > 2]; keepwd = [name(r) for r in F if f(r, "heartbeat stopped V") > 2]
     P = sorted((r for r in F if f(r, "worst pin current mA") >= .05), key=lambda r: -f(r, "worst pin current mA"))
-    state = lambda v: '<b class="on">on</b>' if v > 2 else "off"
-    faults = table(("Part", "Fault", "Commanded on", "Command removed", "Heartbeat stopped", "Both removed"), [(r["part"], r["fault"]) + tuple(state(f(r, k)) for k in ("on V", "command off V", "heartbeat stopped V", "both off V")) for r in F])
-    corners = table(("Supply, V", "Temp, C", "Gain", "Relay gets, V", "Shorted, mA", "Shorted, W", "Other outputs, V"), [(r["rail V"], r["temp C"], r["gain"], f"{f(r,'relay V'):.2f}", f"{f(r,'short mA'):.1f}", f"{f(r,'short W'):.2f}", f"{f(r,'other outputs V'):.2f}") for r in S])
+    state = lambda v, bad: ('<b class="on">on</b>' if bad else "on") if v > 2 else "off"
+    faults = table(("Part", "Fault", "Normal, commanded on", "Command stopped", "Heartbeat stopped", "Both stopped"), [(r["part"], r["fault"]) + tuple(state(f(r, k), k != "on V") for k in ("on V", "command off V", "heartbeat stopped V", "both off V")) for r in F])
+    corners = table(("Supply, V", "Temperature, °C", "Gain", "Relay voltage, V", "Short current, mA", "Short power, W", "Other outputs, V"), [(r["rail V"], r["temp C"], r["gain"], f"{f(r,'relay V'):.2f}", f"{f(r,'short mA'):.1f}", f"{f(r,'short W'):.2f}", f"{f(r,'other outputs V'):.2f}") for r in S])
     good = not nfail and w.returncode == 0
     open(H+"/report.html", "w").write(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shed box controller: simulation report</title>
@@ -82,34 +87,50 @@ figure {{ margin:20px 0; background:var(--card); padding:14px }} figcaption {{ f
 details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {{ font-size:14px }}
 </style></head><body><main>
 <h1>Shed box controller: simulation report</h1>
-<div class="sum"><b>{npass} of {npass+nfail} transistor checks pass, and the watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its limit.</b><br>Nothing here has been built or measured.</div>
+<div class="sum"><b>{npass} of {npass+nfail} checks on the transistor circuits pass. The calculated watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its 100 ms limit.</b><br>These are simulations and calculations. No board has been built or measured.</div>
+<ul>
+<li>The relay gets at least {min(f(r, 'relay V') for r in lo):.1f} V with 20 V at J1. It needs 18.5 V.</li>
+<li>A shorted output is held to {span(S, 'short mA')} mA, and the other three stay on.</li>
+<li>If the processor hangs and no part has failed, the outputs are off within {late} ms.</li>
+<li>No single failed part keeps an output on once its command and the heartbeat have both stopped.</li>
+<li>{len(keepwd)} of the {len(F)} faults tried leave the master switch stuck on. If the processor then hangs with an output commanded on, that output stays on. The master switch test is there to find these faults first.</li>
+</ul>
 <h2>What was simulated</h2>
-{table(("Circuit", "How", "Not covered"), [("Master switch and four outputs", "SPICE (ngspice) with Diodes Inc's models of all three transistors", "The relay is an estimate: 2.7 k, or 9 mA at 24 V. The driver on the parts list is onsemi's MMBT5551, so its model is a close stand-in."), ("CAN light", "SPICE, same models", "The light itself is a generic model"), ("Watchdog timing", "Worst-case arithmetic from TI's data for the same type of chip", "The chip is not simulated, including at power-up")])}
-<p><b>Not simulated:</b> the 3.3 V converter, the switchover between trunk and USB power, the inputs, CAN signals, surges, and faults in the watchdog chip or the 3.3 V supply.</p>
-<h2>Outputs: on, off and shorted</h2>
-{checks('1.', '2.')}
+{table(("Circuit", "Method", "Limits"), [("Master switch and four outputs", "ngspice, with Diodes Inc's models of the three transistor types", "The relay is modelled as 2.7 kΩ, which draws 9 mA at 24 V. The MMBT5551 on the parts list is made by onsemi, so its model is a near match."), ("CAN light", "ngspice, same models", "The LED model is generic."), ("Watchdog timing", "Worst-case calculation from TI's data for the same type of chip", "The chip itself is not simulated, so its behaviour at power-up is unknown.")])}
+<p>The 3.3 V converter, the switchover between trunk and USB power, the inputs, the CAN signals and surges were not simulated. Neither were faults in the watchdog chip or the 3.3 V supply.</p>
+<h2>Outputs on, off and shorted</h2>
+<p>Covers {len(S)} combinations of supply voltage, temperature from -40 to 85 °C, and weak or typical transistors.</p>
+{table(("Check", "Worst result", "Limit", ""), [
+ ("Relay voltage with 20 V at J1", f"{min(f(r, 'relay V') for r in lo):.2f} V", "18.5 V or more", ok("relay voltage at")),
+ ("Current into a shorted output", span(S, "short mA") + " mA", "13 to 50 mA", ok("shorted output is held")),
+ ("Voltage on the other outputs during a short", f"{min(f(r, 'other outputs V') for r in S):.2f} V", "18.5 V or more", ok("other outputs while")),
+ ("Temperature inside the shorted transistor, in a 55 °C box, if it is never switched off", f"{hot:.0f} °C", "125 °C (the part is rated to 150 °C)", ok("shorted transistor")),
+ ("Voltage on an output that is off", f"{max(f(r, 'off V') for r in S)*1e3:.1f} mV", "500 mV", ok("output voltage when off"))])}
 {CHARTS['current_limit']}
-<details><summary>All {len(S)} conditions</summary><p class="note">The supply is after the input diode, about 0.5 V below J1. Gain 0.4 is a weak transistor, 1 is typical.</p>{corners}</details>
-<h2>Outputs: timing, shorts and power-up</h2>
-{checks('2.', '3.')}
+<details><summary>All {len(S)} combinations</summary><p class="note">The supply is measured after the input diode, about 0.5 V below J1. A gain of 0.4 is a weak transistor and 1 is a typical one.</p>{corners}</details>
+<h2>Switching and sudden shorts</h2>
+<p>The short is at the end of about 1 m of wire. The current spikes for a fraction of a microsecond before the limiter takes hold.</p>
+{table(("Temperature", "Turns on in", "Turns off in", "Short: peak", "Peak lasts", "Short: settles to", "Other output", ""), [(f"{r['temp C']} °C", f"{f(r, 'on us'):.0f} µs", f"{f(r, 'off us'):.0f} µs", f"{f(r, 'short peak mA'):.0f} mA", f"{f(r, 'peak lasts us'):.2f} µs", f"{f(r, 'short settles mA'):.1f} mA", f"{f(r, 'other output V'):.1f} V", ok(f"] {int(r['temp C']):3} C: on in", f"] {int(r['temp C']):3} C: sudden")) for r in TM])}
 {CHARTS['switching']}
 {CHARTS['short']}
-<p class="note">The short is at the end of about 1 m of wire.</p>
+<h2>Power arriving with the processor dead</h2>
+{table(("How the 24 V arrives", "Highest output voltage", ""), [(n, re.search(r"peaks at (.*)", next(l for l in L if k in l))[1], ok(k)) for n, k in (("Plugged in, rising in 10 µs", "fast plug-in"), ("Rising slowly over 10 ms", "(slow"))])}
 <h2>One failed part at a time</h2>
-{checks('3.', '4.')}
-<p>Each part of the master switch and of output 1 was failed in every way listed, at the highest trunk voltage and 25 C. An output needs both its command and the heartbeat, so a fault may defeat one of them but never both. When a fault does hold a switch on, the matching sense pin reads about 2.4 V instead of 0, so the firmware can report it.</p>
-<details><summary>All {len(F)} faults</summary><p class="note">Rsense1 to Dled1 are the parts of output 1. The last three columns should be off. Where one of the first two of them says "on", the other switch has to do the job.</p>{faults}</details>
-<h2>Protecting the processor pins</h2>
-<p>The processor reads each output, and the master rail, through a 100 k and 10 k divider. If a 100 k resistor shorted, about 27 V would reach the processor. A 10 k resistor in series with each of the five pins (R93 to R97) limits that. In these runs each pin clamps to 3.3 V through a generic diode, standing in for the processor's own protection.</p>
-{table(("Fault", "Highest pin current, mA"), [(f"{r['part']} {r['fault']}", f"{f(r, 'worst pin current mA'):.2f}") for r in P])}
+<p>Every part of the master switch and of output 1 was shorted and opened in turn, {len(F)} faults in all, at the highest trunk voltage and 25 °C. The other three outputs use the same circuit.</p>
+{table(("What was stopped", "Faults that leave an output on", "Which"), [("The command and the heartbeat", str(sum(f(r, "both off V") > 2 for r in F)), ""), ("The command only", str(len(keepcmd)), ", ".join(keepcmd)), ("The heartbeat only", str(len(keepwd)), ", ".join(keepwd))])}
+<p>The faults in the second row fail one output's own switch. Those in the third row fail the master switch. In both cases the matching sense pin reads about 2.4 V when it should read 0, so the firmware can report the fault.</p>
+<details><summary>All {len(F)} faults</summary>{faults}</details>
+<h2>Processor pins</h2>
+<p>The processor reads each output and the master rail through a 100 kΩ and 10 kΩ divider. If a 100 kΩ resistor shorts, about 27 V reaches the divider's midpoint. A 10 kΩ resistor in front of each pin (R93 to R97) keeps the current low. The limit used here is 3 mA. The pin's own protection is modelled as a generic diode to 3.3 V.</p>
+{table(("Fault", "Current into the pin"), [(name(r), f"{f(r, 'worst pin current mA'):.2f} mA") for r in P])}
 <p class="note">Every other fault puts less than 0.05 mA into a pin.</p>
 <h2>Watchdog timing</h2>
-<ul>{"".join("<li>" + esc(l[0].upper() + l[1:]) + "</li>" for l in w.stdout.strip().splitlines())}</ul>
+{table(("What", "Calculated"), [("Time from the last heartbeat pulse to the watchdog timing out", f"{tmo[0]} to {tmo[1]} ms, {tmo[2]} ms typical"), ("Longest time until the outputs are off", f"{late} ms, against a limit of 100 ms"), ("Longest processor stall that never trips it", f"{stall} ms")])}
 <h2>CAN light</h2>
-{checks('4.', None)}
-<h2>Still to measure on a real board</h2>
-<ul><li>Watchdog cut-off time, with the heartbeat stuck high and stuck low</li><li>Outputs during power-up, reset and programming</li><li>Shorted output: current, temperature and recovery</li><li>The real relay's current and drop-out voltage</li></ul>
-<p class="note">Written by <code>python3 sim/report.py</code>, which runs every simulation again. Raw numbers are in <code>sim/results</code>, the transistor models in <code>sim/models</code>.</p>
+{table(("Temperature", "Current when lit", ""), [(f"{a} °C", f"{b} mA", ok(f"] {int(a):3} C: {b} mA on")) for a, b in can])}
+<h2>To measure on the first board</h2>
+<ul><li>How long the outputs take to drop with the heartbeat stuck high, then stuck low</li><li>That the outputs stay off through power-up, reset and programming</li><li>Current and temperature of a shorted output, and that it recovers</li><li>The current the relay draws, and the voltage at which it drops out</li></ul>
+<p class="note">To run everything again: <code>python3 sim/report.py</code>. The numbers are in <code>sim/results</code> and the transistor models in <code>sim/models</code>.</p>
 </main><script>
 document.querySelectorAll(".plot").forEach(p => {{
   const c = JSON.parse(p.dataset.c), svg = p.querySelector("svg"), line = p.querySelector(".cross"), tip = p.querySelector(".tip");

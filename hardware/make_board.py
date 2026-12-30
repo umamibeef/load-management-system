@@ -31,29 +31,16 @@ def put(ref, x, y, rot=0):
     f = F[ref]; f.SetPosition(pcbnew.VECTOR2I(0, 0)); f.SetOrientationDegrees(rot); a, b, w, h = box(f)
     f.SetPosition(pcbnew.VECTOR2I(mm(x-a), mm(y-b))); taken[ref] = (x, y, w, h)
 def free(x, y, w, h): return all(x >= a+c or a >= x+w or y >= b+d or b >= y+h for a, b, c, d in taken.values())
-def pack(refs, zone, up=False, gap=0):
-    """first free spot for each part in turn, leaving gap mm around it"""
-    x0, y0, x1, y1 = zone; S = .25
-    for ref in refs.split():
-        best = None
-        for rot in (0, 90):
-            F[ref].SetPosition(pcbnew.VECTOR2I(0, 0)); F[ref].SetOrientationDegrees(rot); w, h = (v + 2*gap for v in box(F[ref])[2:])
-            for j in range(int((y1-y0-h)/S)+1):
-                y = y1-h-j*S if up else y0+j*S
-                x = next((x0+i*S for i in range(int((x1-x0-w)/S)+1) if free(x0+i*S, y, w, h)), None)
-                if x is not None:
-                    k = (j*S + h, x)
-                    if best is None or k < best[0]: best = (k, x+gap, y+gap, rot)
-                    break
-        if not best: print("NO ROOM for", ref, "in", zone); continue
-        put(ref, *best[1:])
+def line(refs, x, y, dx=0, dy=0, rot=0):
+    """several parts in a straight row or column, dx or dy apart"""
+    for k, r in enumerate(refs.split()): put(r, x+k*dx, y+k*dy, rot)
 # top and bottom edges
 put("J2", 1, Y0, 180); put("J4", 23.6, Y0); put("J6", 35.6, Y0)
-put("U1", W-26.7, 4.4, 270)   # antenna to the right, over the cut-out corner, so wireless can work
-put("C12", 68.5, 2.1); put("C11", 63, .7); pack("C13 R6", (54, .7, 62.8, 4.3), gap=.1)
+put("U1", W-26.7, 11.4, 270)   # antenna to the right, over the cut-out corner, so wireless can work
+put("C11", 68.4, .7); line("R6 C13 C12", 68.95, 4.5, dy=2.3)
 put("D10", 30.4, 9.9); put("F4", 36.4, 9.95)
-# USB on the right edge for programming, its small parts beside it, the address switch below it lying sideways
-put("J5", 73.9, 38.6, 90); put("D6", 68.3, 41); put("D8", 68.6, 45.1); put("R8", 69.4, 48.2); put("R9", 65.3, 48.2); put("SW1", 67.1, 50.8, 90)
+# USB on the top edge, right above its own pins on the processor, with its small parts between the two
+put("J5", 53.4, .6); line("R8 R9", 52.7, 6.8, dy=2.3); put("D6", 57, 6.3, 270); put("D8", 61.3, 6.6)
 put("J1", X0, 96.3); put("F3", 30.4, 98, 90); put("J3", 35.1, 96.3)
 # four output channels side by side, then the master switch
 for i in range(4):
@@ -62,22 +49,32 @@ for i in range(4):
     small = [n[0], n[1], n[2], n[3], n[4], n[5], n[6], f"C{17+i}", n[7], f"LED{4+i}"]
     for k, s in enumerate(small[:9]): put(s, x+.2+2.12*(k % 3), 30.7+4.2*(k//3), 90)
     put(small[9], x+1.4, 43.4); put(f"R{94+i}", x+1.4, 45.6)
-pack("Q1 R16 Q7 R15 R17 R18 R19 R20 R93 C16 TP8 TP9", (X0, 47.9, 35.2, 60), gap=.15)
-# power: trunk comes up the left edge
-put("F1", X0, 84.6, 90); put("D2", X0, 74.9, 90); put("D1", X0+5, 74.9, 90)
-pack("C1 D3 C8 U2 C9 C2 C10 L1 C4 C7 R2 R3 D7 D4 C3 R4 F2 TP1 TP2 TP3 TP4", (X0, 50, 35.2, 79), up=True, gap=.1)
-pack("D5 D9 R1 JP1 U4 C15 C14 Q6 R13 R14", (14, 70, 35.2, 96), up=True)
+put("Q1", X0, 48.6); put("R16", 15.9, 48.6); put("Q7", 21.5, 48.6); line("R15 R18", 27.4, 48.6, dy=2.3); line("R17 R19", 31.4, 48.6, dy=2.3)
+line("R20 R93 C16", X0, 54.3, dx=4.1); line("TP8 TP9", 22, 54, dx=3.3)
+# power: trunk comes up the left edge, then right through the bulk capacitor and D3 to the converter. USB power joins from above
+put("F1", X0, 84.6, 90); put("D2", X0, 74.9, 90); put("D1", X0+5, 74.9, 90); put("C8", 13.1, 72.6); put("C1", 17.3, 75.4)
+put("D3", 26.1, 76.9, 180); put("C2", 29.7, 73.4); put("C9", 30.2, 71.2); put("U2", 23.8, 71.2); put("C10", 24.4, 69); line("R2 R3", 19.4, 70.8, dy=2.2)
+put("L1", 29.5, 65.3, 90); put("C7", 29.8, 61.8); put("C4", 24.5, 61.8); put("D7", 24.7, 65.5); line("TP3 TP2 TP1 TP4", 22.6, 58.7, dx=3.2)
+put("F2", X0, 58.7); put("C3", 15, 59); put("D4", X0, 63.2, 180); put("R4", 17.8, 64)
+# CAN: clamps right behind J1, then the 120 ohm and its jumper, then the chip and its light
+line("D5 D9", 14.3, 91.6, dx=9.7); put("JP1", 14.3, 87.8, 90); put("R1", 14.9, 85.2); put("U4", 21.6, 85.8)
+put("C14", 25.9, 80.8); put("C15", 31.3, 81.4); put("Q6", 29.6, 84.2); line("R13 R14", 30.1, 87.8, dx=2.4, rot=90)
 # inputs: one column each
 for i in range(8):
     x = 35.6 + 4.55*i; r = 56 + 4*i; put(f"R{r}", x+.4, 91.1, 90); put(f"U{7+i}", x, 82, 90)
     for k, s in enumerate((f"R{r+1}", f"R{r+3}", f"C{22+i}", f"R{r+2}", f"LED{8+i}")): put(s, x+.2, 79.8-2.1*k)
-# processor, USB, lights, buttons, address, watchdog
-put("LED1", 37, 17); put("LED2", 44.8, 15, 90); put("LED3", 44.8, 19, 90)
-put("S1", 36.3, 61.2); put("S2", 47.2, 61.2); put("U6", 53, 48.4); put("U5", 38, 36)
-pack("R7 R10 R11 R12 R5", (48.4, 14, 53, 36), gap=.3); pack("C30 R88 R89 R90", (53.5, 40, 62.6, 48.2), gap=.3)
-pack("R53 C5 R54 C6 R55 C21 C31 R91 R92 TP5 TP6 TP7", (36, 24, 53.5, 60), gap=.3)
+# status lights with their resistors, then the lid bus and heartbeat parts, in rows beside the processor
+put("LED1", 36.8, 15.2); line("LED2 LED3", 44.7, 15.8, dy=2.6); line("R10 R11 R12 R5 R7", 49, 14.8, dy=2.3)
+line("R91 R92 C31", 36.6, 23.6, dx=4.1)
+# watchdog and its two timing pairs
+line("R53 R54", 36.6, 27.3, dy=2.6); line("C5 C6", 40.7, 27.1, dy=2.6); line("C21 R55", 46.1, 27.3, dy=2.6); line("TP7 TP5 TP6", 36.9, 32.6, dx=3.3)
+put("U5", 37.65, 36)
+# address chip, then one straight row: BOOT, RESET and the address switch, all centred on ROW
+ROW = 59.5
+put("U6", 50.85, 36); line("C30 R88 R89 R90", 64, 37.6, dy=2.4)
+put("S1", 36.3, ROW-3.45); put("S2", 51.7, ROW-3.45); put("SW1", 67.1, ROW-5.85, 90)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
-for k, (x, y) in enumerate((x, H/2 - 2 + d) for x in (4.3, 66.5) for d in (-14.875, 14.875)):
+for k, (x, y) in enumerate((x, H/2 + 2 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("shedbox.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("shedbox", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
     f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); f.Reference().SetVisible(False); bd.Add(f); taken[f"H{k+1}"] = (x-3.7, y-3.7, 7.4, 7.4)
 for r in F:
@@ -89,7 +86,7 @@ for i, (r, (x, y, w, h)) in enumerate(L):
     for s, (a, b, c, d) in L[i+1:]:
         if x+.02 < a+c and a+.02 < x+w and y+.02 < b+d and b+.02 < y+h: print("overlap", r, s)
 # outline: a plain rectangle with the top right corner cut away around the antenna. The inside corner is rounded for the cutter
-CX, CY, CR = W-6.1, 25.4, 1.5
+CX, CY, CR = W-6.1, 32.4, 1.5
 def edge(kind, *pts):
     e = pcbnew.PCB_SHAPE(bd, kind); q = [pcbnew.VECTOR2I(mm(x), mm(y)) for x, y in pts]; e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(mm(.1))
     if len(q) == 3: e.SetArcGeometry(*q)
@@ -102,5 +99,6 @@ for r, (x, y, w, h) in taken.items():
     if r != "U1" and x+w > CX-.4 and y < CY+.4: print("in the cut-out corner:", r)
 for f in F.values():   # small neat names; the outlines are too crowded for more
     f.Reference().SetVisible(f.GetReference()[0] in "JFSU" or f.GetReference() in ("SW1", "C1", "L1"))
+F["J5"].Reference().SetPosition(pcbnew.VECTOR2I(mm(65.3), mm(3.3)))
 used = sum(w*h for _, _, w, h in taken.values()); print(f"{sum(r in taken for r in F)} of {len(F)} parts placed, {used/(W*H):.0%} of the board covered")
 pcbnew.SaveBoard(OUT, bd)

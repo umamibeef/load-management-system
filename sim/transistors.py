@@ -48,6 +48,8 @@ def op(p, vr, wd, cmd, temp=25, load=(2700,)*4, gain=1):
     v = "v(m) v(s) v(e1) v(ms) " + " ".join(f"v(o{i}) v(os{i}) i(Vm{i})" for i in "1234") + " " + " ".join(f"i(Vpin{i})" for i in range(5))
     return spice(deck(p, f"Vs s 0 {vr}", f"Vwd wd 0 {wd}", cmd, temp, load, gain, f".control\nop\nprint {v}\n.endc\n.end\n"))
 
+# output 1's parts as named on the schematic
+REF = dict(Rsense1="R21", Qlimit1="Q8", Qswitch1="Q2", Rbe1="R22", Rbase1="R23", Qdriver1="Q9", Rcmd1="R24", Rpull1="R25", Rtop1="R26", Rbot1="R27", Rpin1="R94", Cs1="C17", Rled1="R28", Dled1="LED4")
 fails = 0
 def say(good, msg):
     global fails; fails += not good; print(f"[{'PASS' if good else 'FAIL'}] {msg}")
@@ -70,21 +72,24 @@ if __name__ == "__main__":
     say(max(r[4] for r in rows) < 50 and min(r[4] for r in rows) > 13, f"shorted output is held to {min(r[4] for r in rows):.0f} to {max(r[4] for r in rows):.0f} mA (relay needs about 10)")
     hot = max(min(r[1], 55) + 125*r[5] for r in rows); say(hot < 125, f"shorted transistor if never switched off: about {hot:.0f} C at worst, in a 55 C box (own limit 125, part limit 150)")
     say(min(r[6] for r in rows) >= 18.5, f"other outputs while one is shorted: {min(r[6] for r in rows):.2f} V or more")
-    say(max(r[7] for r in rows) < 0.5, f"output when off: {max(r[7] for r in rows)*1e3:.1f} mV or less")
+    say(max(r[7] for r in rows) < 0.5, f"output voltage when off: {max(r[7] for r in rows)*1e3:.1f} mV")
     print(f"       sense pin: {min(r[8] for r in rows):.2f} to {max(r[8] for r in rows):.2f} V on, {max(r[9] for r in rows):.2f} V shorted")
 
     # 2. timing
     print("2. Turning on and off, a sudden short, and power-up")
     def tran(vs, wd, cmd, tstop, meas, load=(2700,)*4, temp=25, extra="", step="1u"):
         return spice(deck(parts(), vs, wd, cmd, temp, load, 1, extra + f"\n.tran {step} {tstop}\n.control\nrun\n{meas}\n.endc\n.end\n"))
+    timing = []
     for t in (-40, 25, 85):
-        r = tran("Vs s 0 24", "Vwd wd 0 PULSE(0 3.3 1m 1u 1u 5m 100m)", (3.3,)*4, "12m",
+        k = r = tran("Vs s 0 24", "Vwd wd 0 PULSE(0 3.3 1m 1u 1u 5m 100m)", (3.3,)*4, "12m",
                  "meas tran ton trig v(wd) val=1.6 rise=1 targ v(o1) val=18.5 rise=1\nmeas tran toff trig v(wd) val=1.6 fall=1 targ v(o1) val=2 fall=1", temp=t)
         say(0 < r.get("ton", 9) < 1e-3 and 0 < r.get("toff", 9) < 5e-3, f"{t:3} C: on in {r.get('ton',9)*1e6:.0f} us, off in {r.get('toff',9)*1e6:.0f} us after the watchdog changes")
         # the short is at the far end of about 1 m of wire: 0.7 uH and 0.1 ohm
         x = "Lw x1 y1 0.7u\nRw y1 z1 0.1\nSsh z1 0 c 0 SW\n.model SW SW(VT=0.5 RON=0.1 ROFF=1e9)\nVk c 0 PULSE(0 1 1m 100n 100n 2m 100m)"
         r = tran("Vs s 0 27.5", "Vwd wd 0 3.3", (3.3,)*4, "3m", "meas tran ipk max i(Vm1) from=1.02m to=2.9m\nmeas tran imin min i(Vm1) from=1.02m to=2.9m\nmeas tran qpk max i(Vm1) from=0.99m to=1.02m\nmeas tran tpk trig i(Vm1) val=0.1 rise=1 targ i(Vm1) val=0.1 fall=1\nmeas tran qc integ i(Vm1) from=1m to=1.02m\nmeas tran v2 min v(o2) from=0.99m to=2.9m", temp=t, extra=x, step="5n")
         say(r["ipk"] - r["imin"] < 2e-3 and r["v2"] > 18.5, f"{t:3} C: sudden short settles to {r['ipk']*1e3:.1f} mA without oscillating (ripple {(r['ipk']-r['imin'])*1e3:.2f} mA), peak {r['qpk']*1e3:.0f} mA, above 100 mA for {r.get('tpk',9)*1e6:.2f} us; output 2 stays at {r['v2']:.1f} V")
+        timing.append((t, k["ton"]*1e6, k["toff"]*1e6, r["qpk"]*1e3, r["tpk"]*1e6, r["ipk"]*1e3, r["v2"]))
+    save("timing", ["temp C", "on us", "off us", "short peak mA", "peak lasts us", "short settles mA", "other output V"], timing)
     for name, rise in (("fast plug-in", "10u"), ("slow", "10m")):
         r = tran(f"Vs s 0 PWL(0 0 1m 0 {1.01 if rise=='10u' else 11}m 27.5 20m 27.5)", "Vwd wd 0 0", (0,)*4, "20m", "meas tran vpk max v(o1)\nmeas tran mpk max v(m)")
         say(r["vpk"] < 1, f"24 V arriving ({name}, {rise}) with the processor dead: output peaks at {r['vpk']*1e3:.0f} mV")
@@ -117,14 +122,14 @@ if __name__ == "__main__":
         both = op(p, hi, 3.3 if sw else 0, (3.3 if sc else 0, 0, 0, 0)); on = op(p, hi, 3.3, (3.3,)*4)
         return n, what, cmdoff, wdoff, both, on
     for n, what, cmdoff, wdoff, both, on in pool.map(one, faults):
-        A, B, C = (max(x[f"v(o{i})"] for i in k) for x, k in ((cmdoff, "1"), (wdoff, "1234"), (both, "1234"))); tag = f"{n} {what}"
+        A, B, C = (max(x[f"v(o{i})"] for i in k) for x, k in ((cmdoff, "1"), (wdoff, "1234"), (both, "1234"))); n = REF.get(n, n); tag = f"{n} {what}"
         table.append((n, what, on["v(o1)"], A, B, C, on["v(os1)"], cmdoff["v(os1)"], wdoff["v(ms)"], min(on[f"v(o{i})"] for i in "234"), max(x[f"i(vpin{i})"] for x in (on, cmdoff, wdoff, both) for i in range(5))*1e3))
         if C > 2: bad.append(f"{tag}: {C:.1f} V")
         if A > 2: by_cmd.append((tag, A, cmdoff["v(os1)"]))
         if B > 2: by_wd.append((tag, B, wdoff["v(ms)"]))
         if A > 2 and B > 2: bad.append(f"{tag}: neither switch alone clears it")
     save("faults", ["part", "fault", "on V", "command off V", "heartbeat stopped V", "both off V", "sense on V", "sense command off V", "master sense heartbeat stopped V", "other outputs on V", "worst pin current mA"], table)
-    worst = max(table, key=lambda r: r[-1]); say(worst[-1] < 3, f"highest current into any processor pin in any fault: {worst[-1]:.1f} mA ({worst[0]} {worst[1]})")
+    worst = max(table, key=lambda r: r[-1]); say(worst[-1] < 3, f"highest current into any processor pin in any fault: {worst[-1]:.2f} mA ({worst[0]} {worst[1]})")
     say(not bad, f"{len(faults)} faults tried; with both the command and the heartbeat removed, none leaves an output on" if not bad else "; ".join(bad))
     print("   Faults the command alone cannot clear (stopping the heartbeat does), and what the output's sense pin reads:")
     for t, v, s in by_cmd: print(f"     {t:28} {v:5.1f} V   sense {s:.2f} V")
