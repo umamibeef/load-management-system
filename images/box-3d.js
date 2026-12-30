@@ -26,7 +26,7 @@ function pcb(key, g, x, y, z, name) { // KiCad's model lies flat, so stand it up
 
 const DEPTH = { Fuse: 58, Fuses: 58, 'Override switch': 58, 'Ground terminal': 42, 'Neutral terminal': 42, 'End bracket': 35, Relay: 70, 'Feedback contact': 0 };
 const NOTE = { Fuse: 'Fuse for the thin wires', Fuses: 'Two fuses for the thin wires', 'Override switch': 'Override switch: turns the contactor on by hand', 'Ground terminal': 'Ground terminal', 'Neutral terminal': 'Neutral terminal: joined, never switched', 'End bracket': 'End bracket: stops the rail parts sliding', Relay: 'Interface relay: the board switches this, and it switches the contactor coil', 'Feedback contact': 'Feedback contact: tells the board whether the contactor is really open' };
-const NUM = (c, q, w, n) => n ?? ({ '#d32f2f': '6', '#8d3b00': '8', '#388e3c': '3', '#37474f': '9', '#00897b': '12' }[c] || (q[0][0] > 260 ? '11' : '10'));
+const NUM = (c, q, w, n) => n ?? ({ '#d32f2f': '6', '#8d3b00': '8', '#388e3c': '3', '#37474f': '9', '#00897b': '12' }[c] || (q[0][0] < 100 ? '11' : '10'));
 
 function build(ver) {
   const d = D.versions[ver]; if (root) scene.remove(root); root = new THREE.Group(); scene.add(root); layers = {};
@@ -60,16 +60,16 @@ function build(ver) {
     for (const x of [C.x + 5, C.x + C.w - 5]) for (const y of [C.y + 2.6, C.y + C.h - 2.6]) rod(parts, x, y, PLATE + 2, PLATE + 4, 2.4, STEEL, 'Contactor screw');
     block(cover, 113, 40, 88, 140, 101, 103, glass('#9fd0ea', 0.22), 'Clear cover over the live terminals (still to design)', 0); for (const [x, y] of [[118, 49.6], [196, 44], [118, 150], [197, 150]]) { rod(cover, x, y, PLATE, 101, 2, mat('#eceae2'), 'Cover standoff'); head(cover, x, y, 103); } }
   // partition
-  { const m = glass('#5b6870', 0.45), n = 'Partition between mains and low voltage'; for (const [x, y, w, h] of [[218, 3.5, 2, 153.5], [218, 157, 56, 2], [272, 159, 2, 63]]) block(wall, x, y, w, h, PLATE, 118, m, n, 0); }
+  { const m = glass('#5b6870', 0.45), n = 'Partition between mains and low voltage'; for (const [x, y, w, h] of [[218, 3.5, 2, 218.5]]) block(wall, x, y, w, h, PLATE, 118, m, n, 0); }
   // sensors
-  block(parts, 222, 162, 46.5, 56.6, PLATE, PLATE + 37, mat('#aab0dd'), 'Voltage sensor: Magnelab SPT-0375-300, 490 g', 1.5); text(parts, ['Voltage sensor', 'SPT-0375-300'], 222, 162, 46.5, 56.6, PLATE + 37);
+  block(parts, d.sx, d.sy, 56.6, 46.5, PLATE, PLATE + 37, mat('#aab0dd'), 'Voltage sensor: Magnelab SPT-0375-300, 490 g', 1.5); text(parts, ['Voltage sensor', 'SPT-0375-300'], d.sx, d.sy, 56.6, 46.5, PLATE + 37);
   d.rings.forEach(([x, y], i) => { const n = (d.rings.length < 2 ? 'Current sensor, around L1' : i ? 'Current sensor 2, around L2, facing the other way' : 'Current sensor 1, around L1') + ' (Continental CTML-0350)', z = 50, a = 4.6, y0 = y - 11.6; // clips around the wire, leads toward the back
     block(parts, x - 15.25, y0, 30.5, 23.2, z - 26, z - a, DARK, n, 1.5); block(parts, x - 15.25, y0, 30.5, 23.2, z + a, z + 16, DARK, n, 1.5); for (const u of [-15.25, a]) block(parts, x + u, y0, 15.25 - a, 23.2, z - a, z + a, DARK, n, 0); block(parts, x - 18.5, y - 5, 3.5, 10, z - 8, z + 10, DARK, n, 1); });
   // boards
-  pcb('control', parts, 224, 12, CTRL, 'Control board'); pcb('metering', parts, 281, 162, MET, 'Metering board');
+  pcb('control', parts, 224, 12, CTRL, 'Control board'); pcb('metering', parts, d.mx, d.my, MET, 'Metering board');
   for (const x of [232, 294]) block(parts, x, 56, 10, 35, RAIL - 2, CTRL, DARK, 'DIN rail clip');
-  for (const u of [3, 29]) for (const v of [3, 49]) { rod(parts, 281 + u, 162 + v, PLATE, MET, 2.6, BRASS, 'Standoff'); head(parts, 281 + u, 162 + v, MET + 1.6); }
-  for (const [x, y] of d.screws) { if (x > 215) continue; head(parts, x, y, y > 150 ? PLATE : PLATE + 1); }
+  for (const u of [3, 29]) for (const v of [3, 49]) { rod(parts, d.mx + u, d.my + v, PLATE, MET, 2.6, BRASS, 'Standoff'); head(parts, d.mx + u, d.my + v, MET + 1.6); }
+  for (const [x, y] of d.screws) { if (x > 215 || x < 68 && y > 168) continue; head(parts, x, y, y > 150 ? PLATE : PLATE + 1); }
   // door, hinged on the left
   { const hinge = new THREE.Group(); hinge.position.copy(V(-12, H / 2, DEEP)); door.add(hinge); const g = new THREE.Group(); g.position.copy(V(-12, H / 2, DEEP)).negate(); hinge.add(g); door.userData.hinge = hinge; const n = 'Clear door', fr = mat('#c3cace', { roughness: 0.8 });
     block(g, 0, 0, W, H, DEEP + 3, DEEP + 7, glass('#cfe4ee', 0.16), n, 0); for (const [x, y, w, h] of [[-12, -12, W + 24, 12], [-12, H, W + 24, 12], [-12, 0, 12, H], [W, 0, 12, H]]) block(g, x, y, w, h, DEEP + 0.3, DEEP + 9, fr, n, 0);
@@ -79,8 +79,8 @@ function build(ver) {
   const list = Object.fromEntries(d.list), seen = {};
   for (const [c, q, w, n0] of d.wires) { if (q.length < 2 || Math.hypot(q[0][0] - q[q.length - 1][0], q[0][1] - q[q.length - 1][1]) < 6) continue;
     const n = NUM(c, q, w, n0), i = seen[c + w] = (seen[c + w] ?? -1) + 1, heavy = (n === '1' || n === '2' || n === '3') && w > 4, lowv = +n >= 9;
-    const base = { '#d32f2f': 12, '#7b1fa2': 16, '#757575': 16, '#8d3b00': 20, '#388e3c': 10 }[c], route = lowv ? { 9: 46, 10: 50, 11: 36, 12: 62, 13: 54, 14: 64 }[n] + (n < 13 ? 3 * (i % 2) : 0) : n === '6' && n0 ? 28 : n === '7' ? 24 : base;
-    const zAt = ([x, y]) => { if (y === 0 || y > 225) return x === 300 ? 75 : 55; const inC = x > C.x && x < C.x + C.w; if (heavy) return inC ? 50 : 36; if (inC && y > 43 && y < 52) return n === '4' ? 57 : 41; if (n === '3') return y > 185 ? PLATE + 1 : 32; if (n === '12' && (x === 188.3 || x === 142.3)) return 34; if (x >= 281 && y > 160) return n === '13' ? MET + 3.4 : MET + 13; if (x >= 224 && y < 134) return n === '13' ? CTRL + 5 : CTRL + 14; if (x >= 222 && y > 160) return PLATE + 16;
+    const base = { '#d32f2f': 12, '#7b1fa2': 16, '#757575': 16, '#8d3b00': 20, '#388e3c': 10 }[c], route = lowv ? { 9: 46, 10: 50, 11: 10, 12: 62, 13: 54, 14: 64 }[n] + (n < 13 ? 3 * (i % 2) : 0) : n === '6' && n0 ? 28 : n === '7' ? 24 : base;
+    const zAt = ([x, y]) => { if (y === 0 || y > 225) return x === 300 ? 75 : 55; const inC = x > C.x && x < C.x + C.w; if (heavy) return inC ? 50 : 36; if (inC && y > 43 && y < 52) return n === '4' ? 57 : 41; if (n === '3') return y > 185 ? PLATE + 1 : 32; if (n === '12' && (x === 188.3 || x === 142.3)) return 34; if (x >= d.mx && y > 160) return n === '13' ? MET + 3.4 : MET + 13; if (x >= 224 && y < 134) return n === '13' ? CTRL + 5 : CTRL + 14; if (x <= d.sx + 57 && y >= d.sy) return PLATE + 16;
       for (const p of d.parts) if (x >= p[0] && x <= p[0] + p[2] && y >= p[1] && y <= p[1] + p[3]) return p[5][0] === 'Relay' ? 46 : p[5][0] === 'Feedback contact' ? 48 : 38; return lowv ? route : base; };
     const P = [], a = q[0], b = q[q.length - 1], z0 = zAt(a), z1 = zAt(b), ramp = (p, r, z) => { const L = Math.hypot(r[0] - p[0], r[1] - p[1]), e = Math.min(13, L * 0.7), at = t => [p[0] + (r[0] - p[0]) * t / L, p[1] + (r[1] - p[1]) * t / L]; return [V(...p, z), V(...at(e * 0.3), z), V(...at(e), route)]; };
     if (heavy) q.forEach((p, k) => P.push(V(...p, k < 2 ? z0 : z1))); else { P.push(...(z0 === route ? [V(...a, z0)] : ramp(a, q[1], z0))); q.slice(1, -1).forEach(p => P.push(V(...p, route))); P.push(...(z1 === route ? [V(...b, z1)] : ramp(b, q[q.length - 2], z1).reverse())); }

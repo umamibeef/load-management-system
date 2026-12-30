@@ -40,7 +40,7 @@ def board(pcb, origin):
 def box(arg):
     argv, sys.argv = sys.argv, ["make_box.py", arg]
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()): g = runpy.run_path("make_box.py")
-    sys.argv = argv; return {k.lower(): g[k] for k in ("PARTS", "WIRES", "SCREWS", "RINGS", "LIST")}
+    sys.argv = argv; return {k.lower(): g[k] for k in ("PARTS", "WIRES", "SCREWS", "RINGS", "LIST", "SX", "SY", "MX", "MY")}
 
 D = {"versions": {k: box(a) for k, a in (("neutral", "neutral"), ("240", "240"), ("120", "120"))},
      "control": board("../hardware/LS-RU-CTRL.kicad_pcb", "0x-5mm"), "metering": board("../metering/LS-RU-METER.kicad_pcb", "0x0mm")}

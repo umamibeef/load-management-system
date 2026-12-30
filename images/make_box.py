@@ -39,12 +39,11 @@ for x in (127, 150, 173) if V240 else (135, 154, 173):
 CO = 135 if V240 else 141.6
 for d in (0, 4.5 if V240 else 3.4): box(CO+d, YT[0]-9.4, 2.5, 6, "#b0bec5")
 t(X(CO+3.2), Y(YT[0]+(1 if V240 else 9)), "coil", 13, "middle")
-# partition: steps right below the control board, so the voltage sensor stays on the line-voltage side
-o.append('<path d="M%.1f %.1fH%.1fV%.1fH%.1fV%.1fH%.1fV%.1fH%.1fZ" fill="#616161" stroke="#333"/>' % (X(218), Y(3.5), X(220), Y(157), X(274), Y(222), X(272), Y(159), X(218))); t(X(219), Y(0)-6, "partition", 14, "middle")
-SX, SY = 222, 162; box(SX, SY, 46.5, 56.6, "#c5cae9"); t(X(SX+23.25), Y(SY+27), "Voltage sensor", 15, "middle", "bold"); t(X(SX+23.25), Y(SY+31), "Magnelab SPT-0375-300", 13, "middle")
+box(218, 3.5, 2, 218.5, "#616161"); t(X(219), Y(0)-6, "partition", 14, "middle")
+SX, SY = 10, 168; box(SX, SY, 56.6, 46.5, "#c5cae9"); t(X(SX+28.3), Y(SY+22), "Voltage sensor", 15, "middle", "bold"); t(X(SX+28.3), Y(SY+26), "Magnelab SPT-0375-300", 13, "middle")
 box(221.5, 55.75, 99, 35, "#cfd8dc", "#78909c")
 BX, BY = 224, 12; k = 86/1353; o.append(f'<clipPath id="cb"><rect x="{X(BX):.1f}" y="{Y(BY):.1f}" width="{86*S}" height="{122.5*S:.1f}"/></clipPath><image href="board-top.png" x="{X(BX-67*k):.1f}" y="{Y(BY-32*k):.1f}" width="{1488*k*S:.1f}" height="{1992*k*S:.1f}" clip-path="url(#cb)"/>')
-MX, MY = 281, 162; m = 32/949; o.append(f'<clipPath id="mb"><rect x="{X(MX):.1f}" y="{Y(MY):.1f}" width="{32*S}" height="{52*S}"/></clipPath><image href="metering-top.png" x="{X(MX-17*m):.1f}" y="{Y(MY-13*m):.1f}" width="{984*m*S:.1f}" height="{1568*m*S:.1f}" clip-path="url(#mb)"/>')
+MX, MY = 264, 162; m = 32/949; o.append(f'<clipPath id="mb"><rect x="{X(MX):.1f}" y="{Y(MY):.1f}" width="{32*S}" height="{52*S}"/></clipPath><image href="metering-top.png" x="{X(MX-17*m):.1f}" y="{Y(MY-13*m):.1f}" width="{984*m*S:.1f}" height="{1568*m*S:.1f}" clip-path="url(#mb)"/>')
 BR(311, 73)
 P = lambda px, py: (BX+(px-67)*k, BY+(py-32)*k); M = lambda px, py: (MX+(px-17)*m, MY+(py-13)*m)
 # main power, straight through: in at the top, out at the bottom, on the line of the original cable (x = 125).
@@ -71,14 +70,14 @@ g = 85+F if V240 else 81; wire(GRN, (g, 125), (g, 190), w=3); screw(g, 190, GRN)
 if V240:
     f1, f2, sw = 46.2+F, 63.7+F, 77+F
     wire(RED, (169.5, 48), (169.5, 37), (f1, 37), (f1, 63), n="4", at=(f1+10, 37)); wire(PUR, (123.5, 48), (123.5, 42), (f2, 42), (f2, 63), n="4", at=(f2+6, 42))
-    wire(RED, (f1, 137), (f1, 154), (sw, 154), (sw, 140)); wire(RED, (f1, 154), (f1, 213), (SX, 213), n="5", at=(f1+24, 213)); dot(f1, 154, RED)
-    wire(PUR, (f2, 137), (f2, 207), (SX, 207), n="5", at=(f2+14, 207)); wire(PUR, (f2, 147), (106, 147), (106, 46), (136.2, 46), (136.2, 50), n="7", at=(106, 82)); dot(f2, 147, PUR)
+    wire(RED, (f1, 137), (f1, 154), (sw, 154), (sw, 140)); wire(RED, (f1, 154), (f1, SY), n="5", at=(f1, 161)); dot(f1, 154, RED)
+    wire(PUR, (f2, 137), (f2, SY), n="5", at=(f2, 161)); wire(PUR, (f2, 147), (106, 147), (106, 46), (136.2, 46), (136.2, 50), n="7", at=(106, 82)); dot(f2, 147, PUR)
     wx, cx = 110.5, 140.7
 else:
     f1, sw = 59.75, 73
     wire(RED, (169.5, 50), (169.5, 37), (f1, 37), (f1, 63), n="4", at=(f1+8, 37))
-    wire(RED, (f1, 137), (f1, 154), (sw, 154), (sw, 140)); wire(RED, (f1, 154), (f1, 213), (SX, 213), n="5", at=(f1+24, 213)); dot(f1, 154, RED)
-    wire(NEU, (98.5, 125), (98.5, 207), (SX, 207), n="5", at=(98.5, 195)); wire(NEU, (98.5, 146), (114.5, 146), (114.5, 45), (142.8, 45), (142.8, 51), n="7", at=(114.5, 82)); dot(98.5, 146, NEU)
+    wire(RED, (f1, 137), (f1, 154), (sw, 154), (sw, 140)); wire(RED, (f1, 154), (f1, SY), n="5", at=(f1, 161)); dot(f1, 154, RED)
+    wire(NEU, (98.5, 125), (98.5, 160), (46, 160), (46, SY), n="5", at=(80, 160)); wire(NEU, (98.5, 146), (114.5, 146), (114.5, 45), (142.8, 45), (142.8, 51), n="7", at=(114.5, 82)); dot(98.5, 146, NEU)
     wx, cx = 119, 146.3
 wire(RED, (sw, 154), (wx, 154), (wx, 26), (212.5, 26), (212.5, 62), n="6", at=(wx, 112)); dot(sw, 154, RED)
 wire(BRN, (215.7, 62), (215.7, 32), (sw, 32), (sw, 60), n="8", at=(196, 32)); wire(BRN, (cx, 32), (cx, 50)); dot(cx, 32, BRN)
@@ -95,11 +94,12 @@ wire(TEA, (188.3, 163), (206, 163), (206, 151.2), (q[2][0], 151.2), q[2]); wire(
 if NTR:  # second sensor on L2, facing the other way, its leads joined to the first one's
     ring(127, "Current sensor 2", "label side down")
     wire(TEA, (142.3, 163), (152, 163), (152, 179), (202, 179), (202, 163)); wire(TEA, (142.3, 167), (148.5, 167), (148.5, 182.5), (206, 182.5), (206, 167)); dot(202, 163, TEA); dot(206, 167, TEA)
-wire(SIG, (268.5, 186), (279, 186), (279, 160.6), (q[0][0], 160.6), q[0]); wire(SIG, (268.5, 192), (276.6, 192), (276.6, 158), (q[1][0], 158), q[1], n="11", at=(276.6, 174))
+# the voltage sensor's low-voltage leads run flat along the back plate, well behind the big wires
+wire(SIG, (SX+56.6, 203), (73, 203), (73, 217), (251, 217), (251, 158), (q[1][0], 158), q[1], n="11", at=(170, 218.8)); wire(SIG, (SX+56.6, 208), (69.5, 208), (69.5, 220.6), (254.5, 220.6), (254.5, 160.6), (q[0][0], 160.6), q[0])
 j6 = P(978, 60); l = M(945, 550); wire("#111", j6, (j6[0], 9), (314.8, 9), (314.8, l[1]), l, w=5, n="13", at=(314.8, 128))
 j = [P(px, 143) for px in (255, 375)]; jx = (j[0][0]+j[1][0])/2; wire("#111", (300, IH), (300, 218.5), (318.8, 218.5), (318.8, 5.6), (jx, 5.6), (jx, j[0][1]), w=8, n="14", at=(318.8, 142))
 for x in (25.5+F, 105.5) if V240 else (39, 113.5): screw(x, C)
-for u, v in ((-17.145, -22.225), (17.145, 22.225)): screw(SX+23.25+u, SY+28.3+v)
+for u, v in ((-22.225, 17.145), (22.225, -17.145)): screw(SX+28.3+u, SY+23.25+v)
 for u in (3, 29):
     for v in (3, 49): screw(MX+u, MY+v)
 o += dots
