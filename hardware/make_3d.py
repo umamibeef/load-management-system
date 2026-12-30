@@ -21,7 +21,7 @@ def apply():
     os.makedirs("3d", exist_ok=True)
     for n, f in SHAPES.items():
         open(f"3d/{n}.wrl", "w").write("#VRML V2.0 utf8\n" + f())
-        p = f"shedbox.pretty/{n}.kicad_mod"; t = open(p).read(); path = "${KIPRJMOD}/3d/" + n + ".wrl"
+        p = f"LS-parts.pretty/{n}.kicad_mod"; t = open(p).read(); path = "${KIPRJMOD}/3d/" + n + ".wrl"
         if "(model " in t: t = re.sub(r'\(model "[^"]*"', lambda _: f'(model "{path}"', t)
         else: t = t.rstrip()[:-1] + f'\t(model "{path}"\n\t\t(offset (xyz 0 0 0))\n\t\t(scale (xyz 1 1 1))\n\t\t(rotate (xyz 0 0 0))\n\t)\n)\n'
         open(p, "w").write(t)

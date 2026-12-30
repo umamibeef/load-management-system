@@ -306,7 +306,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:SOIC-16_3.9x9.9mm_P1.27mm"
+		(property "Footprint" "LS-parts:SOIC-16_3.9x9.9mm_P1.27mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -739,7 +739,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:SOT-89-3_Handsoldering"
+		(property "Footprint" "LS-parts:SOT-89-3_Handsoldering"
 			(at 5.08 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -971,7 +971,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 0.9652 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1126,7 +1126,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "LS-parts:CP_Radial_D8.0mm_P3.50mm"
 			(at 0.9652 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1304,7 +1304,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+		(property "Footprint" "LS-parts:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
 			(at 0.9652 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1459,7 +1459,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+		(property "Footprint" "LS-parts:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 			(at 0.9652 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1615,7 +1615,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+		(property "Footprint" "LS-parts:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
 			(at 0.9652 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1771,7 +1771,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+		(property "Footprint" "LS-parts:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
 			(at 0.9652 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1919,7 +1919,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:ESP32-S3-WROOM-1"
+		(property "Footprint" "LS-parts:ESP32-S3-WROOM-1"
 			(at 0 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2788,7 +2788,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:Fuseholder_Littelfuse_Nano2_154x"
+		(property "Footprint" "LS-parts:Fuseholder_Littelfuse_Nano2_154x"
 			(at -1.778 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2913,7 +2913,7 @@
 (symbol "GL5050RGB01-A" (exclude_from_sim no) (in_bom yes) (on_board yes)
 		(property "Reference" "LED" (at -5.08 6.35 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "GL5050RGB01-A" (at 5.08 6.35 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "shedbox:LED_RGB_Guiguang_GL5050RGB01-A" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LS-parts:LED_RGB_Guiguang_GL5050RGB01-A" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "MPN" "GL5050RGB01-A" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "LCSC" "C51933351" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -3073,7 +3073,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "LS-parts:PinHeader_1x02_P2.54mm_Vertical"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3237,7 +3237,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical"
+		(property "Footprint" "LS-parts:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3457,7 +3457,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
+		(property "Footprint" "LS-parts:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3630,7 +3630,7 @@
 (symbol "LMR51606XFDBVR" (exclude_from_sim no) (in_bom yes) (on_board yes)
 		(property "Reference" "U" (at -7.62 11.43 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "LMR51606XFDBVR" (at 7.62 11.43 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "shedbox:SOT-23-6_Handsoldering" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LS-parts:SOT-23-6_Handsoldering" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "MPN" "LMR51606XFDBVR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "LMR51606XFDBVR_0_1" (rectangle (start -7.62 10.16) (end 7.62 -10.16) (stroke (width 0.254) (type default)) (fill (type background))))
@@ -3672,7 +3672,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:SO-4_4.4x3.6mm_P2.54mm"
+		(property "Footprint" "LS-parts:SO-4_4.4x3.6mm_P2.54mm"
 			(at -5.08 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4068,7 +4068,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:L_Sunlord_SWPA5040S"
+		(property "Footprint" "LS-parts:L_Sunlord_SWPA5040S"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4241,7 +4241,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:SOIC-18W_7.5x11.6mm_P1.27mm"
+		(property "Footprint" "LS-parts:SOIC-18W_7.5x11.6mm_P1.27mm"
 			(at 0 -26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4672,7 +4672,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:SOT-23_Handsoldering"
+		(property "Footprint" "LS-parts:SOT-23_Handsoldering"
 			(at 5.08 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4902,7 +4902,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:SOT-23_Handsoldering"
+		(property "Footprint" "LS-parts:SOT-23_Handsoldering"
 			(at 5.08 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5132,7 +5132,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"
+		(property "Footprint" "LS-parts:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"
 			(at 1.27 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5298,7 +5298,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"
+		(property "Footprint" "LS-parts:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"
 			(at 1.27 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5577,7 +5577,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:PhoenixContact_MCV_1,5_5-G-3.81_1x05_P3.81mm_Vertical"
+		(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_5-G-3.81_1x05_P3.81mm_Vertical"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5943,7 +5943,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:PhoenixContact_MCV_1,5_9-G-3.81_1x09_P3.81mm_Vertical"
+		(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_9-G-3.81_1x09_P3.81mm_Vertical"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6523,7 +6523,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at -1.778 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6663,7 +6663,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "LS-parts:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at -1.778 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6803,7 +6803,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder"
+		(property "Footprint" "LS-parts:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder"
 			(at -1.778 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6945,7 +6945,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:D_SMB_Handsoldering"
+		(property "Footprint" "LS-parts:D_SMB_Handsoldering"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7112,7 +7112,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:D_SMB_Handsoldering"
+		(property "Footprint" "LS-parts:D_SMB_Handsoldering"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7279,7 +7279,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:D_SOD-123F"
+		(property "Footprint" "LS-parts:D_SOD-123F"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7446,7 +7446,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:D_SMA_Handsoldering"
+		(property "Footprint" "LS-parts:D_SMA_Handsoldering"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7613,7 +7613,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:D_SMA_Handsoldering"
+		(property "Footprint" "LS-parts:D_SMA_Handsoldering"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7777,7 +7777,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile"
+		(property "Footprint" "LS-parts:SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8167,7 +8167,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:SW_SPST_PTS645Sx43SMTR92"
+		(property "Footprint" "LS-parts:SW_SPST_PTS645Sx43SMTR92"
 			(at 0 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8301,7 +8301,7 @@
 (symbol "TCAN3414DR" (exclude_from_sim no) (in_bom yes) (on_board yes)
 		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "TCAN3414DR" (at 7.62 8.89 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "shedbox:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LS-parts:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "MPN" "TCAN3414DR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TCAN3414DR_0_1" (rectangle (start -7.62 7.62) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background))))
@@ -8347,7 +8347,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "LS-parts:TestPoint_Pad_D1.5mm"
 			(at 5.08 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8468,7 +8468,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "shedbox:SOT-23-6_Handsoldering"
+		(property "Footprint" "LS-parts:SOT-23-6_Handsoldering"
 			(at 1.016 -6.731 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8930,7 +8930,7 @@
 				)
 			)
 		)
-		(property "Footprint" "shedbox:USB_C_ShouHan_TYPE-C-16PLC-H10.0_Vertical"
+		(property "Footprint" "LS-parts:USB_C_ShouHan_TYPE-C-16PLC-H10.0_Vertical"
 			(at 3.81 0 0)
 			(show_name no)
 			(do_not_autoplace no)

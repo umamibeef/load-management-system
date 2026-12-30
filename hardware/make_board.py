@@ -2,22 +2,22 @@
 
 Run with KiCad's own Python:
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 make_board.py
-Overwrites shed-controller.kicad_pcb, so stop running it once the board is being laid out by hand.
+Overwrites LS-RU-CTRL.kicad_pcb, so stop running it once the board is being laid out by hand.
 """
 import os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; OUT = "shed-controller.kicad_pcb"
+CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; OUT = "LS-RU-CTRL.kicad_pcb"
 W, H = 80, 107.5; X0, Y0 = 8.1, 3.6
-net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "shed-controller.kicad_sch"], check=True, capture_output=True)
+net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LS-RU-CTRL.kicad_sch"], check=True, capture_output=True)
 t = open(net).read(); head, nets = t.split("(nets", 1)
 C = {}
 for b in re.split(r'\(comp\s+\(ref ', head)[1:]:
-    r = re.match(r'"([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(footprint "shedbox:([^"]*)"', b); path = re.search(r'\(sheetpath.*?\(tstamps "([^"]*)"', b, re.S)[1]
+    r = re.match(r'"([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(footprint "LS-parts:([^"]*)"', b); path = re.search(r'\(sheetpath.*?\(tstamps "([^"]*)"', b, re.S)[1]
     C[r[1]] = (r[2], r[3], path + re.findall(r'\(tstamps "([^"]*)"\)', b)[-1])
 bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; F = {}
 for ref, (val, fp, path) in C.items():
-    f = pcbnew.FootprintLoad("shedbox.pretty", fp); f.SetFPID(pcbnew.LIB_ID("shedbox", fp)); f.SetReference(ref); f.SetValue(val); f.SetPath(pcbnew.KIID_PATH(path)); bd.Add(f); F[ref] = f
+    f = pcbnew.FootprintLoad("LS-parts.pretty", fp); f.SetFPID(pcbnew.LIB_ID("LS-parts", fp)); f.SetReference(ref); f.SetValue(val); f.SetPath(pcbnew.KIID_PATH(path)); bd.Add(f); F[ref] = f
 for b in re.split(r'\(net\s+\(code ', nets)[1:]:
     n = pcbnew.NETINFO_ITEM(bd, re.search(r'\(name "([^"]*)"', b)[1]); bd.Add(n)
     for r, p in re.findall(r'\(ref "([^"]+)"\)\s+\(pin "([^"]+)"', b):
@@ -74,7 +74,7 @@ put("J5", 45.6, 34.3); put("D6", 45.6, 40.6); put("D8", 45.6, 44.9); line("R8 R9
 line("TP1 TP2 TP3 TP4 TP8 TP9", 3, 39.8, dy=3.6)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
 for k, (x, y) in enumerate((x, H/2 - 2.8 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
-    f = pcbnew.FootprintLoad("shedbox.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("shedbox", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
+    f = pcbnew.FootprintLoad("LS-parts.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("LS-parts", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
     f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); f.Reference().SetVisible(False); bd.Add(f); taken[f"H{k+1}"] = (x-3.1, y-3.1, 6.2, 6.2)   # roughly the round keep-clear area; the design rule check tests the exact circle
 for r in F:
     if r not in taken: print("NOT PLACED", r)
@@ -135,7 +135,7 @@ for x, y, w, h in ((FX-.3, FY-.3, FW+.6, .6), (FX-.3, FY+FH-.3, FW+.6, .6), (FX-
     bar = rectangle(x, y, w, h, pcbnew.F_Cu, 0, True); bar.SetHasSolderMask(True); bar.SetNet(bd.FindNet("GND"))
 LX = FX+1.4
 word("LOAD SHEDDER REMOTE UNIT", LX, FY+1.55, 1.12, left=True)
-word("CONTROL BOARD  REV A", LX, FY+3.2, .92, left=True); word("24 V DC CLASS 2  1 A MAX", LX, FY+4.7, .92, left=True)
+word("4-CHANNEL CONTROL BOARD", LX, FY+3.2, .92, left=True); word("REV A  24 V DC CLASS 2  1 A MAX", LX, FY+4.7, .92, left=True)
 rectangle(LX, FY+5.75, FW-2.8, 2.5, pcbnew.F_SilkS, .1, True)
 word("F1   1 A SLOW   125 V", 6.8, mid("F1")[1], 1, 90);
 word("USB", 53.7, 41, 1); word("STATUS", taken["LED1"][0]+.3, 33.1, 1, left=True); word("BOOT", 67.6, mid("S1")[1], 1); word("RESET", 68.1, mid("S2")[1], 1); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)

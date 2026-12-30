@@ -7,14 +7,14 @@ import os, re, shutil, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ".")
 from kisch import *
 
-pr = Project("shed-controller")
+pr = Project("LS-RU-CTRL")
 FPD = {}
 def add(new, body, fp=None, mpn=None, lcsc=None, value=None):
     """fp: 'Library:Name' copied into the project, or a name made below."""
     if fp:
         if ":" in fp: l, n = fp.split(":"); FPD[n] = f"{FPS}{l}.pretty/{n}.kicad_mod"
         else: n = fp
-        body = setprop(body, "Footprint", "shedbox:" + n)
+        body = setprop(body, "Footprint", "LS-parts:" + n)
     body = setprop(body, "Value", value or new)
     if mpn: body = setprop(body, "MPN", mpn)
     if lcsc: body = setprop(body, "LCSC", lcsc)
@@ -70,7 +70,7 @@ def fp(name, descr, pads, body, court, kind):
     for i, (n, x, y, w, h, *d) in enumerate(pads):
         if d: t += f'(pad "{n}" thru_hole {"oval" if len(d)>1 else "circle"} (at {x} {y}) (size {w} {h}) (drill {"oval "+str(d[0])+" "+str(d[1]) if len(d)>1 else d[0]}) (layers "*.Cu" "*.Mask") (uuid "{q(i)}"))\n'
         else: t += f'(pad "{n}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "{q(i)}"))\n'
-    open(f"shedbox.pretty/{name}.kicad_mod", "w").write(t + ")\n")
+    open(f"LS-parts.pretty/{name}.kicad_mod", "w").write(t + ")\n")
 XS = (-3.25, -2.3, -1.35, -0.45, 0.45, 1.35, 2.3, 3.25)
 usb = [(n, x, -0.7, 0.6, 0.6, 0.4) for n, x in zip(("A1","A4","A5","A6","A7","A8","A9","A12"), XS)] + [(n, x, 0.7, 0.6, 0.6, 0.4) for n, x in zip(("B12","B9","B8","B7","B6","B5","B4","B1"), XS)]
 usb += [("SH", x, y, 1.8, 0.9, 1.4, 0.5) for x in (-2, 2) for y in (-1.93, 1.93)]
@@ -247,9 +247,9 @@ s.place("D10", "USBLC6-2SC6", 48, 44, {"1": "LID_SDA", "6": "LID_SDA", "3": "LID
 s.place("J4", "KK_4", 68, 44, {"1": "LID_3V3", "2": "GND", "3": "LID_SDA", "4": "LID_SCL"}, val="Display", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((66, 44), (60, 44), (60, 48)); s.pw("GND", 60, 48)
 s.place("J6", "KK_4", 88, 44, {"1": "LID_3V3", "2": "GND", "3": "LID_SDA", "4": "LID_SCL"}, val="Metering", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((86, 44), (80, 44), (80, 48)); s.pw("GND", 80, 48)
 
-for n, src in FPD.items(): shutil.copy(src, f"shedbox.pretty/{n}.kicad_mod")
+for n, src in FPD.items(): shutil.copy(src, f"LS-parts.pretty/{n}.kicad_mod")
 # no solder paste under the ESP32's hidden pad, so the module can be replaced with an iron
-f = "shedbox.pretty/ESP32-S3-WROOM-1.kicad_mod"; t = open(f).read(); i = 0
+f = "LS-parts.pretty/ESP32-S3-WROOM-1.kicad_mod"; t = open(f).read(); i = 0
 while (m := re.compile(r'\(pad "(41|)" smd').search(t, i)):
     b = block(t, m.start()); c = b.replace('"F.Paste"', "") if m[1] == "41" or '"F.Cu"' not in b else b
     if '"F.Cu"' not in c and '"F.Paste"' not in c and '"B.Cu"' not in c: c = ""
@@ -262,11 +262,11 @@ t = t.rstrip()[:-1] + '\t(fp_rect (start -9.8 -12.9) (end 9.8 13.7) (stroke (wid
 open(f, "w").write(t)
 # every symbol pin needs a pad with the same number
 for n, b in pr.lib.items():
-    q = re.search(r'"Footprint" "shedbox:([^"]*)"', b)
+    q = re.search(r'"Footprint" "LS-parts:([^"]*)"', b)
     if not q: continue
-    pads = set(re.findall(r'\(pad "([^"]+)"', open(f"shedbox.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
+    pads = set(re.findall(r'\(pad "([^"]+)"', open(f"LS-parts.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
     if ps - pads or (pads - ps): print("PIN AND PAD MISMATCH", n, "no pad:", sorted(ps-pads), "no pin:", sorted(pads-ps))
-open("shedbox.pretty/DIN_Clip_Hole_4.3mm.kicad_mod", "w").write('''(footprint "DIN_Clip_Hole_4.3mm"
+open("LS-parts.pretty/DIN_Clip_Hole_4.3mm.kicad_mod", "w").write('''(footprint "DIN_Clip_Hole_4.3mm"
 \t(version 20240108) (generator "make_schematic") (layer "F.Cu")
 \t(descr "Screw hole for Hammond 1427DINCLIP, #6 pan head screw")
 \t(property "Reference" "H**" (at 0 -4.6 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
@@ -280,13 +280,13 @@ open("shedbox.pretty/DIN_Clip_Hole_4.3mm.kicad_mod", "w").write('''(footprint "D
 ''')
 import make_3d; make_3d.apply()
 write(pr, "Load Shedder remote unit: control board")
-if not os.path.exists("shed-controller.kicad_pro"): open("shed-controller.kicad_pro", "w").write('{"meta": {"filename": "shed-controller.kicad_pro", "version": 1}}\n')
+if not os.path.exists("LS-RU-CTRL.kicad_pro"): open("LS-RU-CTRL.kicad_pro", "w").write('{"meta": {"filename": "LS-RU-CTRL.kicad_pro", "version": 1}}\n')
 
 # ---------------------------------------------------------------- check KiCad reads the same circuit that was intended
 import subprocess, tempfile
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 with tempfile.TemporaryDirectory() as d:
-    r = subprocess.run([CLI, "sch", "export", "netlist", "-o", d+"/n.net", "shed-controller.kicad_sch"], capture_output=True, text=True)
+    r = subprocess.run([CLI, "sch", "export", "netlist", "-o", d+"/n.net", "LS-RU-CTRL.kicad_sch"], capture_output=True, text=True)
     if r.returncode: sys.exit(r.stdout + r.stderr)
     t = open(d+"/n.net").read()
 got = {}

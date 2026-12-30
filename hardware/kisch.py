@@ -93,7 +93,7 @@ class Sheet:
             return f'(property "{k}" "{t}" (at {q[0]:.3f} {q[1]:.3f} {ta}) {"(hide yes) " if hid else ""}(effects (font (size 1.27 1.27)){jj}))'
         extra = "".join(prop(k, v2, (X, Y), True) for k, v2 in re.findall(r'\(property "(MPN|LCSC)" "([^"]*)"', b))
         m = f" (mirror {mir})" if mir else ""
-        s.o.append(f'(symbol (lib_id "shedbox:{sym}") (at {X} {Y} {rot}){m} (unit {unit}) (exclude_from_sim no) (in_bom {"no" if ref[0]=="#" or ref[:2]=="TP" else "yes"}) (on_board yes) (dnp no) (uuid "{uid(s.name,ref,unit)}") '
+        s.o.append(f'(symbol (lib_id "LS-parts:{sym}") (at {X} {Y} {rot}){m} (unit {unit}) (exclude_from_sim no) (in_bom {"no" if ref[0]=="#" or ref[:2]=="TP" else "yes"}) (on_board yes) (dnp no) (uuid "{uid(s.name,ref,unit)}") '
             + prop("Reference", ref, r, hide) + prop("Value", val, v, hide) + prop("Footprint", fpn, (X, Y), True) + prop("Datasheet", "", (X, Y), True) + extra
             + "".join(f'(pin "{n}" (uuid "{uid(s.name,ref,unit,n)}"))' for n in mine)
             + f'(instances (project "{pr.name}" (path "/{pr.root}/{s.id}" (reference "{ref}") (unit {unit})))))')
@@ -108,7 +108,7 @@ class Sheet:
             q = (round(p[0]+d[0]*U, 3), round(p[1]+d[1]*U, 3)); s.line(p, q); s.label_mm(net, q, out)
     def power(s, net, q):
         s.pr.pwr += 1; ref = f"#PWR{s.pr.pwr:03d}"; dy = 5.08 if net == "GND" else -5.08; s.pt.append(q)
-        s.o.append(f'(symbol (lib_id "shedbox:{net}") (at {q[0]} {q[1]} 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "{uid(s.name,ref)}") (property "Reference" "{ref}" (at {q[0]} {q[1]} 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "{net}" (at {q[0]} {q[1]+dy:.3f} 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at {q[0]} {q[1]} 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at {q[0]} {q[1]} 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "{uid(s.name,ref,1)}")) (instances (project "{s.pr.name}" (path "/{s.pr.root}/{s.id}" (reference "{ref}") (unit 1)))))')
+        s.o.append(f'(symbol (lib_id "LS-parts:{net}") (at {q[0]} {q[1]} 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "{uid(s.name,ref)}") (property "Reference" "{ref}" (at {q[0]} {q[1]} 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "{net}" (at {q[0]} {q[1]+dy:.3f} 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at {q[0]} {q[1]} 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at {q[0]} {q[1]} 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "{uid(s.name,ref,1)}")) (instances (project "{s.pr.name}" (path "/{s.pr.root}/{s.id}" (reference "{ref}") (unit 1)))))')
     def pw(s, net, x, y): s.power(net, (round((x+DX)*U, 3), round((y+DY)*U, 3)))
     def label(s, net, x, y, out=0): s.label_mm(net, (round((x+DX)*U, 3), round((y+DY)*U, 3)), out)
     def label_mm(s, net, q, out):
@@ -130,8 +130,8 @@ class Sheet:
         js = [q for q, n in ends.items() if n + 2*sum(inside(q, a, b) for a, b in s.w) >= 3]
         w = [f'(wire (pts (xy {a[0]} {a[1]}) (xy {b[0]} {b[1]})) (stroke (width 0) (type default)) (uuid "{uid(s.name,"w",a,b)}"))' for a, b in dict.fromkeys(s.w)]
         w += [f'(junction (at {q[0]} {q[1]}) (diameter 0) (color 0 0 0 0) (uuid "{uid(s.name,"j",q)}"))' for q in js]
-        used = sorted(set(re.findall(r'lib_id "shedbox:([^"]+)"', "".join(s.o))))
-        lib = "\n".join(s.pr.lib[n].replace(f'(symbol "{n}"', f'(symbol "shedbox:{n}"', 1) for n in used)
+        used = sorted(set(re.findall(r'lib_id "LS-parts:([^"]+)"', "".join(s.o))))
+        lib = "\n".join(s.pr.lib[n].replace(f'(symbol "{n}"', f'(symbol "LS-parts:{n}"', 1) for n in used)
         return f'(kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "{uid("file",s.name)}") (paper "{s.paper}")\n(title_block (title "{s.title}") (date "2026-12-29") (rev "0.1") (comment 1 "24 V DC Class 2. Not built or tested."))\n(lib_symbols\n{lib}\n)\n' + "\n".join(w + s.o) + f'\n(sheet_instances (path "/" (page "{page}")))\n)\n'
 def write(pr, title):
     boxes = []
@@ -140,6 +140,6 @@ def write(pr, title):
         boxes.append(f'(sheet (at {x} {y}) (size 60 25) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.15) (type solid)) (fill (color 0 0 0 0)) (uuid "{s.id}") (property "Sheetname" "{s.title}" (at {x} {y-1} 0) (effects (font (size 1.8 1.8)) (justify left bottom))) (property "Sheetfile" "{s.name}.kicad_sch" (at {x} {y+26} 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "{pr.name}" (path "/{pr.root}" (page "{i+2}")))))')
         open(s.name + ".kicad_sch", "w").write(s.render(i+2).replace(f'\n(sheet_instances (path "/" (page "{i+2}")))', ""))
     open(pr.name + ".kicad_sch", "w").write(f'(kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "{pr.root}") (paper "A4") (title_block (title "{title}") (date "2026-12-29") (rev "0.1")) (lib_symbols)\n' + "\n".join(boxes) + '\n(sheet_instances (path "/" (page "1")))\n)\n')
-    open("shedbox.kicad_sym", "w").write('(kicad_symbol_lib (version 20241209) (generator "kisch") (generator_version "9.0")\n' + "\n".join(pr.lib[k] for k in sorted(pr.lib)) + "\n)\n")
-    open("sym-lib-table", "w").write('(sym_lib_table (version 7) (lib (name "shedbox")(type "KiCad")(uri "${KIPRJMOD}/shedbox.kicad_sym")(options "")(descr "Every part on this board")))\n')
-    open("fp-lib-table", "w").write('(fp_lib_table (version 7) (lib (name "shedbox")(type "KiCad")(uri "${KIPRJMOD}/shedbox.pretty")(options "")(descr "Every footprint on this board")))\n')
+    open("LS-parts.kicad_sym", "w").write('(kicad_symbol_lib (version 20241209) (generator "kisch") (generator_version "9.0")\n' + "\n".join(pr.lib[k] for k in sorted(pr.lib)) + "\n)\n")
+    open("sym-lib-table", "w").write('(sym_lib_table (version 7) (lib (name "LS-parts")(type "KiCad")(uri "${KIPRJMOD}/LS-parts.kicad_sym")(options "")(descr "Every part on this board")))\n')
+    open("fp-lib-table", "w").write('(fp_lib_table (version 7) (lib (name "LS-parts")(type "KiCad")(uri "${KIPRJMOD}/LS-parts.pretty")(options "")(descr "Every footprint on this board")))\n')

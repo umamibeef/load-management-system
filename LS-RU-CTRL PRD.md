@@ -24,12 +24,13 @@ Every name goes from the system, to the unit, to the board. Each thing has one n
 | --- | --- | --- |
 | Load Shedder | The whole system | LS |
 | Base unit | The one box that decides what to shed and powers the trunk | LS-BU |
-| Remote unit 1, 2, 3... | A box that switches up to four circuits. The number is its address switch setting. | LS-RU |
+| Remote unit 1, 2, 3... | A box with four channels, so it can switch up to four circuits. The number is its address switch setting. | LS-RU |
 | Control board | The board in this document, one in each remote unit | LS-RU-CTRL |
 | Display board | The small board behind the lid display | LS-RU-DISP |
 | Metering board | The optional power metering board | LS-RU-METER |
 | Trunk | The cable that carries 24 V and CAN from the base unit to the remote units |  |
-| Circuit 1 to 4 | A household circuit. OUT1 switches circuit 1, IN1 is its contactor feedback and IN5 is its button. |  |
+| Channel 1 to 4 | The part of the control board that switches one circuit. Channel 1 is output OUT1, contactor feedback IN1 and button IN5. |  |
+| Circuit 1 to 4 | The household circuit that the channel with the same number switches |  |
 
 - “Box” means only the enclosure.
 - Order codes and files use the short code and the revision, for example `LS-RU-CTRL rev A`. Serial numbers add three digits: `LS-RU-CTRL-A-001`.
@@ -352,7 +353,7 @@ Placed by `hardware/make_board.py`, which also checks for overlaps. All 204 part
 - **Keep signals away from the converter:** No signal trace runs through or under the power rectangle, on either layer, and the 0 V copper beneath it stays unbroken. The inputs run up to the processor between the address chip and the switches. The CAN signals leave to the right, below the rectangle, and run up the middle of the board. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
 - The display and metering connectors are side by side on the top edge, with the power and CAN lights below them. The processor is at the top right. The RGB status light, BOOT, RESET and the address switch are stacked in one close column below it, about 14 mm in from the right edge, with USB level with the light. The watchdog and the address expander are stacked to the left of that column, with the watchdog beside the output drivers it controls.
 - Repeated circuits are laid out as identical columns: four for the outputs, with their small parts three across, and eight for the inputs. The master switch uses the same columns as the outputs.
-- The printing covers what someone at the box needs. Connectors have a title, and the terminals people wire by hand (J1, J2 and J3) have a name on every pin. A label with a bare copper frame carries the names of the system, unit and board, the revision and the rating, with a white strip to write the box and serial numbers on. The frame is connected to 0 V, and top-side tracks have to go around it or change to the back. Lights, buttons, the address switch, the fuse and the test points are labelled with what they do. The main chips have their part names. All other part names are in the KiCad files only.
+- The printing covers what someone at the box needs. Connectors have a title, and the terminals people wire by hand (J1, J2 and J3) have a name on every pin. A label with a bare copper frame carries the names of the system, unit and board, the number of channels, the revision and the rating, with a white strip to write the box and serial numbers on. The frame is connected to 0 V, and top-side tracks have to go around it or change to the back. Lights, buttons, the address switch, the fuse and the test points are labelled with what they do. The main chips have their part names. All other part names are in the KiCad files only.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
 - USB-C is to the left of the status light, about 15 mm from the antenna, with its protection chip, clamp and two resistors around it. Its two data tracks run around the left side of the processor to pins at the module’s top left. It is an upright socket facing the lid, so the cable plugs in from the front.
 - J1’s power pins are on its left and its CAN pins on its right, so power goes up the left edge and the CAN parts sit toward the middle. They are lined up behind the connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip. The transistor that drives the CAN light is further up, to stay 5 mm from the input wires.
@@ -404,9 +405,9 @@ J6 is wired the same as J4. There is no interrupt or reset wire. The control boa
 
 ## Schematic
 
-The schematic is a KiCad 10 project in `hardware/`: open `shed-controller.kicad_pro`. `hardware/shed-controller.pdf` is a printout. There is one sheet each for power, processor and USB, CAN, outputs, watchdog, inputs, and address with display and metering.
+The schematic is a KiCad 10 project in `hardware/`: open `LS-RU-CTRL.kicad_pro`. `hardware/LS-RU-CTRL.pdf` is a printout. There is one sheet each for power, processor and USB, CAN, outputs, watchdog, inputs, and address with display and metering.
 
-- Every part comes from the project’s own library, `shedbox`, which holds its symbol, footprint and maker’s part number.
+- Every part comes from the project’s own library, `LS-parts`, which holds its symbol, footprint and maker’s part number.
 - `hardware/make_schematic.py` wrote the files. It checks that KiCad reads the same connections that were intended, and that every pin has a matching pad. Stop running it once the schematic is edited by hand, because it overwrites.
 - KiCad’s electrical rule check passes with no errors or warnings.
 - `hardware/make_board.py` places every part on the board at its real size, with no tracks, for the 3D view in `images/board-3d.png`. Every part has a 3D shape. The USB socket, RGB light, fuse holder and resettable fuses use simple shapes made in `hardware/make_3d.py`.

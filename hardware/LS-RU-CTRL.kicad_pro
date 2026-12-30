@@ -264,7 +264,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "shed-controller.kicad_pro",
+    "filename": "LS-RU-CTRL.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -313,8 +313,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "shed-controller.kicad_sch",
-        "name": "shed-controller",
+        "filename": "LS-RU-CTRL.kicad_sch",
+        "name": "LS-RU-CTRL",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]
