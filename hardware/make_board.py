@@ -126,17 +126,14 @@ def mid(ref): x, y, w, h = taken[ref]; return x+w/2, y+h/2
 for ref, title, names, y, ty, size in (("J2", "J2 OUTPUTS", "OUT1 OUT2 OUT3 OUT4 0V", 2.8, 1.25, .9), ("J4", "J4 DISPLAY", "", 2.8, 2.6, .8), ("J6", "J6 METERING", "", 2.8, 2.6, .8),
                                  ("J1", "J1 TRUNK", "SHLD +24V 0V CANH CANL", 105.4, 106.65, .9), ("J3", "J3 INPUTS   1-4 CONTACTORS   5-8 BUTTONS", "+24V IN1 IN2 IN3 IN4 IN5 IN6 IN7 IN8", 105.4, 106.65, .9)):
     for k, n in enumerate(names.split()): word(n, pin(ref, k+1)[0], y, size)
-    word(title, mid(ref)[0], ty, 1.1 if ty < 50 else 1)
-# the board's own label, in a clear space kept for it, with a white patch to write the box and serial number on
-LX, LY, LW, LH = X0+.2, 52, 28, 9.6
-def box(x, y, w, h, fill):
-    b = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); b.SetStart(pcbnew.VECTOR2I(mm(x), mm(y))); b.SetEnd(pcbnew.VECTOR2I(mm(x+w), mm(y+h)))
-    b.SetLayer(pcbnew.F_SilkS); b.SetWidth(mm(.15)); b.SetFilled(fill); bd.Add(b)
-box(LX, LY, LW, LH, False)
-word("SHED BOX CONTROLLER", LX+LW/2, LY+1.6, 1.5); word("REV A   24 V DC CLASS 2   1 A MAX", LX+LW/2, LY+3.8, .9)
-word("BOX", LX+2.2, LY+7.2, 1); box(LX+4.2, LY+5.3, 6, 3.7, True); word("SERIAL", LX+13.8, LY+7.2, 1); box(LX+17, LY+5.3, 10.2, 3.7, True)
+    word(title, taken[ref][0]+.45, ty, 1.1 if ty < 50 else 1, left=True)
+# the board's own label, all lined up on the left, with one white strip to write the box and serial number on
+LX, LY = X0+.45, 52.2
+word("SHED BOX CONTROLLER", LX, LY+1, 1.5, left=True); word("REV A  24 V DC CLASS 2  1 A MAX", LX, LY+3.5, 1, left=True)
+b = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); b.SetStart(pcbnew.VECTOR2I(mm(LX), mm(LY+5.1))); b.SetEnd(pcbnew.VECTOR2I(mm(LX+27), mm(LY+8.9)))
+b.SetLayer(pcbnew.F_SilkS); b.SetWidth(mm(.15)); b.SetFilled(True); bd.Add(b)
 word("F1   1 A SLOW   125 V", 6.8, mid("F1")[1], 1, 90);
-word("USB", 53.7, 41, 1); word("STATUS", COL, 33.1, 1); word("BOOT", 67.6, mid("S1")[1], 1); word("RESET", 68.1, mid("S2")[1], 1); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
+word("USB", 53.7, 41, 1); word("STATUS", taken["LED1"][0]+.3, 33.1, 1, left=True); word("BOOT", 67.6, mid("S1")[1], 1); word("RESET", 68.1, mid("S2")[1], 1); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
 for k, v in enumerate("1248"): word(v, pin("SW1", k+1)[0], 67.5, 1)
 word("PWR", 42.3, mid("LED2")[1], 1); word("CAN", 42.3, mid("LED3")[1], 1); word("TERM", 17.2, 84.25); word("U1", 63.4, 9.9, 1)
 for i in range(4): word(f"OUT{i+1}", mid(f"LED{4+i}")[0], mid(f"LED{4+i}")[1]+1.75, .9)
