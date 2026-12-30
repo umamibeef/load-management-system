@@ -35,7 +35,7 @@ def line(refs, x, y, dx=0, dy=0, rot=0):
     """several parts in a straight row or column, dx or dy apart"""
     for k, r in enumerate(refs.split()): put(r, x+k*dx, y+k*dy, rot)
 # ---- the grid. Left half: four 7.15 mm columns under J2, all the way down. Right half: starts at XR, under J4 and over J3
-PC, XR, COL = 7.15, 37.1, 60
+PC, XR, COL = 7.15, 37.1, 58.6
 put("J2", X0, Y0, 180); put("J4", XR, Y0); put("J6", 49.3, Y0)   # J2 sits over J1, and J4 starts where J3 does
 put("J1", X0, 96.3); put("F3", 30.8, 98, 90); put("J3", XR, 96.3)   # J3 and the input parts stay over 5 mm from the CAN parts
 # four output channels, one column each: the three transistors, then the small parts standing three across
@@ -68,14 +68,20 @@ line("R53 R54 R55", XR, 25.1, dy=2.4); line("C5 C6 C21", 44.2, 24.9, dy=2.4)
 put("U5", XR, 33.6); put("U6", XR, 47.6); put("Q6", XR, 60.2); line("R13 R14", 45, 60, dy=2.2); put("C30", 49.3, 52.8)
 # what a person looks at, plugs in and presses: one close column centred on COL, with USB level with the light
 put("LED1", COL-3.55, 34.2); put("S1", COL-5.1, 40.5); put("S2", COL-5.1, 47.8); put("SW1", COL-6.2, 55.1, 90)
-line("R10 R11 R12", 66.4, 33.6, dy=2.2); put("R7", 66.4, 40.2); line("TP5 TP6 TP7", 71.9, 41.6, dy=2.75); put("JP2", 66.9, 55.8)
-put("J5", 45.6, 34.3); put("D6", 45.6, 40.6); put("D8", 45.6, 44.9); line("R8 R9", 49.3, 47.8, dy=2.2)
+line("R10 R11 R12 R7", 65, 33.6, dy=2.2); line("TP5 TP6 TP7", 71.1, 41.6, dy=2.75); put("JP2", 65, 55.8)
+put("J5", 44.6, 34.3); put("D6", 45, 40.6); put("D8", 45, 44.9); line("R8 R9", 49.3, 47.8, dy=2.2)
 # power test points in a column on the left edge, between the clip screws
-line("TP1 TP2 TP3 TP4 TP8 TP9", 3, 39.8, dy=3.6)
+line("TP1 TP2 TP3 TP4 TP8 TP9", 3.8, 39.8, dy=3.6)
 # two Hammond 1427DINCLIP clips on the back, one at each side: holes 29.75 mm apart, 4.3 mm for the #6 screws and the clip's tolerance
 for k, (x, y) in enumerate((x, H/2 - 2.8 + d) for x in (4.3, W-4.3) for d in (-14.875, 14.875)):
     f = pcbnew.FootprintLoad("LS-parts.pretty", "DIN_Clip_Hole_4.3mm"); f.SetFPID(pcbnew.LIB_ID("LS-parts", "DIN_Clip_Hole_4.3mm")); f.SetReference(f"H{k+1}"); f.SetValue("DIN clip screw")
     f.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); f.Reference().SetVisible(False); bd.Add(f); taken[f"H{k+1}"] = (x-3.1, y-3.1, 6.2, 6.2)   # roughly the round keep-clear area; the design rule check tests the exact circle
+# from Hammond's drawing: the clip is 10 mm wide, its body runs from 5.85 mm above the top hole to 4.5 mm below the bottom one, and its spring tab ends 11.15 mm above the top hole
+HT, HB = H/2 - 2.8 - 14.875, H/2 - 2.8 + 14.875; CLIPS = [(c-5, HT-5.85, c+5, HB+4.5) for c in (4.3, W-4.3)]
+for f in bd.GetFootprints():
+    for q in f.Pads():
+        b = q.GetBoundingBox(); b = (b.GetLeft()/1e6, b.GetTop()/1e6, b.GetRight()/1e6, b.GetBottom()/1e6)
+        if q.GetDrillSize().x and f.GetReference()[0] != "H" and any(b[0] < c[2]+.4 and b[2] > c[0]-.4 and b[1] < c[3]+.4 and b[3] > c[1]-.4 for c in CLIPS): print("solder joint under a DIN clip:", f.GetReference(), q.GetNumber())
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 for r, (x, y, w, h) in taken.items():
@@ -120,6 +126,9 @@ def word(txt, x, y, size=.8, rot=0, left=False):
     bd.Add(t); b = ink(t)
     if not clear(b, .03): print("printing touches something:", txt, [round(v, 1) for v in b])
     solid.append(b)
+for x, y in ((.5, .5), (W-2.1, CY+.5)):   # a white band down each side
+    b = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); b.SetStart(pcbnew.VECTOR2I(mm(x), mm(y))); b.SetEnd(pcbnew.VECTOR2I(mm(x+1.6), mm(H-.5))); b.SetLayer(pcbnew.F_SilkS); b.SetWidth(0); b.SetFilled(True); bd.Add(b)
+    solid.append((x, y, x+1.6, H-.5))
 def pin(ref, n):
     p = next(p for p in F[ref].Pads() if p.GetNumber() == str(n)).GetPosition(); return p.x/1e6, p.y/1e6
 def mid(ref): x, y, w, h = taken[ref]; return x+w/2, y+h/2
@@ -138,19 +147,40 @@ word("LOAD SHEDDER REMOTE UNIT", LX, FY+1.55, 1.12, left=True)
 word("4-CHANNEL CONTROL BOARD", LX, FY+3.2, .92, left=True); word("REV A  24 V DC CLASS 2  1 A MAX", LX, FY+4.7, .92, left=True)
 rectangle(LX, FY+5.75, FW-2.8, 2.5, pcbnew.F_SilkS, .1, True)
 word("F1   1 A SLOW   125 V", 6.8, mid("F1")[1], 1, 90);
-word("USB", 53.7, 41, 1); word("STATUS", taken["LED1"][0]+.3, 33.1, 1, left=True); word("BOOT", 66.2, mid("S1")[1], 1, left=True); word("RESET", 66.2, mid("S2")[1], 1, left=True); word("ADDRESS", 52.8, mid("SW1")[1], 1, 90)
+word("USB", 52, 41, 1); word("STATUS", taken["LED1"][0]+.3, 33.1, 1, left=True); word("BOOT", 65.2, mid("S1")[1], 1, left=True); word("RESET", 65.2, mid("S2")[1], 1, left=True); word("ADDRESS", 51.4, mid("SW1")[1], 1, 90)
 for k, v in enumerate("1248"): word(v, pin("SW1", k+1)[0], 67.5, 1)
 word("PWR", 42.3, mid("LED2")[1], 1); word("CAN", 42.3, mid("LED3")[1], 1); word("TERM", 17.2, 84.25); word("U1", 63.4, 9.9, 1)
 for i in range(4): word(f"OUT{i+1}", mid(f"LED{4+i}")[0], mid(f"LED{4+i}")[1]+1.75, .9)
 for i in range(8): word(f"IN{i+1}", mid(f"LED{8+i}")[0]-.2, 69.8, .9)
 for t, n in (("TP1", "+24V"), ("TP2", "VIN"), ("TP3", "3V3"), ("TP4", "0V"), ("TP8", "MASTER"), ("TP9", "WD OK")): word(n, mid(t)[0]-.1, mid(t)[1]+1.8, .9)
-for t, n in (("TP7", "BEAT"), ("TP5", "TX"), ("TP6", "RX")): word(n, 74.6, mid(t)[1], 1, left=True)
-for k in (1, 2): word(f"+{k}", 73.4, pin("JP2", 2*k-1)[1], 1, left=True)
+for t, n in (("TP7", "BEAT"), ("TP5", "TX"), ("TP6", "RX")): word(n, 73.8, mid(t)[1], 1, left=True)
+for k in (1, 2): word(f"+{k}", 71.5, pin("JP2", 2*k-1)[1], 1, left=True)
 word("CHANNELS", taken["JP2"][0]+.45, 55.3, 1, left=True)
 UP, DN, LF, RT, LV, RV = (0, -1, 0), (0, 1, 0), (-1, 0, 0), (1, 0, 0), (-1, 0, 90), (1, 0, 90)
 SIDE = {}   # which side of the part its name goes, the same for every part in a group
 SIDE.update({"U5": UP, "U6": UP, "U2": RV})
 PRINTED = "U2 U4 U5 U6".split()   # only the main chips; every other part's name is in the KiCad files, not on the board
+# back of the board: where the two DIN clips and the rail go, and which way up the clips are
+def back(kind, line, *pts, fill=False):
+    b = pcbnew.PCB_SHAPE(bd, kind); q = [pcbnew.VECTOR2I(mm(x), mm(y)) for x, y in pts]; b.SetLayer(pcbnew.B_SilkS); b.SetWidth(mm(line))
+    if kind == pcbnew.SHAPE_T_POLY: b.SetPolyPoints(q)
+    else: b.SetStart(q[0]); b.SetEnd(q[1])
+    b.SetFilled(fill); bd.Add(b)
+def dashes(*pts):
+    for (x, y), (a, b) in zip(pts, pts[1:]):
+        n = max(1, round((abs(a-x)+abs(b-y)+1)/2.5)); step = ((a-x)/n, (b-y)/n)
+        for k in range(n): back(pcbnew.SHAPE_T_SEGMENT, .2, (x+step[0]*k, y+step[1]*k), (x+step[0]*(k+.6), y+step[1]*(k+.6)))
+def back_word(txt, x, y, size, rot=0):
+    t = pcbnew.PCB_TEXT(bd); t.SetText(txt); style(t, x, y, size, rot); t.SetLayer(pcbnew.B_SilkS); t.SetMirrored(True); bd.Add(t)
+SEG, HM = pcbnew.SHAPE_T_SEGMENT, (HT+HB)/2
+for a, t, b, u in CLIPS:
+    a, b = max(a, .5), min(b, W-.5); m = (4.3 if a < 9 else W-4.3)
+    back(pcbnew.SHAPE_T_RECT, .2, (a, max(t, CY+.5) if a > 9 else t), (b, u))
+    back_word("DIN CLIP", m, HM+4.6, 1.5, 90); back_word("TAB UP", m, HM-5, 1.2, 90)
+    back(SEG, .3, (m+2.6, HM+2), (m+2.6, HM-8)); back(pcbnew.SHAPE_T_POLY, .1, (m+2.6, HM-10), (m+1.7, HM-7.8), (m+3.5, HM-7.8), fill=True)
+dashes((.5, HT-5.85), (.5, HT-11.15), (9.3, HT-11.15), (9.3, HT-5.85)); back_word("TAB", 4.9, HT-8.5, 1.2)   # the right clip's tab is in the cut-out corner
+for y in (HB+1.4, HB+1.4-35): dashes((9.8, y), (W-9.8, y))
+back_word("35 mm DIN RAIL", W/2, HB-.5, 1.5)
 missing = []
 NAMED = "C1 D5 JP2 JP1 U1 J1 J2 J3 J4 J5 J6 F1 S1 S2 SW1 LED1".split()
 for r in sorted(F, key=lambda r: (r[0] not in "UQL", r)):
