@@ -1,5 +1,5 @@
 (version 1)
-# The eight input wires come from the line-voltage compartment, so other tracks and copper areas stay 5 mm away.
+# The four feedback wires come from the line-voltage compartment, so other tracks and copper areas stay 5 mm away.
 # Exceptions: their own 24 V supply, and the GND return of each optocoupler.
 (rule "input wires to other tracks"
   (constraint clearance (min 5mm))
@@ -14,4 +14,4 @@
 # Some GND pins of the connectors reach the front copper by one bridge only. They also join the back.
 (rule "connector GND pins"
   (constraint min_resolved_spokes 1)
-  (condition "A.Reference == 'J2' || A.Reference == 'J5' || A.Reference == 'J6'"))
+  (condition "A.Reference == 'J1' || A.Reference == 'J4' || A.Reference == 'J5' || A.Reference == 'J6'"))

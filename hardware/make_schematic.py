@@ -45,11 +45,12 @@ add("74HC123D", std("74xx", "74HC123", "74HC123D"), "Package_SO:SOIC-16_3.9x9.9m
 add("USBLC6-2SC6", std("Power_Protection", "USBLC6-2SC6"), "Package_TO_SOT_SMD:SOT-23-6_Handsoldering", mpn="USBLC6-2SC6")
 add("LTV-354T-A", std("Isolator", "LTV-354T", "LTV-354T-A"), "Package_SO:SO-4_4.4x3.6mm_P2.54mm", mpn="LTV-354T-A", lcsc="C10802")
 add("SW_Button", std("Switch", "SW_Push", "SW_Button"), "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92", mpn="PTS645SK43SMTR92LFS")
-P5, P9 = [f"Connector_Phoenix_MC:PhoenixContact_MCV_1,5_{n}-G-3.81_1x{n:02d}_P3.81mm_Vertical" for n in (5, 9)]
+P5, P4 = [f"Connector_Phoenix_MC:PhoenixContact_MCV_1,5_{n}-G-3.81_1x{n:02d}_P3.81mm_Vertical" for n in (5, 4)]
 add("Phoenix_5", std("Connector", "Screw_Terminal_01x05", "Phoenix_5"), P5, mpn="1803455", value="Phoenix 1803455")
-add("Phoenix_9", std("Connector", "Screw_Terminal_01x09", "Phoenix_9"), P9, mpn="1803497", value="Phoenix 1803497")
+add("Phoenix_4", std("Connector", "Screw_Terminal_01x04", "Phoenix_4"), P4, mpn="1803442", value="Phoenix 1803442")
 add("Link_Socket", std("Connector_Generic_MountingPin", "Conn_01x04_MountingPin", "Link_Socket"), "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", mpn="SM04B-SRSS-TB(LF)(SN)", value="Qwiic socket")
 add("KK_4", std("Connector_Generic", "Conn_01x04", "KK_4"), "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical", mpn="22-23-2041", value="Molex 22-23-2041")
+add("KK_5", std("Connector_Generic", "Conn_01x05", "KK_5"), "Connector_Molex:Molex_KK-254_AE-6410-05A_1x05_P2.54mm_Vertical", mpn="22-23-2051", value="Molex 22-23-2051")
 add("Jumper_120R", std("Jumper", "Jumper_2_Open", "Jumper_120R"), "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", mpn="PZ254V-11-02P", value="Fit to terminate")
 add("USB_C", std("Connector", "USB_C_Receptacle_USB2.0_16P", "USB_C"), "Connector_USB:USB_C_Receptacle_GCT_USB4085", mpn="USB4085-GF-A")
 add("Header_Test", std("Connector_Generic", "Conn_01x06", "Header_Test"), "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", mpn="PZ254V-11-06P", value="Test header, not fitted")
@@ -190,8 +191,8 @@ def channel(i, ox, oy):
     two(s, "C_0805", ox+30, oy+7, S, "GND", "100n", q="1"); s.wire((ox+30, oy+5), (ox+30, oy+5.5))
     two(s, "R_0805", ox+40, oy+3, O, f"CH{i}_L", "22k", q="2"); s.place(nx("LED"), "LED_YG", ox+40, oy+6, {"2": f"CH{i}_L", "1": "GND"}, rot=90, quiet="2", val=f"OUT{i}")
 for i, (x, y) in enumerate(((63, 12), (113, 12), (13, 46), (63, 46)), 1): channel(i, x, y)
-s.text("TO THE INTERFACE RELAYS", 116, 40)
-s.place("J2", "Phoenix_5", 128, 48, {"1": "OUT1", "2": "OUT2", "3": "OUT3", "4": "OUT4", "5": "GND"}, val="Outputs")
+s.text("CHANNEL PLUGS: the relay coil on OUT and GND, the contactor's feedback contact on COM and FB", 4, 74)
+for k in range(4): s.place(f"J{11+k}", "Phoenix_4", 16+36*k, 84, {"1": f"OUT{k+1}", "2": "GND", "3": "IN_COM", "4": f"IN{k+1}_WIRE"}, val=f"Channel {k+1}", mir="y", tpos=((-2, -4.2), (-2, -3.4)))
 
 # ================================================================ watchdog
 s = Sheet(pr, "watchdog", "Watchdog", "A4")
@@ -213,8 +214,8 @@ s.text("R92, D11 and R98 keep this chip alive if the 3.3 V supply fails high,", 
 
 # ================================================================ inputs
 s = Sheet(pr, "inputs", "Inputs", "A3")
-s.text("INPUTS: each contact connects J3 pin 1 to its input. IN1 to IN4 contactor feedback, IN5 to IN8 lid buttons.", 4, 4)
-s.place("J3", "Phoenix_9", 24, 18, {"1": "IN_COM", **{str(k+1): f"IN{k}_WIRE" for k in range(1, 9)}}, val="Inputs", mir="y", tpos=((-2, -6.4), (-2, -5.5)))
+s.text("INPUTS: each contact connects COM to its input. IN1 to IN4 are the contactor feedbacks, on the channel plugs. IN5 to IN8 are the lid buttons, on J3.", 4, 4)
+s.place("J3", "KK_5", 24, 18, {"1": "IN_COM", **{str(k+2): f"IN{k+5}_WIRE" for k in range(4)}}, val="Buttons", mir="y", tpos=((-2, -4.2), (-2, -3.4)))
 two(s, "PTC_0A2", 42, 15, "+24V", "IN_COM", ref="F3")
 s.text("Low at the processor means the contact is closed. About 10 ms of filtering.", 4, 28, 1.5, False)
 def inp(i, x, y):
@@ -222,7 +223,7 @@ def inp(i, x, y):
     two(s, "R_3k3_1210", x+2, y, f"IN{i}_WIRE", f"IN{i}_A", rot=90, q="2"); s.wire((x+3.5, y), (x+6, y))
     s.place(f"U{i+6}", "LTV-354T-A", x+9, y+1, {"1": f"IN{i}_A", "2": "GND", "3": "GND", "4": X}, quiet="14", tpos=((-2, -4), (-2, -3.1)))
     s.wire((x+12, y), (x+25.5, y)); two(s, "R_0805", x+15, y-2.5, "+3V3", X, "10k", q="2"); s.wire((x+15, y-1), (x+15, y))
-    two(s, "R_0805", x+21, y-6, "+3V3", f"IN{i}_L", "2.2k", q="2"); s.place(nx("LED"), "LED_YG", x+21, y-2.5, {"2": f"IN{i}_L", "1": X}, rot=90, quiet="12", val=f"IN{i}"); s.wire((x+21, y-4.5), (x+21, y-4)); s.wire((x+21, y-1), (x+21, y))
+    two(s, "R_0805", x+21, y-6, "+3V3", f"IN{i}_L", "2.2k", q="2"); s.place(nx("LED"), "LED_YG", x+21, y-2.5, {"2": f"IN{i}_L", "1": X}, rot=90, quiet="12", val=f"FB{i}" if i < 5 else f"B{i-4}"); s.wire((x+21, y-4.5), (x+21, y-4)); s.wire((x+21, y-1), (x+21, y))
     two(s, "R_0805", x+27, y, X, f"IN{i}", "10k", rot=90, q="12"); s.wire((x+28.5, y), (x+33, y)); s.label(f"IN{i}", x+33, y, 0); two(s, "C_0805", x+31, y+2.5, f"IN{i}", "GND", "1u", q="1"); s.wire((x+31, y), (x+31, y+1))
 for k in range(8): inp(k+1, 12 + 50*(k % 3), 44 + 20*(k//3))
 

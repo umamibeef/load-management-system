@@ -1303,7 +1303,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "LS-parts:Phoenix_5"
+(symbol "LS-parts:Phoenix_4"
 		(pin_names
 			(offset 1.016)
 			(hide yes)
@@ -1314,7 +1314,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J"
-			(at 0 7.62 0)
+			(at 0 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1323,7 +1323,7 @@
 				)
 			)
 		)
-		(property "Value" "Phoenix 1803455"
+		(property "Value" "Phoenix 1803442"
 			(at 0 -7.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1333,7 +1333,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_5-G-3.81_1x05_P3.81mm_Vertical"
+		(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_4-G-3.81_1x04_P3.81mm_Vertical"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1355,7 +1355,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Generic screw terminal, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1388,10 +1388,10 @@
 				)
 			)
 		)
-		(property "MPN" "1803455" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "Phoenix_5_1_1"
+		(property "MPN" "1803442" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "Phoenix_4_1_1"
 			(rectangle
-				(start -1.27 6.35)
+				(start -1.27 3.81)
 				(end 1.27 -6.35)
 				(stroke
 					(width 0.254)
@@ -1399,18 +1399,6 @@
 				)
 				(fill
 					(type background)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.5334 5.4102) (xy 0.3302 4.572)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
 				)
 			)
 			(polyline
@@ -1452,18 +1440,6 @@
 			(polyline
 				(pts
 					(xy -0.5334 -4.7498) (xy 0.3302 -5.588)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -0.3556 5.588) (xy 0.508 4.7498)
 				)
 				(stroke
 					(width 0.1524)
@@ -1522,17 +1498,6 @@
 				)
 			)
 			(circle
-				(center 0 5.08)
-				(radius 0.635)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(circle
 				(center 0 2.54)
 				(radius 0.635)
 				(stroke
@@ -1577,7 +1542,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 5.08 0)
+				(at -5.08 2.54 0)
 				(length 3.81)
 				(name "Pin_1"
 					(effects
@@ -1595,7 +1560,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 2.54 0)
+				(at -5.08 0 0)
 				(length 3.81)
 				(name "Pin_2"
 					(effects
@@ -1613,7 +1578,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 0 0)
+				(at -5.08 -2.54 0)
 				(length 3.81)
 				(name "Pin_3"
 					(effects
@@ -1631,7 +1596,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 -2.54 0)
+				(at -5.08 -5.08 0)
 				(length 3.81)
 				(name "Pin_4"
 					(effects
@@ -1641,24 +1606,6 @@
 					)
 				)
 				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -5.08 0)
-				(length 3.81)
-				(name "Pin_5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2051,11 +1998,22 @@
 (wire (pts (xy 237.49 139.7) (xy 248.92 139.7)) (stroke (width 0) (type default)) (uuid "9896bb6d-16e9-5e0d-8f34-7bafd6e8a1f3"))
 (wire (pts (xy 243.84 139.7) (xy 243.84 140.97)) (stroke (width 0) (type default)) (uuid "f06b8da6-9daf-57c8-a74b-4a63da877964"))
 (wire (pts (xy 269.24 130.81) (xy 269.24 128.27)) (stroke (width 0) (type default)) (uuid "32f4e0f5-882a-5535-a335-cbfa631393a0"))
-(wire (pts (xy 327.66 127.0) (xy 325.12 127.0)) (stroke (width 0) (type default)) (uuid "cd5cbc89-50f4-5ee0-962d-13bc148a8dc0"))
-(wire (pts (xy 327.66 129.54) (xy 325.12 129.54)) (stroke (width 0) (type default)) (uuid "c493e24f-c49e-5723-8fee-5f7b8c7292c5"))
-(wire (pts (xy 327.66 132.08) (xy 325.12 132.08)) (stroke (width 0) (type default)) (uuid "5645466b-1c0f-5a9b-b0c2-ce1f3557add2"))
-(wire (pts (xy 327.66 134.62) (xy 325.12 134.62)) (stroke (width 0) (type default)) (uuid "060d56c7-4b68-5731-a01f-577c9bd4b003"))
-(wire (pts (xy 327.66 137.16) (xy 325.12 137.16)) (stroke (width 0) (type default)) (uuid "0f86d29d-676b-5901-98c1-5821c3a035cb"))
+(wire (pts (xy 53.34 220.98) (xy 55.88 220.98)) (stroke (width 0) (type default)) (uuid "260e29fa-2628-5798-9f47-f23ec0b761d0"))
+(wire (pts (xy 53.34 223.52) (xy 55.88 223.52)) (stroke (width 0) (type default)) (uuid "3f48d8fc-2f5c-54b8-b07e-2457796d01d1"))
+(wire (pts (xy 53.34 226.06) (xy 55.88 226.06)) (stroke (width 0) (type default)) (uuid "1dfdc877-65a5-54f1-9a78-5aa7a88c1578"))
+(wire (pts (xy 53.34 228.6) (xy 55.88 228.6)) (stroke (width 0) (type default)) (uuid "e4bf7cf4-ea9b-5308-bed4-ddb143ca5f3b"))
+(wire (pts (xy 144.78 220.98) (xy 147.32 220.98)) (stroke (width 0) (type default)) (uuid "4f0af13f-a873-5a62-8829-642eb373cf22"))
+(wire (pts (xy 144.78 223.52) (xy 147.32 223.52)) (stroke (width 0) (type default)) (uuid "9e68c47e-51eb-509a-b9e1-75ba94d695b7"))
+(wire (pts (xy 144.78 226.06) (xy 147.32 226.06)) (stroke (width 0) (type default)) (uuid "1ec24a94-899d-51df-8191-c18e7340f97e"))
+(wire (pts (xy 144.78 228.6) (xy 147.32 228.6)) (stroke (width 0) (type default)) (uuid "4988e1e2-fa88-5060-9f84-3696eb34f762"))
+(wire (pts (xy 236.22 220.98) (xy 238.76 220.98)) (stroke (width 0) (type default)) (uuid "27bf9e01-562e-58d3-bd35-2c506ff9158b"))
+(wire (pts (xy 236.22 223.52) (xy 238.76 223.52)) (stroke (width 0) (type default)) (uuid "0242e383-56da-5551-9838-06e254c2fb1e"))
+(wire (pts (xy 236.22 226.06) (xy 238.76 226.06)) (stroke (width 0) (type default)) (uuid "53e0adde-8676-5a53-840a-a6aaa186297a"))
+(wire (pts (xy 236.22 228.6) (xy 238.76 228.6)) (stroke (width 0) (type default)) (uuid "984972d8-2859-5689-a571-7508ba9cbea1"))
+(wire (pts (xy 327.66 220.98) (xy 330.2 220.98)) (stroke (width 0) (type default)) (uuid "d74a5647-50c3-5b7e-992b-04a03042771d"))
+(wire (pts (xy 327.66 223.52) (xy 330.2 223.52)) (stroke (width 0) (type default)) (uuid "e6fccb10-b603-54f6-a9fe-436c79b3d76f"))
+(wire (pts (xy 327.66 226.06) (xy 330.2 226.06)) (stroke (width 0) (type default)) (uuid "35149d7d-8ce0-59dd-9cf0-ba30a6026180"))
+(wire (pts (xy 327.66 228.6) (xy 330.2 228.6)) (stroke (width 0) (type default)) (uuid "6bd8b60d-9053-523c-96c9-3ae2c4407d4b"))
 (junction (at 43.18 40.64) (diameter 0) (color 0 0 0 0) (uuid "ca353020-9982-5ec8-b128-b9ca023b5f76"))
 (junction (at 58.42 49.53) (diameter 0) (color 0 0 0 0) (uuid "774587a8-8cb1-5626-b12c-8602477e4569"))
 (junction (at 46.99 68.58) (diameter 0) (color 0 0 0 0) (uuid "75d73b41-d33e-5457-89c2-8cd2864e86eb"))
@@ -2218,11 +2176,25 @@
 (symbol (lib_id "LS-parts:R_0805") (at 269.24 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "120b5908-ae34-59b6-9a43-4351e6f33956") (property "Reference" "R52" (at 271.780 133.350 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "22k" (at 271.780 135.890 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 269.240 134.620 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 269.240 134.620 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "2328e9e8-d898-5f6a-bec0-922b20ed96dc"))(pin "2" (uuid "cf40b5b5-608c-5ccc-821c-8d6f30d69b6b"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "R52") (unit 1)))))
 (symbol (lib_id "LS-parts:GND") (at 269.24 146.05 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f7c2d425-a359-5b85-b1a1-6031a52c86a8") (property "Reference" "#PWR079" (at 269.24 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 269.24 151.130 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 269.24 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 269.24 146.05 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ccd9f297-0da7-5e9c-ba4a-bdfe0c019017")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "#PWR079") (unit 1)))))
 (symbol (lib_id "LS-parts:LED_YG") (at 269.24 142.24 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "772d3843-b238-5e03-82a9-c490b197c61b") (property "Reference" "LED7" (at 271.780 140.970 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "OUT4" (at 271.780 143.510 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 269.240 142.240 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 269.240 142.240 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 269.240 142.240 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 269.240 142.240 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "3cd3430f-f5af-5c16-aadc-d310e9db819e"))(pin "2" (uuid "1bb07121-6375-53a4-84ac-776e5ef928ec"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "LED7") (unit 1)))))
-(text "TO THE INTERFACE RELAYS" (exclude_from_sim no) (at 302.260 111.760 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "a6f32d43-fec8-53c0-94a0-961cd1267eee"))
-(global_label "OUT1" (shape passive) (at 325.12 127.0 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4ccae6c3-e0b2-53a2-8c64-d3b57e138589") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "OUT2" (shape passive) (at 325.12 129.54 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3af2a6ae-8f6b-5fcf-8396-8dc7ae837ed5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "OUT3" (shape passive) (at 325.12 132.08 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a0d782e5-70ba-5dc2-b30b-446faa6f55f4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "OUT4" (shape passive) (at 325.12 134.62 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b52f2de5-faeb-5d33-bdee-12cd12e2e831") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 325.12 137.16 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "58ca02c5-1ff7-5642-99e9-c2266c60936c") (property "Reference" "#PWR080" (at 325.12 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 325.12 142.240 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 325.12 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 325.12 137.16 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b7fed402-3243-5062-b58b-3a43b6d13ca1")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "#PWR080") (unit 1)))))
-(symbol (lib_id "LS-parts:Phoenix_5") (at 332.74 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "91d18349-7d68-5473-b57a-85384c6951cb") (property "Reference" "J2" (at 330.200 121.000 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Outputs" (at 330.200 123.000 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_5-G-3.81_1x05_P3.81mm_Vertical" (at 332.740 132.080 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 332.740 132.080 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "1803455" (at 332.740 132.080 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "05b8b405-5d1c-55c9-a78b-2a15e8109e6d"))(pin "2" (uuid "48676f28-b52d-5700-87cc-3e0685088bfb"))(pin "3" (uuid "6e30032c-cec4-5eaf-a52b-36bf1774c3ed"))(pin "4" (uuid "6dab4a9e-27e6-564d-8563-fdb35a16d9fd"))(pin "5" (uuid "424b2828-fb9a-5f20-a237-525c1120ce9c"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "J2") (unit 1)))))
+(text "CHANNEL PLUGS: the relay coil on OUT and GND, the contactor's feedback contact on COM and FB" (exclude_from_sim no) (at 17.780 198.120 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "e4e76bd4-88f2-5d0a-af14-6ad9374faf2c"))
+(global_label "OUT1" (shape passive) (at 55.88 220.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ac5c22cd-ce81-5984-9c3f-777005ef08bf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 55.88 223.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "58ca02c5-1ff7-5642-99e9-c2266c60936c") (property "Reference" "#PWR080" (at 55.88 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 55.88 228.600 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 55.88 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 55.88 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b7fed402-3243-5062-b58b-3a43b6d13ca1")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "#PWR080") (unit 1)))))
+(global_label "IN_COM" (shape passive) (at 55.88 226.06 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6449f8d5-0008-5b5a-94fe-52c390d84efe") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN1_WIRE" (shape passive) (at 55.88 228.6 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f3939d16-c1bc-5dfd-9642-771b1fc2610f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:Phoenix_4") (at 48.26 223.52 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7ac867a6-f9aa-5863-84a8-91944fd9dcfb") (property "Reference" "J11" (at 43.180 212.852 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "Channel 1" (at 43.180 214.884 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_4-G-3.81_1x04_P3.81mm_Vertical" (at 48.260 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 48.260 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "1803442" (at 48.260 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "d2ba1060-3a6e-5bc7-9825-4663de562375"))(pin "2" (uuid "78201ae4-d239-5ad1-9691-f18a91988b4b"))(pin "3" (uuid "20344478-01a0-5748-90e2-365853efe21f"))(pin "4" (uuid "476c71c9-8961-53e2-a0de-418ac415da8e"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "J11") (unit 1)))))
+(global_label "OUT2" (shape passive) (at 147.32 220.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cee95b54-6168-5b43-a31b-b103c353f2c6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 147.32 223.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1ebfe654-5a88-5d58-9aff-93eb99d3d7ad") (property "Reference" "#PWR081" (at 147.32 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 147.32 228.600 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 147.32 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 147.32 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "acc13f69-66aa-5ed8-85db-c32d883c6bb4")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "#PWR081") (unit 1)))))
+(global_label "IN_COM" (shape passive) (at 147.32 226.06 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4cc4861a-095a-5d48-861d-876be578a5a7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN2_WIRE" (shape passive) (at 147.32 228.6 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5632ab17-9caf-58a9-b760-6d91e1e41330") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:Phoenix_4") (at 139.7 223.52 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c11b97f7-02c5-5f4e-9279-94e4caef6216") (property "Reference" "J12" (at 134.620 212.852 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "Channel 2" (at 134.620 214.884 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_4-G-3.81_1x04_P3.81mm_Vertical" (at 139.700 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 139.700 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "1803442" (at 139.700 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "92c07c9c-5920-568c-8b29-cc3ca4e763bb"))(pin "2" (uuid "15560dfa-7dfe-5407-b300-8871bee773e8"))(pin "3" (uuid "30053863-9efa-5dc7-801f-779a618caf50"))(pin "4" (uuid "e28b7c65-62bf-59f4-9b62-e9c4a985ee9e"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "J12") (unit 1)))))
+(global_label "OUT3" (shape passive) (at 238.76 220.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a0765f8b-7c63-5045-ae6a-7d4c94ddf4b3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 238.76 223.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "391d3433-e508-5b6b-9be8-e3a69468e54c") (property "Reference" "#PWR082" (at 238.76 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 238.76 228.600 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 238.76 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 238.76 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e12d6865-22a9-567f-82f6-1c4eee02bd7e")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "#PWR082") (unit 1)))))
+(global_label "IN_COM" (shape passive) (at 238.76 226.06 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8718e048-e8d3-5806-a2fc-833cf04c51a1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN3_WIRE" (shape passive) (at 238.76 228.6 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d164815d-a308-596c-bc19-7f774aad2af7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:Phoenix_4") (at 231.14 223.52 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0a257cd3-b21f-5e9a-b370-144b75a10352") (property "Reference" "J13" (at 226.060 212.852 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "Channel 3" (at 226.060 214.884 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_4-G-3.81_1x04_P3.81mm_Vertical" (at 231.140 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 231.140 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "1803442" (at 231.140 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "b61fd77f-6abd-5177-bd21-555e5d42b626"))(pin "2" (uuid "be543c30-aaf0-5385-9210-879f8bae9b4e"))(pin "3" (uuid "373e211e-9d50-5180-b211-0f5e66f78ddd"))(pin "4" (uuid "58bd5e86-e08a-56b9-8c12-29a9ded52457"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "J13") (unit 1)))))
+(global_label "OUT4" (shape passive) (at 330.2 220.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a7a0bcd1-89f1-57ea-98b5-c037b7657585") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 330.2 223.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "944f93e8-90b1-5e38-a0bc-ae4f5047a255") (property "Reference" "#PWR083" (at 330.2 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 330.2 228.600 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 330.2 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 330.2 223.52 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c943b6e0-3b98-596e-a7e8-0b2d6ea3e7b4")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "#PWR083") (unit 1)))))
+(global_label "IN_COM" (shape passive) (at 330.2 226.06 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9c0bba66-fd17-522f-ab1a-fbe169f37c93") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "IN4_WIRE" (shape passive) (at 330.2 228.6 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1e452b54-c896-5322-8680-820bdb337022") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:Phoenix_4") (at 322.58 223.52 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b82d61c4-f1e8-5e12-87cb-fe66cbf213a7") (property "Reference" "J14" (at 317.500 212.852 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "Channel 4" (at 317.500 214.884 0) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:PhoenixContact_MCV_1,5_4-G-3.81_1x04_P3.81mm_Vertical" (at 322.580 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 322.580 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "1803442" (at 322.580 223.520 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "3b1a0682-e659-59e3-b2fa-143972df69f1"))(pin "2" (uuid "5a0c6111-6d55-5893-9893-83171c001c1f"))(pin "3" (uuid "a8e4021e-1d2e-55ad-ad7d-ae4dbc5edae2"))(pin "4" (uuid "7481743b-cae8-59b5-98b7-89c85476e28a"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fb2a68f1-bb2f-59a8-a62b-c2aedb52d129" (reference "J14") (unit 1)))))
 )

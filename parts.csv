@@ -24,11 +24,12 @@ Expander,1,Microchip MCP23008-E/SO (on the display board),SOIC-18,No,-40 to 125 
 Status LED,1,GL5050RGB01-A,5 x 5 mm RGB common cathode,No,-40 to 85 C,Any 5050 with separate pins,LCSC C51933351; pin numbering is not standard so it has its own footprint
 Lid,1,Newhaven NHD-0420AZ-FSW-GBW-33V3 20x4 LCD,2.54 mm pin row,Soldered to adapter,3.3 V; -20 to 70 C,NHD-0420H1Z-FSW-GBW-33V3,Active; about 1600 at DigiKey on an undated listing
 USB,1,GCT USB4085-GF-A right-angle socket,USB-C through hole,No,-40 to 85 C,,In stock at Mouser and DigiKey; footprint is KiCad's own
-J1 and J2,2,Phoenix 1803455 vertical header with 1803604 plug,3.81 mm 5-way,Plugs,30 to 14 AWG; 8 A,Any 3.81 mm MCV type,Sold by several distributors; stock not checked; add coding pins
-J3,1,Phoenix 1803497 vertical header with 1803646 plug,3.81 mm 9-way,Plugs,30 to 14 AWG; 8 A,WJ15EDGVC-3.81-09P,Sold by several distributors; stock not checked
+J1,1,Phoenix 1803455 vertical header with 1803604 plug,3.81 mm 5-way,Plugs,30 to 14 AWG; 8 A,Any 3.81 mm MCV type,Sold by several distributors; stock not checked
+J11 to J14,4,Phoenix 1803442 vertical header with 1803594 plug,3.81 mm 4-way,Plugs,30 to 14 AWG; 8 A,Any 3.81 mm MCV type,Plug number and stock not checked; add coding pins
+J3,1,Molex 22-23-2051 5-way locking header (buttons),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
 Mounting,1,Hammond 1427DINCLIP DIN-rail clips (pair with screws),Holes 29.75 mm apart,,Temperature rating not on the drawing,Any clip with the same holes,Stock and temperature rating not checked
 Supply selection,1,SS16 (USB),SMA; two large end pads,No,60 V; 1 A,Any,In stock at LCSC
-Resettable fuses,2,Littelfuse 1812L020/60GR (COM on J3 and display supply),1812,No,60 V; 0.2 A hold; -40 to 85 C,Bourns MF-MSMF020/60-2,About 26000 at LCSC
+Resettable fuses,2,Littelfuse 1812L020/60GR (COM and display supply),1812,No,60 V; 0.2 A hold; -40 to 85 C,Bourns MF-MSMF020/60-2,About 26000 at LCSC
 Lid,1,MMBT3904 (backlight switch on the adapter),SOT-23,No,40 V,Any,Millions at LCSC
 J4,1,Molex 22-23-2041 4-way locking header (display),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
 J6,1,JST SM04B-SRSS-TB(LF)(SN) Qwiic / STEMMA QT socket (metering),Surface mount with 1 mm pitch,Plug,Believed -25 to 85 C; to confirm,Any JST SH 4-way right-angle socket,Fit only if metering is used

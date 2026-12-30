@@ -434,22 +434,6 @@
       },
       {
         "netclass": "INPUT_WIRE",
-        "pattern": "*IN5_WIRE"
-      },
-      {
-        "netclass": "INPUT_WIRE",
-        "pattern": "*IN6_WIRE"
-      },
-      {
-        "netclass": "INPUT_WIRE",
-        "pattern": "*IN7_WIRE"
-      },
-      {
-        "netclass": "INPUT_WIRE",
-        "pattern": "*IN8_WIRE"
-      },
-      {
-        "netclass": "INPUT_WIRE",
         "pattern": "*R56-Pad2*"
       },
       {
@@ -463,22 +447,6 @@
       {
         "netclass": "INPUT_WIRE",
         "pattern": "*R68-Pad2*"
-      },
-      {
-        "netclass": "INPUT_WIRE",
-        "pattern": "*R72-Pad2*"
-      },
-      {
-        "netclass": "INPUT_WIRE",
-        "pattern": "*R76-Pad2*"
-      },
-      {
-        "netclass": "INPUT_WIRE",
-        "pattern": "*R80-Pad2*"
-      },
-      {
-        "netclass": "INPUT_WIRE",
-        "pattern": "*R84-Pad2*"
       }
     ]
   },

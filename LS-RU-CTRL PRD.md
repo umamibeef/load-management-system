@@ -30,7 +30,7 @@ Every name goes from the system, to the unit, to the board. Each thing has one n
 | Metering board 1 to 4 | The optional power metering board, one per channel, with the same number | LS-RU-METER |
 | Metering link | The cable from J6 to the first metering board and from each one to the next. Labelled LINK |  |
 | Trunk | The cable that carries 24 V and CAN from the base unit to the remote units |  |
-| Channel 1 to 4 | The part of the control board that switches one circuit. Channel 1 is output OUT1, contactor feedback IN1 and button IN5. |  |
+| Channel 1 to 4 | The part of the control board that switches one circuit. Channel 1 is plug CHANNEL 1 (output OUT1 and contactor feedback IN1) and button B1 (IN5). |  |
 | Circuit 1 to 4 | The household circuit that the channel with the same number switches |  |
 
 - “Box” means only the enclosure.
@@ -164,7 +164,7 @@ The board stays certifiable by never touching line voltage. The two sides meet i
 
 - **Class 2 only:** Every net on the board is fed from the trunk’s 24 V Class 2 supply. Ontario’s safety authority states that equipment on the load side of an approved Class 2 supply needs no approval of its own. Technical Safety BC’s position is still unconfirmed.
 - **Isolation:** The PLC-RSC-24DC/21 is tested at 4 kV between coil and contact. The board only ever drives its 24 V coil.
-- **Feedback inputs:** The contactor feedback wires run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk. Bond the trunk’s GND to earth at the base unit so that such a fault trips the breaker; whether the supply chosen there allows this is still to check. On the board, keep the eight input wires, from J3 to their optocouplers, at least 5 mm from every other circuit, including any GND copper fill. The exceptions are their own 24 V supply, their own GND return, and the far side of each optocoupler, which is 4.3 mm away because of the part’s size. The 5 mm is my design target, not a code figure.
+- **Feedback inputs:** The contactor feedback wires run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk. Bond the trunk’s GND to earth at the base unit so that such a fault trips the breaker; whether the supply chosen there allows this is still to check. On the board, keep the four feedback wires, from the channel plugs to their optocouplers, at least 5 mm from every other circuit, including any GND copper fill. The exceptions are their own 24 V supply, their own GND return, and the far side of each optocoupler, which is 4.3 mm away because of the part’s size. Inside a channel plug the pins are 3.81 mm apart, and COM sits between the feedback pin and the other two. The button wires never enter the line-voltage compartment, so the rule does not cover them. The 5 mm is my design target, not a code figure.
 - **Markings on the silkscreen:** Board name and revision, “24 V DC Class 2”, maximum current, the fuse’s type and rating beside it, and every terminal’s name.
 - **Board material:** Order FR-4 rated UL 94 V-0 with the fabricator’s UL mark on the board. A field evaluator is likely to look for it; this is from memory, not from the evaluation code.
 
@@ -231,8 +231,8 @@ No dates are set yet. Each step is a gate: the next one starts when it passes. S
 - [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** Changed. No switch: the base unit gives each box a number, and the box stores it.
 - [x] **RS-485 footprint:** Left out.
-- [x] **Input clearance:** The 5 mm rule applies between the input wires and other circuits, not between neighbouring J3 pins, which are all on the same 24 V. The exceptions are listed under safety and certification.
-- [x] **Mounting:** Two DIN-rail clips screwed to the back of the board. The Phoenix carrier chosen earlier is no longer made, and it cost 8 mm of space at each side. The clips are Hammond 1427DINCLIP, sold as a pair with screws. Hammond’s drawing gives two holes 29.75 mm apart, a 10 mm wide clip, and 14 mm of height. It says only “plastic”, so check that they suit -25 to +55 C. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 33 mm above and below a centred board.
+- [x] **Input clearance:** The 5 mm rule applies between the feedback wires and other circuits on the board, not between neighbouring pins of a plug. The exceptions are listed under safety and certification.
+- [x] **Mounting:** Two DIN-rail clips screwed to the back of the board. The Phoenix carrier chosen earlier is no longer made, and it cost 8 mm of space at each side. The clips are Hammond 1427DINCLIP, sold as a pair with screws. Hammond’s drawing gives two holes 29.75 mm apart, a 10 mm wide clip, and 14 mm of height. It says only “plastic”, so check that they suit -25 to +55 C. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 27 mm above and below a centred board.
 
 ## Proposed design
 
@@ -246,10 +246,10 @@ flowchart LR
   J1 <--> CAN[CAN surge clamps and chip] <--> CPU
   USB[J5 USB-C] --> REG
   USB <--> CPU
-  PROT --> MAIN[Master switch] --> OUT[4 output switches] --> J2[J2 to interface relays]
+  PROT --> MAIN[Master switch] --> OUT[4 output switches] --> CH[Channel plugs J11 to J14: relay and feedback contact]
   CPU -- heartbeat --> WD[Watchdog] -- holds on --> MAIN
   CPU -- commands --> OUT
-  PROT -- 24 V --> J3[J3 inputs: 4 feedback, 4 buttons] --> ISO[8 optocouplers] --> CPU
+  PROT -- 24 V --> J3[Feedback on the channel plugs, buttons on J3] --> ISO[8 optocouplers] --> CPU
   CPU <-- lid bus --> J4[J4 display, J6 metering]
 ```
 
@@ -266,11 +266,12 @@ J1 follows the M12 receptacle’s pin numbers, so its five leads land in order.
 |  |  | 3 | GND |
 |  |  | 4 | CAN high |
 |  |  | 5 | CAN low |
-| J2 Outputs | 5-position pluggable terminal | 1 to 4 | OUT1 to OUT4, each to one interface relay’s A1 |
-|  |  | 5 | GND, common to every interface relay’s A2 |
-| J3 Inputs | 9-position pluggable terminal | 1 | COM feeds all the contacts and buttons, through a resettable fuse. The board supplies its 24 V, so never connect a supply to it. |
-|  |  | 2 to 5 | IN1 to IN4, contactor feedback for circuits 1 to 4 |
-|  |  | 6 to 9 | IN5 to IN8, door buttons |
+| J11 to J14, printed CHANNEL 1 to 4 | 4-position pluggable terminal, one per channel | 1 | OUT, to the interface relay’s A1 |
+|  |  | 2 | GND, to the interface relay’s A2 |
+|  |  | 3 | COM, to one side of the contactor’s feedback contact. The board supplies its 24 V through a resettable fuse, so never connect a supply to it. |
+|  |  | 4 | FB, back from the other side of the feedback contact |
+| J3 Buttons | 5-position locking header | 1 | COM, the same supply as on the channel plugs |
+|  |  | 2 to 5 | B1 to B4, the door buttons for channels 1 to 4 |
 | J4 Display | 4-position locking header | 1 | +3.3 V, through a resettable fuse |
 |  |  | 2 | GND |
 |  |  | 3 | SDA |
@@ -281,9 +282,9 @@ J1 follows the M12 receptacle’s pin numbers, so its five leads land in order.
 |  |  | 3 | SDA |
 |  |  | 4 | SCL. See the metering section. |
 
-Each contact or button wires between J3 pin 1 (COM) and its input. When it closes, the 24 V comes back on the input and the board reads it as on. The shield’s drain lead is connected to earth at the base unit only, so J1 pin 1 is just a safe place to park it.
+Each contact or button wires between COM and its input. When it closes, the 24 V comes back on the input and the board reads it as on. The shield’s drain lead is connected to earth at the base unit only, so J1 pin 1 is just a safe place to park it.
 
-J1, J2 and J3 are 3.81 mm terminals. J1 and J2 are the same size, so fit Phoenix coding pins to stop their plugs being swapped.
+J1 and the channel plugs are 3.81 mm terminals. J1 has five positions and the channel plugs have four, so they cannot be swapped with each other. The four channel plugs are the same, and swapping two would shed the wrong circuit without any fault showing, because each relay moves with its own feedback. Label the four cables and fit Phoenix coding pins. The sensor plug on the metering board is the same size too, so code it differently. J3 and J4 are the same family with five and four positions.
 
 ## Circuit blocks and candidate parts
 
@@ -366,10 +367,10 @@ GPIO39 to GPIO42 double as the module’s JTAG pins. They are free here because 
 
 The board has no enclosure. It clips to the DIN rail and sits on the level rail beside the interface relay.
 
-- **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), across the rail, one at each side edge. Four 4.3 mm holes take their #6 screws. Each clip sticks out about 0.7 mm past the board, so the board takes about 82 mm of rail. Each clip goes on with its spring tab at the top. The back of the board shows the outline of both clips, which way up they go, and where the rail runs. Keep solder joints, and tracks on the back, out from under them. `hardware/make_board.py` warns if a through-hole part lands there.
-- **Board outline:** 112.5 x 80 mm, with the 80 mm along the rail, two layers, black solder mask with white printing. The top right corner is cut away, 6.1 mm wide and 36.6 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
-- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides except USB. J2 (outputs), J4 (display) and J6 (metering) are on the top edge. J1 (trunk) and J3 (inputs) are on the bottom edge, with J1 toward the M12 receptacle in the bottom wall. They do not all fit on one edge. With only about 33 mm above and below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J2 lines up with J1 below it, and J4 starts at the same point as J3, with J6 beside it. J5 (USB) faces right, over the cut-away corner. It is only used for programming at the bench, because on the rail the part to its right may block the plug.
-- **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 80 x 112.5 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
+- **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), across the rail, one at each side edge. Four 4.3 mm holes take their #6 screws. Each clip sticks out about 0.7 mm past the board, so the board takes about 88 mm of rail. Each clip goes on with its spring tab at the top. The back of the board shows the outline of both clips, which way up they go, and where the rail runs. Keep solder joints, and tracks on the back, out from under them. `hardware/make_board.py` warns if a through-hole part lands there.
+- **Board outline:** 122.5 x 86 mm, with the 86 mm along the rail, two layers, black solder mask with white printing. The top right corner is cut away, 6.1 mm wide and 36.6 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
+- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides except USB. The four channel plugs fill the bottom edge. J1 (trunk), J3 (buttons), J4 (display) and J6 (metering) are on the top edge. The trunk cable has to come up from the M12 receptacle in the bottom wall, past the side of the board. With only about 27 mm above and below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J5 (USB) faces right, over the cut-away corner. It is only used for programming at the bench, because on the rail the part to its right may block the plug.
+- **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 86 x 122.5 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
 In a single-circuit box, the level rail carries the bond terminal, contactor, coil fuse, override switch, partition, interface relay, this board and one end bracket: about 190 of the 254 mm available in the Bud NBF-32218. A box with more circuits needs a longer rail and a larger enclosure, which is not laid out yet.
@@ -378,19 +379,19 @@ In a single-circuit box, the level rail carries the bond terminal, contactor, co
 
 ![The board from above, with parts and tracks](images/board-top.png)
 
-Placed by `hardware/make_board.py`, which also checks for overlaps. All 194 parts fit. `images/board-3d.png` shows it in 3D.
+Placed by `hardware/make_board.py`, which also checks for overlaps. All 197 parts fit. `images/board-3d.png` shows it in 3D.
 
-- The outputs are at the top left, with their transistors directly below J2 and their driver parts below those.
-- The inputs are at the bottom right. Their resistors, isolators and lights follow in rows above J3. The fuse for COM, F3, sits between J1 and J3.
-- All the power parts are in one rectangle under the output drivers. Trunk power comes straight up the left edge from J1 to the fuse, then runs right through the surge clamp, the polarity diode, the bulk capacitor and D3 to the 3.3 V converter. USB power comes across from the USB socket in the top right corner, where its clamp D8 sits, through its fuse and D4 at the top of the rectangle.
-- **Keep signals away from the converter:** No signal track runs near the converter, on either layer. Two signals, CAN transmit and receive, cut across the rectangle’s bottom right corner, about 10 mm from U2 and L1, and then run up the middle of the board. The GND copper on the back is unbroken under the converter. To the left of it, one 24 V track to the outputs crosses the back. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
-- The display and metering connectors are side by side on the top edge, with the power and CAN lights below them. The processor is at the top right. The RGB status light, BOOT and RESET are in one row below it, with the test header to their left. The watchdog is to the left of the test header, beside the output drivers it controls. J6 opens at the board edge, so its cable leaves flat.
-- Repeated circuits are laid out as identical columns: four for the outputs, with their small parts three across, and eight for the inputs. The master switch uses the same columns as the outputs.
-- The printing covers what someone at the box needs. Connectors have a title, and the terminals people wire by hand (J1, J2 and J3) have a name on every pin. Between J2 and the output drivers, a label with a bare copper frame carries the names of the system, unit and board, the number of channels, the revision and the rating, with a white strip to write the box and serial numbers on. The frame is connected to GND, and top-side tracks have to go around it or change to the back. A white band runs down each side edge. Lights, buttons, the fuse and the test header are labelled with what they do. The main chips have their part names. All other part names are in the KiCad files only.
+- Each channel is one column: its plug at the bottom, then its output driver on the left and its feedback circuit on the right. The four columns are the same.
+- The four button circuits are at the left, below the power section. The fuse for COM, F3, is beside them.
+- All the power parts are in one block at the top left, under J1. Trunk power goes from J1 to the fuse, then through the surge clamp, the polarity diode, the bulk capacitor and D3 to the 3.3 V converter. USB power comes across from the USB socket in the top right corner, where its clamp D8 sits, through its fuse and D4.
+- **Keep signals away from the converter:** Only the converter’s own tracks run within 3 mm of U2. Three slow signals, the channel 1 command and two button wires, pass within 3 mm of the coil, L1. They are on/off signals and L1 is a shielded part, so I expect no trouble, but it has not been measured. The noisy part is the short connection between U2 and L1, so keep that as small as possible.
+- The display and metering connectors are side by side on the top edge, with the power and CAN lights below them. The processor is at the top right. The RGB status light, BOOT and RESET are in one row below it, with the test header to their left. The watchdog is to the left of the test header, above the master switch it controls. J6 opens at the board edge, so its cable leaves flat.
+- Repeated circuits are laid out as identical columns: four for the channels and four for the buttons.
+- The printing covers what someone at the box needs. Connectors have a title, and the terminals people wire by hand (J1, J3 and the channel plugs) have a name on every pin. In the middle of the board, a label with a bare copper frame carries the names of the system, unit and board, the number of channels, the revision and the rating, with a white strip to write the box and serial numbers on. The frame is connected to GND, and top-side tracks have to go around it or change to the back. A white band runs down each side edge. Lights, buttons, the fuse and the test header are labelled with what they do. The main chips have their part names. All other part names are in the KiCad files only.
 - Everything except the connectors and the bulk capacitor is surface-mount, to keep the board compact. The surface-mount version of the capacitor takes more board area.
 - USB-C is in the top right corner, above the processor, with its protection chip and clamp right behind it. It faces right. The metal socket is about 8 mm from the antenna. That is closer than Espressif recommends, so check the range if wireless is ever turned on.
 - J7 is a 6-pin 2.54 mm test header, left empty. Solder one in if you need it. Its pins are 3V3, TX, RX, BEAT (the heartbeat), GND and MASTER (the switched 24 V that feeds the outputs). GND sits between MASTER and the 3.3 V pins, so a slipped probe cannot join them. The 24 V supply is not on it. Measure that at J1.
-- J1’s power pins are on its left and its CAN pins on its right, so power goes up the left edge and the CAN parts sit toward the middle. They are lined up behind the connector: the two surge clamps and the 120 ohm resistor with its jumper first, then the CAN chip. The transistor that drives the CAN light is further up, to stay 5 mm from the input wires.
+- J1’s power pins are on its right and its CAN pins on its left, so power goes down the right side of the power section and the CAN parts sit under the CAN pins: the two surge clamps, then the CAN chip and the 120 ohm resistor with its jumper.
 - The layout borrows from two Adafruit open designs, the [Metro ESP32-S3](https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB) and the [RP2040 CAN Bus Feather](https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB). Protection and termination sit right behind their connector, power parts follow the order the current flows, each regulator has its capacitors against it, and BOOT and RESET sit together. As on their boards, print a label at every terminal, button and light.
 
 ## Metering board
