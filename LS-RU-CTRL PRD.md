@@ -373,19 +373,19 @@ The board has no enclosure. It clips to the DIN rail and sits on the level rail 
 - **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 86 x 122.5 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
-The line-voltage side of the rail, from the left: end bracket, ground terminal, contactor with its feedback contact, fuses, override switch, voltage sensor, interface relay, partition. The voltage sensor is only needed with metering.
+The line-voltage side of the rail, from the left: end bracket, ground terminal, contactor with its feedback contact, fuses, override switch, interface relay, partition. The voltage sensor and the current sensor used for metering are not on the rail.
 
 ![Line-voltage side of the rail](images/rail-line-side.png)
 
 | Circuit | Line-voltage side | Left of 254 mm | Control board and end bracket, 98 mm |
 | --- | --- | --- | --- |
-| 120 V | 149 mm | 105 mm | Fits, but leaves no room for a metering board on the rail |
-| 240 V | 185 mm | 69 mm | Does not fit: 28 mm short. Without the voltage sensor it fits, with 20 mm to spare |
+| 120 V | 101 mm | 153 mm | Fits, with 55 mm to spare |
+| 240 V | 137 mm | 117 mm | Fits, with about 20 mm to spare |
 
-- **More circuits:** each extra 240 V circuit adds about 161 mm and each extra 120 V circuit about 126 mm. That needs more than one rail and a larger box, which is not laid out yet.
-- **Voltage sensor:** its two threaded holes sit above and below the rail, so it goes on a 46 x 62 mm plate with two Hammond 1427DINCLIP clips. The drawing gives the holes.
-- **Widths:** from the makers' or distributors' data, except the ground terminal (12 mm), the partition (2 mm) and 1.5 mm of clearance at the sensor, which are estimates. The fuse holder is a Class CC type such as the Mersen USCC, 17.5 mm per pole.
-- **Not checked:** the clips holding the sensor's 490 g, a UL mark for the override switch, and wire bending space above and below the contactor.
+- **More circuits:** each extra 240 V circuit adds about 113 mm and each extra 120 V circuit about 78 mm. That needs more than one rail and a larger box, which is not laid out yet.
+- **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, so it is screwed down inside the line-voltage side by its two #8-32 threaded holes, not left hanging on its wires. The spot is not chosen. Do not drill through the box wall for it, because that breaks the seal.
+- **Widths:** from the makers' or distributors' data, except the ground terminal (12 mm), and the partition (2 mm), which are estimates. The fuse holder is a Class CC type such as the Mersen USCC, 17.5 mm per pole.
+- **Not checked:** a place for the voltage sensor in the box model, a UL mark for the override switch, and wire bending space above and below the contactor.
 
 ## Rough placement
 
