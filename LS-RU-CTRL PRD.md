@@ -232,7 +232,7 @@ No dates are set yet. Each step is a gate: the next one starts when it passes. S
 - [x] **Address switch or stored address:** Changed. No switch: the base unit gives each box a number, and the box stores it.
 - [x] **RS-485 footprint:** Left out.
 - [x] **Input clearance:** The 5 mm rule applies between the feedback wires and other circuits on the board, not between neighbouring pins of a plug. The exceptions are listed under safety and certification.
-- [x] **Mounting:** Two DIN-rail clips screwed to the back of the board. The Phoenix carrier chosen earlier is no longer made, and it cost 8 mm of space at each side. The clips are Hammond 1427DINCLIP, sold as a pair with screws. Hammond’s drawing gives two holes 29.75 mm apart, a 10 mm wide clip, and 14 mm of height. It says only “plastic”, so check that they suit -25 to +55 C. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 27 mm above and below a centred board.
+- [x] **Mounting:** Two DIN-rail clips screwed to the back of the board. The Phoenix carrier chosen earlier is no longer made, and it cost 8 mm of space at each side. The clips are Hammond 1427DINCLIP, sold as a pair with screws. Hammond’s drawing gives two holes 29.75 mm apart, a 10 mm wide clip, and 14 mm of height. It says only “plastic”, so check that they suit -25 to +55 C. The single-circuit box, the Bud NBF-32218, is about 280 x 178 x 148 mm inside, which leaves about 20 mm above and 36 mm below the board.
 
 ## Proposed design
 
@@ -369,7 +369,7 @@ The board has no enclosure. It clips to the DIN rail and sits on the level rail 
 
 - **Clips:** Two [Hammond 1427DINCLIP](https://www.hammfg.com/files/parts/pdf/1427DINCLIP.pdf), across the rail, one at each side edge. Four 4.3 mm holes take their #6 screws. Each clip sticks out about 0.7 mm past the board, so the board takes about 88 mm of rail. Each clip goes on with its spring tab at the top. The back of the board shows the outline of both clips, which way up they go, and where the rail runs. Keep solder joints, and tracks on the back, out from under them. `hardware/make_board.py` warns if a through-hole part lands there.
 - **Board outline:** 122.5 x 86 mm, with the 86 mm along the rail, two layers, black solder mask with white printing. The top right corner is cut away, 6.1 mm wide and 36.6 mm tall, so the antenna has no board under it. The four clip screws need clear circles of 7.4 mm.
-- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides except USB. The four channel plugs fill the bottom edge. J1 (trunk), J3 (buttons), J4 (display) and J6 (metering) are on the top edge. The trunk cable has to come up from the M12 receptacle in the bottom wall, past the side of the board. With only about 27 mm above and below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J5 (USB) faces right, over the cut-away corner. It is only used for programming at the bench, because on the rail the part to its right may block the plug.
+- **Terminals:** Every wired connector is in a row along the top or bottom edge, and none are on the sides except USB. The four channel plugs fill the bottom edge. J1 (trunk), J3 (buttons), J4 (display) and J6 (metering) are on the top edge. The trunk cable has to come up from the M12 receptacle in the bottom wall, past the side of the board. With only about 20 mm above and 36 mm below the board, use vertical headers so the plugs and wires point toward the lid, not at the box walls. J5 (USB) faces right, over the cut-away corner. It is only used for programming at the bench, because on the rail the part to its right may block the plug.
 - **Antenna:** The radio is off, and nothing depends on it. The module still points its antenna to the right, over the cut-away corner, so wireless can be used later. The antenna stays inside the board’s 86 x 122.5 mm rectangle. Keep metal and wires away from that corner, and do not lift the board by the antenna. Leave room around the module’s edge pads for a soldering iron.
 - **Height:** No limit that matters. The interface relays already stand 101.5 mm off the mounting plate.
 
@@ -382,10 +382,25 @@ The line-voltage side of the rail, from the left: end bracket, ground terminal, 
 | 120 V | 101 mm | 153 mm | Fits, with 55 mm to spare |
 | 240 V | 137 mm | 117 mm | Fits, with about 20 mm to spare |
 
+### Inside the single-circuit box
+
+![Inside the box with a 240 V circuit](images/box-240v.png)
+
+- **Back panel:** Bud's galvanized steel panel for this series, screwed to the bosses inside the box and joined to the ground terminal. The plastic version is 267 x 170 mm; the steel part number and size still need checking. Everything fixes to the panel, so nothing is drilled through the box except the cable glands and the M12 socket.
+- **Rail:** 81 mm below the top inside wall, not centred. That leaves room for the voltage sensor under the fuses. The control board then has about 20 mm above it and 36 mm below.
+- **Voltage sensor:** flat on the panel under the fuses, held by two #8-32 screws from behind into its own threaded holes. Its mains leads face left and its output leads face the partition.
+- **Metering board:** on four 10 mm M3 standoffs, to the right of the control board. Use its right-hand LINK socket: the left one is blocked by the control board.
+- **Low-voltage wires on the line side:** the feedback pair, the voltage sensor's output and the current sensor's leads. Use line-rated insulation, keep them apart from the mains wires, and pass them through the partition in a grommet.
+- **Taps:** each tap shares a contactor terminal with a full-size wire. Check that ABB allows the two sizes together, above all at 60 A. If not, a tap block is needed, and there is no room set aside for one.
+- **120 V circuit:** the same positions. L2 becomes neutral, runs straight through without the contactor's second pole or a fuse, and needs a neutral terminal.
+- **Drawn from data, not measured:** the contactor, fuse, switch and relay terminal positions are approximate. Follow the markings on each part.
+
+### Rail widths
+
 - **More circuits:** each extra 240 V circuit adds about 113 mm and each extra 120 V circuit about 78 mm. That needs more than one rail and a larger box, which is not laid out yet.
-- **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, so it is screwed down inside the line-voltage side by its two #8-32 threaded holes, not left hanging on its wires. The spot is not chosen. Do not drill through the box wall for it, because that breaks the seal.
+- **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, off the rail, see above.
 - **Widths:** from the makers' or distributors' data, except the ground terminal (12 mm), and the partition (2 mm), which are estimates. The fuse holder is a Class CC type such as the Mersen USCC, 17.5 mm per pole.
-- **Not checked:** a place for the voltage sensor in the box model, a UL mark for the override switch, and wire bending space above and below the contactor.
+- **Not checked:** a UL mark for the override switch, and wire bending space above and below the contactor.
 
 ## Rough placement
 
