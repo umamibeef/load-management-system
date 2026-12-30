@@ -455,6 +455,30 @@ Four circuits use every channel on the control board. `images/make_box4.py` draw
 - **Heat:** not calculated. This is the hottest version, with four contactors and four loads.
 - **Three circuits:** use this box and leave one column empty.
 
+### Check against the Canadian Electrical Code
+
+Done from public sources: safety authorities, trade articles and quoted rules. The Code itself is sold by CSA and was not read, and some of the quoted text is from older editions. This is not an approval. An evaluator or inspector decides.
+
+| Topic | Rule | Result |
+|---|---|---|
+| Approval of the finished box | 2-024 | **Not met yet.** Approved parts do not make the box approved. [Ontario](https://esasafe.com/assets/files/esasafe/pdf/amendments/2024/2024-Ontario-Amendments-Final.pdf) says the whole assembly must be. The usual route for a one-off is a field evaluation to SPE-1000. |
+| Low-voltage wires apart from mains | [16-212](https://electricalindustry.ca/latest-articles/guide-to-the-canadian-electrical-code-part-section-16-class-1-class-2-circuits/), 12-3030 | **Likely fails in the one- and two-circuit boxes,** where some low-voltage wires run behind mains wires with no barrier. No source says sleeving is enough. The lidded duct in the four-circuit box is meant to be that barrier. Older rule text asks for flame-retardant plastic at least 1.6 mm thick, or steel at least 1.3 mm, rigidly fixed, so choose the duct and partition to meet that. The last few centimetres at the relay, feedback contact and sensors are a question for the evaluator in every box. |
+| Thin tap wires | [14-100](https://iaeimagazine.org/magazine/2016/may2016/when-is-overcurrent-protection-required-for-current-carrying-conductors) | **Size not set yet.** Control wires must be at least 14 AWG, with a breaker no more than 3 times the wire's rating. By that, 14 AWG suits breakers up to 40 A, and a 50 A circuit needs 12 AWG or larger. The voltage sensor's tap may not count as a control wire. Confirm both. |
+| Four breakers feeding one box | [14-414](https://electricalindustry.ca/latest-articles/guide-to-the-canadian-electrical-code-part-1i-26th-edition-a-road-map-section-14-protection-and-control/) | **Add a warning label** saying every breaker must be off, and naming them. Applies to the two-circuit box too. A contactor does not count as a disconnect. |
+| Cable outdoors | Table 19 | **Affects the site.** [NMD90 is for dry or damp places only](https://esasafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Bulletins/12-19-17.pdf). If the existing cable is NMD90, the box goes indoors at the cut, or the outdoor part needs wet-rated cable. |
+| Range and dryer | 26-744 | **Ask first in Ontario.** Its text describes range and dryer wiring as running from the panelboard to the receptacle, and does not mention a controller in between. |
+| Splices passing through | [12-3032](https://support.reliahome.abb.com/support/solutions/articles/72000644643-canadian-restrictions-on-splicing-in-a-load-center) | **Ask.** A controller's box may not be used as a junction box for wires feeding other equipment. Our neutral and ground belong to the switched circuit, but an inspector could raise it. |
+| Neutral | 4-024, 14-016 | Fits: never switched or fused, one terminal per circuit. Real neutral wire must be white. It is grey only in the drawings. |
+| Switching 240 V | 14-416 | Fits: the contactor opens both hot wires. |
+| Live parts | 2-202 | Needs the clear cover over the contactor, still to design. |
+| Bonding | 10-612, 10-616 | Fits in principle: all grounds and the steel plate are joined. No text found for a plate inside a plastic box. |
+| Nameplate | 2-100 | To add: maker, volts, amps, short-circuit rating and evidence of approval. |
+| Wire temperature | 4-006 | Terminals with no marked temperature are treated as 60 C. Size the full-size wires for that. |
+| Continuous load | 8-104 | Electrician to check: with most breakers, a continuous load is limited to 80 %. |
+| Credit for shedding loads | 8-106 | Outside Ontario, the rule found covers electric vehicle charging only. Do not count on a smaller service because of this system. |
+
+Who may do the work also depends on the province. Ontario and BC let many homeowners do their own wiring with a notification or permit. Quebec requires a licensed contractor. Calgary does not let homeowners install load-management systems.
+
 ## Rough placement
 
 ![The board from above, with parts and tracks](images/board-top.png)
