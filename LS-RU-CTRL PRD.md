@@ -375,10 +375,16 @@ The board has no enclosure. It clips to the DIN rail and sits on the level rail 
 
 ### Inside the single-circuit box
 
+240 V circuit:
+
 ![Inside the box with a 240 V circuit](images/box-240v.png)
 
+120 V circuit:
+
+![Inside the box with a 120 V circuit](images/box-120v.png)
+
 - **Box:** Bud NBF-32226, 374 x 274 x 145 mm inside, with Bud's steel back plate NBX-32926, 362 x 265 mm. The smaller NBF-32218 is too small for this contactor. The plate is joined to the ground terminal. Everything fixes to the plate, so the only holes in the box are for cable glands and the M12 socket.
-- **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, 274 mm of it crosses the inside of the box. L1 needs 216 mm of that, L2 194 mm and ground 260 mm, so trim the hots and keep the ground long. `images/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 274 mm, and are not counted.
+- **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, 274 mm of it crosses the inside of the box. L1 needs 216 mm of that, L2 194 mm, ground 260 mm, and the neutral of a 120 V circuit about 252 mm, so trim the hots and keep the ground long. `images/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 274 mm, and are not counted.
 - **Top entry:** outdoors, the top gland must be rated for the same weather as the box, because rain runs down the cable onto it.
 - **Contactor:** 70 x 96 mm, screwed to the plate by its own base, not on a rail. It has about 65 mm above it for bending the full-size wires. Its terminals are live and exposed, so it needs a cover. ABB's catalogue lists a cover only for the small 2-pole models, so this one is a clear sheet on standoffs, still to design.
 - **Taps:** the thin wires push onto the contactor's own tabs with insulated crimp connectors, then go to the fuses. Keep them short, because only the circuit breaker protects them up to the fuse. Rule 14-100 of the Canadian Electrical Code covers this; the electrician confirms the wire size.
@@ -387,9 +393,9 @@ The board has no enclosure. It clips to the DIN rail and sits on the level rail 
 - **Rails:** three short pieces: one for the ground terminal, fuses and override switch, one for the relay, and one for the control board.
 - **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, flat on the plate, held by two #8-32 screws from behind into its own threaded holes.
 - **Metering board:** on four 10 mm M3 standoffs below the control board.
-- **120 V circuit:** the same positions with the DP30C3P-1. The neutral does not go through the contactor and needs a neutral terminal.
+- **120 V circuit:** the same box, with the DP30C3P-1 (60 x 92 mm), one fuse instead of two, and a neutral terminal beside the ground terminal. Only the pole next to the partition is used. The neutral is cut with the rest of the cable, joined again at its terminal, and never switched. That terminal also feeds the coil and the voltage sensor, so pick one with at least four wire positions.
 - **Boxes with more circuits:** not laid out.
-- **Not exact:** the feedback contact's size, the ground terminal's width (12 mm) and the partition's thickness (2 mm) are estimates. Terminal positions are approximate, so follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
+- **Not exact:** the feedback contact's size, the ground and neutral terminals' widths (12 mm each) and the partition's thickness (2 mm) are estimates. Terminal positions are approximate, so follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
 
 ## Rough placement
 
