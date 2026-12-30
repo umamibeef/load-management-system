@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds images/box-3d.html, a 3D view of the single-circuit box that opens in any browser. Run: python3 make_box_3d.py
-Positions and wires come from make_box.py. The two boards are exported from KiCad with their real parts. Depths are set in box-3d.js."""
+Positions and wires come from make_box.py and make_box2.py. The two boards are exported from KiCad with their real parts. Depths are set in box-3d.js."""
 import array, base64, contextlib, io, json, os, runpy, struct, subprocess, sys, tempfile
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
@@ -37,12 +37,17 @@ def board(pcb, origin):
     for r in j["scenes"][0]["nodes"]: walk(r, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
     return [{"c": c, "p": b64(array.array("h", [q for P in pos for q in P])), "i": b64(idx)} for c, (pos, idx) in out.items()]
 
-def box(arg):
-    argv, sys.argv = sys.argv, ["make_box.py", arg]
-    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()): g = runpy.run_path("make_box.py")
-    sys.argv = argv; return {k.lower(): g[k] for k in ("PARTS", "WIRES", "SCREWS", "RINGS", "LIST", "SX", "SY", "MX", "MY")}
+def box(script, arg):
+    argv, sys.argv = sys.argv, [script, arg]
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()): g = runpy.run_path(script)
+    sys.argv = argv; d = {k.lower(): g[k] for k in ("PARTS", "WIRES", "SCREWS", "RINGS", "LIST")}
+    if "SCENE" in g: return {**d, **g["SCENE"]}
+    big = arg != "120"; n = 0 if arg == "240" else 1  # the single-circuit box
+    return {**d, "name": "Bud NBF-32422", "w": g["IW"], "h": g["IH"], "deep": 135, "plate": g["PLATE"], "glands": [(125, big)], "m12": 300, "px": 218, "sens": [(g["SX"], g["SY"], 56.6, 46.5)], "met": [(g["MX"], g["MY"])], "ctrl": (g["BX"], g["BY"]),
+            "cont": [(115, 52.1, 70, 95.8, True, ("Contactor", "ABB DP60C3P-2"), (127, 150, 173), (136.2, 140.7)) if big else (124.7, 54, 60.3, 92, False, ("Contactor", "ABB DP30C3P-1"), (135, 154, 173), (142.8, 146.3))],
+            "rails": [(23-12*n, 85+12*n, 100) if big else (36.5, 79.5, 100), (199, 18.5, 100), (221.5, 99, 73.25)], "covers": [[(118, 49.6), (196, 44), (118, 150), (197, 150)]]}
 
-D = {"versions": {k: box(a) for k, a in (("neutral", "neutral"), ("240", "240"), ("120", "120"))},
+D = {"versions": {k: box(f, a) for k, f, a in (("neutral", "make_box.py", "neutral"), ("240", "make_box.py", "240"), ("120", "make_box.py", "120"), ("two240", "make_box2.py", "240"), ("two120", "make_box2.py", "120"), ("mixed", "make_box2.py", "mixed"))},
      "control": board("../hardware/LS-RU-CTRL.kicad_pcb", "0x-5mm"), "metering": board("../metering/LS-RU-METER.kicad_pcb", "0x0mm")}
 h = open("box-3d.template.html").read()
 for k, v in (("/*THREE*/", open("three.min.js").read()), ("/*DATA*/", "const D = "+json.dumps(D, separators=(",", ":"))+";"), ("/*APP*/", open("box-3d.js").read())):

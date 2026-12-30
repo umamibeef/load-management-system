@@ -406,8 +406,34 @@ Open `images/box-3d.html` in a browser to turn the box around, open the door and
 - **Metering board:** on four 10 mm M3 standoffs below the control board.
 - **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal must take the full-size neutral wire, and the part is not chosen. The second sensor's leads have to pass over L1 to reach the partition, so sleeve them there and tie them down. The metering board PRD explains how the two sensors work together.
 - **120 V circuit:** the same box, with the DP30C3P-1 (60 x 92 mm), one fuse instead of two, and a neutral terminal beside the ground terminal. Only the pole next to the partition is used. The neutral is cut with the rest of the cable, joined again at its terminal, and never switched. That terminal also feeds the coil and the voltage sensor, so pick one with at least four wire positions.
-- **Boxes with more circuits:** not laid out.
 - **Not exact:** the feedback contact's size, the ground and neutral terminals' widths (12 mm each) and the partition's thickness (2 mm) are estimates. Terminal positions are approximate, so follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
+
+### Inside the two-circuit box
+
+One box can hold two circuits: two 240 V, two 120 V, or one of each. `images/box-3d.html` has all three. `images/make_box2.py` draws them and checks the cable lengths.
+
+![The box with two 240 V circuits in 3D](images/box-two-3d.png)
+
+Two 240 V circuits, such as a range and a dryer:
+
+![Inside the box with two 240 V circuits](images/box-two-240.png)
+
+Two 120 V circuits:
+
+![Inside the box with two 120 V circuits](images/box-two-120.png)
+
+One 240 V circuit and one 120 V circuit:
+
+![Inside the box with a 240 V and a 120 V circuit](images/box-two-mixed.png)
+
+- **Box:** Bud NBF-32428, 450 x 350 x 163 mm outside and about 419 x 319 x 145 mm inside. Same outdoor type and ratings as the single-circuit box. Bud lists its steel back plate, NBX-32928, as 420 x 307 mm, slightly longer than the inside of the box, so check the fit before ordering.
+- **Boards:** one control board, using CHANNEL 1 and CHANNEL 2, and two metering boards with their dials at 1 and 2. A Qwiic cable runs from J6 to one metering board, and a second one links the two.
+- **Each circuit has its own** contactor, feedback contact, relay, fuses, override switch, voltage sensor and current sensors, chosen as in the single-circuit box.
+- **Cables:** each is cut once and runs straight through, in at the top and out at the bottom. About 319 mm of cable crosses the box. The tightest wire is L2 of the second 240 V circuit, which needs 301 mm. In the other two versions it is L2 or ground of the first circuit, at 290 and 287 mm.
+- **Neutrals:** each circuit has its own neutral terminal. Never join them, because each neutral must return on its own cable. The grounds are joined to each other and to the plate.
+- **Low-voltage wires:** circuit 1's run flat along the back plate, behind the mains wires of circuit 2, to reach the partition. The question for the inspector about sleeving applies here too.
+- **Heat:** not calculated. Two contactors and two loads give off more heat than one, so check the inside temperature with both circuits at full load.
+- **Three or four circuits:** not laid out.
 
 ## Rough placement
 
