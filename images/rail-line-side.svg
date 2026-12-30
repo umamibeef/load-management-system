@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1502 2334" width="1502" height="2334" font-family="Helvetica, Arial, sans-serif"><rect width="1502" height="2334" fill="#fff"/><text x="40.0" y="40.0" font-size="24" text-anchor="start" font-weight="bold" fill="#222">Line-voltage side of the DIN rail, seen from the front, to scale</text>
+<text x="40.0" y="66.0" font-size="15" text-anchor="start" font-weight="normal" fill="#222">Widths in mm. The ground terminal width is an estimate. The rail in the single-circuit box (Bud NBF-32218) is 254 mm long.</text>
+<rect x="40.0" y="352.0" width="1422.4" height="196.0" fill="#eceff1" stroke="#90a4ae" stroke-width="1.6" />
+<text x="40.0" y="124.8" font-size="20" text-anchor="start" font-weight="bold" fill="#222">240 V circuit, up to 60 A</text>
+<rect x="40.0" y="293.2" width="53.2" height="313.6" fill="#d7d7d7" stroke="#333" stroke-width="1.6" />
+<text x="71.6" y="450.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 71.6 450.0)">End bracket</text>
+<text x="66.6" y="757.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">9.5</text>
+<rect x="93.2" y="296.0" width="67.2" height="308.0" fill="#c5e1a5" stroke="#333" stroke-width="1.6" />
+<text x="131.8" y="450.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 131.8 450.0)">Ground terminal</text>
+<text x="126.8" y="757.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">12</text>
+<rect x="160.4" y="212.0" width="302.4" height="476.0" fill="#fff3c4" stroke="#333" stroke-width="1.6" />
+<text x="311.6" y="446.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Contactor</text>
+<text x="311.6" y="466.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">ESB40 / ESB63</text>
+<text x="311.6" y="757.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">54</text>
+<rect x="462.8" y="212.0" width="50.4" height="476.0" fill="#fff9c4" stroke="#333" stroke-width="1.6" />
+<text x="493.0" y="450.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 493.0 450.0)">Feedback contact</text>
+<text x="488.0" y="757.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">9</text>
+<rect x="513.2" y="231.6" width="196.0" height="436.8" fill="#ffcdd2" stroke="#333" stroke-width="1.6" />
+<text x="611.2" y="446.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">2 fuses</text>
+<text x="611.2" y="466.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">2-pole holder</text>
+<text x="611.2" y="757.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">35</text>
+<rect x="709.2" y="212.0" width="50.4" height="476.0" fill="#ffe0b2" stroke="#333" stroke-width="1.6" />
+<text x="739.4" y="450.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 739.4 450.0)">Override switch</text>
+<text x="734.4" y="757.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">9</text>
+<rect x="759.6" y="276.4" width="268.8" height="347.2" fill="#c5cae9" stroke="#333" stroke-width="1.6" />
+<text x="894.0" y="446.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Voltage sensor</text>
+<text x="894.0" y="466.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">SPT-0375-300</text>
+<text x="894.0" y="757.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">48</text>
+<rect x="1028.4" y="226.0" width="34.7" height="448.0" fill="#b2dfdb" stroke="#333" stroke-width="1.6" />
+<text x="1050.8" y="450.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 1050.8 450.0)">Relay</text>
+<text x="1045.8" y="777.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">6.2</text>
+<rect x="1063.1" y="158.8" width="11.2" height="582.4" fill="#616161" stroke="#333" stroke-width="1.6" />
+<text x="1068.7" y="150.8" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">Partition</text>
+<text x="1068.7" y="777.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<path d="M40 785.2V801.2M1074.3 785.2V801.2M40 793.2H1074.3" stroke="#333" stroke-width="2" fill="none"/>
+<text x="557.2" y="787.2" font-size="16" text-anchor="middle" font-weight="bold" fill="#222">185 mm used by the line-voltage side</text>
+<path d="M1074.3 793.2H1462.4M1462.4 785.2V801.2" stroke="#2e7d32" stroke-width="2" fill="none"/>
+<text x="1268.4" y="787.2" font-size="16" text-anchor="middle" font-weight="bold" fill="#2e7d32">69 mm left</text>
+<text x="1268.4" y="455.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#2e7d32">low-voltage side</text>
+<rect x="40.0" y="1072.0" width="1422.4" height="196.0" fill="#eceff1" stroke="#90a4ae" stroke-width="1.6" />
+<text x="40.0" y="844.8" font-size="20" text-anchor="start" font-weight="bold" fill="#222">120 V circuit, up to 20 A</text>
+<rect x="40.0" y="1013.2" width="53.2" height="313.6" fill="#d7d7d7" stroke="#333" stroke-width="1.6" />
+<text x="71.6" y="1170.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 71.6 1170.0)">End bracket</text>
+<text x="66.6" y="1477.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">9.5</text>
+<rect x="93.2" y="1016.0" width="67.2" height="308.0" fill="#c5e1a5" stroke="#333" stroke-width="1.6" />
+<text x="131.8" y="1170.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 131.8 1170.0)">Ground terminal</text>
+<text x="126.8" y="1477.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">12</text>
+<rect x="160.4" y="932.0" width="201.6" height="476.0" fill="#fff3c4" stroke="#333" stroke-width="1.6" />
+<text x="261.2" y="1166.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Contactor</text>
+<text x="261.2" y="1186.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">ESB25</text>
+<text x="261.2" y="1477.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">36</text>
+<rect x="362.0" y="932.0" width="50.4" height="476.0" fill="#fff9c4" stroke="#333" stroke-width="1.6" />
+<text x="392.2" y="1170.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 392.2 1170.0)">Feedback contact</text>
+<text x="387.2" y="1477.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">9</text>
+<rect x="412.4" y="951.6" width="98.0" height="436.8" fill="#ffcdd2" stroke="#333" stroke-width="1.6" />
+<text x="461.4" y="1166.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Fuse</text>
+<text x="461.4" y="1186.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">1-pole</text>
+<text x="461.4" y="1477.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">17.5</text>
+<rect x="510.4" y="932.0" width="50.4" height="476.0" fill="#ffe0b2" stroke="#333" stroke-width="1.6" />
+<text x="540.6" y="1170.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 540.6 1170.0)">Override switch</text>
+<text x="535.6" y="1477.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">9</text>
+<rect x="560.8" y="996.4" width="268.8" height="347.2" fill="#c5cae9" stroke="#333" stroke-width="1.6" />
+<text x="695.2" y="1166.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Voltage sensor</text>
+<text x="695.2" y="1186.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">SPT-0375-300</text>
+<text x="695.2" y="1477.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">48</text>
+<rect x="829.6" y="946.0" width="34.7" height="448.0" fill="#b2dfdb" stroke="#333" stroke-width="1.6" />
+<text x="852.0" y="1170.0" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" transform="rotate(-90 852.0 1170.0)">Relay</text>
+<text x="847.0" y="1497.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">6.2</text>
+<rect x="864.3" y="878.8" width="11.2" height="582.4" fill="#616161" stroke="#333" stroke-width="1.6" />
+<text x="869.9" y="870.8" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">Partition</text>
+<text x="869.9" y="1497.2" font-size="14" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<path d="M40 1505.2V1521.2M875.5 1505.2V1521.2M40 1513.2H875.5" stroke="#333" stroke-width="2" fill="none"/>
+<text x="457.8" y="1507.2" font-size="16" text-anchor="middle" font-weight="bold" fill="#222">149 mm used by the line-voltage side</text>
+<path d="M875.5 1513.2H1462.4M1462.4 1505.2V1521.2" stroke="#2e7d32" stroke-width="2" fill="none"/>
+<text x="1169.0" y="1507.2" font-size="16" text-anchor="middle" font-weight="bold" fill="#2e7d32">105 mm left</text>
+<text x="1169.0" y="1175.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#2e7d32">low-voltage side</text>
+<text x="40.0" y="1580.0" font-size="20" text-anchor="start" font-weight="bold" fill="#222">Plate for the voltage sensor, twice the scale</text>
+<rect x="72.4" y="1610.0" width="515.2" height="694.4" fill="#f5f5f5" stroke="#333" stroke-width="1.6" />
+<rect x="69.7" y="1640.2" width="520.6" height="633.9" fill="none" stroke="#5c6bc0" stroke-width="1.6" stroke-dasharray="8 6"/>
+<rect x="184.4" y="1733.2" width="112.0" height="448.0" fill="none" stroke="#ef6c00" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="240.4" cy="1790.6" r="21.3" fill="#fff" stroke="#ef6c00" stroke-width="2"/>
+<circle cx="240.4" cy="2123.8" r="21.3" fill="#fff" stroke="#ef6c00" stroke-width="2"/>
+<rect x="363.6" y="1733.2" width="112.0" height="448.0" fill="none" stroke="#ef6c00" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="419.6" cy="1790.6" r="21.3" fill="#fff" stroke="#ef6c00" stroke-width="2"/>
+<circle cx="419.6" cy="2123.8" r="21.3" fill="#fff" stroke="#ef6c00" stroke-width="2"/>
+<circle cx="138.0" cy="2206.1" r="25.2" fill="#fff" stroke="#3949ab" stroke-width="2"/>
+<circle cx="522.0" cy="1708.3" r="25.2" fill="#fff" stroke="#3949ab" stroke-width="2"/>
+<text x="660.0" y="1867.2" font-size="16" text-anchor="start" font-weight="normal" fill="#222">Plate: 46 x 62 mm, 3 mm fibreglass (FR-4), so no bare metal to ground</text>
+<text x="660.0" y="1897.2" font-size="16" text-anchor="start" font-weight="normal" fill="#3949ab">Blue: sensor on the front, 57 x 46 mm, two #8-32 screws from behind.</text>
+<text x="660.0" y="1927.2" font-size="16" text-anchor="start" font-weight="normal" fill="#3949ab">Holes 34.3 mm apart across and 44.5 mm apart up and down.</text>
+<text x="660.0" y="1957.2" font-size="16" text-anchor="start" font-weight="normal" fill="#ef6c00">Orange: two Hammond 1427DINCLIP on the back, the same clip as the control board.</text>
+<text x="660.0" y="1987.2" font-size="16" text-anchor="start" font-weight="normal" fill="#ef6c00">Holes 29.75 mm apart, clips 16 mm apart. Countersink the screws: they sit under the sensor.</text>
+<text x="660.0" y="2017.2" font-size="16" text-anchor="start" font-weight="normal" fill="#222">Mains wires leave at the top, the 0.333 V wires at the bottom.</text>
+<text x="660.0" y="2047.2" font-size="16" text-anchor="start" font-weight="normal" fill="#222">Which corners the sensor's two holes are in: check on the part before drilling.</text></svg>
