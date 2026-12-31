@@ -18,7 +18,7 @@ label.t{display:flex;gap:8px;align-items:center;padding:3px 0}table{width:100%;b
 .how{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:4px;color:var(--dim)}.how b{color:var(--ink)}#st{color:var(--dim);margin:8px 0 0}
 nav{display:flex;gap:8px;margin-top:14px}nav .b[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}
 #every{max-width:1120px;margin:0 auto;padding:0 18px 50px}#every h2{font-size:18px;margin:26px 0 10px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.g button{all:unset;cursor:pointer;display:block;font-size:13px;line-height:1.35}.g canvas{border:7px solid #17191b;box-sizing:border-box;margin-bottom:5px}.g button:hover canvas{border-color:var(--accent)}.g button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){main{padding-left:12px;padding-right:12px}.door{padding:14px 10px}.unit{gap:8px;align-items:center}.bezel{padding:3% 4%}.btns{gap:3px;align-self:center;padding:0}.btns button{width:27px;height:27px;border-width:2px}}
 </style></head><body><main>
 <header><h1>Door display and buttons</h1><p>This page runs the firmware's own code for the remote unit and the base unit against a pretend house. The display is simulated down to its controller chip, with the size, colours and slow fade of the Newhaven part.</p>
 <nav><button class="b" id="t1" aria-pressed="true">Try it</button><button class="b" id="t2" aria-pressed="false">Every screen</button></nav></header>
