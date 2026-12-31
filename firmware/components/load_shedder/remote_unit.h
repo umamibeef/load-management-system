@@ -11,6 +11,7 @@
 #include "ls_meter.h"
 #include "ls_port.h"
 #include "ls_ui.h"
+#include "ls_lcd.h"
 namespace esphome::load_shedder {
 class RemoteUnit : public Component, public i2c::I2CDevice {
  public:
@@ -37,7 +38,7 @@ class RemoteUnit : public Component, public i2c::I2CDevice {
   portMUX_TYPE lock_ = portMUX_INITIALIZER_UNLOCKED; ls::Reading rd_[ls::CH]; ls::Screen scr_; bool light_ = true, scanned_ = false; uint8_t blob_[500]; int blob_n_ = 0; uint8_t cal_ch_ = 255; int32_t cal_dv_ = 0, cal_ma_ = 0, sensor_[ls::CH] = {50, 50, 50, 50};
   std::atomic<bool> idle_{false}, no_display_{false}, full_{false}, spare_{true}, bus_off_{false}, restart_{false}, erase_{false}, granted_{false}; std::atomic<int> temp_{20};
   // loop only
-  Partition flash_; ls::Store<512> store_; lcd_pcf8574::PCF8574LCDDisplay *lcd_ = nullptr; ls::Screen shown_; bool lit_ = false, up_ = false, ready_[ls::CH] = {}, asked_ = false; int ch_ = 0, tries_[ls::CH] = {}; uint32_t meter_at_ = 0, lcd_at_ = 0, ping_at_ = 0, temp_at_ = 0, room_at_ = 0, blob_at_ = 0, init_at_ = 0;
+  Partition flash_; ls::Store<512> store_; lcd_pcf8574::PCF8574LCDDisplay *lcd_ = nullptr; ls::LcdLoop<lcd_pcf8574::PCF8574LCDDisplay> door_; bool ready_[ls::CH] = {}, asked_ = false; int ch_ = 0, tries_[ls::CH] = {}; uint32_t meter_at_ = 0, temp_at_ = 0, room_at_ = 0, blob_at_ = 0;
   adc_oneshot_unit_handle_t adc_ = nullptr; adc_cali_handle_t cali_ = nullptr; temperature_sensor_handle_t tsens_ = nullptr;
 };
 }  // namespace esphome::load_shedder

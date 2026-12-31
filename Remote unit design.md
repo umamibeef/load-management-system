@@ -148,19 +148,22 @@ The firmware is written and passes its tests on a computer. It has not been comp
 
 It is built with [ESPHome](https://esphome.io) 2026.12, on Espressif's ESP-IDF. ESPHome supplies the build, the display driver, I2C, logging, network, web page, Home Assistant link and updates. The switching is our own code in one ESPHome component, because ESPHome's loop can pause for a tenth of a second while it draws the display. A pause of 20 ms can drop every output.
 
-**Try it:** open [firmware/simulator.html](firmware/simulator.html) in a browser. It runs the same code for the remote unit and the base unit, with the display, the four buttons and faults to switch on.
+**Try it:** open [firmware/simulator.html](firmware/simulator.html) in a browser. It runs the same code for the remote unit and the base unit against a pretend house, with the four buttons and faults to switch on.
+
+The display is simulated down to its controller chip. The page draws whatever that chip holds, in the size and colours of the Newhaven part: dark dots on grey with a white light, taking 150 ms to darken and 200 ms to clear. You can pull its cable or scramble it. **Every screen** shows the 149 different screens found by pressing every button on every page and causing every fault. Click one to open it and carry on from there.
 
 | File in `firmware/` | What it is |
 | --- | --- |
 | `remote-unit.yaml`, `base-unit.yaml` | What to build. `base-box.yaml` and `base-circuit.yaml` are the base unit's page, repeated for each box and circuit |
 | `components/load_shedder/ls_box` | Remote unit: permits, outputs, faults, wiring check, master switch test, energy |
-| `.../ls_ui` | Display and buttons |
+| `.../ls_ui` | Every screen and menu, and what the buttons do |
+| `.../ls_lcd.h` | When to start, check and redraw the display |
 | `.../ls_base` | Base unit: shed signal, permits, numbers, names, return order, monthly test |
 | `.../ls_can.h`, `ls_settings.h` | Every CAN message, and every setting with its limits |
 | `.../ls_meter.h`, `ls_store.h` | The metering chip's messages, and saving in flash |
 | `.../remote_unit`, `base_unit`, `ls_port.h` | The only files that touch the ESP32: pins, CAN controller, analog input, tasks |
-| `test/` | The pretend house and the tests. Run `test/test.sh` |
-| `simulator/` | Source of the page. Run `simulator/build.py` |
+| `test/` | The pretend house and the tests. Run `test/test.sh`. `test/lcd_esphome.sh` compares the simulated display driver with ESPHome's |
+| `simulator/` | Source of the page, the simulated display chip and the search for every screen. Run `simulator/build.py` |
 
 ### Who does what on the chip
 
@@ -175,11 +178,14 @@ The two exchange copies of the readings, the screen and the settings, held for a
 - **Meter set-up:** at the first start the firmware sets the chip's input gain to 1 and its ranges for our sensors, and saves that in the chip. The ratios are calculated from the data sheet's reference circuit, so readings may be some percent off until the module is calibrated.
 - **Calibration:** run a plain heater, measure volts and amps with a good meter, and enter both under Circuits, Calibrate meter. The chip keeps the result. It needs more than 20 percent of the sensor's rating.
 - **Sensor rating:** the chip always works as if the sensor were rated 100 A, and the controller scales. Changing the rating needs no new calibration.
-- **Display:** ESPHome's `lcd_pcf8574` driver, at address 0x27. The component checks every 2 seconds that the display answers, and starts it again when it comes back.
-- **Saving:** settings go one after another into a 1 MB ring in flash, each with a checksum, so a cut during saving leaves the previous copy. Old space is erased at start, or one piece a second while every output is off. While erasing, no output may turn on. With circuits on without a break, the space lasts about three months of hourly saves, and the last 32 places are kept for settings.
+- **Display:** ESPHome's `lcd_pcf8574` driver, at address 0x27. The component reads the display board's I2C chip every 2 seconds and before each redraw. That chip starts with all pins high, and the driver always leaves two of them low, so even a short loss of power shows, and the display is started again. It is also restarted every 10 minutes, in case static scrambled it.
+- **Names:** the display has no accented letters. They become plain ones, and other characters it lacks become `?`.
+- **Saving:** settings go one after another into a 1 MB ring in flash, each with a checksum, so a cut during saving leaves the previous copy. Old space is erased at start, or one piece a second while every output is off. While erasing, no output may turn on. If the outputs are never all off, the space lasts about three months of hourly saves, and the last 32 places are kept for settings.
 - **CAN:** the ESP32's own controller, 50 kbit/s. It leaves the bus after too many errors and comes back by itself.
 
 ### Menu map
+
+Every screen as a picture: [images/lcd-every-screen.png](images/lcd-every-screen.png).
 
 ```
 Top and bottom, 2 s
@@ -191,7 +197,7 @@ Top and bottom, 2 s
                                 May send back, Check wiring, Calibrate meter, Zero the kWh
  Settings         Display:   Home shows, Light off, Home after, Scroll names, Status light
                   Buttons:   Hold to force, Forced for, Menu code
-                  Switching: Permit limit, Rest time, Contactor time, Test every
+                  Switching: Permit limit, Rest time, Contactor, Test every
                   Warnings:  Low 24 V, Too cold, Too hot, Temp. adjust
                   Network:   Report every
  Set up the box   Circuits, Check wiring, Box name, Test master switch, Forget box number,
@@ -205,14 +211,14 @@ The base unit's page has the names, modes, return order, shed signal choice, box
 
 | Whose | Setting numbers |
 | --- | --- |
-| The box, circuit 4 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor time, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every |
+| The box, circuit 4 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every |
 | A circuit, 0 to 3 | 0 Mode, 1 Wiring checked, 2 Voltage, 3 Sensor rating, 4 Breaker, 5 May force on, 6 May send back |
 
 Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring check.
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 35 tests against the pretend house in about 7 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 43 tests against the pretend house in about 10 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -220,10 +226,11 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 - a missing or extra module, a dead meter, reverse power, overload, low 24 V
 - the wiring check, with six kinds of mistake
 - every setting changed from its menu to both limits, names from both ends, the menu code
+- the display: every screen reaches the glass unchanged and no text is cut off or written over, it follows a button within half a second, and it comes back after a loose plug or static
 - a new box, a replacement, the monthly test, and requests over CAN
 - a power cut at each of the 512 bytes of a save
 
-**Not covered:** the ESP32 files. They were only read by a compiler with stand-in headers, which finds typing mistakes and wrong calls between our own files. Timing, the CAN controller, the real metering chip, the display and flash need a board.
+**Not covered:** the ESP32 files. They were only read by a compiler with stand-in headers, which finds typing mistakes and wrong calls between our own files. The ESP-IDF calls were compared by hand with the 6.1.1 source. Timing, the CAN controller, the real metering chip, the display and flash need a board.
 
 ### Loading it
 
@@ -235,8 +242,8 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 ### Still open in the firmware
 
 - The base unit's board and pins are not designed. Its file is for a bench board.
-- The base unit keeps faults, switching and hourly energy in 2 MB of flash, enough for over a year at up to about 40 events a day. It can only write them to the log so far. Home Assistant keeps its own history.
-- The two channels of a swapped pair of modules still need a person to find.
+- The base unit keeps faults, switching and hourly energy in 2 MB of flash, enough for over a year at up to about 40 events a day. A button on its web page writes the last 30 days to the log, as dates and sentences. There is no history page yet. Home Assistant keeps its own history.
+- The firmware cannot tell when two modules' wires are swapped. A person has to find that, by switching each circuit when the box is set up.
 
 ## Firmware behaviour in detail
 

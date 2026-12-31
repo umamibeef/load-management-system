@@ -6,7 +6,6 @@
 #include "ls_box.h"
 namespace esphome::load_shedder {
 static const char *const TAG = "load_shedder";
-static const char *const EVENTS[] = {"Shed signal: circuits off", "Shed signal clear", "Circuit may turn on", "Box answers", "Box does not answer", "New box", "Box accepted", "Base unit started", "Contactor", "Mode", "Master switch test"};
 void BaseUnit::setup() {
   mutex_ = xSemaphoreCreateMutex(); gpio_config_t i = {}; i.pin_bit_mask = 1ull << shed_; i.mode = GPIO_MODE_INPUT; i.pull_up_en = GPIO_PULLUP_ENABLE; gpio_config(&i);
   static uint8_t d[500]; if (flash_.find("settings") && store_.begin(&flash_, flash_.size())) { int n = store_.load(d); if (n < 0 || !base_.load(d, n)) ESP_LOGE(TAG, "Settings were lost: accept and name the boxes again"); }
@@ -25,18 +24,26 @@ void BaseUnit::loop() {
   static uint8_t d[500]; int n = 0; ls::Event e; bool any; decltype(base_.answer) a; { Lock l(mutex_); a = base_.answer; base_.answer.fresh = false; any = base_.events.pop(e); if (base_.dirty) n = base_.save(d), base_.dirty = false; }
   if (a.fresh) { last_ = "Box " + std::to_string(a.box) + ", setting " + std::to_string(a.key) + (a.ok ? " is " + std::to_string(a.value) : ": refused"); ESP_LOGI(TAG, "%s", last_.c_str()); }
   if (any) {
-    uint8_t b[4] = {e.box, e.code, e.ch, e.on}; record_(1, b, 4); std::string t;
-    if (e.code < ls::FAULTS) t = std::string(ls::FAULT_TEXT[e.code].full) + (e.on ? "" : ": over"); else if (e.code >= 32 && e.code < 43) { t = EVENTS[e.code - 32]; if (e.code == ls::EV_SWITCH) t += e.on ? " on" : " off"; if (e.code == ls::EV_MODE) t += e.on ? ": forced" : ": automatic"; if (e.code == ls::EV_TEST) t += e.on ? ": passed" : ": FAILED"; }
-    if (e.box) { t = name(e.box, 4) + (e.ch < ls::CH && (e.code < ls::FAULTS || e.code == ls::EV_SWITCH || e.code == ls::EV_MODE || e.code == ls::EV_RESTORED) ? ", " + name(e.box, e.ch) : "") + ": " + t; }
-    ESP_LOGI(TAG, "%s", t.c_str()); last_ = t;
+    uint8_t b[4] = {e.box, e.code, e.ch, e.on}; record_(1, b, 4); last_ = describe_(e); ESP_LOGI(TAG, "%s", last_.c_str());
   }
   if (n && flash_.size() && !store_.add(d, n)) { while (store_.free() < 32 && store_.make_room()) App.feed_wdt(); if (!store_.add(d, n)) ESP_LOGE(TAG, "Cannot save the settings"); }
+  if (hist_k_) history_step_();
   const uint32_t now = now_ms();
   if (now - hour_ >= 3600000) { hour_ = now; uint8_t b[36]; for (int half = 0; half < 2; half++) { b[0] = (uint8_t) half; { Lock l(mutex_); for (int i = 0; i < 8; i++) { const auto &m = base_.box[half * 2 + i / 4].m[i & 3]; ls::put32(b + 1 + 4 * i, (int32_t) (m.used - m.sent)); } } record_(2, b, 33); } }      // energy, once an hour, 10 Wh steps
 }
-void BaseUnit::print_history(int days) {
-  static uint8_t raw[64]; const uint32_t hour = base_.day * 24; int shown = 0; const int32_t places = (int32_t) (log_flash_.size() / 64);
-  for (int32_t k = 1; k <= places && shown < 2000; k++) { int32_t at = (log_.last + k) % places; if (log_.last < 0 || log_.read(at, raw) < 5) continue; const uint8_t *b = raw + 8; uint32_t h = (uint32_t) ls::get32(b + 1); if (h + (uint32_t) days * 24 < hour) continue; if (b[0] == 1) ESP_LOGI(TAG, "day %u %02u:00, box %d, code %d, circuit %d, %d", (unsigned) (h / 24), (unsigned) (h % 24), b[5], b[6], b[7], b[8]); else ESP_LOGI(TAG, "day %u %02u:00, box %d and %d, 10 Wh: %d %d %d %d %d %d %d %d", (unsigned) (h / 24), (unsigned) (h % 24), b[5] * 2 + 1, b[5] * 2 + 2, (int) ls::get32(b + 6), (int) ls::get32(b + 10), (int) ls::get32(b + 14), (int) ls::get32(b + 18), (int) ls::get32(b + 22), (int) ls::get32(b + 26), (int) ls::get32(b + 30), (int) ls::get32(b + 34)); if (++shown % 20 == 0) App.feed_wdt(); }
+std::string BaseUnit::describe_(const ls::Event &e) { char t[48]; ls::event_text(e, t, sizeof(t)); return !e.box ? t : name(e.box, 4) + (ls::event_has_circuit(e) ? ", " + name(e.box, e.ch) : "") + ": " + t; }
+void BaseUnit::print_history(int days) { hist_from_ = base_.day > (uint32_t) days ? (base_.day - (uint32_t) days) * 24 : 0; hist_start_ = log_.last; hist_k_ = log_.last < 0 ? 0 : 1; ESP_LOGI(TAG, log_.last < 0 ? "No history yet" : "History, oldest first"); }
+void BaseUnit::history_step_() {      // a few places at a time and one line at most, so nothing waits for it
+  static uint8_t raw[64]; const int32_t places = (int32_t) (log_flash_.size() / 64);
+  for (int i = 0; i < 100 && hist_k_; i++) {
+    if (hist_k_ > places) { hist_k_ = 0; ESP_LOGI(TAG, "End of the history"); return; }
+    if (log_.read((hist_start_ + hist_k_++) % places, raw) < 9) continue;
+    const uint8_t *b = raw + 8; const uint32_t h = (uint32_t) ls::get32(b + 1); if (h < hist_from_) continue;
+    char day[16]; ls::day_text(h / 24, day, sizeof(day));
+    if (b[0] == 1) { ESP_LOGI(TAG, "%s %02u h  %s", day, (unsigned) (h % 24), describe_({b[5], b[6], b[7], b[8]}).c_str()); return; }
+    std::string t; for (int j = 0; j < 8; j++) { const int32_t e = ls::get32(b + 6 + 4 * j); if (e) { char v[24]; snprintf(v, sizeof(v), " %.2f kWh", e / 100.0f); const int box = b[5] * 2 + j / 4 + 1; t += (t.empty() ? "" : "; ") + name(box, 4) + ", " + name(box, j & 3) + v; } }
+    if (!t.empty()) { ESP_LOGI(TAG, "%s %02u h  Energy so far: %s", day, (unsigned) (h % 24), t.c_str()); return; }
+  }
 }
 #define BOX base_.box[(b - 1) & 3]
 #define GUARD Lock l(mutex_)

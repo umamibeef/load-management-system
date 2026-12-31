@@ -22,7 +22,7 @@ void RemoteUnit::setup() {
   static uint8_t d[500]; bool found = flash_.find("settings") && store_.begin(&flash_, flash_.size());
   if (found) { int n = store_.load(d); if (n < 0 || !box_.load(d, n)) box_.defaults(), box_.settings_bad = true; }
   if (flash_.size()) for (int n = 0; n < 40 && store_.free() < 1900 && store_.make_room(); n++) App.feed_wdt();
-  esp_read_mac(box_.serial, ESP_MAC_BASE); box_.reset_reason = reason(); ui_.version = ESPHOME_PROJECT_VERSION; for (auto &r : shown_.c) r[0] = 0;
+  esp_read_mac(box_.serial, ESP_MAC_BASE); box_.reset_reason = reason(); ui_.version = ESPHOME_PROJECT_VERSION;
   ESP_LOGI(TAG, "Started after: %s", box_.reset_reason);
   can_.begin(CAN_TX, CAN_RX); start_task(this);
 }
@@ -83,17 +83,11 @@ void RemoteUnit::meters_() {
 
 // ---- display. ESPHome's driver does the work. This part notices when it is unplugged or comes back
 void RemoteUnit::display_() {
-  const uint32_t now = now_ms(); if (!lcd_) return;
-  if (now - ping_at_ >= 2000) {
-    ping_at_ = now; this->set_i2c_address(ls::DISPLAY_ADDRESS); uint8_t v; bool there = this->read(&v, 1) == i2c::ERROR_OK;
-    if (there && (!up_ || now - init_at_ > 3600000)) lcd_->setup(), init_at_ = now, shown_.c[0][0] = 0, lit_ = !light_;      // also once an hour, in case static scrambled it
-    up_ = there; no_display_ = !there;
-  }
-  if (!up_ || now - lcd_at_ < 250) return; ls::Screen s; bool light; portENTER_CRITICAL(&lock_); s = scr_; light = light_; portEXIT_CRITICAL(&lock_);
-  if (light != lit_) lit_ = light, light ? lcd_->backlight() : lcd_->no_backlight();
-  if (memcmp(&s, &shown_, sizeof s)) { shown_ = s; lcd_at_ = now; lcd_->update(); }
+  const uint32_t now = now_ms(); if (!lcd_) return; ls::Screen s; bool light; portENTER_CRITICAL(&lock_); s = scr_; light = light_; portEXIT_CRITICAL(&lock_);
+  if (door_.ping_due(now, s, light)) { this->set_i2c_address(ls::DISPLAY_ADDRESS); uint8_t v = 0; bool there = this->read(&v, 1) == i2c::ERROR_OK; no_display_ = !there; door_.pinged(now, there, v, light, *lcd_); }
+  door_.step(now, s, light, *lcd_);
 }
-void RemoteUnit::draw(lcd_pcf8574::PCF8574LCDDisplay &it) { for (int r = 0; r < ls::ROWS; r++) it.print(0, r, shown_.c[r]); }
+void RemoteUnit::draw(lcd_pcf8574::PCF8574LCDDisplay &it) { for (int r = 0; r < ls::ROWS; r++) it.print(0, r, door_.shown.c[r]); }
 
 // ---- saving. Writes any time, erases only with every output off
 void RemoteUnit::save_() {

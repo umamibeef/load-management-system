@@ -24,9 +24,10 @@ class BaseUnit : public Component {
  protected:
   struct Lock { SemaphoreHandle_t s; explicit Lock(SemaphoreHandle_t m) : s(m) { xSemaphoreTake(s, portMAX_DELAY); } ~Lock() { xSemaphoreGive(s); } };
   const ls::Unit::Meter &m_(int b, int c) { return base_.box[(b - 1) & 3].m[c & 3]; }
+  std::string describe_(const ls::Event &e); void history_step_();
   void record_(uint8_t kind, const uint8_t *d, int n);
   SemaphoreHandle_t mutex_ = nullptr; ls::Base base_; CanPort can_; int tx_ = 12, rx_ = 13, shed_ = 10; std::string last_ = "Started"; bool clock_ = false;
-  Partition flash_, log_flash_; ls::Store<512> store_; ls::Store<64> log_; uint32_t hour_ = 0, room_at_ = 0;
+  Partition flash_, log_flash_; ls::Store<512> store_; ls::Store<64> log_; uint32_t hour_ = 0, hist_from_ = 0; int32_t hist_start_ = 0, hist_k_ = 0;
 };
 }  // namespace esphome::load_shedder
 #endif

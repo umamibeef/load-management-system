@@ -11,6 +11,9 @@ struct Unit {
 };
 struct Event { uint8_t box, code, ch, on; };      // box 0 = the base unit itself. Codes under 32 are the box's faults
 enum BaseEvent : uint8_t { EV_SHED = 32, EV_CLEAR, EV_RESTORED, EV_ONLINE, EV_OFFLINE, EV_NEW_BOX, EV_ACCEPTED, EV_START, EV_SWITCH, EV_MODE, EV_TEST };
+int event_text(const Event &e, char *out, int n);      // the event in words, without the names of box and circuit
+bool event_has_circuit(const Event &e);
+int day_text(uint32_t day, char *out, int n);           // days since 1970 as 2026-12-31, or "day 3" when no clock was set
 class Base {
  public:
   // saved

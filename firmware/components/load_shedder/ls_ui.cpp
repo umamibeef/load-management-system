@@ -1,7 +1,7 @@
 #include "ls_ui.h"
 namespace ls {
 static constexpr uint8_t NUM_CAL_V = 100, NUM_CAL_A = 101, TX_NAME = 0, TX_CODE_ENTER = 1, TX_CODE_SET = 2;
-static constexpr Def CAL_V = {"Volts on your meter", "V", 1000, 2600, 1, 2400, F_TENTH}, CAL_A = {"Amps on your meter", "A", 10, 2000, 1, 100, F_TENTH};
+static constexpr Def CAL_V = {"Volts on meter", "V", 1000, 2600, 1, 2400, F_TENTH}, CAL_A = {"Amps on meter", "A", 10, 2000, 1, 100, F_TENTH};
 // Settings by group. The groups are what the menu shows
 struct Group { const char *name; int n; uint8_t key[8]; };
 static constexpr Group GROUPS[] = {
@@ -10,6 +10,7 @@ static constexpr Group GROUPS[] = {
 };
 static const char *const WHY[] = {"On", "Forced on", "Forced off", "Shed", "Waiting", "No permit", "Not set up", "Shorted, retrying"};
 static Txt time(uint32_t s) { Txt t; if (s >= 86400) return t.d((int32_t) (s / 86400)).s("d ").d((int32_t) (s % 86400 / 3600)).c('h'); if (s >= 3600) return t.d((int32_t) (s / 3600)).s("h ").d((int32_t) (s % 3600 / 60)).c('m'); if (s >= 60) return t.d((int32_t) (s / 60)).s("m ").d((int32_t) (s % 60)).c('s'); return t.d((int32_t) s).c('s'); }
+static Txt age(uint32_t s) { return s >= 86400 ? Txt().d((int32_t) (s / 86400)).c('d') : s >= 3600 ? Txt().d((int32_t) (s / 3600)).c('h') : s >= 60 ? Txt().d((int32_t) (s / 60)).c('m') : Txt().d((int32_t) s).c('s'); }      // short, where room is tight
 static int32_t round_(int32_t v, int32_t by) { return (v + (v < 0 ? -by / 2 : by / 2)) / by; }
 static Txt watts(int32_t dw) { int32_t w = round_(dw, 10); Txt t; return w > 9999 || w < -999 ? t.d(round_(w, 100), 1).s("kW") : t.d(w).c('W'); }
 static Txt kwh(uint64_t e) { return Txt().d((int32_t) (e / 360000000u), 2).s(" kWh"); }
@@ -78,7 +79,7 @@ Txt Ui::item(int i, bool &open) const {
 }
 void Ui::edit(bool circ, int ch, int key) { ed_circ_ = circ; ed_ch_ = ch; ed_key_ = key; val_ = circ ? b_.cset[ch][key] : b_.set[key]; go(P_NUM); }
 void Ui::text(uint8_t what, int ch, const char *s, int max, bool digits) { tx_what_ = what; tx_ch_ = ch; tx_max_ = max; digits_ = digits; pos_ = 0; for (char &c : buf_) c = 0; copy(buf_, s, max); for (int i = len(buf_); i < max; i++) buf_[i] = ' '; go(P_TEXT); }
-void Ui::ask(Act a, const char *q1, const char *q2, const char *q3) { act_ = a; copy(q_[0], q1, 20); copy(q_[1], q2, 20); copy(q_[2], q3, 14); go(P_ASK); }
+void Ui::ask(Act a, const char *q1, const char *q2, const char *q3) { act_ = a; fit(q_[0], q1, 20); fit(q_[1], q2, 20); fit(q_[2], q3, 15); go(P_ASK); }
 void Ui::pick(int i) {
   Level &l = st_[depth_]; int f, c;
   switch (l.p) {
@@ -95,7 +96,7 @@ void Ui::pick(int i) {
       case 9: ask(A_ZERO, "Set used and sent", "energy to zero?"); break;
       default: { static const uint8_t K[] = {C_FORCE, C_VOLTS, C_SENSOR, C_BREAKER, C_REVERSE}; edit(true, l.a, K[i - 2]); }
     } break;
-    case P_CAL: if (i == 2) { act_ch_ = l.a; ask(A_CAL, "Use a plain heater", "load, over 20 percent", "of rating. Go?"); } else { ed_circ_ = false; ed_key_ = i ? NUM_CAL_A : NUM_CAL_V; val_ = i ? cal_a_ : cal_v_; go(P_NUM); } break;
+    case P_CAL: if (i == 2) { act_ch_ = l.a; ask(A_CAL, "Use a plain heater", "load, over 20% of", "its rating. Go?"); } else { ed_circ_ = false; ed_key_ = i ? NUM_CAL_A : NUM_CAL_V; val_ = i ? cal_a_ : cal_v_; go(P_NUM); } break;
     case P_SETTINGS: go(P_GROUP, (uint8_t) i); break;
     case P_GROUP: { int k = GROUPS[l.a].key[i]; if (k == K_CODE) { Txt t; for (int32_t d = 1000; d; d /= 10) t.c((char) ('0' + b_.set[k] / d % 10)); text(TX_CODE_SET, 0, t.b, 4, true); } else edit(false, 0, k); break; }
     case P_SETUP: switch (i) {
@@ -116,7 +117,7 @@ void Ui::act() {
     case A_ZERO: b_.used[act_ch_] = b_.sent[act_ch_] = 0; b_.dirty = true; break;
     case A_FORGET: b_.number = 0; b_.dirty = true; note("Waiting for the base", "to give a number"); break;
     case A_CAL: b_.cal_dv = cal_v_; b_.cal_ma = cal_a_ * 100; b_.cal_ch = (uint8_t) act_ch_; note("Calibrating...", "Compare the readings"); break;
-    case A_COUNT: b_.change(false, 0, K_CIRCUITS, act_ch_); note("Saved. Next: Set up", "the box, Check wiring"); break;
+    case A_COUNT: b_.change(false, 0, K_CIRCUITS, act_ch_); note("Saved. Next: Check", "wiring, in the menu"); break;
     default: break;
   }
 }
@@ -139,7 +140,7 @@ void Ui::press(int k, bool held) {
     case P_LIVE_BOX: if (k == 3) { if (held) back(); else l.top = (uint8_t) ((l.top + 1) % 4); } break;
     case P_LOG: if (k == 3) { if (held || !b_.logged) back(); else { int n = b_.logged > 24 ? 24 : b_.logged; l.top = (uint8_t) ((l.top + 3) >= n ? 0 : l.top + 3); } } break;
     case P_HELP: if (k == 3) { if (held || l.top == 2) back(); else l.top++; } break;
-    case P_FAULT: case P_NOTE: case P_ABOUT: if (k == 3) back(); break;
+    case P_FAULT: case P_NOTE: if (k == 3) back(); break;
     case P_ASK: if (k == 2) act(); else if (k == 3) back(); break;
     case P_CHECK:
       if (b_.check == CK_NONE) depth_--; else if (b_.check == CK_DONE) { if (k == 3) back(); } else if (b_.check == CK_ASK_ON || b_.check == CK_ASK_OFF) { if (k == 2) b_.answer_check(true); else if (k == 3) b_.answer_check(false); } else if (k == 3) b_.answer_check(false);
@@ -162,7 +163,8 @@ void Ui::home_() {
   const uint32_t t = now_ / 2000; const int n = b_.circuits();
   if (!n) {
     int m = 0; for (auto &r : b_.in.rd) m += r.answers;
-    scr.put(0, 0, "New box, not set up"); scr.put(1, 0, Txt().s("Modules found: ").d(m)); if (m && b_.in.scanned) scr.right(3, "Set up"); else scr.put(3, 0, "Clip in the modules"); return;
+    scr.put(0, 0, "New box, not set up"); scr.put(1, 0, Txt().s("Modules found: ").d(m)); for (int i = 0; i < FAULTS; i++) if (i != F_MODULES && !FAULT_TEXT[i].ch && b_.active[i][0]) { scr.put(2, 0, FAULT_TEXT[i].full); break; }
+    if (m && b_.in.scanned) scr.right(3, "Set up"); else scr.put(3, 0, "Clip in the modules"); return;
   }
   for (int c = 0; c < n; c++) {
     const char *nm = b_.name[c]; int l = len(nm), off = 0; if (l > 8 && b_.set[K_SCROLL]) { int span = l - 8 + 6, p = (int) (now_ / 400) % span; off = clampi(p - 3, 0, l - 8); }
@@ -175,8 +177,8 @@ void Ui::home_() {
     scr.right(c, v);
   }
   Txt m; int f = -1; for (int i = 0; i < FAULTS && f < 0; i++) if (!FAULT_TEXT[i].ch && b_.active[i][0]) f = i;      // a fault of the whole box takes the bottom line one time in three, or an empty line
-  if (msg_[0]) m.s(msg_); else if (now_ < 5000) m.s(b_.name[CH], 16).s(" #").d(b_.number); else if (b_.check != CK_NONE) m.s("Wiring check running"); else if (b_.testing) m.s("Testing master sw."); else if (f >= 0) m.s("! ").s(FAULT_TEXT[f].full); else if (!b_.number) m.s("! No box number yet"); else if (!b_.accepted()) m.s("! Accept box at base"); else if (n < 4) { if (b_.permit_flags & FL_SIGNAL) m.s("Shedding now"); else if (b_.permit_flags & FL_WAITING) m.s("Back on in ").d(b_.permit_wait).c('s'); }
-  if (m.n && (n < 4 || msg_[0] || now_ < 5000 || t % 3 == 2)) { m.pad(20); scr.put(3, 0, m); }
+  if (msg_[0]) m.s(msg_); else if (now_ < 5000) m.s(b_.name[CH], 16).s(" #").d(b_.number); else if (b_.check != CK_NONE) m.s("Wiring check running"); else if (b_.testing) m.s("Testing master sw."); else if (f >= 0) m.s(len(FAULT_TEXT[f].full) > 18 ? "!" : "! ").s(FAULT_TEXT[f].full); else if (!b_.number) m.s("! No box number yet"); else if (!b_.accepted()) m.s("! Accept box at base"); else if (n < 4) { if (b_.permit_flags & FL_SIGNAL) m.s("Shedding now"); else if (b_.permit_flags & FL_WAITING) m.s("Back on in ").d(b_.permit_wait).c('s'); }
+  if (m.n && (n < 4 || msg_[0] || now_ < 5000 || t % 3 == 2)) scr.blank(3), scr.put(3, 0, m);
 }
 void Ui::draw() {
   scr.clear(); const Level &l = st_[depth_]; int f, c = l.a;
@@ -200,7 +202,7 @@ void Ui::draw() {
       if (l.top == 0) { line(0, "24 V supply", Txt().d(round_(b_.in.rail_mv, 100), 1).s(" V")); line(1, "Temperature", Txt().d(b_.in.temp + b_.set[K_TEMP_ADJ]).s(" C")); line(2, "Running", time(now_ / 1000)); }
       else if (l.top == 1) { line(0, "Shed signal", Txt().s(!b_.permit_ok() ? "--" : fl & FL_SIGNAL ? "shed" : fl & FL_WAITING ? "waiting" : "clear")); line(1, "Last permit", b_.permit_seen ? Txt().d((int32_t) ((now_ - b_.permit_at) / 100), 1).s(" s") : Txt().s("none")); line(2, "CAN", b_.in.bus_off ? Txt().s("fault") : Txt().d((int32_t) b_.rx_count).s(" msgs")); }
       else if (l.top == 2) { int m = 0; for (auto &r : b_.in.rd) m += r.answers; line(0, "Box number", b_.number ? Txt().d(b_.number) : Txt().s("none")); line(1, "Modules", Txt().d(m).s(" of ").d(b_.circuits())); line(2, "Accepted", Txt().s(b_.accepted() ? "yes" : "no")); }
-      else { line(0, "Master test", b_.testing ? Txt().s("running") : Txt().s(b_.test_ok ? "ok " : "bad ").s(time((now_ - b_.test_at) / 1000).b)); Txt s; for (uint8_t x : b_.serial) s.hex(x, 2); line(1, "Serial", s); scr.put(2, 0, Txt().s(version).c(' ').s(b_.reset_reason, 13)); }
+      else { line(0, "Master test", b_.testing ? Txt().s("running") : Txt().s(b_.test_ok ? "ok " : "bad ").s(age((now_ - b_.test_at) / 1000).b)); Txt s; for (uint8_t x : b_.serial) s.hex(x, 2); line(1, "Serial", s); scr.put(2, 0, Txt().s(version).c(' ').s(b_.reset_reason, 13)); }
       break;
     }
     case P_FAULT: f = c >> 2; c &= 3; scr.put(0, 0, FAULT_TEXT[f].full); scr.put(1, 0, FAULT_TEXT[f].ch ? b_.name[c] : "The whole box"); scr.put(2, 0, FAULT_TEXT[f].tip); scr.put(3, 0, b_.active[f][c] ? Txt().s("for ").s(time((now_ - b_.since[f][c]) / 1000).b) : Txt().s("over")); scr.right(3, "Back"); break;

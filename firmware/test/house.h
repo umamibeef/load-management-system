@@ -2,14 +2,15 @@
 // A pretend house: contactors, feedback contacts, meters, relays, buttons and cable. The real firmware runs against it.
 #include "../components/load_shedder/ls_base.h"
 #include "../components/load_shedder/ls_ui.h"
+#include "../simulator/lcd_chip.h"
 namespace ls {
 struct Circuit { int32_t load_w = 3000, volts = 240; bool welded = false, coil_open = false, relay_short = false, meter_dead = false, module_out = false, reversed = false, output_stuck = false, load_off = false; bool closed = false; uint32_t since = 0; int ct_on = -1; };
 struct House {
   Box box; Ui ui{box}; Base base; Circuit c[CH]; int fitted = 4; bool cable = true, base_power = true, watchdog_stuck = false, stalled = false, screen_ok = true, trunk = true; int32_t trunk_mv = 23500; int temp = 20; bool button[CH] = {};
   uint32_t t = 0, beat_at = 0, poll = 0, drawn = 0; bool beat = false, rail = false; int slot = 0; int box_frames = 0, base_frames = 0;
   House() { for (int i = 0; i < 6; i++) box.serial[i] = (uint8_t) (0xA0 + i); base.contact = true; }
-  void reboot() { uint8_t d[512]; int n = box.save(d); uint8_t s[6]; for (int i = 0; i < 6; i++) s[i] = box.serial[i]; bool v[CH]; for (int i = 0; i < CH; i++) v[i] = false; (void) v; box.~Box(); new (&box) Box(); box.load(d, n); for (int i = 0; i < 6; i++) box.serial[i] = s[i]; ui.~Ui(); new (&ui) Ui(box); base_t0 = t; beat = false; beat_at = t - 1000; box.reset_reason = "restart"; }
-  uint32_t base_t0 = 0;
+  void reboot() { uint8_t d[512]; int n = box.save(d); uint8_t s[6]; for (int i = 0; i < 6; i++) s[i] = box.serial[i]; bool v[CH]; for (int i = 0; i < CH; i++) v[i] = false; (void) v; box.~Box(); new (&box) Box(); box.load(d, n); for (int i = 0; i < 6; i++) box.serial[i] = s[i]; ui.~Ui(); new (&ui) Ui(box); base_t0 = t; door.restart(t); beat = false; beat_at = t - 1000; box.reset_reason = "restart"; }
+  uint32_t base_t0 = 0; Door door;
   void step() {      // one millisecond
     t++; const uint32_t bt = t - base_t0;
     // hardware: the watchdog holds the master switch for up to 92 ms after the last beat
@@ -27,7 +28,7 @@ struct House {
       } else r.valid = false;
       if (bt > 600) box.in.scanned = true;
     }
-    if (!stalled) { ui.tick(bt, box.in.button); box.tick(bt); if (t - drawn >= 100) drawn = t, ui.draw(); }
+    if (!stalled) { ui.tick(bt, box.in.button); box.tick(bt); if (t - drawn >= 100) drawn = t, ui.draw(); box.in.no_display = door.tick(t, ui.scr, ui.light); }
     base.day = t / 86400000u; if (base_power) base.tick(t);
     Frame f; while (box.tx.pop(f)) if (cable && base_power) base.receive(f), box_frames++;
     while (base.tx.pop(f)) if (cable && base_power) box.receive(f), base_frames++;

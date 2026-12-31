@@ -321,6 +321,7 @@ A box must have no slot for more modules than it has circuits, and never more th
 | D3 | Have one button for each circuit, beside its line: tap for automatic or forced off, hold 3 seconds for forced on |
 | D4 | Keep the box's weather rating around the display and buttons |
 | D5 | Keep the buttons working at -25 C. The display may go blank below -20 C |
+| D6 | Show the right text again within 3 seconds after its cable was loose or unplugged, however short the break |
 
 ## Firmware requirements
 
@@ -398,7 +399,7 @@ Every setting must be changeable at the door and from the base unit, and each mu
 | Circuits | 0 to 4 | 0 | A change calls for a new wiring check of every circuit |
 | Permit limit | 1 to 3 s | 3 s | Never longer |
 | Rest time | 30 to 600 s | 30 s | Never shorter |
-| Contactor time | 200 to 2000 ms | 500 ms | How long a contactor may take before a mismatch is a fault |
+| Contactor | 200 to 2000 ms | 500 ms | How long a contactor may take before a mismatch is a fault |
 | Test every | 7 to 35 days | 35 days | When a missing master switch test is reported |
 | Hold to force | 3 to 10 s | 3 s | |
 | Forced for | none, or up to 24 h | none | Ends a forced-on circuit by itself |

@@ -1,10 +1,11 @@
 // Runs the real firmware against the pretend house. Build and run with ./test.sh
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <vector>
 #include <memory>
-#include "house.h"
+#include "../simulator/screens.h"
 #include "../components/load_shedder/ls_meter.h"
 using namespace ls;
 static int bad = 0, good = 0; static const char *name_ = "";
@@ -119,6 +120,37 @@ TEST(t33, "no screen writes past its 20 columns, whatever is pressed") {
 }
 TEST(t34, "every fault text fits the display") { for (auto &f : FAULT_TEXT) { CHECK(f.brief && strlen(f.brief) <= 11); CHECK(strlen(f.full) <= 20 && strlen(f.tip) <= 20); } for (auto &d : BOX_DEF) CHECK(strlen(d.name) <= 14); for (auto &d : CIRC_DEF) CHECK(strlen(d.name) <= 14); }
 TEST(t35, "a box that hears its own number goes silent, and its circuits go off") { NEW; ready(h); Frame f; f.id = ID_STATE + 1; f.n = 8; h.box.receive(f); h.run(6000); CHECK(h.box.active[F_CLASH][0] && !h.base.box[0].online && on(h) == 0); h.box.clear_faults(); h.run(60000); CHECK(on(h) == 4); }
+TEST(t36, "the base unit's history reads as dates and sentences") {
+  char t[48]; day_text(20818, t, 48); CHECK(!strcmp(t, "2026-12-31")); day_text(20819, t, 48); CHECK(!strcmp(t, "2027-01-01")); day_text(21243, t, 48); CHECK(!strcmp(t, "2028-02-29")); day_text(3, t, 48); CHECK(!strcmp(t, "day 3"));
+  event_text({1, EV_SWITCH, 2, 0}, t, 48); CHECK(!strcmp(t, "Contactor off")); event_text({1, EV_TEST, 0, 1}, t, 48); CHECK(!strcmp(t, "Master switch test: passed")); CHECK(event_has_circuit({1, EV_SWITCH, 2, 0}) && !event_has_circuit({1, EV_ONLINE, 0, 1}));
+  for (int c = 0; c < 256; c++) CHECK(event_text({1, (uint8_t) c, 0, 1}, t, 48) < 48);
+}
+static bool on_glass(House &h, const char *t) { char g[COLS + 1] = {}; for (int r = 0; r < ROWS; r++) { for (int i = 0; i < COLS; i++) g[i] = (char) h.door.chip.at(r, i); if (strstr(g, t)) return true; } return false; }
+TEST(t37, "the glass follows a button within half a second, light included") {
+  NEW; set_up(h, true); CHECK(on_glass(h, "Range    ON") && h.door.chip.light); h.button[0] = true; h.run(80); h.button[0] = false; int ms = 0; while (!on_glass(h, "F-OFF") && ms < 2000) h.run(10), ms += 10; CHECK(ms <= 500);
+  h.run(301000); CHECK(!h.door.chip.light); h.press(1); h.run(300); CHECK(h.door.chip.light && h.door.chip.early == 0);
+}
+TEST(t38, "the display comes back after its cable was out, and after static scrambled it") {
+  NEW; set_up(h, true); h.door.plug(false, h.t); h.run(2500); CHECK(h.box.active[F_DISPLAY][0] && on(h) == 4); h.door.plug(true, h.t); CHECK(!on_glass(h, "Range")); h.run(3000); CHECK(!h.box.active[F_DISPLAY][0] && on_glass(h, "Range    ON"));
+  h.door.scramble(); h.run(1000); CHECK(!on_glass(h, "Range    ON")); h.run(601000); h.press(0); h.press(0); h.run(700); CHECK(on_glass(h, "Range    F-OFF") || on_glass(h, "Range    WAIT")); h.reboot(); h.run(1500); CHECK(on_glass(h, "Garage #1"));
+}
+TEST(t43, "the display comes back after a loose plug, however short") {
+  for (int out : {1, 20, 100, 600, 1500, 1999, 3000}) for (int at : {0, 130, 700, 1900}) { NEW; set_up(h, true); h.menu(); pick(h, "Live readings"); pick(h, "Range"); h.run(at); while (h.door.wire.n) h.run(1); h.door.plug(false, h.t); h.run(out); h.door.plug(true, h.t); h.run(2700); CHECK(on_glass(h, "240.0 V") && h.door.chip.early == 0); }
+}
+TEST(t39, "every screen reaches the glass unchanged") {
+  NEW; auto sp = std::make_unique<Screens<700>>(h, true); auto &s = *sp; while (s.step()) {} CHECK(!s.full); for (int f = 0; f < FAULTS; f++) { CHECK(s.seen_fault[f]); if (!s.seen_fault[f]) printf("  fault never seen: %s\n", FAULT_TEXT[f].full); }
+  for (int i = 0; i < Probe::pages(); i++) { CHECK(s.seen_page[i]); if (!s.seen_page[i]) printf("  page never seen: %d\n", i); }
+  LcdChip c; LcdWire w; Screen t; LcdDriver<LcdWire> d(w, &t); t.clear(); d.setup(); w.clock += 1000;
+  for (int i = 0; i < s.n; i++) { t = s.shot[i].scr; d.update(); for (int k = 0; k < w.n; k++) c.port(w.q[k].v, w.q[k].at); w.n = 0; bool ok = true, plain = true; for (int r = 0; r < ROWS; r++) for (int x = 0; x < COLS; x++) { uint8_t v = (uint8_t) t.c[r][x]; ok &= c.at(r, x) == v; plain &= v >= 0x20 && v < 0x7e && v != 0x5c; } CHECK(ok); CHECK(plain); }
+  CHECK(c.early == 0 && Screen::lost == 0); if (Screen::lost) printf("  %d letters cut off or written over\n", Screen::lost); printf("      %d screens\n", s.n); if (getenv("SHOW")) for (int i = 0; i < s.n; i++) { printf("--- %s\n", s.shot[i].name); for (auto &r : s.shot[i].scr.c) printf("|%s|\n", r); }
+}
+TEST(t42, "the master test line keeps its gap after days") { NEW; set_up(h, true); h.menu(); pick(h, "Live readings"); pick(h, "The box"); for (int i = 0; i < 3; i++) h.press(3); for (uint32_t s : {5u, 700u, 90000u, 3000000u}) { h.box.test_at = h.box.now - s * 1000; int was = Screen::lost; h.ui.draw(); CHECK(Screen::lost == was && shows(h, "Master test ")); } }
+TEST(t41, "every setting's name and value fit on one line with a gap") {
+  auto fits = [](const Def &d) { for (int32_t v = d.lo; v <= d.hi; v += d.step) if (len(d.name) + show_value(d, v).n + 1 > 19) { printf("  %s %s\n", d.name, show_value(d, v).b); return false; } return true; }; for (auto &d : BOX_DEF) CHECK(fits(d)); for (auto &d : CIRC_DEF) CHECK(fits(d));
+}
+TEST(t40, "names the display cannot draw are made plain") {
+  char t[21]; clean_name(t, "R\xc3\xa9" "chaud \xc3\x89t\xc3\xa9", 20); CHECK(!strcmp(t, "Rechaud Ete")); clean_name(t, "L\xe2\x80\x99" "\xc5\x93uf \\ ~", 20); CHECK(!strcmp(t, "L'oeuf / -")); clean_name(t, "\xf0\x9f\x94\xa5 Hot", 20); CHECK(!strcmp(t, "? Hot")); clean_name(t, "\xc3", 20); CHECK(strlen(t) == 1);
+}
 int main(int argc, char **argv) {
   for (auto &t : all) { name_ = t.n; int b = bad; t.f(); printf("%s  %s\n", bad == b ? "pass" : "FAIL", t.n); }
   printf("%zu tests, %d checks passed, %d failed\n", all.size(), good, bad); (void) argc; (void) argv; return bad != 0;

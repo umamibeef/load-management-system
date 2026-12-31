@@ -11,7 +11,7 @@ constexpr Def BOX_DEF[BOX_KEYS] = {
   {"Rest time", "s", 30, 600, 10, 30, F_NUM},     // never below 30 s
   {"Hold to force", "s", 3, 10, 1, 3, F_NUM},
   {"Forced for", "min", 0, 1440, 30, 0, F_NEVER0},  // 0 = until someone ends it, or a restart
-  {"Contactor time", "ms", 200, 2000, 100, 500, F_NUM},
+  {"Contactor", "ms", 200, 2000, 100, 500, F_NUM},
   {"Low 24 V", "V", 185, 230, 5, 190, F_TENTH},
   {"Too cold", "C", -25, 10, 1, -25, F_NUM},
   {"Too hot", "C", 30, 55, 1, 55, F_NUM},

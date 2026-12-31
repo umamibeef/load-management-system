@@ -1,4 +1,5 @@
 #include "ls_base.h"
+#include "ls_box.h"
 namespace ls {
 static bool same6(const uint8_t *a, const uint8_t *b) { for (int i = 0; i < 6; i++) if (a[i] != b[i]) return false; return true; }
 static void fresh(Unit &u, int n) { u = Unit(); for (int c = 0; c < CH; c++) copy(u.name[c], Txt().s("Circuit ").d(c).b, NAME), u.order[c] = (uint8_t) (n * 4 + c); copy(u.name[CH], Txt().s("Box ").d(n + 1).b, NAME); }
@@ -23,7 +24,7 @@ bool Base::add() {      // the box that waits gets a free number of its own
   for (int n = 0; n < BOXES; n++) if (!box[n].known) { fresh(box[n], n); for (int i = 0; i < 6; i++) box[n].serial[i] = waiting[i]; box[n].known = true; box[n].test_day = day; has_waiting = false; dirty = true; number_(n); return true; }
   return false;
 }
-void Base::rename(int n, int w, const char *s) { if (n < 1 || n > BOXES || w < 0 || w > CH || !s[0]) return; if (!same(box[n - 1].name[w], s)) copy(box[n - 1].name[w], s, NAME), dirty = true; name_(n - 1, w); }
+void Base::rename(int n, int w, const char *s) { if (n < 1 || n > BOXES || w < 0 || w > CH || !s[0]) return; char fit[NAME + 1]; clean_name(fit, s, NAME); s = fit; if (!same(box[n - 1].name[w], s)) copy(box[n - 1].name[w], s, NAME), dirty = true; name_(n - 1, w); }
 void Base::receive(const Frame &f) {
   if (f.ext) {
     if (f.id < ID_NEW || f.n != 6) return; int free = -1, gone = 0;
@@ -85,5 +86,21 @@ bool Base::load(const uint8_t *d, int len_) {
   test_hour = clampi(d[1], 0, 23); wait_s = clampi(get16(d + 2), 60, 600); stagger_s = clampi(get16(d + 4), 5, 60);
   for (auto &u : box) { for (uint8_t &s : u.serial) s = d[n++]; u.known = d[n] & 1; u.accepted = d[n++] >> 1 & 1; for (int c = 0; c < CH; c++) u.follow[c] = d[n] >> c & 1, u.order[c] = d[n + 1 + c]; n += 5; u.test_day = (uint32_t) get32(d + n); n += 4; for (auto &t : u.name) { for (int i = 0; i < NAME; i++) t[i] = (char) d[n++]; t[NAME] = 0; } }
   return true;
+}
+bool event_has_circuit(const Event &e) { return e.ch < CH && (e.code < FAULTS || e.code == EV_SWITCH || e.code == EV_MODE || e.code == EV_RESTORED); }
+int event_text(const Event &e, char *out, int n) {
+  static const char *const T[] = {"Shed signal: circuits off", "Shed signal clear", "Circuit may turn on", "Box answers", "Box does not answer", "New box", "Box accepted", "Base unit started", "Contactor", "Mode", "Master switch test"};
+  Txt t; if (e.code < FAULTS) t.s(FAULT_TEXT[e.code].full).s(e.on ? "" : ": over"); else if (e.code < EV_SHED || e.code > EV_TEST) t.s("Unknown event ").d(e.code);
+  else t.s(T[e.code - EV_SHED]).s(e.code == EV_SWITCH ? (e.on ? " on" : " off") : e.code == EV_MODE ? (e.on ? ": forced" : ": automatic") : e.code == EV_TEST ? (e.on ? ": passed" : ": FAILED") : "");
+  copy(out, t.b, n - 1); return len(out);
+}
+int day_text(uint32_t day, char *out, int n) {
+  Txt t; auto two = [&](uint32_t v) { t.c((char) ('0' + v / 10 % 10)).c((char) ('0' + v % 10)); };
+  if (day < 10000) t.s("day ").d((int32_t) day);
+  else {
+    uint32_t z = day + 719468, era = z / 146097, d = z % 146097, y = (d - d / 1460 + d / 36524 - d / 146096) / 365, k = d - (365 * y + y / 4 - y / 100), m = (5 * k + 2) / 153;
+    t.d((int32_t) (y + era * 400 + (m >= 10))).c('-'); two(m < 10 ? m + 3 : m - 9); t.c('-'); two(k - (153 * m + 2) / 5 + 1);
+  }
+  copy(out, t.b, n - 1); return len(out);
 }
 }  // namespace ls

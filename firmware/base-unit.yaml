@@ -73,4 +73,4 @@ number:
   - { platform: template, name: "Hour of the monthly test", min_value: 0, max_value: 23, step: 1, unit_of_measurement: h, update_interval: 10s, lambda: "return id(base).get_test_hour();", set_action: [{ lambda: "id(base).set_test_hour((int) x);" }] }
 button:
   - { platform: template, name: "Add the new box", on_press: [{ lambda: "id(base).add();" }] }
-  - { platform: template, name: "Write 30 days of history to the log", on_press: [{ lambda: "id(base).print_history(30);" }] }
+  - { platform: template, name: "Show 30 days of history in the log", on_press: [{ lambda: "id(base).print_history(30);" }] }
