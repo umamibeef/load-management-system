@@ -20,19 +20,19 @@ for i, (name, k, c) in enumerate(P):
 t(50, 1345, "Posts: nylon M4, 95 mm from the steel plate to the cover, stacked from 50, 35 and 10 mm pieces. Nylon does not conduct, so a post beside a live terminal is not a hazard.", 19); t(50, 1375, "The cover stops hands from the front only. Its edges are open, so turn the breaker off before reaching around it.", 19)
 save("covers.svg", 1980, 1410)
 
-def warn(X, Y, n):  # English and French at the same size and weight
-    h = 384+66*n; box(X, Y, 760, h, "#fff", "#212121", 3, 'rx="14"'); box(X, Y, 760, 84, "#ff8f00", "#212121", 3, 'rx="14"'); t(X+380, Y+58, "⚠ WARNING / AVERTISSEMENT", 40, "middle", "bold")
+def warn(X, Y, n):  # English and French at the same size and weight. French terms: TERMIUM Plus
+    h = 402+66*n; box(X, Y, 760, h, "#fff", "#212121", 3, 'rx="14"'); box(X, Y, 760, 84, "#ff8f00", "#212121", 3, 'rx="14"'); t(X+380, Y+58, "⚠ WARNING / AVERTISSEMENT", 40, "middle", "bold")
     t(X+30, Y+126, f"{n} circuits feed this box. Turn off ALL these breakers first:" if n > 1 else "Turn off this breaker before opening the box:", 20, w="bold")
     t(X+30, Y+156, f"{n} circuits alimentent ce boîtier. Coupez d'abord TOUS ces disjoncteurs :" if n > 1 else "Coupez ce disjoncteur avant d'ouvrir le boîtier :", 20, w="bold")
     for i in range(n):
         y = Y+212+66*i; t(X+30, y, f"{i+1}.", 21, w="bold")
         for x, w, s in ((60, 200, "Panel / Panneau"), (280, 170, "Breaker / Disjoncteur"), (470, 260, "Load / Charge")): box(X+x, y, w, 1.5, "#212121", sw=0); t(X+x, y+20, s, 16)
     y = Y+222+66*n
-    for i, s in enumerate(("The contactors are not a disconnect. They can turn on by themselves.", "Les contacteurs ne sont pas un sectionneur. Ils peuvent se fermer seuls.", "Test for voltage before touching.", "Vérifiez l'absence de tension avant de toucher.")): t(X+30, y+30*i+(12 if i > 1 else 0), s, 19, w="bold")
+    for i, s in enumerate(("The contactors are not a disconnect. They can turn on by themselves.", "Les contacteurs ne sont pas un dispositif de sectionnement.", "Ils peuvent se fermer seuls.", "Test for voltage before touching.", "Vérifiez l'absence de tension avant de toucher.")): t(X+30, y+30*i+(12 if i > 2 else 0), s, 19, w="bold")
 t(50, 56, "Labels for the box", 32, w="bold"); t(50, 88, "Warning label: outside of the door, one version per box size. Print on outdoor label stock. The blanks are filled in at installation.", 19)
-warn(50, 130, 1); warn(50, 620, 2); warn(870, 130, 4)
-X, Y = 870, 840; t(X, Y-14, "Nameplate: outside of the box. The evaluator sets the short-circuit rating and adds the approval mark.", 16); box(X, Y, 760, 480, "#fff", "#212121", 3, 'rx="14"')
+warn(50, 130, 1); warn(50, 638, 2); warn(870, 130, 4)
+X, Y = 870, 850; t(X, Y-14, "Nameplate: outside of the box. The evaluator sets the short-circuit rating and adds the approval mark.", 16); box(X, Y, 760, 480, "#fff", "#212121", 3, 'rx="14"')
 t(X+30, Y+48, "LMS-R4 REMOTE UNIT", 28, w="bold"); t(X+30, Y+82, "UNITÉ DISTANTE LMS-R4", 28, w="bold")
-for i, (a, f, b) in enumerate((("Maker", "Fabricant", ""), ("Model / serial", "Modèle / n° de série", ""), ("Supply", "Alimentation", "____ circuits, 120 V / 240 V AC / c.a., 60 Hz"), ("Largest breaker", "Disjoncteur maximal", "____ A for each circuit / par circuit"), ("Short-circuit rating", "Tenue aux courts-circuits", "______ kA"), ("Control supply", "Alimentation de commande", "24 V DC / c.c., Class 2 / classe 2"), ("Approval", "Homologation", ""))):
-    y = Y+122+50*i; t(X+30, y, a, 18, w="bold"); t(X+30, y+20, f, 18, w="bold"); t(X+300, y+10, b or "_"*36, 20)
-save("labels.svg", 1680, 1350)
+for i, (a, f, b) in enumerate((("Maker", "Fabricant", ""), ("Model / serial", "Modèle / n° de série", ""), ("Supply", "Alimentation", "____ circuits, 120 V / 240 V AC / c.a., 60 Hz"), ("Largest breaker", "Disjoncteur maximal", "____ A for each circuit / par circuit"), ("Short-circuit rating", "Courant de court-circuit nominal", "______ kA"), ("Control supply", "Alimentation de commande", "24 V DC / c.c., Class 2 / classe 2"), ("Approval", "Homologation", ""))):
+    y = Y+122+50*i; t(X+30, y, a, 18, w="bold"); t(X+30, y+20, f, 18, w="bold"); t(X+335, y+10, b or "_"*35, 20)
+save("labels.svg", 1680, 1360)

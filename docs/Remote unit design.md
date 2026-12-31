@@ -732,7 +732,7 @@ Four circuits use every channel. `drawings/make_box4.py` draws four 240 V, four 
 
 ![Warning labels and nameplate](images/labels.png)
 
-- **Labels:** the warning label names every breaker that feeds the box and says a contactor is not a disconnect. Every line on the warning label and nameplate is in English and French. The short-circuit rating and approval on the nameplate stay blank until the evaluator sets them. Have the French text checked.
+- **Labels:** the warning label names every breaker that feeds the box and says a contactor is not a disconnect. Every line on the warning label and nameplate is in English and French. The short-circuit rating and approval on the nameplate stay blank until the evaluator sets them. The French terms come from [TERMIUM Plus](https://www.btb.termiumplus.gc.ca/), the Government of Canada's term bank, where it has them. It has no entry for "remote unit". Have a French speaker check the text before printing.
 
 `drawings/make_labels.py` draws both.
 
