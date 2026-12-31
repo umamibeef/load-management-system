@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Makes a web page of each PRD, with its pictures inside, so one file can be opened or sent. Run: python3 make_prd_html.py
+"""Makes a web page of the PRD and both design documents, with its pictures inside, so one file can be opened or sent. Run: python3 make_prd_html.py
 The .md files are the originals. Needs Node (it downloads the marked and mermaid packages the first time), Chrome and macOS's sips."""
 import base64, html, os, re, subprocess, tempfile, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.expanduser("~/.cache/load-shedder-prd"); CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-DOCS = ("Load Shedder PRD.md", "metering/LS-RU-METER PRD.md")
+DOCS = ("Load Shedder PRD.md", "Remote unit design.md", "metering/Circuit module design.md")
 CSS = """:root{--ink:#1f2933;--soft:#5b6770;--line:#d9e0e4;--bg:#fff;--tint:#f4f7f8;--link:#0b6a8f}@media(prefers-color-scheme:dark){:root{--ink:#e3e8eb;--soft:#a3b0b8;--line:#37434b;--bg:#161c20;--tint:#1f272c;--link:#6cc3e6}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link)}
 nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;background:var(--tint);border-right:1px solid var(--line);font-size:14px;line-height:1.35}nav a{display:block;padding:4px 6px;color:var(--ink);text-decoration:none;border-radius:4px}nav a:hover{background:var(--line)}nav .h3{padding-left:20px;color:var(--soft)}nav .doc{color:var(--link);margin-bottom:12px}
@@ -41,6 +41,6 @@ for doc in DOCS:
         if a not in used and a not in re.findall(r'id="([^"]+)"', h): print("broken link in", name, a)
     for a in re.findall(r'href="(?!https?:|#|data:|mailto:)([^"#]+)', h):
         if not os.path.exists(urllib.parse.unquote(a)) and not a.endswith(".html"): print("missing file in", name, a)
-    other = [d for d in DOCS if d != doc][0]; up = os.path.relpath(os.path.join(ROOT, other), os.getcwd())[:-3]+".html"
-    out = name[:-3]+".html"; open(out, "w").write(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name[:-3]}</title><style>{CSS}</style><nav><a class="doc" href="{urllib.parse.quote(up)}">Open {os.path.basename(up)[:-5]}</a>{"".join(toc)}</nav><main>{h}</main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{{d.replaceChildren(i.cloneNode());d.showModal()}});d.onclick=()=>d.close()</script></html>')
+    links = "".join(f'<a class="doc" href="{urllib.parse.quote(os.path.relpath(os.path.join(ROOT, o), os.getcwd())[:-3])}.html">Open {html.escape(os.path.basename(o)[:-3])}</a>' for o in DOCS if o != doc)
+    out = name[:-3]+".html"; open(out, "w").write(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{name[:-3]}</title><style>{CSS}</style><nav>{links}{"".join(toc)}</nav><main>{h}</main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{{d.replaceChildren(i.cloneNode());d.showModal()}});d.onclick=()=>d.close()</script></html>')
     print(out, round(os.path.getsize(out)/1e6, 1), "MB,", len(toc), "headings")

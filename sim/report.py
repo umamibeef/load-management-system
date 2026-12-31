@@ -104,7 +104,7 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 </ul>
 <h2>What was simulated</h2>
 {table(("Circuit", "Method", "Limits"), [("Master switch and four outputs", "ngspice, with Diodes Inc's models of the three transistor types", "The relay is modelled as 2.7 kΩ, which draws 9 mA at 24 V. The MMBT5551 on the parts list is made by onsemi, so its model is a near match."), ("CAN light", "ngspice, same models", "The LED model is generic."), ("CAN cables", "ngspice, ideal cables with echoes and no loss", "Real cable loses some signal, which shortens the echoes. The driver and the cable are typical values, not measured."), ("Watchdog timing", "Worst-case calculation from TI's data for the same type of chip", "The chip itself is not simulated, so its behaviour at power-up is unknown.")])}
-<p>The 3.3 V converter, the switchover between trunk and USB power, the button and feedback inputs, and surges on the trunk were not simulated. Faults in the watchdog chip, the 3.3 V supply and the processor were reviewed by hand. That review is in the PRD.</p>
+<p>The 3.3 V converter, the switchover between trunk and USB power, the button and feedback inputs, and surges on the trunk were not simulated. Faults in the watchdog chip, the 3.3 V supply and the processor were reviewed by hand. That review is in the design document.</p>
 <h2>Outputs on, off and shorted</h2>
 <p>Covers {len(S)} combinations of supply voltage, temperature from -40 to 85 °C, and weak or typical transistors.</p>
 {table(("Check", "Worst result", "Limit", ""), [
