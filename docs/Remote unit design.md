@@ -20,7 +20,7 @@ Next steps: order prototype boards, bring them up against the PRD's requirements
 
 The controller is a small 24 V board that runs one remote unit of the Load Management System (LMS). It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
 
-![The controller in its case on the upright rail, with four metering modules below it and every plug fitted](images/rail-loaded.png)
+![The controller in its case on the upright rail, with four metering modules below it and every plug fitted](images/rail-loaded.jpg)
 
 | On the controller | On each metering module | Elsewhere in the box |
 | --- | --- | --- |
@@ -780,7 +780,7 @@ Who may do the work also depends on the province. Ontario and BC let many homeow
 
 ## Metering modules
 
-![The same controller with one, two and four metering modules](images/rail-modules.png)
+![The same controller with one, two and four metering modules](images/rail-modules.jpg)
 
 One module switches and meters one circuit. To add a circuit, clip another module onto the rail below the last one, up to four. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [metering module design](Metering%20module%20design.md).
 

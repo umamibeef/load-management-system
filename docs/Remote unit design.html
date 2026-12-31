@@ -46,7 +46,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <p>Next steps: order prototype boards, bring them up against the PRD&#39;s requirements, then fit one in an indoor box.</p>
 <h2 id="the-controller">The controller</h2>
 <p>The controller is a small 24 V board that runs one remote unit of the Load Management System (LMS). It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.</p>
-<p><img src="images/rail-loaded.png" loading="lazy" width="1400" height="1050" alt="The controller in its case on the upright rail, with four metering modules below it and every plug fitted"></p>
+<p><img src="images/rail-loaded.jpg" loading="lazy" alt="The controller in its case on the upright rail, with four metering modules below it and every plug fitted"></p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -1298,7 +1298,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li>The layout borrows from two Adafruit open designs, the <a href="https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB">Metro ESP32-S3</a> and the <a href="https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB">RP2040 CAN Bus Feather</a>: protection sits right behind its connector, power parts follow the order the current flows, and each regulator has its capacitors against it.</li>
 </ul>
 <h2 id="metering-modules">Metering modules</h2>
-<p><img src="images/rail-modules.png" loading="lazy" width="1920" height="900" alt="The same controller with one, two and four metering modules"></p>
+<p><img src="images/rail-modules.jpg" loading="lazy" alt="The same controller with one, two and four metering modules"></p>
 <p>One module switches and meters one circuit. To add a circuit, clip another module onto the rail below the last one, up to four. It has the output for the interface relay, the input for the contactor&#39;s feedback contact, and a metering chip for that circuit&#39;s voltage and current sensors. It never touches line voltage. See <a href="Metering%20module%20design.html">metering module design</a>.</p>
 <h2 id="schematic">Schematic</h2>
 <p>The schematic is a KiCad 10 project in <code>controller/</code>: open <code>LMS-C.kicad_pro</code>. <a href="../controller/LMS-C.pdf"><code>controller/LMS-C.pdf</code></a> is a printout. The first page is a block diagram. The others are power, processor and USB, CAN, watchdog and master switch, rail bus and display, and buttons. Each box on a page holds one circuit and says what it does. The metering module&#39;s schematic is <a href="../metering/LMS-M.pdf"><code>metering/LMS-M.pdf</code></a>, drawn the same way.</p>

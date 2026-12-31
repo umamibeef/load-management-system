@@ -6,7 +6,7 @@ Switches off large electric loads when the house needs the power for something e
 
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 
-![The same controller with one, two and four metering modules clipped onto its rail](docs/images/rail-modules.png)
+![The same controller with one, two and four metering modules clipped onto its rail](docs/images/rail-modules.jpg)
 
 Each box has one controller and one metering module for each circuit. The modules clip onto the same rail and number themselves.
 
@@ -51,5 +51,6 @@ The repository is the website: GitHub Pages serves its files as they are, with n
 
 The 3D view, its pictures and the simulation results are in the repository. Some of the files they were made from belong to other companies, so those are left out. You need them only to run these scripts again:
 
+- **Rail pictures:** `drawings/make_pictures.sh` needs Google Chrome and Blender 5.
 - **3D view:** run `drawings/get_models.sh`, then `drawings/make_models.py` with FreeCAD. They write `drawings/part-models.json`, which `make_box_3d.py` reads.
 - **Transistor simulations:** download the SPICE models of BCX5316, MMBT5551 and MMBT5401 from diodes.com and save each one in `sim/models/` as a `.txt` file.
