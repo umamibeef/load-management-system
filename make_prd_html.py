@@ -3,7 +3,7 @@
 The .md files are the originals. Needs Node (it downloads the marked and mermaid packages the first time), Chrome and macOS's sips."""
 import base64, html, os, re, subprocess, tempfile, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.expanduser("~/.cache/load-shedder-prd"); CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-DOCS = ("LS-RU-CTRL PRD.md", "metering/LS-RU-METER PRD.md")
+DOCS = ("Load Shedder PRD.md", "metering/LS-RU-METER PRD.md")
 CSS = """:root{--ink:#1f2933;--soft:#5b6770;--line:#d9e0e4;--bg:#fff;--tint:#f4f7f8;--link:#0b6a8f}@media(prefers-color-scheme:dark){:root{--ink:#e3e8eb;--soft:#a3b0b8;--line:#37434b;--bg:#161c20;--tint:#1f272c;--link:#6cc3e6}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link)}
 nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;background:var(--tint);border-right:1px solid var(--line);font-size:14px;line-height:1.35}nav a{display:block;padding:4px 6px;color:var(--ink);text-decoration:none;border-radius:4px}nav a:hover{background:var(--line)}nav .h3{padding-left:20px;color:var(--soft)}nav .doc{color:var(--link);margin-bottom:12px}

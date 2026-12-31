@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" font-family="Helvetica,Arial,sans-serif" font-size="14"><rect width="1200" height="330" fill="#fff"/>
+<text x="20" y="34" font-weight="bold" font-size="15">Line</text><text x="20" y="54">box to box</text><text x="20" y="262" font-weight="bold" fill="#2e7d32">Works</text>
+<path d="M40 150H215" fill="none" stroke="#0b6a8f" stroke-width="3.5"/>
+<rect x="23" y="137" width="34" height="26" fill="#1f2933"/><text x="40" y="155" fill="#fff" text-anchor="middle" font-size="12">Base</text>
+<rect x="75" y="139" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="118" y="139" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="161" y="139" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="204" y="139" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="40" cy="128" r="6" fill="#d32f2f"/>
+<circle cx="215" cy="128" r="6" fill="#d32f2f"/>
+<text x="258" y="34" font-weight="bold" font-size="15">Long branches</text><text x="258" y="54">off one line</text><text x="258" y="262" font-weight="bold" fill="#c62828">Fails</text>
+<path d="M278 105H453M324 105V195M367 105V195M410 105V195M453 105V195" fill="none" stroke="#0b6a8f" stroke-width="3.5"/>
+<rect x="261" y="92" width="34" height="26" fill="#1f2933"/><text x="278" y="110" fill="#fff" text-anchor="middle" font-size="12">Base</text>
+<rect x="313" y="184" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="356" y="184" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="399" y="184" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="442" y="184" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="278" cy="83" r="6" fill="#d32f2f"/>
+<circle cx="453" cy="83" r="6" fill="#d32f2f"/>
+<text x="496" y="34" font-weight="bold" font-size="15">Plain star</text><text x="496" y="54">nothing at the far ends</text><text x="496" y="262" font-weight="bold" fill="#c62828">Fails</text>
+<path d="M516 150L586 100H656M516 150L586 133H656M516 150L586 166H656M516 150L586 199H656" fill="none" stroke="#0b6a8f" stroke-width="3.5"/>
+<rect x="499" y="137" width="34" height="26" fill="#1f2933"/><text x="516" y="155" fill="#fff" text-anchor="middle" font-size="12">Base</text>
+<rect x="650" y="89" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="650" y="122" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="650" y="155" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="650" y="188" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="510" cy="128" r="6" fill="#d32f2f"/>
+<circle cx="524" cy="128" r="6" fill="#d32f2f"/>
+<text x="734" y="34" font-weight="bold" font-size="15">Star with absorbers</text><text x="734" y="54">chosen</text><text x="734" y="262" font-weight="bold" fill="#2e7d32">Works</text>
+<path d="M754 150L824 100H894M754 150L824 133H894M754 150L824 166H894M754 150L824 199H894" fill="none" stroke="#0b6a8f" stroke-width="3.5"/>
+<rect x="737" y="137" width="34" height="26" fill="#1f2933"/><text x="754" y="155" fill="#fff" text-anchor="middle" font-size="12">Base</text>
+<rect x="888" y="89" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="888" y="122" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="888" y="155" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="888" y="188" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="748" cy="128" r="6" fill="#d32f2f"/>
+<circle cx="762" cy="128" r="6" fill="#d32f2f"/>
+<circle cx="924" cy="100" r="6" fill="#f39c12"/>
+<circle cx="924" cy="133" r="6" fill="#f39c12"/>
+<circle cx="924" cy="166" r="6" fill="#f39c12"/>
+<circle cx="924" cy="199" r="6" fill="#f39c12"/>
+<text x="972" y="34" font-weight="bold" font-size="15">Out and back</text><text x="972" y="54">two CAN pairs in each cable</text><text x="972" y="262" font-weight="bold" fill="#2e7d32">Works</text>
+<path d="M992 150L1062 96H1137V104H1064L1034 144M1034 144L1064 129H1137V137H1064L1034 148M1034 148L1064 162H1137V170H1064L1034 152M1034 152L1064 195H1137V203H1064L1034 156" fill="none" stroke="#0b6a8f" stroke-width="3.5"/>
+<rect x="975" y="137" width="34" height="26" fill="#1f2933"/><text x="992" y="155" fill="#fff" text-anchor="middle" font-size="12">Base</text>
+<rect x="1126" y="89" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="1126" y="122" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="1126" y="155" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="1126" y="188" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="992" cy="128" r="6" fill="#d32f2f"/>
+<circle cx="1162" cy="199" r="6" fill="#d32f2f"/>
+<circle cx="26" cy="300" r="6" fill="#d32f2f"/><text x="40" y="305">120 Ω resistor</text><circle cx="176" cy="300" r="6" fill="#f39c12"/><text x="190" y="305">Echo absorber: 120 Ω and 4.7 nF, on every controller</text></svg>

@@ -1,6 +1,81 @@
-# Load Shedder remote unit, controller: PRD
+# Load Shedder: PRD
 
 Dec 30, 2026 · @Michel Kakulphimp
+
+## The system
+
+The Load Shedder turns off chosen household circuits when there is not enough power for them, and turns them back on when there is. One base unit makes the decisions. Up to four remote units do the switching, each placed where the cables of its appliances run. Everything fails towards off: a remote unit that stops hearing from the base unit opens its circuits.
+
+![One base unit with a cable to each remote unit](images/trunk-star.svg)
+
+| Element | What it does | How far it is | Where it is described |
+| --- | --- | --- | --- |
+| Base unit, LS-BU | Decides what to shed, powers the remote units, keeps names and history | **Not designed.** What it must do is written down | Base unit |
+| 24 V supply | Feeds the base unit's cables, Class 2 | Requirements only, part not chosen | 24 V supply |
+| Trunk cables | One to each remote unit: 24 V and CAN | Lengths calculated, cable type not chosen | Trunk cables |
+| CAN network | Carries permits, commands, states and readings | Wiring simulated, messages proposed | CAN network |
+| Remote unit, LS-RU | A box with one to four circuits | Drawn in 3D in nine versions | Mechanical, Inside the boxes |
+| Controller, LS-RU-CTRL | Runs one remote unit | Board laid out, not built | The controller and most of this document |
+| Circuit module, LS-RU-METER | Switches and meters one circuit | Board laid out, not built | Its own [PRD](metering/LS-RU-METER%20PRD.md) |
+| Rail bus | Joins the controller and modules through the DIN rail | Pinout fixed | Connectors and pinouts |
+| Door: display and buttons | Shows the state, lets a person force a circuit on or off | Parts chosen, display board not designed | Door display and buttons |
+| Line-voltage parts | Contactors, interface relays, fuses, override switches, sensors | Parts chosen, some points to confirm with the makers | Line-voltage parts |
+| Firmware | Runs the controller and the base unit | **Not written.** Behaviour is specified for the controller | Required behaviours |
+
+**How one shed happens**
+
+1. The base unit decides that circuit 2 of remote unit 1 must go off, and clears that circuit's permit in its next message.
+2. The controller in remote unit 1 turns off command wire 2 on the rail bus.
+3. Circuit module 2 turns off its 24 V output, so the interface relay opens.
+4. The relay cuts the contactor's coil and the contactor opens the circuit.
+5. The contactor's feedback contact closes. The module passes that on, and the controller reports “open, confirmed” to the base unit. Amps on that module should now read zero.
+
+**What is safe without what**
+
+| If this stops | Then |
+| --- | --- |
+| Base unit, or its power | Every remote unit opens its circuits, within 3 seconds or at once if the 24 V goes |
+| One trunk cable broken | That remote unit opens its circuits. The others carry on |
+| CAN shorted anywhere | Every remote unit opens its circuits after 3 seconds |
+| A controller hangs | Its outputs drop within 100 ms, by hardware |
+| One circuit module fails | That circuit usually goes off. A single failed part cannot hold it on against the master switch |
+| Display, buttons or metering | Switching carries on |
+
+## Base unit
+
+The base unit is not designed yet, and nothing in this project says so far how it learns that power is short. This section is what the rest of the design needs from it. Rows marked \[proposed\] are my suggestions.
+
+| ID | The base unit must | Why |
+| --- | --- | --- |
+| B1 | Decide for each circuit whether it may be on, and send that as a permit once a second | Remote units open after 3 seconds without one |
+| B2 | Build each permit in the same loop that makes the decisions, with a counter that goes up by one each time | A crashed program whose CAN hardware keeps repeating the last message must not look alive. Remote units ignore a permit whose counter has not moved |
+| B3 | Have one CAN port at 50 kbit/s with two 120 ohm resistors across it, at the point where the cables meet | See CAN network |
+| B4 | Have one socket for each remote unit, four in all, with 24 V, GND, CAN high, CAN low and shield | Each remote unit has its own cable |
+| B5 | Fuse the 24 V of each socket separately \[proposed: 1 A slow\] | A damaged cable takes down one remote unit, not all |
+| B6 | Connect the shields and the supply's GND to earth, here and nowhere else | One earth point avoids current through the shields. A line wire touching a low-voltage wire then trips a breaker |
+| B7 | Give new remote units a number, keep it, and hold them off until a person confirms them | See Required behaviours, 6 |
+| B8 | Keep the names of remote units and circuits, and the number of circuits in each | The remote units show them |
+| B9 | Ask each remote unit for a master switch test once a month, one at a time, at a time that suits the household | It is the only way to find a master switch that has failed on |
+| B10 | Show and record every fault, mode change, switching and energy reading \[proposed: at least a year\] | Faults have to reach a person |
+| B11 | Turn circuits back on one at a time \[proposed: 5 seconds apart\] | Several large loads starting together could overload the source again |
+| B12 | Start with every permit off after its own restart, until it knows how much power there is | The safe state is off |
+
+**Priorities \[proposed\]:** each circuit gets a priority from 1 to 10 and a rated load. When power is short, the base unit sheds from the lowest priority up until the metered load fits. When there is room again, it restores from the highest priority down, using the load measured before the shed.
+
+**Decisions that are still yours:**
+
+- **What tells it to shed:** a contact or data link from a transfer switch or generator, a battery inverter's data, or its own meter on the main service.
+- **Hardware:** a ready-made industrial controller with CAN, or a board of our own. Four sockets, their fuses and the two resistors could go on a small board either way.
+- **How people use it:** its own screen, a web page on the home network, or both. The remote units need neither network nor internet.
+
+## 24 V supply
+
+- **Class 2, approved, 24 V DC, within 5 percent.** The whole low-voltage side depends on this supply being Class 2, so it needs that marking and a CSA or cUL mark.
+- **Power:** each remote unit takes at most 4.8 W, so four take 19.2 W at the boxes and about 22 W at the supply on the longest cables. A 60 W supply leaves more than half for the base unit and for start-up. Class 2 allows up to 100 W.
+- **One supply only.** Two in parallel could exceed the Class 2 limit.
+- **It must keep running when the grid is down,** so its feed belongs on the backed-up side. If it stops, every contactor opens.
+- **Output negative to earth:** needed for B6. Some supplies do not allow it, so check before choosing.
+- **Part:** not chosen.
 
 ## The controller
 
@@ -26,7 +101,7 @@ Every name goes from the system, to the unit, to the board. Each thing has one n
 | Load Shedder | The whole system | LS |
 | Base unit | The one box that decides what to shed and powers the remote units | LS-BU |
 | Remote unit 1, 2, 3... | A box with four channels, so it can switch up to four circuits. The base unit gives it its number, and a person can give it a name. | LS-RU |
-| Controller | The board in this document, one in each remote unit | LS-RU-CTRL |
+| Controller | The main board, one in each remote unit | LS-RU-CTRL |
 | Circuit module | The plug-in board that switches and meters one circuit, one to four in each remote unit | LS-RU-METER |
 | Display board | The small board behind the door display | LS-RU-DISP |
 | Rail bus | The Phoenix HBUS connectors that lie in the DIN rail and join the controller to the circuit modules |  |
@@ -77,6 +152,8 @@ One controller handles up to four of these circuits in one box, in any mix. Each
 
 ## Goals and non-goals
 
+These are for the remote units.
+
 **Goals**
 
 1. Every contactor opens on any fault, loss of power, loss of communication or controller failure, and hardware enforces it.
@@ -92,7 +169,7 @@ One controller handles up to four of these circuits in one box, in any mix. Each
 - Switching or sensing line voltage on the board. The interface relays do that.
 - Serving as a disconnect. The breaker isolates a circuit for anyone working on it.
 - Control over Wi-Fi or any cloud service. The trunk is the only link the box depends on.
-- Running the base unit. That uses a different controller.
+- Designing the base unit. This document only says what it must do.
 - A display or buttons on the controller itself.
 - Isolated CAN. Every box shares the trunk’s GND.
 
@@ -114,7 +191,7 @@ With more than one circuit in the box, every case above applies to each circuit 
 
 ## Requirements
 
-“Must” means the board is not acceptable without it. “Should” means it is expected but can be traded. Items marked \[to confirm\] are my targets, not measured or looked-up values.
+These are for the remote units. The base unit's are under Base unit. “Must” means the board is not acceptable without it. “Should” means it is expected but can be traded. Items marked \[to confirm\] are my targets, not measured or looked-up values.
 
 | ID | Requirement | Priority | How it is verified |
 | --- | --- | --- | --- |
@@ -143,29 +220,92 @@ With more than one circuit in the box, every case above applies to each circuit 
 
 ## Trunk cables
 
-![](images/trunk-star.svg)
-
-The boxes sit where the appliance cables run, so one cable cannot go from box to box. **Each remote unit has its own cable from the base unit.** A cable may also split on the way if that is easier.
-
-CAN is normally wired as one line, because the open ends of a star send echoes back. Two things make the star work here:
-
-- **Slow bus:** 50 kbit/s. The system sends only a few short messages a second.
-- **Echo absorber in every box:** R1 (120 ohm) and C32 (4.7 nF) across the CAN pair at J1. It is always fitted, so there is no jumper to set. Two 120 ohm resistors across the pair at the base unit complete it.
-
-`sim/can_star.py` tries 14 layouts, up to eight boxes on 100 m each, with uneven lengths and with a split. For up to four boxes the line settles within about 3 µs, and 15 µs are available. Without the absorbers, 9 of the 14 fail. This is a simulation with ideal cables, so check the error count with the real ones.
+Each remote unit has its own cable from the base unit, because the boxes sit where the appliance cables run. The cable carries four wires and a shield: 24 V, GND, CAN high and CAN low. It ends at an M12 socket in the bottom wall of the box, and five short wires go from there to J1.
 
 **Length:** each cable must deliver at least 20 V at J1. The interface relays need 18.5 V, the input diode takes about 0.5 V, and 1 V is margin. The table is the worst case: the supply 5 percent low at 22.8 V, the box drawing R2's full 4.8 W, and the copper at 50 C.
 
 | Wire for 24 V and GND | Longest cable to a box |
 | --- | --- |
-| 22 AWG, the usual M12 cable | 95 m |
+| 22 AWG | 95 m |
 | 20 AWG | 100 m |
 | 18 AWG | 100 m |
 
 - The copper would allow more than 100 m on 20 AWG and thicker, but the CAN simulation stops there.
-- If a cable splits, treat the shared part as carrying both boxes: half the length for the same wire.
-- A break or an unplugged cable stops only that box. A short between the CAN wires, or from CAN to 24 V or GND, in any one cable stops communication with every box, and they all open their circuits after 3 seconds.
-- **What the base unit needs:** one socket for each remote unit, the two 120 ohm resistors, and 50 kbit/s. A fuse for each socket is recommended, so that a damaged cable takes down one box's power and not all of them.
+- **Cable type:** two twisted pairs, one for power and one for CAN, with a shield. The CAN pair should be 120 ohm. Cable sold for DeviceNet or CANopen is made this way. Outdoors or in the ground it must be rated for that. The part is not chosen.
+- **Keep CAN high and CAN low in the same pair.** Split across two pairs, they pick up noise.
+- **GND shift:** at 95 m on 22 AWG and full load, GND at the box sits about 1.4 V above GND at the base unit. CAN tolerates that: the CAN chip reads correctly with the wires up to 30 V away from its own GND, per TI.
+- **Shield:** earth it at the base unit only. At the box it is parked on J1 pin 1.
+- **Plugging in while live:** simulated for the outputs, which stay off. Contact wear and the surge have not been tested, so turn the supply off when you can.
+
+## CAN network
+
+### Why CAN
+
+CAN lets every unit share one pair of wires. Each message has a priority and is checked, and the sender repeats it if anyone reports an error. It works over long cables and in electrical noise, and a unit that keeps failing takes itself off the bus. The ESP32-S3 has it built in. The other option considered, RS-485, needs one unit to ask each of the others in turn, and those checks would have to be written by hand.
+
+### Why the wiring matters
+
+A signal runs down a cable at about 5 ns per metre and bounces off any end that is not absorbed. CAN normally avoids this with one line and a 120 ohm resistor at each end. Our boxes cannot sit along one line, so the layouts were compared for four boxes. A layout is usable if every unit reads every bit correctly in time, and if the signal is strong enough (1.5 V).
+
+![Five ways to wire CAN to four boxes](images/can-topologies.svg)
+
+| Layout | Echoes gone after | Signal | 50 kbit/s | 125 kbit/s | For this project |
+| --- | --- | --- | --- | --- | --- |
+| Line from box to box, 50 m each | 1.2 µs | 1.64 V | Works | Works | The textbook way. Does not fit where the boxes are |
+| Line with 2 m branches | 1.5 µs | 1.64 V | Works | Works | The same problem: the line would have to pass near every box |
+| Line with 30 m branches | 25.7 µs | 1.59 V | **Fails** | **Fails** | Long branches echo |
+| Star, resistors at the base unit only, 100 m each | More than 39 µs | 1.64 V | **Fails** | **Fails** | Every cable end echoes |
+| Star, 120 ohm in every box | 3.0 µs | 1.09 V | **Fails** | **Fails** | No echoes, but five or six resistors load the signal down |
+| **Star with an echo absorber in every box** | 3.2 µs | 1.64 V | Works | Works | **Chosen** |
+| Out and back: the line goes to each box and returns in the same cable | 3.7 µs | 1.62 V | Works | Works | Works, but needs two more wires in each cable, and one unplugged box cuts the line for all |
+
+From `sim/can_star.py ways`. The cables are ideal, without loss, which makes echoes last longer than in real ones. The driver and cable are typical values.
+
+### The layout we use
+
+- **At the base unit:** two 120 ohm resistors side by side across the pair, 60 ohm together, where the cables meet.
+- **In every box:** R1 (120 ohm) in series with C32 (4.7 nF), at J1. While the signal changes, the capacitor passes it and the resistor absorbs the echo. Once the signal is steady, the capacitor blocks it, so the absorbers do not load the bus. They are always fitted, so there is no jumper to set.
+- **Speed:** 50 kbit/s for every unit. A bit lasts 20 µs and is read after about 16 µs. For up to four boxes everything has settled after about 3 µs.
+- **Checked:** 14 layouts with up to eight boxes, 100 m each, uneven lengths, and one cable that splits into four. All pass at 50 kbit/s. Without the absorbers, 9 of the 14 fail.
+- **Splitting a cable** on the way is allowed for CAN. For power, the shared part carries both boxes, so allow half the length.
+- **More than four boxes:** eight pass the CAN simulation, but the power supply, sockets and base unit are planned for four.
+- **Nothing else on the pair:** a laptop adapter with its own 120 ohm resistor loads the bus. Switch its resistor off.
+
+**The weak point of a shared bus:** a short in any one cable stops CAN for every box, and all circuits open after 3 seconds. That is safe, but it takes everything down. A separate CAN chip and controller for each socket in the base unit would keep the fault to one box. The remote units would stay the same, so this can be decided with the base unit.
+
+### Messages \[proposed\]
+
+Classic CAN, up to 8 bytes in a message. A lower ID wins when two units start together, so the permit always goes first. N is the remote unit's number, 1 to 4, and C the channel, 0 to 3.
+
+| ID | From | Message | How often |
+| --- | --- | --- | --- |
+| 0x010 | Base unit | Permit: counter, and one bit for each circuit of every remote unit | Once a second |
+| 0x100 + N | Remote unit | Alarm: a new fault, with its code | When it happens, then once a minute while it lasts |
+| 0x200 + N | Remote unit | State: each circuit's command, feedback and mode, 24 V level, temperature, counter | Once a second, and on a change |
+| 0x300 + 16N + C | Remote unit | Volts, amps and watts of one circuit | Once a second |
+| 0x400 + 16N + C | Remote unit | Energy of one circuit, and its power factor | Once a second |
+| 0x500 + N | Base unit | Requests: master switch test, wiring check, number of circuits, restart | When needed |
+| 0x600 + N | Base unit | Names, in several parts | When changed, and at start-up |
+| 29-bit ID with the end of the serial number | New remote unit | “I am new”, with the full serial number | Every few seconds, at a random moment, until answered |
+| 0x7E0 | Base unit | “Serial number X, you are number N” | In answer |
+
+- **Load:** one permit, four states and 32 readings a second, with two to spare, make 39 messages. At up to 2.7 ms each that is about 11 percent of the bus. Below about 30 percent, waiting times stay short.
+- **How fast a shed is:** the base unit sends an extra permit at once when something changes, so a circuit goes off a few milliseconds later, plus the relay and contactor. The once-a-second rhythm only covers a lost message.
+- **Two units with the same number** would send the same ID with different contents and cause errors. The serial number in the answer prevents it, and a unit that sees its own ID from another unit stops sending and reports a fault.
+- **Software updates over CAN:** not planned. At this speed 1 MB takes at least six minutes with nothing else on the bus. Use USB.
+
+### When CAN fails
+
+| Event | What a remote unit does | What the base unit does |
+| --- | --- | --- |
+| One message damaged | Nothing. CAN repeats it | Counts it |
+| No valid permit for 3 seconds | Opens every circuit, slow blue flash | Reports the unit missing |
+| Permit counter stuck | The same as no permit | Restarts itself with its own watchdog |
+| Too many errors: the CAN controller takes itself off the bus | Opens its circuits after 3 seconds and tries again every second | Reports it |
+| A unit talks without stopping | The CAN chip cuts it off after a few milliseconds | Reports the unit missing |
+| CAN comes back | Waits for permits, and for 30 seconds since each circuit opened | Turns circuits on one at a time |
+
+**To check on real cables:** the signal at the far end of the longest and shortest cable with an oscilloscope, then the error counters for 24 hours with all four boxes connected and their contactors switching. If errors show, 20 kbit/s is the next step.
 
 ## Safety and certification constraints
 
@@ -182,7 +322,7 @@ The boards stay certifiable by never touching line voltage. The two sides meet o
 These set what the circuit has to make possible; the firmware itself is a separate piece of work.
 
 1. **Start-up:** Every output stays off until a self-test passes, the control loop is running, the heartbeat is toggling, and a valid permit message has arrived from the base unit. The self-test confirms that the master rail is off before the heartbeat starts.
-2. **Permit timeout:** The base unit broadcasts a permit once a second, with a separate flag for each circuit. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again.
+2. **Permit timeout:** The base unit broadcasts a permit once a second, with a separate flag for each circuit and a counter. A permit whose counter has not moved does not count. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again.
 3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. If an output’s check pin or the master rail reads on when it should be off, the firmware stops the heartbeat and leaves it stopped until the board is restarted. A stall of more than about 20 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
 4. **Feedback check:** The firmware compares each feedback input with its command for that circuit. The feedback contact is normally closed, so the input is on when the contactor is open. Input off while commanded open means a welded contactor, a welded interface relay, the override switch in use, or a broken feedback wire. Input on while commanded closed means the contactor did not pull in, usually a lost coil supply. Both are reported on CAN and the display.
 5. **Buttons:** one button each for circuits 0 to 3. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base unit within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart. It is saved in the processor’s own flash. Erasing flash can stop the program long enough to drop every output, so the firmware erases spare space only at start-up, while the outputs are off. Saving a button press is then a short write of about 3 ms. If the saved setting cannot be read, every circuit starts forced off and the fault is reported.
@@ -249,6 +389,9 @@ No dates are set yet. Each step is a gate: the next one starts when it passes. S
 - [x] **Input clearance:** The 5 mm rule applies between the feedback wire and other circuits on the module. The exceptions are listed under safety and certification.
 - [x] **Mounting:** Phoenix Contact BC cases on one upright DIN rail, joined by the HBUS connector in the rail.
 - [x] **Daisy-chaining the boxes on CAN:** No. The boxes sit where the appliance cables are, so each has its own cable from the base unit.
+- [ ] **Base unit:** what tells it to shed, its hardware, and how people use it. See Base unit.
+- [ ] **24 V supply and trunk cable:** parts not chosen.
+- [ ] **CAN for each socket:** one shared bus, or one CAN port for each remote unit so that a damaged cable affects only one.
 - [ ] **Minimum cost of the case parts:** Phoenix sells most of them in packs of 10 or 50. Check the smallest quantity.
 
 ## Proposed design
@@ -413,6 +556,43 @@ This is the allocation for the ESP32-S3-WROOM-1-N8, arranged so that signals lea
 | Spare | GPIO1, 2, 39 to 42, 48 |  | Not connected |
 
 The CAN chip's standby and shutdown pins are tied low.
+
+## Door display and buttons
+
+**What the door shows and does**
+
+- **Display:** four lines of 20 characters, one line for each circuit: its name, on or off, mode, and amps or watts. A fault takes over a line and stays until it is cleared. The box's name and number show for a few seconds at start-up and while a button is held.
+- **Four buttons,** one for each circuit, beside its line. Tap for automatic or forced off, hold for 3 seconds for forced on. The full rules are under Required behaviours, 5.
+- **Cold:** the display may go blank below -20 C. Buttons and switching keep working.
+
+**Parts**
+
+| Part | Choice | Status |
+| --- | --- | --- |
+| Display | Newhaven NHD-0420AZ-FSW-GBW-33V3, 20 x 4 characters, 3.3 V, -20 to +70 C | Chosen |
+| Display board, LS-RU-DISP | A small board on the display's own pins: MCP23008 I2C chip at address 0x21, a transistor for the backlight, a contrast trimmer | Not designed |
+| Buttons | APEM IR series, 16 mm, IP67, momentary | Exact part not picked |
+| Cables | Four wires from J4 to the display, five from J3 to the buttons, up to 0.5 m, with a loop at the hinge | Plugs and crimps not picked |
+
+The display and buttons need holes or a window in the door. They must keep the box's weather rating, and their place is not fixed yet.
+
+## Line-voltage parts
+
+None of these is our own design. They sit on the line-voltage side of the partition, except for the low-voltage terminals of the relay and sensors. The contactors are under Circuits it switches.
+
+| Part | What it does | Choice | Still open |
+| --- | --- | --- | --- |
+| Contactor | Switches the circuit | ABB DP30C3P-1, DP40C3P-2 or DP60C3P-2, by circuit | |
+| Feedback contact | Shows that the contactor opened. Clips onto its side | ABB CADP40-11, normally closed side | Its smallest load, and its size |
+| Interface relay | Lets 24 V switch the contactor's coil. 4 kV between its sides | Phoenix PLC-RSC-24DC/21 | |
+| Fuses | Protect the thin wires to the coil and voltage sensor. One for each hot wire, none in the neutral | Edison EHCC2DU for 240 V, EHCC1DU for 120 V | Fuse sizes; two wires in one terminal |
+| Override switch | Turns the contactor on by hand if the electronics fail. It bypasses the relay | ABB E211-16-10 | Its approval mark |
+| Voltage sensor | A small transformer: line voltage in, 0.333 V out | Magnelab SPT-0375-300 | Temperature rating, Class 2 status |
+| Current sensor | A ring around the hot wire, 0.333 V out. Two for a range or dryer | Continental CTML-0350 | -25 C, supply |
+| Terminals | Join the neutral and ground of each circuit | Konnect-It KN-T4, KN-P4-2-2 and KN-G4 | CSA acceptance |
+| Box, plate, partition and duct | Hold it all and keep line voltage apart | Bud NBF box and steel plate, flame-rated sheet, steel duct | Heat |
+
+**The override switch defeats shedding.** While it is on, the load stays on without the base unit's permission. The feedback check reports it at once.
 
 ## Mechanical
 
@@ -614,6 +794,7 @@ The schematic is a KiCad 10 project in `hardware/`: open `LS-RU-CTRL.kicad_pro`.
 - [Littelfuse 154 series fuse block](https://www.littelfuse.com/en/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-blocks/pcb-mount-fuse-blocks/154)
 - [CD74HC123 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/cd74hc123.pdf), used for the timing formula and spread
 - [NHD-0420AZ-FSW-GBW-33V3 data sheet, Newhaven](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf)
+- [TCAN3414 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/tcan3414.pdf)
 - [Definite purpose contactor catalogue, ABB](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf)
 - [NBF-32422 box, with its steel back plate NBX-32924, Bud](https://www.budind.com/product/nema-ip-rated-boxes/nbf-series-fiberglass-enclosure/nbf-32422/)
 - [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)

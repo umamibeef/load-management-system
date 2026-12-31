@@ -48,7 +48,7 @@ The rail stands upright, so a module lies on its side: sensors at the left end, 
 
 The middle position of every terminal block is left empty, so a stray strand cannot join the two wires. Each terminal takes one wire, stripped 8 mm.
 
-**The rail bus.** The full contact list is in the [controller PRD](../LS-RU-CTRL%20PRD.md). A module uses:
+**The rail bus.** The full contact list is in the [main PRD](../Load%20Shedder%20PRD.md). A module uses:
 
 - 24 V for its output and 24 V for its feedback contact, 3.3 V and GND.
 - The I2C data and clock wires, for metering.
@@ -69,7 +69,7 @@ Contacts 15 and 16 of the rail connector do not run straight through. Each slot'
 - One inverter, U5, makes the next number from this one.
 - The same two wires set the converter's address and tell the selector, U4, which command and feedback wires to use.
 - R12 and R13 pull both wires to GND, so a loose contact reads as 0. `sim/numbering.py` tried every gap, missing module, loose contact and short. Every gap, missing module and loose contact either changes nothing or is caught by the firmware's count. An earlier version pulled N1 up, and there a loose contact could shift all four numbers unnoticed.
-- **No fifth module:** the two number wires only count to four, so a fifth would take number 0 again. It cannot connect, because the rail connectors fitted have at most four slots and the rail is cut to length. See Mechanical in the controller PRD.
+- **No fifth module:** the two number wires only count to four, so a fifth would take number 0 again. It cannot connect, because the rail connectors fitted have at most four slots and the rail is cut to length. See Mechanical in the main PRD.
 
 ## Circuit
 
@@ -136,7 +136,7 @@ Parts for one module:
 | Upper part, BC 17,8 OTU MKDSO KMGY | 2279732 | For terminals at both ends |
 | Clear hinged lid, BC 17,8 DKL S TRANS | 2896102 | About US$3.50, sold in packs of 10 |
 
-The rail connectors are listed in the controller PRD.
+The rail connectors are listed in the main PRD.
 
 ## Wiring and setup mistakes
 
@@ -192,7 +192,7 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 ## Open points
 
-1. **Space:** the voltage sensor and one module fit in the single-circuit box, the Bud NBF-32422. See the box drawing in the controller PRD. Two of each fit in the two-circuit box, the Bud NBF-32428. Four of each fit in the four-circuit box, the Bud NBF-32440.
+1. **Space:** the voltage sensor and one module fit in the single-circuit box, the Bud NBF-32422. See the box drawing in the main PRD. Two of each fit in the two-circuit box, the Bud NBF-32428. Four of each fit in the four-circuit box, the Bud NBF-32440.
 2. **Supply at the far end:** four modules and the display draw about 80 mA through fuse F4 on the controller. At F4's highest resistance, 4.4 ohm, that leaves about 2.95 V. The metering chip runs down to 2.8 V, but its accuracy is only guaranteed from 3.0 V. Measure it with four modules.
 3. **Chip select timing:** the metering chip needs its select line held for about 3.7 microseconds after the last clock. The converter's data sheet does not give this figure. If it is too short, firmware can hold the line itself by using that pin as a general output.
 4. **Shared bus:** the display and the modules share the two data wires, so a fault there also stops the display. Shedding carries on.
