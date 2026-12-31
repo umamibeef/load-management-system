@@ -285,7 +285,7 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | R18 | Work with Wi-Fi and Bluetooth off | Must | Every test run with the radio off |
 | R19 | Use the same controller, module and firmware in every remote unit, with nothing set by hand | Must | Two controllers swapped between boxes |
 | R20 | Work at 20 V at its trunk connector, and so at the end of the longest cable allowed | Must | One remote unit at full load through a resistance equal to 95 m of 22 AWG, from 22.8 V |
-| R21 | Be repairable with ordinary soldering tools: every joint visible, no part smaller than 0805 or SOT-23, no chip sockets, no ribbon cables, connectors through-hole, terminals and trunk fuse replaceable without soldering. Pins at least 0.95 mm apart, except on the USB socket and on chips made only finer, down to 0.5 mm | Must | The processor, one chip and one transistor replaced on a test board without damage |
+| R21 | Be repairable: every joint visible except under the metering chip, no part smaller than 0805 or SOT-23, no chip sockets, no ribbon cables, connectors through-hole, terminals and trunk fuse replaceable without soldering. Pins at least 0.95 mm apart, except on the USB socket and on chips made only finer, down to 0.5 mm. Only the metering chip may need hot air to replace | Must | The processor, one chip and one transistor replaced on a test board without damage |
 | R22 | Show the names given at the base unit, up to 20 characters, on the display and in every report | Must | A name changed at the base unit appears on the display, and passes to a replacement board |
 
 ## Circuit module requirements
@@ -296,7 +296,7 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | M2 | Take its channel number, 0 to 3, from its place on the rail, with nothing to set and no program to load |
 | M3 | Drive one interface relay from its own command, through a current limit, with the 24 V under the controller's master switch |
 | M4 | Read the contactor's feedback contact through an isolated input |
-| M5 | Measure volts, amps, watts and energy of its circuit, for 120 V and 240 V, through sensors that keep it isolated from line voltage |
+| M5 | Measure volts, amps, watts and energy of its circuit, with power counted separately in each direction, for 120 V and 240 V, through sensors that keep it isolated from line voltage |
 | M6 | Keep switching when its metering fails. No metering fault may turn an output on or hold one on |
 | M7 | Survive 24 V on any sensor terminal and any order of its four contactor wires |
 | M8 | Show power, output, feedback and its channel number on its front, visible with the case closed |

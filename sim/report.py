@@ -128,7 +128,7 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 <p>The faults in the second row fail one output's own switch. Those in the third row fail the master switch. In both cases the matching check pin reads on when it should read off, so the firmware can report the fault.</p>
 <details><summary>All {len(F)} faults</summary>{faults}</details>
 <h2>Pins that read the 24 V</h2>
-<p>The processor reads the master rail, and each module's converter chip reads its own output, through a divider. If the top resistor shorts, about 27 V reaches the middle of the divider. A 10 kΩ resistor in front of each pin (R93 on the controller, R27 on the module) keeps the current low. The limit used here is 3 mA. The pin's own protection is modelled as a generic diode to 3.3 V.</p>
+<p>The processor reads the master rail, and each module's metering chip reads its own output, through a divider. If the top resistor shorts, about 27 V reaches the middle of the divider. A 10 kΩ resistor in front of each pin (R93 on the controller, R21 on the module) keeps the current low. The limit used here is 3 mA. The pin's own protection is modelled as a generic diode to 3.3 V.</p>
 {table(("Fault", "Current into the pin"), [(name(r), f"{f(r, 'worst pin current mA'):.2f} mA") for r in P])}
 <p class="note">Every other fault puts less than 0.05 mA into a pin.</p>
 <h2>Watchdog timing</h2>

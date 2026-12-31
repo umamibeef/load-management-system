@@ -34,22 +34,13 @@ for p in f.Pads(): p.GetNumber() in ("5", "6", "13", "14") and p.SetLocalZoneCon
 f.SetOrientationDegrees(90); p1, p2, p3 = [next(p for p in f.Pads() if p.GetNumber() == n).GetPosition() for n in "123"]     # tips of the pins 2.1 mm above the board's bottom edge
 flip = p2.y < p1.y; f.SetOrientationDegrees(270 if flip else 90); p1, p2, p17 = [next(p for p in f.Pads() if p.GetNumber() == n).GetPosition() for n in ("1", "2", "17")]
 o = f.GetPosition(); f.SetPosition(pcbnew.VECTOR2I(mm(CX)-(p1.x+p17.x)//2+o.x, mm(H-2.1-10.04)-p2.y+o.y)); x0, y0, w0, h0 = box(f); taken["J5"] = (x0, y0, w0, h0)
-# one row of parts for each sensor wire, next to its terminal, the same order in all four
-for k, (x, y) in enumerate(((26.1, 13.2), (26.1, 16), (15.6, 29.8), (15.6, 32.6))):
-    for r, dx in zip((f"D{k+1}", f"R{(1, 2, 7, 8)[k]}", f"R{(3, 4, 5, 6)[k]}", f"C{k+1}") if k < 2 else (f"D{k+1}", f"R{k+3}", f"R{k+5}", f"C{k+1}"), (2.2, 6.5, 10.4, 14.3)): cen(r, x+dx, y)
-cen("U2", 49.3, 15, 270); cen("Y1", 49, 22.7); cen("C12", 45, 26.95); cen("C13", 53, 26.95)
-for r, x, y in (("C10", 56.1, 11.6), ("C11", 58.3, 11.6), ("C9", 56.1, 15.5), ("C8", 57.2, 26.6), ("C7", 57.2, 20.6)): cen(r, x, y, 90 if r != "C8" else 0)
-# the lights along the front edge, each with its resistor
-for k, (l, r) in enumerate((("LED1", "R16"), ("LED2", "R28"), ("LED3", "R32"))): cen(l, 26+9*k, 2.2); cen(r, 30+9*k, 2.2)
-# output: driver, current limit and the transistor that switches the coil, then the check of its output
-for k, r in enumerate(("R23", "R24", "R25", "R26", "R27")): cen(r, 25.6+2.4*k, 8.4, 90)
-cen("Q3", 40.2, 8.2, 90); cen("R22", 43.6, 7.1, 90); cen("Q2", 47.2, 6.1, 90); cen("R21", 50.4, 6.4, 90); cen("R20", 52.8, 6.4, 90); cen("Q1", 57.6, 5.4, 90)
-# automatic channel number, and the parts that hold the converter's lines
-cen("U5", 27.2, 21.6, 90); cen("C17", 30.4, 21.4, 90)
-for k, r in enumerate(("R12", "R13", "R9", "C5")): cen(r, 32.9+2.4*k, 21.4, 90)
-cen("U4", 36.4, 31.4); cen("C16", 41.4, 31.4, 90); cen("U1", 46.4, 31.4); cen("C6", 51.4, 31.4, 90); cen("R10", 53.7, 31.4, 90); cen("R11", 56, 31.4, 90); cen("D5", 58.4, 31.4, 90)
+# Everything that is free to move: place.cpp searched for the places with the shortest nets and the fewest crossings. See place_input.py
+for r, (x, y, a) in json.load(open("placement.json")).items(): at(r, x, y, a)
+# the lights along the front edge, and the output transistor in its cooling corner
+for k in range(3): cen(f"LED{k+1}", 26+9*k, 2)
+cen("Q1", 57.6, 5.4, 90)
 # feedback: resistor and optocoupler beside the terminal, 5 mm from everything else
-cen("U3", 64.7, 33, 180); cen("R30", 67, 40.6, 90)
+cen("U2", 64.7, 33, 180); cen("R23", 67, 40.6, 90)
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 L = list(taken.items())
@@ -64,10 +55,10 @@ def rect(x, y, w, h, layer, line=0, fill=True): b = pcbnew.PCB_SHAPE(bd, pcbnew.
 def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
     o = pcbnew.PCB_TEXT(bd); o.SetText(t); o.SetLayer(layer); o.SetTextSize(V(size, size)); o.SetTextThickness(mm(max(.15, size*.15)) if size > .8 else mm(.13)); o.SetTextAngleDegrees(rot); o.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
     o.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_CENTER); o.SetPosition(V(x, y)); o.SetMirrored(layer == pcbnew.B_SilkS); bd.Add(o)
-FX, FY, FW, FH = 25.9, 17.9, 16.6, 9.6      # the label is on the back, where there are no parts
+FX, FY, FW, FH = 38.3, 1.4, 15.2, 9.6      # the label is on the back, where there are no parts
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.B_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
 bw = lambda t, x, y, z: word(t, FX+FW-x, y, z, left=True, layer=pcbnew.B_SilkS)
-bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("CIRCUIT MODULE", 1, FY+3.7, 1); bw("REV C  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.8, FW-2, 1.8, pcbnew.B_SilkS)
+bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("CIRCUIT MODULE", 1, FY+3.7, 1); bw("REV D  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.8, FW-2, 1.8, pcbnew.B_SilkS)
 # ---- tracks and the GND areas, which fill both sides
 NET = lambda n: next(k for k in (str(q) for q in bd.GetNetsByName()) if k.split("/")[-1] == n)
 # drawn by hand: the output transistor's cooling area on both sides, the two 24 V feeds, and the feedback wire
@@ -78,13 +69,17 @@ def via(net, *pts):
 COOL = (54.6, .7, 60.8, 6.6)
 for l in (pcbnew.F_Cu, pcbnew.B_Cu):
     z = pcbnew.ZONE(bd); z.SetLayer(l); z.SetNet(bd.FindNet(NET("OUT"))); o = z.Outline(); o.NewOutline(); x0, y0, x1, y1 = COOL
-    for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)): o.Append(mm(p[0]), mm(p[1]))
+    for p in ((x0+1, y0), (x1-1, y0), (x1, y0+1), (x1, y1-1), (x1-1, y1), (x0+1, y1), (x0, y1-1), (x0, y0+1)): o.Append(mm(p[0]), mm(p[1]))
     z.SetAssignedPriority(5); z.SetLocalClearance(mm(.25)); z.SetMinThickness(mm(.25)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); bd.Add(z)
 via(NET("OUT"), (55.4, 1.5), (55.4, 3), (55.4, 4.5), (59.9, 1.5), (59.9, 3), (59.9, 4.5))
 track(NET("OUT"), .8, pcbnew.B_Cu, (59.9, 4.5), (58.7, 5.7), (58.7, 18.15), (60.9, 20.35))
 a, b = pin("J5", 2), pin("J4", 1); track(NET("V24_COM"), .6, pcbnew.B_Cu, a, (a[0]+2.3, a[1]), (a[0]+4.7, 36.4), (b[0]-1.45, 36.4), b)
-a, b = pin("R30", 1), pin("J4", 3); track(NET("FB_WIRE"), .5, pcbnew.F_Cu, a, (a[0]+.7, b[1]), b); a, b = pin("R30", 2), pin("U3", 1); track(NET("FB_A"), .5, pcbnew.F_Cu, a, (b[0], a[1]-(b[0]-a[0]) if b[0] > a[0] else a[1]), b)
-track("GND", .5, pcbnew.F_Cu, pin("U3", 2), pin("U3", 3))
+a, b = pin("R23", 1), pin("J4", 3); track(NET("FB_WIRE"), .5, pcbnew.F_Cu, a, (a[0]+.7, b[1]), b); a, b = pin("R23", 2), pin("U2", 1); track(NET("FB_A"), .5, pcbnew.F_Cu, a, (b[0], a[1]-(b[0]-a[0]) if b[0] > a[0] else a[1]), b)
+track("GND", .5, pcbnew.F_Cu, pin("U2", 2), pin("U2", 3))
+# the metering chip's ground pins go straight to the pad under it, and that to the back
+EP = pin("U1", 29)
+for n in (21, 24, 27): a, b = pin("U1", n); track("GND", .2, pcbnew.F_Cu, (a, b), (a, EP[1]) if abs(b-EP[1]) > abs(a-EP[0]) else (EP[0], b))
+via("GND", (EP[0]-.5, EP[1]-.5), (EP[0]+.5, EP[1]+.5))
 # each GND pad gets its own via to the back, before the other tracks. A loose grid of them, at the end, ties the two sides together
 gnd = bd.FindNet("GND"); LAY = (pcbnew.F_Cu, pcbnew.B_Cu); words = [d.GetBoundingBox() for d in bd.GetDrawings() if d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)]
 def rec(i): return [(i.GetNetname(), i.GetClass() == "PAD", l, i.GetEffectiveShape(l), i.GetBoundingBox()) for l in LAY if i.IsOnLayer(l)]
@@ -99,6 +94,7 @@ def free(i, gap, via):   # clear of other nets; a via also stays out of GND pads
     return True
 AREA = pcbnew.SHAPE_POLY_SET(); AREA.NewOutline(); [AREA.Append(mm(x), mm(y)) for x, y in P[:-1]]; AREA.Inflate(-mm(.6), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.01))
 def hole(x, y):
+    if FX-.6 < x < FX+FW+.6 and FY-.6 < y < FY+FH+.6 or x > 59.8 and y > 25.6: return None     # not in the label, and not where there is no GND copper
     v = pcbnew.PCB_VIA(bd); v.SetPosition(V(x, y)); v.SetWidth(mm(.7)); v.SetDrill(mm(.35)); v.SetNet(gnd); q = v.GetPosition(); near = [t.GetPosition() for t in bd.GetTracks() if t.GetClass() == "PCB_VIA"]
     ok = not (COOL[0]-.7 < x < COOL[2]+.7 and y < COOL[3]+.7) and AREA.Contains(V(x, y)) and AREA.Outline(0).Distance(V(x, y), True) > mm(.45) and not any(abs(x-c) < 1.5 and y > 36 for c in (CX-16.5, CX+16.5))
     return v if ok and free(v, .22, True) and not any(b.Contains(q) for b in words) and all((p-q).EuclideanNorm() > mm(1) for p in near) else None
@@ -111,7 +107,7 @@ if "bare" not in sys.argv and os.path.exists("tracks.json"):   # the saved track
         v.SetNet(bd.FindNet(t[0])); saved.append(v); others.extend(rec(v))
 for f in F.values():
     for p in f.Pads():
-        if p.GetNetname() != "GND" or p.GetDrillSize().x: continue
+        if p.GetNetname() != "GND" or p.GetDrillSize().x or f.GetReference() == "U1": continue
         px, py = p.GetPosition().x/1e6, p.GetPosition().y/1e6; done = False
         for r in [.9+.2*k for k in range(16)]:
             for a in range(0, 360, 15):
@@ -127,6 +123,9 @@ if "bare" not in sys.argv and os.path.exists("tracks.json"):
         for y in range(4, int(H), 6):
             if x > 61 and y > 32: continue   # clear of the feedback wire
             v = hole(x, y); v and keepit(v)
+# no GND copper within 5 mm of the feedback wire: one shape with 45 degree corners on both sides, so the fill does not follow the pads in curves
+VOID = ((66.2, 26), (60.4, 31.8), (60.4, 45.4), (66.2, 51.2), (84.5, 51.2), (84.5, 26))
+z = pcbnew.ZONE(bd); z.SetIsRuleArea(True); q = pcbnew.LSET(); q.AddLayer(pcbnew.F_Cu); q.AddLayer(pcbnew.B_Cu); z.SetLayerSet(q); z.SetDoNotAllowZoneFills(True); [g(False) for g in (z.SetDoNotAllowTracks, z.SetDoNotAllowVias, z.SetDoNotAllowPads, z.SetDoNotAllowFootprints)]; o = z.Outline(); o.NewOutline(); [o.Append(mm(x), mm(y)) for x, y in VOID]; bd.Add(z)
 for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z = pcbnew.ZONE(bd); z.SetLayer(layer); z.SetNet(bd.FindNet("GND")); o = z.Outline(); o.NewOutline()
     q = AREA.Outline(0); [o.Append(q.CPoint(k).x, q.CPoint(k).y) for k in range(q.PointCount())]

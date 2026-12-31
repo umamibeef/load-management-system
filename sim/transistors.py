@@ -20,7 +20,7 @@ def parts():
     for i in "1234":
         for n, k, nodes, v in (("Rsense", "R", "m e", 33), ("Qlimit", "Q", "b e m", "MMBT5401"), ("Qswitch", "Q", "o b e", "BCX5316"),
                                ("Rbe", "R", "m b", 10e3), ("Rbase", "R", "b d", 10e3), ("Qdriver", "Q", "d db 0", "MMBT5551"),
-                               ("Rmux", "R", "cmd cm", 200), ("Rcmd", "R", "cm db", 4700), ("Rpull", "R", "db 0", 47e3), ("Rtop", "R", "o ov", 100e3), ("Rbot", "R", "ov 0", 15e3), ("Rpin", "R", "ov os", 10e3),
+                               ("Rmux", "R", "cmd cm", 200), ("Rcmd", "R", "cm db", 4700), ("Rpull", "R", "db 0", 47e3), ("Rtop", "R", "o ov", 100e3), ("Rbot", "R", "ov 0", 12e3), ("Rpin", "R", "ov os", 10e3),
                                ("Rled", "R", "o l", 22e3), ("Dled", "D", "l 0", "LED")):
             p[n+i] = [k, " ".join(x if x in "m0" else x+i for x in nodes.split()), v]
     return p
@@ -50,7 +50,7 @@ def op(p, vr, wd, cmd, temp=25, load=(2700,)*4, gain=1):
     return spice(deck(p, f"Vs s 0 {vr}", f"Vwd wd 0 {wd}", cmd, temp, load, gain, f".control\nop\nprint {v}\n.endc\n.end\n"))
 
 # one module's parts as named on its schematic. The others are on the controller
-REF = {k: "module "+v for k, v in dict(Rsense1="R20", Qlimit1="Q2", Qswitch1="Q1", Rbe1="R21", Rbase1="R22", Qdriver1="Q3", Rmux1="U4", Rcmd1="R23", Rpull1="R24", Rtop1="R25", Rbot1="R26", Rpin1="R27", Rled1="R28", Dled1="LED2").items()}
+REF = {k: "module "+v for k, v in dict(Rsense1="R14", Qlimit1="Q2", Qswitch1="Q1", Rbe1="R15", Rbase1="R16", Qdriver1="Q3", Rmux1="U3", Rcmd1="R17", Rpull1="R18", Rtop1="R19", Rbot1="R20", Rpin1="R21", Rled1="R22", Dled1="LED2").items()}
 fails = 0
 def say(good, msg):
     global fails; fails += not good; print(f"[{'PASS' if good else 'FAIL'}] {msg}")
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     hot = max(min(r[1], 55) + 125*r[5] for r in rows); say(hot < 125, f"shorted transistor if never switched off: about {hot:.0f} C at worst, in a 55 C box (own limit 125, part limit 150)")
     say(min(r[6] for r in rows) >= 18.5, f"other outputs while one is shorted: {min(r[6] for r in rows):.2f} V or more")
     say(max(r[7] for r in rows) < 0.5, f"output voltage when off: {max(r[7] for r in rows)*1e3:.1f} mV")
-    say(min(r[8] for r in rows) > 2.31 and max(r[9] for r in rows) < .8, f"output check pin: {min(r[8] for r in rows):.2f} V or more when on (a sure 1 is above 2.31), {max(r[9] for r in rows):.2f} V or less when shorted (a sure 0 is below 0.8)")
+    say(min(r[8] for r in rows) > 1.8 and max(r[8] for r in rows) < 3.2 and max(r[9] for r in rows) < 1.2, f"output check pin: {min(r[8] for r in rows):.2f} to {max(r[8] for r in rows):.2f} V when on, {max(r[9] for r in rows):.2f} V or less when shorted (firmware's line is 1.5 V, allow 0.3 V each side; the chip measures up to its 3.3 V supply)")
     print(f"       check pin: {min(r[8] for r in rows):.2f} to {max(r[8] for r in rows):.2f} V on, {max(r[9] for r in rows):.2f} V shorted")
 
     # 2. timing

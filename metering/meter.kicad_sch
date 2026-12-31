@@ -140,36 +140,37 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "LS-parts:ATM90E26"
+(symbol "LS-parts:BAV199"
+		(pin_names
+			(hide yes)
+		)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U"
-			(at -10.16 21.2598 0)
+		(property "Reference" "D"
+			(at 0 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
 			)
 		)
-		(property "Value" "ATM90E26"
-			(at -17.78 -22.86 0)
+		(property "Value" "BAV199"
+			(at 0 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
 			)
 		)
-		(property "Footprint" "LS-parts:SSOP-28_5.3x10.2mm_P0.65mm"
-			(at 27.94 -22.86 0)
+		(property "Footprint" "LS-parts:SOT-23_Handsoldering"
+			(at 0 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -179,7 +180,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/Atmel-46002-SE-M90E26-Datasheet.pdf"
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAV99_SER.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -190,7 +191,7 @@
 				)
 			)
 		)
-		(property "Description" "High precision energy metering device for single-phase two-wire and single-phase three-wire, SSOP-28"
+		(property "Description" "BAV99 High-speed switching diodes, SOT-23"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -201,7 +202,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "energy metering sensor"
+		(property "ki_keywords" "diode"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -212,7 +213,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "SSOP*28*5.3x10.2mm*P0.65mm*"
+		(property "ki_fp_filters" "SOT?23*"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -223,12 +224,97 @@
 				)
 			)
 		)
-		(property "MPN" "ATM90E26-YU-R" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "ATM90E26_1_0"
-			(pin input line
-				(at -15.24 12.7 0)
+		(property "MPN" "BAV199,215" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "BAV199_0_1"
+			(polyline
+				(pts
+					(xy -5.08 0) (xy 5.08 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "BAV199_1_1"
+			(polyline
+				(pts
+					(xy -3.81 1.27) (xy -1.27 0) (xy -3.81 -1.27) (xy -3.81 1.27) (xy -3.81 1.27) (xy -3.81 1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 3.81 0) (xy 1.27 -1.27) (xy 1.27 1.27) (xy 1.27 1.27) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 1.27) (xy 3.81 -1.27) (xy 3.81 -1.27)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -7.62 0 0)
 				(length 2.54)
-				(name "MMD1"
+				(name "K"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -243,10 +329,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 2.54 -22.86 90)
+			(pin passive line
+				(at 7.62 0 180)
 				(length 2.54)
-				(name "DGND"
+				(name "A"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -261,10 +347,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 2.54 22.86 270)
+			(pin passive line
+				(at 0 -5.08 90)
 				(length 2.54)
-				(name "DVDD"
+				(name "K"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -277,471 +363,6 @@
 							(size 1.27 1.27)
 						)
 					)
-				)
-			)
-			(pin input line
-				(at -15.24 7.62 0)
-				(length 2.54)
-				(name "~{Reset}"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -2.54 22.86 270)
-				(length 2.54)
-				(name "AVDD"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -2.54 -22.86 90)
-				(length 2.54)
-				(name "AGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 0 0)
-				(length 2.54)
-				(name "I2P"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 -2.54 0)
-				(length 2.54)
-				(name "I2N"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 2.54 -22.86 90)
-				(length 2.54)
-				(hide yes)
-				(name "DGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 -5.08 0)
-				(length 2.54)
-				(name "I1P"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 -7.62 0)
-				(length 2.54)
-				(name "I1N"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 -10.16 0)
-				(length 2.54)
-				(name "USEL"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at -15.24 -12.7 0)
-				(length 2.54)
-				(name "Vref"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "13"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -2.54 -22.86 90)
-				(length 2.54)
-				(hide yes)
-				(name "AGND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 15.24 -15.24 180)
-				(length 2.54)
-				(name "VN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "15"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 15.24 -12.7 180)
-				(length 2.54)
-				(name "VP"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "16"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 -10.16 180)
-				(length 2.54)
-				(name "WarnOut"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "17"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 -7.62 180)
-				(length 2.54)
-				(name "CF1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "18"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 -5.08 180)
-				(length 2.54)
-				(name "CF2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "19"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 -2.54 180)
-				(length 2.54)
-				(name "IRQ"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "20"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 0 180)
-				(length 2.54)
-				(name "ZX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "21"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 15.24 2.54 180)
-				(length 2.54)
-				(name "OSCI"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "22"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 5.08 180)
-				(length 2.54)
-				(name "OSCO"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "23"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 15.24 7.62 180)
-				(length 2.54)
-				(name "~{CS}"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "24"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 15.24 10.16 180)
-				(length 2.54)
-				(name "SCLK"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "25"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 12.7 180)
-				(length 2.54)
-				(name "SDO/UTX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "26"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 15.24 15.24 180)
-				(length 2.54)
-				(name "SDI/URX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "27"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 15.24 0)
-				(length 2.54)
-				(name "MMD0"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "28"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(symbol "ATM90E26_1_1"
-			(rectangle
-				(start -12.7 20.32)
-				(end 12.7 -20.32)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type background)
 				)
 			)
 		)
@@ -902,196 +523,6 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "LS-parts:Crystal_8M"
-		(pin_numbers
-			(hide yes)
-		)
-		(pin_names
-			(offset 1.016)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "Y"
-			(at 0 3.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "8.192 MHz"
-			(at 0 -3.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LS-parts:Crystal_SMD_HC49-SD"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Two pin crystal"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "quartz ceramic resonator oscillator"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Crystal*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ECS-81.92-18-5PLX-AGN-TR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "Crystal_8M_0_1"
-			(polyline
-				(pts
-					(xy -2.54 0) (xy -1.905 0)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -1.905 -1.27) (xy -1.905 1.27)
-				)
-				(stroke
-					(width 0.508)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.143 2.54)
-				(end 1.143 -2.54)
-				(stroke
-					(width 0.3048)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 1.905 -1.27) (xy 1.905 1.27)
-				)
-				(stroke
-					(width 0.508)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 2.54 0) (xy 1.905 0)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "Crystal_8M_1_1"
-			(pin passive line
-				(at -3.81 0 0)
-				(length 1.27)
-				(name "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 3.81 0 180)
-				(length 1.27)
-				(name "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 (symbol "LS-parts:GND"
 		(power global)
 		(pin_numbers
@@ -1202,6 +633,748 @@
 							(size 1.27 1.27)
 						)
 					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "LS-parts:MCP39F521"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -11.43 19.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MCP39F521"
+			(at 8.89 19.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LS-parts:QFN-28-1EP_5x5mm_P0.5mm_EP3.25x3.25mm"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/20005442A.pdf"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power Monitor, Calculation and Energy Accumulation, I2C, 16-bit, QFN-28"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "i2c power monitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "QFN*1EP*5x5mm*P0.5mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MCP39F521-E/MQ" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "MCP39F521_0_1"
+			(rectangle
+				(start -12.7 17.78)
+				(end 12.7 -20.32)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "MCP39F521_1_1"
+			(pin output line
+				(at 15.24 -2.54 180)
+				(length 2.54)
+				(name "EVENT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -12.7 12.7 0)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -12.7 0 0)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -5.08 0)
+				(length 2.54)
+				(name "COMMON_B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -2.54 0)
+				(length 2.54)
+				(name "COMMON_A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -15.24 0)
+				(length 2.54)
+				(name "OSCI"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -17.78 0)
+				(length 2.54)
+				(name "OSCO"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 12.7 12.7 180)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 12.7 0 180)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 15.24 0)
+				(length 2.54)
+				(name "~{RESET}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 20.32 270)
+				(length 2.54)
+				(name "AVDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 10.16 180)
+				(length 2.54)
+				(name "A0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "SCL"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 2.54 180)
+				(length 2.54)
+				(name "SDA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 7.62 180)
+				(length 2.54)
+				(name "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 10.16 0)
+				(length 2.54)
+				(name "I1+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 7.62 0)
+				(length 2.54)
+				(name "I1-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 2.54 0)
+				(length 2.54)
+				(name "V1-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 5.08 0)
+				(length 2.54)
+				(name "V1+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -10.16 0)
+				(length 2.54)
+				(name "AN_IN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 -22.86 90)
+				(length 2.54)
+				(name "AGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "21"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 15.24 -5.08 180)
+				(length 2.54)
+				(name "ZCD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "22"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 -10.16 180)
+				(length 2.54)
+				(name "REFIN+/OUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "23"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 -22.86 90)
+				(length 2.54)
+				(name "DGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "24"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 20.32 270)
+				(length 2.54)
+				(name "DVDD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "25"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 15.24 180)
+				(length 2.54)
+				(name "~{MCLR}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "26"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -22.86 90)
+				(length 2.54)
+				(hide yes)
+				(name "DGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "27"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 15.24 -15.24 180)
+				(length 2.54)
+				(name "~{DR}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "28"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -22.86 90)
+				(length 2.54)
+				(hide yes)
+				(name "DGND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "29"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "LS-parts:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
 				)
 			)
 		)
@@ -1775,30 +1948,27 @@
 		(embedded_fonts no)
 	)
 )
-(wire (pts (xy 226.06 63.5) (xy 223.52 63.5)) (stroke (width 0) (type default)) (uuid "85e9643e-7317-5c80-805e-49e9327176b8"))
-(wire (pts (xy 226.06 71.12) (xy 223.52 71.12)) (stroke (width 0) (type default)) (uuid "02501cff-a443-589b-a3f5-9de1718628c4"))
-(wire (pts (xy 226.06 73.66) (xy 223.52 73.66)) (stroke (width 0) (type default)) (uuid "cf4d1494-c0b8-56e1-a97e-0cf00931d686"))
-(wire (pts (xy 226.06 81.28) (xy 223.52 81.28)) (stroke (width 0) (type default)) (uuid "1a210440-8097-59f3-b71b-92d5522acc72"))
-(wire (pts (xy 226.06 83.82) (xy 223.52 83.82)) (stroke (width 0) (type default)) (uuid "526395ac-63c2-52ee-9eed-7a45073b7fc8"))
-(wire (pts (xy 256.54 86.36) (xy 259.08 86.36)) (stroke (width 0) (type default)) (uuid "e8a11cff-8fd1-55d5-b7b9-28906148596a"))
-(wire (pts (xy 256.54 83.82) (xy 259.08 83.82)) (stroke (width 0) (type default)) (uuid "f632fd89-8d75-55fd-b3f0-eb7c9953b46e"))
-(wire (pts (xy 256.54 68.58) (xy 259.08 68.58)) (stroke (width 0) (type default)) (uuid "98dee981-4c66-5bd3-887c-7ee1518ef1f0"))
-(wire (pts (xy 256.54 66.04) (xy 259.08 66.04)) (stroke (width 0) (type default)) (uuid "2e016f08-5fb6-5ad6-9fb6-2d003f2cf02f"))
-(wire (pts (xy 256.54 63.5) (xy 259.08 63.5)) (stroke (width 0) (type default)) (uuid "0593a60c-ca65-5ef0-afb3-f0d87cdc4263"))
-(wire (pts (xy 256.54 60.96) (xy 259.08 60.96)) (stroke (width 0) (type default)) (uuid "ce32fcbc-fc2c-5ca4-921d-54cd0ff5f342"))
-(wire (pts (xy 256.54 58.42) (xy 259.08 58.42)) (stroke (width 0) (type default)) (uuid "ba28b834-056c-5df3-950e-04f70502eda7"))
-(wire (pts (xy 256.54 55.88) (xy 259.08 55.88)) (stroke (width 0) (type default)) (uuid "8b0d48c7-8f02-5b85-89dc-d6e16956ad7d"))
-(wire (pts (xy 226.06 55.88) (xy 223.52 55.88)) (stroke (width 0) (type default)) (uuid "a263c3de-e4bc-505c-a394-7fac63b49306"))
-(wire (pts (xy 226.06 55.88) (xy 226.06 58.42)) (stroke (width 0) (type default)) (uuid "0015708e-1e3a-50e3-9586-33d8f468bd8c"))
-(wire (pts (xy 226.06 76.2) (xy 226.06 81.28)) (stroke (width 0) (type default)) (uuid "de20f0f8-fc4e-5687-af2d-f3d10c6973f4"))
-(wire (pts (xy 238.76 48.26) (xy 243.84 48.26)) (stroke (width 0) (type default)) (uuid "a1a36d3d-d058-5667-bbc2-d3b7acebfeee"))
-(wire (pts (xy 238.76 93.98) (xy 243.84 93.98)) (stroke (width 0) (type default)) (uuid "624e581b-e4e9-5a65-bcec-3d7d16f48fe0"))
-(wire (pts (xy 264.16 118.11) (xy 264.16 115.57)) (stroke (width 0) (type default)) (uuid "344d5554-372e-5862-95c5-40dc56a66b57"))
-(wire (pts (xy 287.02 118.11) (xy 287.02 115.57)) (stroke (width 0) (type default)) (uuid "90328a9c-4e1d-5afe-a979-814a57f0c79f"))
-(wire (pts (xy 212.09 152.4) (xy 209.55 152.4)) (stroke (width 0) (type default)) (uuid "9ca1fa24-96b6-51bb-9242-4dea9de08b28"))
-(wire (pts (xy 219.71 152.4) (xy 222.25 152.4)) (stroke (width 0) (type default)) (uuid "66c36d79-20f9-592c-879f-b6aaf919356a"))
-(wire (pts (xy 246.38 148.59) (xy 246.38 146.05)) (stroke (width 0) (type default)) (uuid "a26c8181-fec4-599c-a023-8d6f26d96748"))
-(wire (pts (xy 269.24 148.59) (xy 269.24 146.05)) (stroke (width 0) (type default)) (uuid "f8cd1b16-1807-57b7-9f6f-1088a3f8ead0"))
+(wire (pts (xy 256.54 96.52) (xy 254.0 96.52)) (stroke (width 0) (type default)) (uuid "870c49d9-77d0-556a-9dea-df65374b775e"))
+(wire (pts (xy 256.54 93.98) (xy 254.0 93.98)) (stroke (width 0) (type default)) (uuid "cf82ea0f-0f01-59a4-9e67-627b424942af"))
+(wire (pts (xy 256.54 76.2) (xy 254.0 76.2)) (stroke (width 0) (type default)) (uuid "53e424c2-06a5-5f25-a703-d9410d3215d1"))
+(wire (pts (xy 269.24 71.12) (xy 269.24 68.58)) (stroke (width 0) (type default)) (uuid "7f11932e-1083-558a-a9d7-11adf6a181c8"))
+(wire (pts (xy 287.02 81.28) (xy 289.56 81.28)) (stroke (width 0) (type default)) (uuid "64746c04-5758-5ced-aeae-4b369e1c8bdd"))
+(wire (pts (xy 287.02 86.36) (xy 289.56 86.36)) (stroke (width 0) (type default)) (uuid "fab0629b-82f7-5236-8baf-353bdfb01c9b"))
+(wire (pts (xy 287.02 88.9) (xy 289.56 88.9)) (stroke (width 0) (type default)) (uuid "1209a1aa-9964-5d1f-9cc8-2d5edd3fb0a2"))
+(wire (pts (xy 287.02 83.82) (xy 289.56 83.82)) (stroke (width 0) (type default)) (uuid "738729b6-5094-52f1-9941-c059c1930b53"))
+(wire (pts (xy 256.54 81.28) (xy 254.0 81.28)) (stroke (width 0) (type default)) (uuid "fd6059bf-3df9-5de7-b3fe-186603241925"))
+(wire (pts (xy 256.54 83.82) (xy 254.0 83.82)) (stroke (width 0) (type default)) (uuid "7656ccf2-df87-554f-b189-2c2b695c87b2"))
+(wire (pts (xy 256.54 88.9) (xy 254.0 88.9)) (stroke (width 0) (type default)) (uuid "927b028e-57b5-50f2-93ee-5d360298f3b1"))
+(wire (pts (xy 256.54 86.36) (xy 254.0 86.36)) (stroke (width 0) (type default)) (uuid "1af56761-5bcd-56be-8a89-322068aacd0b"))
+(wire (pts (xy 256.54 101.6) (xy 254.0 101.6)) (stroke (width 0) (type default)) (uuid "aa28f431-736a-5146-910f-baf30d3b1c24"))
+(wire (pts (xy 287.02 101.6) (xy 289.56 101.6)) (stroke (width 0) (type default)) (uuid "c150171f-efb4-5e1e-b177-668854e354b7"))
+(wire (pts (xy 287.02 76.2) (xy 289.56 76.2)) (stroke (width 0) (type default)) (uuid "b4eb2882-9ba9-58ea-b6a7-e2255441c680"))
+(wire (pts (xy 195.58 166.37) (xy 195.58 168.91)) (stroke (width 0) (type default)) (uuid "f67c42fb-be25-5edc-b037-02f416ab6e10"))
+(wire (pts (xy 175.26 160.02) (xy 175.26 162.56)) (stroke (width 0) (type default)) (uuid "75df1161-c062-553c-b9b2-4aa8e3d6342b"))
+(wire (pts (xy 218.44 158.75) (xy 218.44 156.21)) (stroke (width 0) (type default)) (uuid "152c7bbf-0f02-55b0-a05e-ab14ff6e1b70"))
+(wire (pts (xy 241.3 158.75) (xy 241.3 156.21)) (stroke (width 0) (type default)) (uuid "5db082ce-588b-51be-b3c4-566740f3fcd6"))
+(wire (pts (xy 309.88 158.75) (xy 309.88 156.21)) (stroke (width 0) (type default)) (uuid "409e73af-d354-55c5-be54-d98e5144150d"))
+(wire (pts (xy 332.74 166.37) (xy 332.74 168.91)) (stroke (width 0) (type default)) (uuid "8b48bda5-1324-54aa-96df-1bfe172447a0"))
 (wire (pts (xy 38.1 38.1) (xy 35.56 38.1)) (stroke (width 0) (type default)) (uuid "96d79689-f0b4-502c-abe8-bc125315dfe8"))
 (wire (pts (xy 38.1 43.18) (xy 35.56 43.18)) (stroke (width 0) (type default)) (uuid "a4cfa2da-0088-537f-9a6f-df0b3878efb5"))
 (wire (pts (xy 88.9 38.1) (xy 86.36 38.1)) (stroke (width 0) (type default)) (uuid "4aa1484a-e7f3-53b5-9486-a06d0c4b7d92"))
@@ -1815,19 +1985,26 @@
 (wire (pts (xy 101.6 99.06) (xy 101.6 100.33)) (stroke (width 0) (type default)) (uuid "06629457-b5f7-5bdb-849a-fef7e9e44638"))
 (wire (pts (xy 27.94 119.38) (xy 67.31 119.38)) (stroke (width 0) (type default)) (uuid "fc14934c-645f-5dc3-92e3-6bb9f16e105b"))
 (wire (pts (xy 38.1 119.38) (xy 38.1 120.65)) (stroke (width 0) (type default)) (uuid "6107aeaa-f255-5b5f-8aad-ef5f89f1609e"))
-(wire (pts (xy 55.88 119.38) (xy 55.88 120.65)) (stroke (width 0) (type default)) (uuid "1b3fbf96-24c4-5825-acdc-0050d675cd6c"))
 (wire (pts (xy 74.93 119.38) (xy 116.84 119.38)) (stroke (width 0) (type default)) (uuid "77bdbf71-9f32-53bc-b3c9-7acc961ef4fe"))
+(wire (pts (xy 86.36 119.38) (xy 86.36 120.65)) (stroke (width 0) (type default)) (uuid "4067ca0d-ea58-585b-93be-24eafe746bdd"))
 (wire (pts (xy 101.6 119.38) (xy 101.6 120.65)) (stroke (width 0) (type default)) (uuid "6ac79431-380c-5eb5-94a8-78732be724e3"))
 (wire (pts (xy 27.94 139.7) (xy 67.31 139.7)) (stroke (width 0) (type default)) (uuid "0ab49a38-591c-589e-821c-e72dfce5151f"))
 (wire (pts (xy 38.1 139.7) (xy 38.1 140.97)) (stroke (width 0) (type default)) (uuid "0efb172b-2090-54f9-aafd-ad05135d5818"))
-(wire (pts (xy 55.88 139.7) (xy 55.88 140.97)) (stroke (width 0) (type default)) (uuid "5b5f19ac-23d4-5909-9fa8-1fb98f0e7b1b"))
 (wire (pts (xy 74.93 139.7) (xy 116.84 139.7)) (stroke (width 0) (type default)) (uuid "8c3e319e-0bc3-5145-98b5-c13d64ca4b95"))
+(wire (pts (xy 86.36 139.7) (xy 86.36 140.97)) (stroke (width 0) (type default)) (uuid "b08cc6c9-8f36-5f1d-a92d-1b7cea2425ea"))
 (wire (pts (xy 101.6 139.7) (xy 101.6 140.97)) (stroke (width 0) (type default)) (uuid "c3f75335-6727-5d04-86f4-0a9e0bcbab30"))
-(junction (at 226.06 81.28) (diameter 0) (color 0 0 0 0) (uuid "ad154f73-d4e6-58ff-a5ce-f7941d56d187"))
-(junction (at 226.06 55.88) (diameter 0) (color 0 0 0 0) (uuid "034a6efe-75cc-5e12-993f-dc5f8a0688e6"))
-(junction (at 243.84 48.26) (diameter 0) (color 0 0 0 0) (uuid "83828736-190e-5e37-9fe9-bb3fe0d3b244"))
-(junction (at 238.76 93.98) (diameter 0) (color 0 0 0 0) (uuid "71b23ce0-4a08-5f48-be1c-517d8a94f3fc"))
-(junction (at 243.84 93.98) (diameter 0) (color 0 0 0 0) (uuid "593005e0-a0f1-5a9c-ab99-3bb41df1e266"))
+(wire (pts (xy 30.48 182.88) (xy 27.94 182.88)) (stroke (width 0) (type default)) (uuid "8c2376e0-d03a-536a-9826-0f52dfae2c15"))
+(wire (pts (xy 45.72 182.88) (xy 48.26 182.88)) (stroke (width 0) (type default)) (uuid "dbaec1f4-66c8-5f77-8d5c-88c9751416a4"))
+(wire (pts (xy 38.1 187.96) (xy 38.1 190.5)) (stroke (width 0) (type default)) (uuid "ef71b2c6-318d-5587-8d69-c9d733d553df"))
+(wire (pts (xy 68.58 182.88) (xy 66.04 182.88)) (stroke (width 0) (type default)) (uuid "38e00aa8-d490-5794-93a8-b7706f208173"))
+(wire (pts (xy 83.82 182.88) (xy 86.36 182.88)) (stroke (width 0) (type default)) (uuid "02c96ba4-5fa9-5dab-a10b-8443d8e1e458"))
+(wire (pts (xy 76.2 187.96) (xy 76.2 190.5)) (stroke (width 0) (type default)) (uuid "d15cb6b5-bc61-5a45-bf60-b12bcc25a4fe"))
+(wire (pts (xy 106.68 182.88) (xy 104.14 182.88)) (stroke (width 0) (type default)) (uuid "2e00d6c6-6ebd-5d94-8d68-3548dc1cc7c9"))
+(wire (pts (xy 121.92 182.88) (xy 124.46 182.88)) (stroke (width 0) (type default)) (uuid "8356a1e0-2316-5282-a4bc-9851c39f76aa"))
+(wire (pts (xy 114.3 187.96) (xy 114.3 190.5)) (stroke (width 0) (type default)) (uuid "b331f683-a515-5270-ba56-bca12a630c0c"))
+(wire (pts (xy 144.78 182.88) (xy 142.24 182.88)) (stroke (width 0) (type default)) (uuid "3077cb8d-6d26-59d4-8e13-6e5c437035ea"))
+(wire (pts (xy 160.02 182.88) (xy 162.56 182.88)) (stroke (width 0) (type default)) (uuid "6b2a43f0-ff05-520d-a949-15557346a4bc"))
+(wire (pts (xy 152.4 187.96) (xy 152.4 190.5)) (stroke (width 0) (type default)) (uuid "770aab51-f9b4-55eb-b6b3-420a3031fbb1"))
 (junction (at 38.1 78.74) (diameter 0) (color 0 0 0 0) (uuid "33a3bde9-63dc-502b-97ad-938e81580ecc"))
 (junction (at 86.36 78.74) (diameter 0) (color 0 0 0 0) (uuid "82b8783e-aba1-58f1-98f0-c63152529edd"))
 (junction (at 101.6 78.74) (diameter 0) (color 0 0 0 0) (uuid "1d419dec-a1aa-5f94-a4cc-f27d5fd7c15e"))
@@ -1835,60 +2012,65 @@
 (junction (at 86.36 99.06) (diameter 0) (color 0 0 0 0) (uuid "61cd3a42-13d0-5c38-99e0-084b9556f38a"))
 (junction (at 101.6 99.06) (diameter 0) (color 0 0 0 0) (uuid "6fd4a1e7-e15e-5052-8929-88d453f3cb59"))
 (junction (at 38.1 119.38) (diameter 0) (color 0 0 0 0) (uuid "1bc9499e-9cdc-5d94-bc5f-ff646d968e9b"))
-(junction (at 55.88 119.38) (diameter 0) (color 0 0 0 0) (uuid "1d8ee782-0c65-5b67-a0a6-eb54489e8441"))
+(junction (at 86.36 119.38) (diameter 0) (color 0 0 0 0) (uuid "feb1168e-9621-5791-82b1-c7ba4c79ca23"))
 (junction (at 101.6 119.38) (diameter 0) (color 0 0 0 0) (uuid "9b08ff84-4247-5526-b24a-f1ecdfb828ac"))
 (junction (at 38.1 139.7) (diameter 0) (color 0 0 0 0) (uuid "0b4a7f2e-41b8-536d-9dae-ce44d570c26c"))
-(junction (at 55.88 139.7) (diameter 0) (color 0 0 0 0) (uuid "c965b473-98ff-5cd4-8afa-2e7444762f07"))
+(junction (at 86.36 139.7) (diameter 0) (color 0 0 0 0) (uuid "1bbdbb74-ba8a-53d6-905b-4861ef358c31"))
 (junction (at 101.6 139.7) (diameter 0) (color 0 0 0 0) (uuid "a7164ed3-ddd9-5b4f-9da6-c8b090fea377"))
-(junction (at 226.06 78.74) (diameter 0) (color 0 0 0 0) (uuid "5d6286ca-51a7-5482-a36b-0b665fa696c4"))
-(text "Chip wired as in Microchip application note 46102. The CT goes to its second current input, the one meant for CTs. The first one is not used and is tied to GND." (exclude_from_sim no) (at 17.780 15.240 0) (effects (font (size 2 2)) (justify left top)) (uuid "451471bc-f811-5137-8b96-79691ecdb73d"))
-(text "METERING CHIP" (exclude_from_sim no) (at 190.500 27.940 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "b13de8fc-7315-5927-9253-72b47a6235d0"))
-(symbol (lib_id "LS-parts:GND") (at 243.84 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "48d39a16-71f5-578d-834c-af249e7ccfae") (property "Reference" "#PWR040" (at 243.84 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 243.84 99.060 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 243.84 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 243.84 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "960a0647-1c9d-5847-870e-979638517609")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR040") (unit 1)))))
-(symbol (lib_id "LS-parts:+3V3") (at 243.84 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4dcb7f7e-7aa6-5e9c-9a03-b02805453c05") (property "Reference" "#PWR041" (at 243.84 48.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 243.84 43.180 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 243.84 48.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 243.84 48.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3a65b29f-577f-5684-8c2c-b9271fced81d")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR041") (unit 1)))))
-(global_label "RESET" (shape passive) (at 223.52 63.5 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a77e0cab-3b83-5373-8c65-8c8d18753cd4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CURRENT_P" (shape passive) (at 223.52 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b93f61c4-501e-5d2a-9dee-a7674ec34f92") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CURRENT_N" (shape passive) (at 223.52 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0e607169-9532-5a49-bba5-cfa04ae73db0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 223.52 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f2ccce14-c764-5b8e-a221-07486d8a2b53") (property "Reference" "#PWR042" (at 223.52 81.28 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 223.52 86.360 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 223.52 81.28 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 223.52 81.28 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a66bfb61-ba4f-5935-9ff2-eb73bc0ca584")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR042") (unit 1)))))
-(global_label "VREF" (shape passive) (at 223.52 83.82 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "379b1380-7c84-515a-81be-e5f8e12e4bee") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "VOLTAGE_N" (shape passive) (at 259.08 86.36 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "307b1562-3685-523c-b4ba-df038c99036a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "VOLTAGE_P" (shape passive) (at 259.08 83.82 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "219cdac3-cc9c-5d60-adfe-cab6041b6616") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(no_connect (at 256.54 81.28) (uuid "6f788535-19fa-5ab5-9da3-192e9fc7de1e"))
-(no_connect (at 256.54 78.74) (uuid "b71c9169-411a-528e-9eee-99dbee8418e3"))
-(no_connect (at 256.54 76.2) (uuid "c856d9d2-35fd-5fc0-a1fe-f120c6fe7edb"))
-(no_connect (at 256.54 73.66) (uuid "c657586c-d6f2-5629-9bb3-63af3fd8d108"))
-(no_connect (at 256.54 71.12) (uuid "251f2791-f365-52c3-978a-05aeb6e509d4"))
-(global_label "XI" (shape passive) (at 259.08 68.58 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7d97bfb2-6725-5eb8-a9e9-898ea24f41d1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "XO" (shape passive) (at 259.08 66.04 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9768ddbc-751f-567a-b378-1bb8b9792af3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CS" (shape passive) (at 259.08 63.5 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "26fc6036-2300-5187-aa05-afc49aa671af") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "SCLK" (shape passive) (at 259.08 60.96 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4ddcdd76-b2b0-50a0-9ffa-55edd0fb6796") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "MISO" (shape passive) (at 259.08 58.42 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d4ef30b8-980f-55c5-92f4-88ecc5193b54") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "MOSI" (shape passive) (at 259.08 55.88 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d94c7763-b5e2-58c7-9c33-964989784ae7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:+3V3") (at 223.52 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c8edfa5d-5f4a-59db-8400-f03bee4fe9f9") (property "Reference" "#PWR043" (at 223.52 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 223.52 50.800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 223.52 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 223.52 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "bd9edcfc-1e71-5392-8e2d-bfa8cd665b95")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR043") (unit 1)))))
-(symbol (lib_id "LS-parts:ATM90E26") (at 241.3 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "707c8866-c645-50c5-816c-519cb00057a7") (property "Reference" "U2" (at 248.920 47.244 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "ATM90E26" (at 248.920 49.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:SSOP-28_5.3x10.2mm_P0.65mm" (at 241.300 71.120 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 241.300 71.120 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "ATM90E26-YU-R" (at 241.300 71.120 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "88610eb4-6ce8-5295-8aa7-3a558a6a0c83"))(pin "2" (uuid "a42c7e08-7d4a-55f0-98e4-aad12140e11f"))(pin "3" (uuid "ae53b3ea-1289-5fe9-b160-c77da260c535"))(pin "4" (uuid "d15bb566-0ab0-51d6-8364-e030d331ae3f"))(pin "5" (uuid "5e2d03a6-ef39-5104-a8a1-7fe035b6e8c5"))(pin "6" (uuid "f96518b2-5c7c-5ccc-abac-ae292754781b"))(pin "7" (uuid "8eaa9b54-4557-55b0-a0a7-60ff408a1c74"))(pin "8" (uuid "46215b8e-a216-5318-b053-b1b1d17a2811"))(pin "9" (uuid "3c1c5389-2aca-531f-ac0c-a2186240b04f"))(pin "10" (uuid "ddcc524b-b908-583e-9df2-5fb0c462bfde"))(pin "11" (uuid "dd9818fb-e42d-5d11-8496-a2957948fe3d"))(pin "12" (uuid "3d2d8f92-1c0a-5d74-ad05-99aac3730da7"))(pin "13" (uuid "846f853e-ba61-5ccf-8d14-d9aeaf936927"))(pin "14" (uuid "6be4c73f-075e-53a0-96d4-a8e19749d77e"))(pin "15" (uuid "6377ff67-9903-51f1-ad2c-5e6fc96789cd"))(pin "16" (uuid "2bbb3dbf-f47c-5ffa-bca0-2162f663294d"))(pin "17" (uuid "305643cd-15b9-52a0-8ef7-cd38835458d5"))(pin "18" (uuid "3573b96f-07d2-51bc-b4be-90b7abcd3d11"))(pin "19" (uuid "cc170c66-b9ee-5748-8708-52dd7ee7a179"))(pin "20" (uuid "b6a742d5-72d0-593d-af5a-e2eea50d7fb2"))(pin "21" (uuid "161ca6a0-f660-593c-8215-d7cd38dbfc95"))(pin "22" (uuid "adf43d67-0f37-59a8-aafa-97b78a585188"))(pin "23" (uuid "f3068888-c556-53e8-a708-ab25c9750243"))(pin "24" (uuid "a84ba319-79b3-5927-923c-45544ef56d9e"))(pin "25" (uuid "bd2b09d1-e9ab-508b-ad34-9ce9a81dc071"))(pin "26" (uuid "52ec6044-7232-550c-82b5-efef90b4e35d"))(pin "27" (uuid "157f1780-3844-5f32-9da2-800d1b1f903b"))(pin "28" (uuid "4bc047d2-4f76-58b1-8cae-ba01b9aa99ed"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "U2") (unit 1)))))
-(symbol (lib_id "LS-parts:+3V3") (at 195.58 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1d383f3f-8b55-5889-90b1-84beec979424") (property "Reference" "#PWR044" (at 195.58 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 195.58 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 195.58 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 195.58 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "52495e7a-ff90-5bf1-bbb4-ff3066d6ce4e")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR044") (unit 1)))))
-(symbol (lib_id "LS-parts:GND") (at 195.58 125.73 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "19fcb670-bb94-53dd-9561-1a860ecc911b") (property "Reference" "#PWR045" (at 195.58 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 195.58 130.810 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 195.58 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 195.58 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "06a53b6b-0c4f-5b26-abc3-384a0ffefd88")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR045") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 195.58 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d9c6460e-460d-56b2-92c7-cfcc130931e5") (property "Reference" "C7" (at 198.120 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10u 10V X7R" (at 198.120 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 195.580 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 195.580 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "389a6470-3c75-5e50-9cf6-43f367fbb109"))(pin "2" (uuid "185dd975-727d-5a62-afed-ba9249a865d0"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C7") (unit 1)))))
-(symbol (lib_id "LS-parts:+3V3") (at 218.44 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "798663fb-b0ca-5f61-8136-4fa2490b7181") (property "Reference" "#PWR046" (at 218.44 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 218.44 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 218.44 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 218.44 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c0b0a4fe-e010-50ea-bbd4-2cd8d9b73e49")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR046") (unit 1)))))
-(symbol (lib_id "LS-parts:GND") (at 218.44 125.73 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "abf670cf-bf69-5d0f-a620-db321241c761") (property "Reference" "#PWR047" (at 218.44 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 218.44 130.810 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 218.44 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 218.44 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4a415b5e-5b1a-5e8d-8818-80952c2bd2ba")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR047") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 218.44 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a3cdeafb-6fae-595f-b494-56ee29e19930") (property "Reference" "C8" (at 220.980 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100n" (at 220.980 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 218.440 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 218.440 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "7a1826b9-be41-5a53-92d7-007800198f88"))(pin "2" (uuid "37ab7a14-7e0b-581a-8ac8-98c9cab46eea"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C8") (unit 1)))))
-(symbol (lib_id "LS-parts:+3V3") (at 241.3 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0eda5fa4-470a-5a4b-84de-9f763168b9b1") (property "Reference" "#PWR048" (at 241.3 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 241.3 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 241.3 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 241.3 118.11 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e1248dbc-7cba-5a99-b1ec-95dd5e6055dd")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR048") (unit 1)))))
-(symbol (lib_id "LS-parts:GND") (at 241.3 125.73 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2963a570-edc8-5ec9-a531-a11664f41a68") (property "Reference" "#PWR049" (at 241.3 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 241.3 130.810 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 241.3 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 241.3 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5c7f7131-7850-57ac-bf18-1a005f4de33c")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR049") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 241.3 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1977d60d-7c9e-5cfe-b7e0-0cb8cb176fb6") (property "Reference" "C9" (at 243.840 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100n" (at 243.840 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 241.300 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 241.300 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "6b6cd03a-264e-5a2e-9b48-20064b5ff5ed"))(pin "2" (uuid "77a38a3b-4db3-5494-a76e-fe5cef0e6122"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C9") (unit 1)))))
-(global_label "VREF" (shape passive) (at 264.16 115.57 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d47bef66-a17a-5a25-8798-e51c5242ea52") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 264.16 125.73 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "709033fd-f09f-56bc-a632-c0ba0de14eeb") (property "Reference" "#PWR050" (at 264.16 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 264.16 130.810 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 264.16 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 264.16 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3d4d4131-4900-5d3e-938e-7114d2238632")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR050") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 264.16 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6086d8e2-cac4-59aa-8cdd-8d3dfee9f87e") (property "Reference" "C10" (at 266.700 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 266.700 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 264.160 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 264.160 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "f2fb3e74-b677-5569-8608-d3d0fa1c3c76"))(pin "2" (uuid "bd70b295-ed98-5a2a-8469-cea24ba0691c"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C10") (unit 1)))))
-(global_label "VREF" (shape passive) (at 287.02 115.57 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3cdfefc1-963c-52ab-a392-02f5d4772c5a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 287.02 125.73 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "82aa8f4d-3406-534c-ac3a-1e58ee66748b") (property "Reference" "#PWR051" (at 287.02 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 287.02 130.810 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 287.02 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 287.02 125.73 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cd235dea-1641-59ff-9f70-7443214ada7c")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR051") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 287.02 121.92 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b637b820-9192-5a31-8224-2e5351466f8c") (property "Reference" "C11" (at 289.560 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1n" (at 289.560 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 287.020 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 287.020 121.920 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "63fd4af9-051c-52df-9ad7-2b20683b371c"))(pin "2" (uuid "eeef4f98-4907-5275-95c4-6824ad4199d1"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C11") (unit 1)))))
-(global_label "XI" (shape passive) (at 209.55 152.4 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6b21f4d9-52d7-5d9f-8f1e-85f199e2cb87") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "XO" (shape passive) (at 222.25 152.4 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6d5f5fa2-adc6-5f2e-a9e8-921210416e97") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:Crystal_8M") (at 215.9 152.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d81877e5-fc69-5cfc-b824-1f22fecba34a") (property "Reference" "Y1" (at 215.900 149.000 0) (effects (font (size 1.27 1.27))))(property "Value" "8.192 MHz" (at 215.900 155.800 0) (effects (font (size 1.27 1.27))))(property "Footprint" "LS-parts:Crystal_SMD_HC49-SD" (at 215.900 152.400 0) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 215.900 152.400 0) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "ECS-81.92-18-5PLX-AGN-TR" (at 215.900 152.400 0) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "c4ee14fb-c406-58b0-b514-c8d1e7ad7bf0"))(pin "2" (uuid "f2e9a9a1-58ab-53a8-9aa5-f11a7bc900d4"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "Y1") (unit 1)))))
-(global_label "XI" (shape passive) (at 246.38 146.05 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e75f4eff-5e07-5dce-9875-75df5dd4e9b4") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 246.38 156.21 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d6a4def8-3f04-5f4e-a7cd-87cc1de082d1") (property "Reference" "#PWR052" (at 246.38 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 246.38 161.290 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 246.38 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 246.38 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ba9b18b6-445f-576d-a3dc-612f37010214")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR052") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 246.38 152.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "012eabd1-8c79-5308-a0b2-64b35d9966c2") (property "Reference" "C12" (at 248.920 151.130 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "12p C0G" (at 248.920 153.670 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 246.380 152.400 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 246.380 152.400 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "c31d922a-e832-5f89-9016-a0468574d4f7"))(pin "2" (uuid "6956af6d-df2d-5da4-af74-3ce767da1e38"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C12") (unit 1)))))
-(global_label "XO" (shape passive) (at 269.24 146.05 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5673c815-fefe-503f-a897-e1cb3846f504") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 269.24 156.21 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "989d3f25-6b49-5cc8-9c57-40343a66cbac") (property "Reference" "#PWR053" (at 269.24 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 269.24 161.290 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 269.24 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 269.24 156.21 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "36a3978a-3c90-5b8b-8e5e-ead9b5732ccd")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR053") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 269.24 152.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "27792fee-0cde-5389-81d5-1d5065f85e8c") (property "Reference" "C13" (at 271.780 151.130 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "12p C0G" (at 271.780 153.670 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 269.240 152.400 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 269.240 152.400 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "875444f6-4b95-5afc-88bc-2c5d8ff43aed"))(pin "2" (uuid "22cdd80d-7666-5de2-ba90-62592b7204f2"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C13") (unit 1)))))
+(junction (at 274.32 114.3) (diameter 0) (color 0 0 0 0) (uuid "3845f8da-b851-5158-b26c-467dc7ba4204"))
+(text "Chip wired as in the application circuit of its data sheet, DS20005442A, page 3, without the optional crystal." (exclude_from_sim no) (at 17.780 15.240 0) (effects (font (size 2 2)) (justify left top)) (uuid "3a49ad52-edf4-57a4-8e62-44cb7d6eafc3"))
+(text "METERING CHIP: speaks I2C. Addresses for channels 0 to 3: 0x74, 0x75, 0x77, 0x76" (exclude_from_sim no) (at 190.500 27.940 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "45097e55-669e-5c11-85f2-bcb780022b67"))
+(no_connect (at 287.02 93.98) (uuid "b4e44df7-352b-5d14-a074-a4937ec9db5a"))
+(no_connect (at 259.08 78.74) (uuid "9b2de3be-f257-5b0f-9037-fdf52530416f"))
+(no_connect (at 259.08 91.44) (uuid "4e963da7-8c06-54fc-9937-36a643acbbe4"))
+(global_label "COMMON" (shape passive) (at 254.0 96.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "343aaa0c-c7eb-5891-8455-e94f51c8bac0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "COMMON" (shape passive) (at 254.0 93.98 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4e204644-8632-5629-b7ad-4481d602a53f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(no_connect (at 256.54 106.68) (uuid "267b1ecc-2211-5283-ac8a-456a3dfe7555"))
+(no_connect (at 256.54 109.22) (uuid "84fb05eb-0830-5f33-9e28-1c538487e1cd"))
+(no_connect (at 284.48 78.74) (uuid "145be1c9-5ec3-556e-96b2-cf607771bd4c"))
+(no_connect (at 284.48 91.44) (uuid "42d381f3-d93f-54c0-a69e-06778056c52b"))
+(symbol (lib_id "LS-parts:+3V3") (at 254.0 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f691b456-1cd9-59f0-85b4-f7a7dfaba4cf") (property "Reference" "#PWR032" (at 254.0 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 254.0 71.120 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 254.0 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 254.0 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "8a47670e-1467-5034-bebc-2551deb1dc35")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR032") (unit 1)))))
+(global_label "AVDD" (shape passive) (at 269.24 68.58 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2bdfe0d4-21f1-5e4d-bc7f-83bd5c027cad") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "N0" (shape passive) (at 289.56 81.28 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1247f10a-9684-5983-9f7a-11974e98562a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LINK_SCL" (shape passive) (at 289.56 86.36 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a9c94a5b-d4b6-5c3f-ab35-a7abd0cb6ce2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LINK_SDA" (shape passive) (at 289.56 88.9 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "56680fed-d0b8-5c87-bc07-1d7d5728bd03") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "N1" (shape passive) (at 289.56 83.82 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "84001b4c-6ec3-5fb7-a8f8-974ea21fa072") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CURRENT_P" (shape passive) (at 254.0 81.28 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dc59f76c-a807-5ff2-a6e2-8273b4e00256") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CURRENT_N" (shape passive) (at 254.0 83.82 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4cdf5160-5de3-55c6-8343-90437de6ae6b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "VOLTAGE_N" (shape passive) (at 254.0 88.9 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "775fce06-0802-5ead-863e-6e49ac529bc3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "VOLTAGE_P" (shape passive) (at 254.0 86.36 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8a0ccaee-ddcd-502a-aecb-d866f6713312") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "OUT_SENSE" (shape passive) (at 254.0 101.6 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ee10988c-887a-5ce7-8c18-1d18cfad685e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 269.24 114.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9b352027-cb3d-57dd-9429-b8983040685b") (property "Reference" "#PWR033" (at 269.24 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 269.24 119.380 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 269.24 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 269.24 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a355532a-64a3-55d7-a4dd-e63156e3de15")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR033") (unit 1)))))
+(no_connect (at 287.02 96.52) (uuid "65bb2779-eff8-5e51-ab76-48d01f5346df"))
+(global_label "VREF" (shape passive) (at 289.56 101.6 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9f8b33e1-3bbc-5e1c-af14-0334dd05a88a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 274.32 114.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "202bacee-092a-5e27-9c3a-6fb5780324db") (property "Reference" "#PWR034" (at 274.32 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 274.32 119.380 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 274.32 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 274.32 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5019273e-9394-548d-9fc8-699f4919fbb7")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR034") (unit 1)))))
+(symbol (lib_id "LS-parts:+3V3") (at 274.32 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d4d65084-d818-5762-9522-046b111b40f5") (property "Reference" "#PWR035" (at 274.32 71.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 274.32 66.040 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 274.32 71.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 274.32 71.12 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9e7d628a-2f0f-51ae-879a-72ca1acdc18b")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR035") (unit 1)))))
+(global_label "MCLR" (shape passive) (at 289.56 76.2 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "60148092-b8d4-514d-be66-15dbed60ca9f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(no_connect (at 287.02 106.68) (uuid "0d01c352-dccb-5867-ab5f-e55d9b5211de"))
+(symbol (lib_id "LS-parts:MCP39F521") (at 271.78 91.44 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "02a82628-70ba-5abf-a72d-0a9fa17fffdf") (property "Reference" "U1" (at 280.670 62.484 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "MCP39F521" (at 280.670 65.024 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:QFN-28-1EP_5x5mm_P0.5mm_EP3.25x3.25mm" (at 271.780 91.440 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 271.780 91.440 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "MCP39F521-E/MQ" (at 271.780 91.440 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "40bd3007-13c8-5cfd-bea3-9ac4155bf75d"))(pin "2" (uuid "cdb2db18-f86f-5162-84d4-90c47364ec86"))(pin "3" (uuid "fb219531-fece-54c4-8840-6d59108cf0c0"))(pin "4" (uuid "22744e08-d325-56d4-81dd-16ffe0cb560e"))(pin "5" (uuid "c3443d15-ebea-59ee-bf61-12381b961d74"))(pin "6" (uuid "506264a6-ba61-53dc-89cd-4f23e6f3546f"))(pin "7" (uuid "b2f722f8-273c-52f8-aec8-ee7e2e522058"))(pin "8" (uuid "46d994be-8a06-587f-a2c4-bf16113b1ba9"))(pin "9" (uuid "9ba5c0eb-478e-5bcd-b1d7-63a53baf2e5e"))(pin "10" (uuid "716fb4ac-2fea-54c9-bb24-70345dfa38dd"))(pin "11" (uuid "212adaa0-fca8-56b6-968b-4853bedf4716"))(pin "12" (uuid "8daf151a-e767-5085-988b-4c3a92ef97a6"))(pin "13" (uuid "1fc6fbb6-4dca-5b83-905f-8f200b01e318"))(pin "14" (uuid "2035cf8f-f7fa-5ed5-98e6-4df51dc56cb1"))(pin "15" (uuid "0c48e72a-2375-5251-9d59-e539376da91c"))(pin "16" (uuid "453dda3b-8e7c-506a-9705-0e67e42937bd"))(pin "17" (uuid "4f7185c8-ba01-5075-a40d-47178e93d08f"))(pin "18" (uuid "2d3997c4-21cc-5147-92be-4a0949fd11a3"))(pin "19" (uuid "626f03f6-d5bd-5a91-a2ee-40d58aa8cd37"))(pin "20" (uuid "894c7af1-72ef-5a6f-8d29-0d15d3a564d0"))(pin "21" (uuid "5d32fb74-0588-5bd5-92a2-00c264139959"))(pin "22" (uuid "a50af01f-1917-5266-8cc3-cc3db11ff0e2"))(pin "23" (uuid "3fa99c27-b895-55c9-8e7f-20444354841b"))(pin "24" (uuid "513720a4-2e5c-57b2-b9a3-1c397004f53e"))(pin "25" (uuid "393b8475-a989-50de-be32-faa564c574f9"))(pin "26" (uuid "16058dea-adb0-5106-857b-31df6c90a1b9"))(pin "27" (uuid "994b99f9-0328-55cf-b0b4-b854a5e7440f"))(pin "28" (uuid "31f9fdb7-de65-57c4-9fd5-0b7e917a424a"))(pin "29" (uuid "3ad6774c-5551-57c7-80ae-fce8df26a351"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "U1") (unit 1)))))
+(symbol (lib_id "LS-parts:+3V3") (at 195.58 158.75 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "61304ab8-3be2-5324-be6e-0dea4b655de0") (property "Reference" "#PWR036" (at 195.58 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 195.58 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 195.58 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 195.58 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "97f20a02-bfcc-57f9-86ea-f53b4c3e6a19")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR036") (unit 1)))))
+(global_label "AVDD" (shape passive) (at 195.58 168.91 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "173f3f6f-45d6-5125-9127-57c9f0e53210") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:R_0805") (at 195.58 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f6a4da02-f567-503f-b294-e441d87e4f6a") (property "Reference" "R10" (at 198.120 161.290 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10" (at 198.120 163.830 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 195.580 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 195.580 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "f26e150b-7fb4-577d-8588-26411d29b11c"))(pin "2" (uuid "f97766c3-743f-5ab6-b24b-0d9bdd5ea24b"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R10") (unit 1)))))
+(global_label "AVDD" (shape passive) (at 175.26 162.56 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "80c92773-995a-5e69-93c3-7a3f5a25e794") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:PWR_FLAG") (at 175.26 160.02 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "cd435751-a249-53e6-8629-913ec50fe994") (property "Reference" "#FLG037" (at 170.180 153.416 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "PWR_FLAG" (at 170.180 153.416 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "" (at 175.260 160.020 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 175.260 160.020 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "964a5a5f-2258-5d62-86d6-c8de58d483e5"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#FLG037") (unit 1)))))
+(global_label "AVDD" (shape passive) (at 218.44 156.21 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "083acea7-997c-50eb-8d0d-e44248aa7d48") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 218.44 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1ff7d7a8-4ded-587d-baab-b8686464abe0") (property "Reference" "#PWR038" (at 218.44 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 218.44 171.450 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 218.44 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 218.44 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "71671b53-fc73-51c3-a51a-69e744345477")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR038") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 218.44 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a3cdeafb-6fae-595f-b494-56ee29e19930") (property "Reference" "C8" (at 220.980 161.290 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100n" (at 220.980 163.830 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 218.440 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 218.440 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "7a1826b9-be41-5a53-92d7-007800198f88"))(pin "2" (uuid "37ab7a14-7e0b-581a-8ac8-98c9cab46eea"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C8") (unit 1)))))
+(global_label "AVDD" (shape passive) (at 241.3 156.21 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5f825bc2-acb7-5d92-bba4-9bb4bdc3d720") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 241.3 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "79ea3ea8-04dc-5e79-adb7-af3fecf6ec90") (property "Reference" "#PWR039" (at 241.3 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 241.3 171.450 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 241.3 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 241.3 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ec36eb3c-6673-5b76-a342-08835bc72ca8")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR039") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 241.3 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1977d60d-7c9e-5cfe-b7e0-0cb8cb176fb6") (property "Reference" "C9" (at 243.840 161.290 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 243.840 163.830 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 241.300 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 241.300 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "6b6cd03a-264e-5a2e-9b48-20064b5ff5ed"))(pin "2" (uuid "77a38a3b-4db3-5494-a76e-fe5cef0e6122"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C9") (unit 1)))))
+(symbol (lib_id "LS-parts:+3V3") (at 264.16 158.75 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "48d39a16-71f5-578d-834c-af249e7ccfae") (property "Reference" "#PWR040" (at 264.16 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 264.16 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 264.16 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 264.16 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "960a0647-1c9d-5847-870e-979638517609")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR040") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 264.16 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4dcb7f7e-7aa6-5e9c-9a03-b02805453c05") (property "Reference" "#PWR041" (at 264.16 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 264.16 171.450 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 264.16 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 264.16 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3a65b29f-577f-5684-8c2c-b9271fced81d")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR041") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 264.16 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d9c6460e-460d-56b2-92c7-cfcc130931e5") (property "Reference" "C7" (at 266.700 161.290 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100n" (at 266.700 163.830 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 264.160 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 264.160 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "389a6470-3c75-5e50-9cf6-43f367fbb109"))(pin "2" (uuid "185dd975-727d-5a62-afed-ba9249a865d0"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C7") (unit 1)))))
+(symbol (lib_id "LS-parts:+3V3") (at 287.02 158.75 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f2ccce14-c764-5b8e-a221-07486d8a2b53") (property "Reference" "#PWR042" (at 287.02 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 287.02 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 287.02 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 287.02 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a66bfb61-ba4f-5935-9ff2-eb73bc0ca584")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR042") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 287.02 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c8edfa5d-5f4a-59db-8400-f03bee4fe9f9") (property "Reference" "#PWR043" (at 287.02 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 287.02 171.450 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 287.02 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 287.02 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "bd9edcfc-1e71-5392-8e2d-bfa8cd665b95")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR043") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 287.02 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c58ef584-3fa4-5228-b006-1469e6869a58") (property "Reference" "C6" (at 289.560 161.290 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10u 10V X7R" (at 289.560 163.830 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 287.020 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 287.020 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "40fc78c8-f921-5be5-b0e1-4bbbbe5c7eb2"))(pin "2" (uuid "fed547e4-0855-5e81-a367-2ddf6b835847"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C6") (unit 1)))))
+(global_label "VREF" (shape passive) (at 309.88 156.21 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "45520220-e8bc-59bf-b738-8afa77074cb2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:GND") (at 309.88 166.37 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1d383f3f-8b55-5889-90b1-84beec979424") (property "Reference" "#PWR044" (at 309.88 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 309.88 171.450 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 309.88 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 309.88 166.37 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "52495e7a-ff90-5bf1-bbb4-ff3066d6ce4e")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR044") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 309.88 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6086d8e2-cac4-59aa-8cdd-8d3dfee9f87e") (property "Reference" "C10" (at 312.420 161.290 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100n" (at 312.420 163.830 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 309.880 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 309.880 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "f2fb3e74-b677-5569-8608-d3d0fa1c3c76"))(pin "2" (uuid "bd70b295-ed98-5a2a-8469-cea24ba0691c"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C10") (unit 1)))))
+(symbol (lib_id "LS-parts:+3V3") (at 332.74 158.75 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "19fcb670-bb94-53dd-9561-1a860ecc911b") (property "Reference" "#PWR045" (at 332.74 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 332.74 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 332.74 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 332.74 158.75 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "06a53b6b-0c4f-5b26-abc3-384a0ffefd88")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR045") (unit 1)))))
+(global_label "MCLR" (shape passive) (at 332.74 168.91 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "30cc10cd-34d4-5c92-8d52-0a4306f49767") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:R_0805") (at 332.74 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d179822e-33ba-599a-8e09-9af5e8d13734") (property "Reference" "R9" (at 335.280 161.290 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 335.280 163.830 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 332.740 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 332.740 162.560 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "3dca963b-66df-5442-8405-5da52d072f11"))(pin "2" (uuid "81dc056f-ba4c-5cab-82b7-3552cd3fac01"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R9") (unit 1)))))
 (text "SENSORS" (exclude_from_sim no) (at 17.780 27.940 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "a192ab02-1beb-5e98-8d80-b61140a2d82d"))
 (global_label "VOLTAGE_A" (shape passive) (at 35.56 38.1 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "812ad257-e401-5b55-8324-ca7bf71df7ed") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (no_connect (at 38.1 40.64) (uuid "e64b08c7-4df7-5b4e-b631-41c76844b2c0"))
@@ -1900,39 +2082,56 @@
 (symbol (lib_id "LS-parts:Terminal_R") (at 93.98 40.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "85eacde3-447c-5bde-9ee0-90fec8110a24") (property "Reference" "J2" (at 91.440 31.496 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "CURRENT" (at 91.440 33.782 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:Phoenix_MKDSO_2.5_3_R" (at 93.980 40.640 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 93.980 40.640 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "2854092" (at 93.980 40.640 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "9819757c-8c15-5bd0-a1ef-40e0b824d663"))(pin "2" (uuid "94001d3e-d3af-5e3d-bda4-b9aa2cdb0961"))(pin "3" (uuid "577597a0-1687-5e1b-a5f0-500c52658ad2"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "J2") (unit 1)))))
 (text "Both inputs are for sensors with a 0.333 V output, and both are protected the same way: swapped wires, swapped sensors or 24 V on any of them does no damage." (exclude_from_sim no) (at 17.780 63.500 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "85297e0e-9abd-5eab-8961-faf42a7cf4d7"))
 (global_label "VOLTAGE_A" (shape passive) (at 27.94 78.74 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "75044ca2-b504-52c7-8453-a69c96fc5763") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 38.1 87.63 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "60983df1-42fa-5fac-a7ba-bde4021e39d6") (property "Reference" "#PWR054" (at 38.1 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 38.1 92.710 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 38.1 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6b08bc37-a67e-50f8-b22a-3170e4052870")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR054") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 38.1 87.63 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "798663fb-b0ca-5f61-8136-4fa2490b7181") (property "Reference" "#PWR046" (at 38.1 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 38.1 92.710 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 38.1 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c0b0a4fe-e010-50ea-bbd4-2cd8d9b73e49")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR046") (unit 1)))))
 (symbol (lib_id "LS-parts:TVS_43") (at 38.1 83.82 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e0e9cd7f-22e5-5cb8-9a0c-5195578de05b") (property "Reference" "D1" (at 40.640 82.550 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "SMF4L43CA" (at 40.640 85.090 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:D_SOD-123F" (at 38.100 83.820 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 38.100 83.820 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "SMF4L43CA" (at 38.100 83.820 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "3811baa6-58d5-5bae-b35a-b7f9578cd282"))(pin "2" (uuid "b07f7211-18c2-5712-a465-59b9bf4c7aec"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "D1") (unit 1)))))
 (symbol (lib_id "LS-parts:R_0805") (at 71.12 78.74 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "747e6920-4916-5811-b97b-0c09adcf10a0") (property "Reference" "R1" (at 71.120 75.340 90) (effects (font (size 1.27 1.27))))(property "Value" "10k 1%" (at 71.120 82.140 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 71.120 78.740 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 71.120 78.740 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "ee5acf3f-6008-5031-be21-e19e205ab9b5"))(pin "2" (uuid "cf99c2ce-2b2d-55d3-81fa-c6f8afe83dd0"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R1") (unit 1)))))
 (global_label "VOLTAGE_P" (shape passive) (at 116.84 78.74 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a52132f2-3075-5f65-bfbc-926f2e812b0f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 86.36 87.63 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "600de02a-a747-5296-91e2-3dbcea943cc3") (property "Reference" "#PWR055" (at 86.36 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 86.36 92.710 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 86.36 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 86.36 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "18494c1e-6d20-586e-8f8a-4596b2e76e39")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR055") (unit 1)))))
-(symbol (lib_id "LS-parts:R_0805") (at 86.36 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "012521cc-70f6-5286-beda-47ece47caec3") (property "Reference" "R3" (at 88.900 82.550 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100k 1%" (at 88.900 85.090 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 86.360 83.820 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 86.360 83.820 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "cd475857-a80f-5a06-9202-0b2aa67040e0"))(pin "2" (uuid "778cbd87-1870-5a95-8d27-28761ebd918f"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R3") (unit 1)))))
-(symbol (lib_id "LS-parts:GND") (at 101.6 87.63 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "764443d3-17eb-507a-9981-dc177aeb0d36") (property "Reference" "#PWR056" (at 101.6 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 92.710 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "2f91d3bf-7f33-5cbd-a458-aef3d615c0c9")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR056") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 101.6 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6c66928a-86db-5767-be78-2f6e37fc4910") (property "Reference" "C1" (at 104.140 82.550 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "3.3n C0G" (at 104.140 85.090 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 101.600 83.820 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 101.600 83.820 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a33a1007-b04f-50d2-b319-f56865b644a6"))(pin "2" (uuid "731eb2df-570f-574f-9daf-294993c63756"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C1") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 86.36 87.63 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "abf670cf-bf69-5d0f-a620-db321241c761") (property "Reference" "#PWR047" (at 86.36 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 86.36 92.710 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 86.36 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 86.36 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4a415b5e-5b1a-5e8d-8818-80952c2bd2ba")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR047") (unit 1)))))
+(symbol (lib_id "LS-parts:R_0805") (at 86.36 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "012521cc-70f6-5286-beda-47ece47caec3") (property "Reference" "R3" (at 88.900 82.550 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k 1%" (at 88.900 85.090 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 86.360 83.820 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 86.360 83.820 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "cd475857-a80f-5a06-9202-0b2aa67040e0"))(pin "2" (uuid "778cbd87-1870-5a95-8d27-28761ebd918f"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R3") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 101.6 87.63 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0eda5fa4-470a-5a4b-84de-9f763168b9b1") (property "Reference" "#PWR048" (at 101.6 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 92.710 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 87.63 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e1248dbc-7cba-5a99-b1ec-95dd5e6055dd")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR048") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 101.6 83.82 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6c66928a-86db-5767-be78-2f6e37fc4910") (property "Reference" "C1" (at 104.140 82.550 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10n C0G" (at 104.140 85.090 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 101.600 83.820 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 101.600 83.820 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a33a1007-b04f-50d2-b319-f56865b644a6"))(pin "2" (uuid "731eb2df-570f-574f-9daf-294993c63756"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C1") (unit 1)))))
 (global_label "VOLTAGE_B" (shape passive) (at 27.94 99.06 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2059ae51-6292-51be-9950-d586341c25fc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 38.1 107.95 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "618a8e21-1221-547f-b23e-a2b9e4e4d23c") (property "Reference" "#PWR057" (at 38.1 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 38.1 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 38.1 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "09c3fa75-3622-5866-8537-002c62f7373f")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR057") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 38.1 107.95 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2963a570-edc8-5ec9-a531-a11664f41a68") (property "Reference" "#PWR049" (at 38.1 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 38.1 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 38.1 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5c7f7131-7850-57ac-bf18-1a005f4de33c")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR049") (unit 1)))))
 (symbol (lib_id "LS-parts:TVS_43") (at 38.1 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bf90d245-d41d-55f4-94ac-b3e08604c4d5") (property "Reference" "D2" (at 40.640 102.870 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "SMF4L43CA" (at 40.640 105.410 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:D_SOD-123F" (at 38.100 104.140 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 38.100 104.140 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "SMF4L43CA" (at 38.100 104.140 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "967af419-9cf7-5838-8ddb-2fb16e002f26"))(pin "2" (uuid "63b7f3c6-28d1-55b4-ad31-7bef94d54919"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "D2") (unit 1)))))
 (symbol (lib_id "LS-parts:R_0805") (at 71.12 99.06 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7187ef9d-51c0-51b8-9ec0-1f19049156ba") (property "Reference" "R2" (at 71.120 95.660 90) (effects (font (size 1.27 1.27))))(property "Value" "10k 1%" (at 71.120 102.460 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 71.120 99.060 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 71.120 99.060 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "b6f327fb-75cc-56ee-80d7-20da7e37c96f"))(pin "2" (uuid "680d13fa-760d-500b-a417-95e17d140abe"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R2") (unit 1)))))
 (global_label "VOLTAGE_N" (shape passive) (at 116.84 99.06 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c5a37d57-e446-5648-8574-9e8c1c6155ff") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 86.36 107.95 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4cabbbaf-78fe-54b5-a43f-eb9487e76d84") (property "Reference" "#PWR058" (at 86.36 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 86.36 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 86.36 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 86.36 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "881e6848-e15f-535b-8193-2e1110b59b8a")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR058") (unit 1)))))
-(symbol (lib_id "LS-parts:R_0805") (at 86.36 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7827967-80c1-5f4a-bfa5-e58ecd9a114b") (property "Reference" "R4" (at 88.900 102.870 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100k 1%" (at 88.900 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 86.360 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 86.360 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "7bf9bcbc-4e6b-55e5-a1a3-2a9f4b4ca063"))(pin "2" (uuid "f9ff3cb6-8ab4-5cd8-a949-f2bec340f766"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R4") (unit 1)))))
-(symbol (lib_id "LS-parts:GND") (at 101.6 107.95 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "75d36346-dd3e-5fb1-a133-1fded074a4fa") (property "Reference" "#PWR059" (at 101.6 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fb8a6795-cc8d-5fe9-88dd-ba382a8d40f2")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR059") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 101.6 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2a5e51a2-d97e-5b04-8726-baad4efe934d") (property "Reference" "C2" (at 104.140 102.870 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "3.3n C0G" (at 104.140 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 101.600 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 101.600 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "c080c70f-8c5d-5de0-9327-f2fa71c3c4a1"))(pin "2" (uuid "d5205f9c-c801-5672-a154-c1b8bdce60fc"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C2") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 86.36 107.95 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "709033fd-f09f-56bc-a632-c0ba0de14eeb") (property "Reference" "#PWR050" (at 86.36 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 86.36 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 86.36 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 86.36 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3d4d4131-4900-5d3e-938e-7114d2238632")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR050") (unit 1)))))
+(symbol (lib_id "LS-parts:R_0805") (at 86.36 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7827967-80c1-5f4a-bfa5-e58ecd9a114b") (property "Reference" "R4" (at 88.900 102.870 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k 1%" (at 88.900 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 86.360 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 86.360 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "7bf9bcbc-4e6b-55e5-a1a3-2a9f4b4ca063"))(pin "2" (uuid "f9ff3cb6-8ab4-5cd8-a949-f2bec340f766"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R4") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 101.6 107.95 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "82aa8f4d-3406-534c-ac3a-1e58ee66748b") (property "Reference" "#PWR051" (at 101.6 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 113.030 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 107.95 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cd235dea-1641-59ff-9f70-7443214ada7c")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR051") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 101.6 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2a5e51a2-d97e-5b04-8726-baad4efe934d") (property "Reference" "C2" (at 104.140 102.870 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10n C0G" (at 104.140 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 101.600 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 101.600 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "c080c70f-8c5d-5de0-9327-f2fa71c3c4a1"))(pin "2" (uuid "d5205f9c-c801-5672-a154-c1b8bdce60fc"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C2") (unit 1)))))
 (global_label "CURRENT_A" (shape passive) (at 27.94 119.38 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "44df9d17-b575-5e2d-bce0-9ee00c0af28d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 38.1 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6536ee9e-9cb1-50da-84a4-f44c357e0f79") (property "Reference" "#PWR060" (at 38.1 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 38.1 133.350 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 38.1 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "553c7924-a334-5778-9003-e72269e34bf9")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR060") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 38.1 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d6a4def8-3f04-5f4e-a7cd-87cc1de082d1") (property "Reference" "#PWR052" (at 38.1 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 38.1 133.350 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 38.1 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "ba9b18b6-445f-576d-a3dc-612f37010214")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR052") (unit 1)))))
 (symbol (lib_id "LS-parts:TVS_43") (at 38.1 124.46 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f0b2fdbf-c23c-50e7-a694-92644baa71d2") (property "Reference" "D3" (at 40.640 123.190 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "SMF4L43CA" (at 40.640 125.730 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:D_SOD-123F" (at 38.100 124.460 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 38.100 124.460 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "SMF4L43CA" (at 38.100 124.460 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "cdce87a4-352c-54a3-9064-11c5137b72d1"))(pin "2" (uuid "6086b7a8-a057-5c51-8c4f-3dd6057d0cda"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "D3") (unit 1)))))
-(symbol (lib_id "LS-parts:GND") (at 55.88 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6e7cbb1e-0396-5d69-8618-e3133c1647d0") (property "Reference" "#PWR061" (at 55.88 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 55.88 133.350 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 55.88 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 55.88 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "8f2a176e-a659-5cb6-b354-60b96eec2807")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR061") (unit 1)))))
-(symbol (lib_id "LS-parts:R_0805") (at 55.88 124.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3b3cc5ca-15f7-552e-8ae9-c07534c5ba82") (property "Reference" "R5" (at 58.420 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 58.420 125.730 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 55.880 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 55.880 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "65bea8ab-781a-5ca3-9aee-60dad6fac7f7"))(pin "2" (uuid "84f59b38-19e4-5515-9c1c-60edc4e7372b"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R5") (unit 1)))))
 (symbol (lib_id "LS-parts:R_0805") (at 71.12 119.38 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9fb87439-76f3-5551-ba80-447a340cc178") (property "Reference" "R7" (at 71.120 115.980 90) (effects (font (size 1.27 1.27))))(property "Value" "10k 1%" (at 71.120 122.780 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 71.120 119.380 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 71.120 119.380 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "95570110-dc1a-52e0-9ac7-144b087e07ec"))(pin "2" (uuid "75bea752-b58c-595a-a274-32b54b6e87d8"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R7") (unit 1)))))
 (global_label "CURRENT_P" (shape passive) (at 116.84 119.38 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0fb5055e-e116-58dc-ae68-3573879dece3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 101.6 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "45db2acb-f6e2-59e0-8dce-1bd0e68dfff0") (property "Reference" "#PWR062" (at 101.6 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 133.350 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c2bd1d0f-ef53-5644-b41f-c3fa35fc5221")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR062") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 101.6 124.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a36fd699-f0e0-5740-b9af-1d6221c62e99") (property "Reference" "C3" (at 104.140 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "3.3n C0G" (at 104.140 125.730 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 101.600 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 101.600 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "4143e8cf-e0c9-5f6f-aa2f-b27b712426a7"))(pin "2" (uuid "68d064e3-2fb4-516d-8323-2fcce955c6f4"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C3") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 86.36 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "989d3f25-6b49-5cc8-9c57-40343a66cbac") (property "Reference" "#PWR053" (at 86.36 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 86.36 133.350 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 86.36 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 86.36 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "36a3978a-3c90-5b8b-8e5e-ead9b5732ccd")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR053") (unit 1)))))
+(symbol (lib_id "LS-parts:R_0805") (at 86.36 124.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3b3cc5ca-15f7-552e-8ae9-c07534c5ba82") (property "Reference" "R5" (at 88.900 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k 1%" (at 88.900 125.730 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 86.360 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 86.360 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "65bea8ab-781a-5ca3-9aee-60dad6fac7f7"))(pin "2" (uuid "84f59b38-19e4-5515-9c1c-60edc4e7372b"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R5") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 101.6 128.27 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "60983df1-42fa-5fac-a7ba-bde4021e39d6") (property "Reference" "#PWR054" (at 101.6 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 133.350 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6b08bc37-a67e-50f8-b22a-3170e4052870")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR054") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 101.6 124.46 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a36fd699-f0e0-5740-b9af-1d6221c62e99") (property "Reference" "C3" (at 104.140 123.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10n C0G" (at 104.140 125.730 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 101.600 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 101.600 124.460 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "4143e8cf-e0c9-5f6f-aa2f-b27b712426a7"))(pin "2" (uuid "68d064e3-2fb4-516d-8323-2fcce955c6f4"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C3") (unit 1)))))
 (global_label "CURRENT_B" (shape passive) (at 27.94 139.7 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "edb22ebd-b412-583e-8553-54352e2d0d81") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 38.1 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aae93da4-ae67-5d6f-be4c-8f4a3c53bb93") (property "Reference" "#PWR063" (at 38.1 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 38.1 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 38.1 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6dc2740d-14bf-5f43-ae59-6ed3a65540da")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR063") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 38.1 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "600de02a-a747-5296-91e2-3dbcea943cc3") (property "Reference" "#PWR055" (at 38.1 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 38.1 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 38.1 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "18494c1e-6d20-586e-8f8a-4596b2e76e39")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR055") (unit 1)))))
 (symbol (lib_id "LS-parts:TVS_43") (at 38.1 144.78 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "66530979-cf56-545c-82ea-8e68d37be8ac") (property "Reference" "D4" (at 40.640 143.510 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "SMF4L43CA" (at 40.640 146.050 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LS-parts:D_SOD-123F" (at 38.100 144.780 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 38.100 144.780 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "SMF4L43CA" (at 38.100 144.780 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "4d2abb1f-56b6-59d9-8b7e-0001734df759"))(pin "2" (uuid "463e95fb-9b46-5226-a9a0-7200d9358ade"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "D4") (unit 1)))))
-(symbol (lib_id "LS-parts:GND") (at 55.88 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e4ba281a-da70-55c7-ae47-2511e368b112") (property "Reference" "#PWR064" (at 55.88 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 55.88 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 55.88 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 55.88 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b3aa7b09-7e68-5f1b-b705-3a410abf711b")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR064") (unit 1)))))
-(symbol (lib_id "LS-parts:R_0805") (at 55.88 144.78 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cc0acde6-7114-5f23-9ce4-be21f115882b") (property "Reference" "R6" (at 58.420 143.510 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 58.420 146.050 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 55.880 144.780 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 55.880 144.780 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "13e5365e-d1cb-51a3-9614-3818170e0513"))(pin "2" (uuid "55630ec3-aff6-5b61-9caa-883f69972c4d"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R6") (unit 1)))))
 (symbol (lib_id "LS-parts:R_0805") (at 71.12 139.7 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "513536db-869e-5aa7-b2f9-115d99f27ed0") (property "Reference" "R8" (at 71.120 136.300 90) (effects (font (size 1.27 1.27))))(property "Value" "10k 1%" (at 71.120 143.100 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 71.120 139.700 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 71.120 139.700 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "1688f29d-82ba-5198-8062-725da2bc7eef"))(pin "2" (uuid "9f06bb21-6656-572c-aab9-e5dd01cd8596"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R8") (unit 1)))))
 (global_label "CURRENT_N" (shape passive) (at 116.84 139.7 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "45ebc6e6-f69c-592b-b30d-5c13fed630d1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:GND") (at 101.6 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c833ec73-93d6-582b-a2bb-48445b6c9bf8") (property "Reference" "#PWR065" (at 101.6 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cd363c9e-3041-5722-bcbd-977a24cc5bca")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR065") (unit 1)))))
-(symbol (lib_id "LS-parts:C_0805") (at 101.6 144.78 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aa8632d1-daf2-5ab5-a79d-344f402bd3d0") (property "Reference" "C4" (at 104.140 143.510 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "3.3n C0G" (at 104.140 146.050 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 101.600 144.780 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 101.600 144.780 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "9f27ee69-e9db-568b-86d9-4d36439e645a"))(pin "2" (uuid "2540f194-dab7-5d79-91ed-440d87abb94f"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C4") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 86.36 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "764443d3-17eb-507a-9981-dc177aeb0d36") (property "Reference" "#PWR056" (at 86.36 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 86.36 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 86.36 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 86.36 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "2f91d3bf-7f33-5cbd-a458-aef3d615c0c9")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR056") (unit 1)))))
+(symbol (lib_id "LS-parts:R_0805") (at 86.36 144.78 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cc0acde6-7114-5f23-9ce4-be21f115882b") (property "Reference" "R6" (at 88.900 143.510 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k 1%" (at 88.900 146.050 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 86.360 144.780 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 86.360 144.780 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "13e5365e-d1cb-51a3-9614-3818170e0513"))(pin "2" (uuid "55630ec3-aff6-5b61-9caa-883f69972c4d"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "R6") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 101.6 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "618a8e21-1221-547f-b23e-a2b9e4e4d23c") (property "Reference" "#PWR057" (at 101.6 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 153.670 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 148.59 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "09c3fa75-3622-5866-8537-002c62f7373f")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR057") (unit 1)))))
+(symbol (lib_id "LS-parts:C_0805") (at 101.6 144.78 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aa8632d1-daf2-5ab5-a79d-344f402bd3d0") (property "Reference" "C4" (at 104.140 143.510 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10n C0G" (at 104.140 146.050 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 101.600 144.780 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 101.600 144.780 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "9f27ee69-e9db-568b-86d9-4d36439e645a"))(pin "2" (uuid "2540f194-dab7-5d79-91ed-440d87abb94f"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "C4") (unit 1)))))
+(text "CLAMPS AT THE CHIP: its sensor pins survive 2 V at most. One BAV199 on each, a diode each way" (exclude_from_sim no) (at 17.780 162.560 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "f46caf5e-79a3-55ba-81e8-3d5b45f50b70"))
+(symbol (lib_id "LS-parts:GND") (at 27.94 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4cabbbaf-78fe-54b5-a43f-eb9487e76d84") (property "Reference" "#PWR058" (at 27.94 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 27.94 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 27.94 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 27.94 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "881e6848-e15f-535b-8193-2e1110b59b8a")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR058") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 48.26 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "75d36346-dd3e-5fb1-a133-1fded074a4fa") (property "Reference" "#PWR059" (at 48.26 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 48.26 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 48.26 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 48.26 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fb8a6795-cc8d-5fe9-88dd-ba382a8d40f2")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR059") (unit 1)))))
+(global_label "VOLTAGE_P" (shape passive) (at 38.1 190.5 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d2cb40ce-aec2-5430-880c-4c15c603c030") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:BAV199") (at 38.1 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6dccdf88-ce20-569d-8e05-c4f6579d3b5a") (property "Reference" "D6" (at 33.020 174.244 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "BAV199" (at 33.020 176.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:SOT-23_Handsoldering" (at 38.100 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 38.100 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "BAV199,215" (at 38.100 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "ad193f99-48a1-55f1-bd83-dc4e1a6268ac"))(pin "2" (uuid "0b8d2f6d-859a-55c4-b513-47dd2e13a057"))(pin "3" (uuid "2e2f3730-723f-565e-9b9e-6324993473b6"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "D6") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 66.04 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6536ee9e-9cb1-50da-84a4-f44c357e0f79") (property "Reference" "#PWR060" (at 66.04 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 66.04 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 66.04 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 66.04 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "553c7924-a334-5778-9003-e72269e34bf9")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR060") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 86.36 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6e7cbb1e-0396-5d69-8618-e3133c1647d0") (property "Reference" "#PWR061" (at 86.36 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 86.36 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 86.36 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 86.36 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "8f2a176e-a659-5cb6-b354-60b96eec2807")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR061") (unit 1)))))
+(global_label "VOLTAGE_N" (shape passive) (at 76.2 190.5 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "88c0d806-7d28-5e96-815b-8b9cca446557") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:BAV199") (at 76.2 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aba0247f-7eaa-5076-9184-c94373313418") (property "Reference" "D7" (at 71.120 174.244 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "BAV199" (at 71.120 176.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:SOT-23_Handsoldering" (at 76.200 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 76.200 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "BAV199,215" (at 76.200 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "bb9b25f4-2c8e-5d6e-9210-6e00fd80fa5a"))(pin "2" (uuid "4f46ab42-3e65-5136-8793-cd1fd01f88ca"))(pin "3" (uuid "80bc261e-666d-5eef-bf83-1d0f5e182a3a"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "D7") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 104.14 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "45db2acb-f6e2-59e0-8dce-1bd0e68dfff0") (property "Reference" "#PWR062" (at 104.14 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 104.14 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 104.14 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 104.14 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c2bd1d0f-ef53-5644-b41f-c3fa35fc5221")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR062") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 124.46 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aae93da4-ae67-5d6f-be4c-8f4a3c53bb93") (property "Reference" "#PWR063" (at 124.46 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 124.46 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 124.46 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 124.46 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6dc2740d-14bf-5f43-ae59-6ed3a65540da")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR063") (unit 1)))))
+(global_label "CURRENT_P" (shape passive) (at 114.3 190.5 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "51a7fa08-b418-5c9d-bc90-852bd53ad3c8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:BAV199") (at 114.3 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d989c013-76da-501e-8087-1c9e84afc41e") (property "Reference" "D8" (at 109.220 174.244 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "BAV199" (at 109.220 176.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:SOT-23_Handsoldering" (at 114.300 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 114.300 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "BAV199,215" (at 114.300 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "b8134c12-d301-597d-9bb1-8d29a6b51218"))(pin "2" (uuid "c973963e-1da4-54eb-8220-508adac9f736"))(pin "3" (uuid "64666216-9353-5c35-8aa0-0e5e5505c65d"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "D8") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 142.24 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e4ba281a-da70-55c7-ae47-2511e368b112") (property "Reference" "#PWR064" (at 142.24 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 142.24 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 142.24 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 142.24 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b3aa7b09-7e68-5f1b-b705-3a410abf711b")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR064") (unit 1)))))
+(symbol (lib_id "LS-parts:GND") (at 162.56 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c833ec73-93d6-582b-a2bb-48445b6c9bf8") (property "Reference" "#PWR065" (at 162.56 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 162.56 187.960 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 162.56 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 162.56 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "cd363c9e-3041-5722-bcbd-977a24cc5bca")) (instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "#PWR065") (unit 1)))))
+(global_label "CURRENT_N" (shape passive) (at 152.4 190.5 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ee456800-ada0-513e-ae36-2a1da0f7895f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LS-parts:BAV199") (at 152.4 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac16290c-877f-5b3b-ad6c-12897379841e") (property "Reference" "D9" (at 147.320 174.244 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "BAV199" (at 147.320 176.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:SOT-23_Handsoldering" (at 152.400 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 152.400 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "BAV199,215" (at 152.400 182.880 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "9980c533-c44e-5cb9-a299-a31e1c205997"))(pin "2" (uuid "e30cf624-9650-5103-b072-01d06c639ecf"))(pin "3" (uuid "3fb5fa96-bc59-50ad-b990-8b57f650e629"))(instances (project "LS-RU-METER" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/bab02fe7-7216-55a8-ba0b-05a997d88a4f" (reference "D9") (unit 1)))))
 )
