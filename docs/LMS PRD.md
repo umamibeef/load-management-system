@@ -8,6 +8,8 @@ This document says what the Load Management System (LMS) must do and why. How it
 
 When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home that runs on a SolarEdge battery inverter during an outage and cannot carry its large appliances. The LMS must do this without anyone touching a breaker, and it must fail towards off.
 
+![The house with the grid on and in a power outage. In the outage the battery keeps the lights and fridge on, and the remote unit opens the contactor of the range or dryer. When the grid is back, circuits return one at a time](images/power-outage.svg)
+
 ## The system
 
 ![A shed signal into the base unit, and a cable to each remote unit](images/trunk-star.svg)

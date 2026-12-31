@@ -18,7 +18,7 @@ p{margin:0 0 18px;max-width:60ch}img{display:block;max-width:100%;height:auto}a{
 .front{background:linear-gradient(#bbbdbc,#a6aaa8)}.dark{background:var(--ink);color:#fff}.dark p{color:#c9cdcb}
 .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:34px}.boards img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px}
 ul{list-style:none;padding:0;margin-block:26px 0;border-top:2px solid var(--ink)}li{border-bottom:1px solid var(--line)}li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 30px;padding:18px 0;text-decoration:none}li b{font-size:21px;line-height:1.3}li span{color:var(--soft)}li a:hover b{text-decoration:underline}
-.wide{display:block;margin-top:34px}.wide img{width:100%}.star{overflow-x:auto;margin-top:26px}.star img{width:100%;min-width:640px}
+.wide{display:block;margin-top:34px}.wide img{width:100%}.star{overflow-x:auto;margin-top:26px}.star img{width:100%;min-width:640px}.big img{min-width:900px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}footer p{margin:0 auto;max-width:1240px}
 @media(max-width:760px){.two,.boards{grid-template-columns:minmax(0,1fr)}li a{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -32,6 +32,12 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   </div>
   <a href="drawings/box-3d.html" title="Open the box in 3D"><img src="docs/images/front-box.jpg" width="1370" height="1370" alt="A two-circuit box with its door open: contactors, fuses and sensors on the left, the controller and metering modules on the right"></a>
 </div></section>
+
+<section>
+  <h2>What happens in a power outage</h2>
+  <p>The battery takes over the house, but it cannot run every large appliance. SolarEdge's Home Load Controller opens a contact, and the LMS switches the large circuits off. Everything else stays on.</p>
+  <div class="star big"><img src="docs/images/power-outage.svg" alt="The house with the grid on and in a power outage. In the outage the battery keeps the lights and fridge on, and the remote unit opens the contactor of the range or dryer. When the grid is back, circuits return one at a time"></div>
+</section>
 
 <section>
   <h2>One signal, up to 16 circuits</h2>

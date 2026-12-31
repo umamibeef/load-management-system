@@ -4,6 +4,8 @@
 
 Switches off large electric loads when the house needs the power for something else, and meters each one. A base unit reads the shed signal. Up to four remote units, each with its own cable, switch and meter up to four circuits each. Everything we build runs on 24 V DC, Class 2.
 
+![The house with the grid on and in a power outage. In the outage the battery keeps the lights and fridge on, and the remote unit opens the contactor of the range or dryer. When the grid is back, circuits return one at a time](docs/images/power-outage.svg)
+
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 
 ![The same controller with one, two and four metering modules clipped onto its rail](docs/images/rail-modules.jpg)

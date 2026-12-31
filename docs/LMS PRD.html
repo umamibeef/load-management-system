@@ -9,6 +9,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <p>This document says what the Load Management System (LMS) must do and why. How it is built is in the <a href="Remote%20unit%20design.html">remote unit design</a> and the <a href="Metering%20module%20design.html">metering module design</a>.</p>
 <h2 id="purpose">Purpose</h2>
 <p>When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home that runs on a SolarEdge battery inverter during an outage and cannot carry its large appliances. The LMS must do this without anyone touching a breaker, and it must fail towards off.</p>
+<p><img src="images/power-outage.svg" loading="lazy" alt="The house with the grid on and in a power outage. In the outage the battery keeps the lights and fridge on, and the remote unit opens the contactor of the range or dryer. When the grid is back, circuits return one at a time"></p>
 <h2 id="the-system">The system</h2>
 <p><img src="images/trunk-star.svg" loading="lazy" alt="A shed signal into the base unit, and a cable to each remote unit"></p>
 <div class="t"><table>
