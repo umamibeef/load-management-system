@@ -137,7 +137,7 @@ def scene(x, y, title, lines, grid_on, small, big, load, says, lms, steps=False)
     add(f'<svg x="0" y="{TOP}" width="{W}" height="{END-TOP}" viewBox="0 {TOP} {W} {END-TOP}">'); rect(0, TOP, W, END-TOP, "url(#storm)" if storm else "url(#day)", None)
     cloud = lambda a, b, k, c: path(f"M{a-24*k} {b}a{9*k} {9*k} 0 0 1 {8*k}-{15*k}a{14*k} {14*k} 0 0 1 {26*k}-{3*k}a{10*k} {10*k} 0 0 1 {12*k} {18*k}z", None, fill=c)
     if storm:
-        path("".join(f"M{a+(k % 2)*13} {b}l-5 14" for k, b in enumerate(range(196, 330, 34)) for a in range(660, 880, 36)), "#8fa3b1", 1.3, more='opacity=".7"')
+        path("".join(f"M{a+(k % 2)*13} {b}l-5 14" for k, b in enumerate(range(200, 420, 34)) for a in range(8, 880, 36)), "#8fa3b1", 1.3, more='opacity=".7"')
         path("M172 180l-15 34h13l-9 32 26-42h-14l11-24z", "#fff3b0", 1.5, SUN)
         for a, b, k in ((60, 172, 1.7), (168, 186, 1.6), (692, 178, 2), (814, 170, 1.8)): cloud(a, b, k, "#5d6d78")
     else:
