@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Load Shedder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E">
+<meta name="description" content="Switches off large electric loads when the house needs the power for something else, and meters each one.">
+<style>
+:root{color-scheme:light;--sun:#ffc915;--ink:#17191a;--soft:#4d5458;--line:#d5d8d6;--panel:#b3b6b5}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+section,footer{padding:clamp(36px,5vw,76px) max(5vw,18px)}section>*,footer>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(46px,7vw,88px);line-height:.98;letter-spacing:-.03em;margin:0 0 22px}h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px}h3{font-size:21px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 18px;max-width:60ch}img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid #0b6a8f;outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.sun{background:var(--sun)}.hero{padding-block:clamp(20px,3vw,40px) 0}.hero .two>div{padding-bottom:clamp(20px,3vw,40px)}@media(max-width:760px){.hero .two>div{padding-bottom:0}}.hero p{font-size:20px;line-height:1.45}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}.go a{padding:13px 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}.go a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.go a:hover{background:#000;color:#fff}
+.door{background:linear-gradient(#bbbdbc,#a6aaa8)}.dark{background:var(--ink);color:#fff}.dark p{color:#c9cdcb}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:34px}.boards img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px}
+ul{list-style:none;padding:0;margin-block:26px 0;border-top:2px solid var(--ink)}li{border-bottom:1px solid var(--line)}li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 30px;padding:18px 0;text-decoration:none}li b{font-size:21px;line-height:1.3}li span{color:var(--soft)}li a:hover b{text-decoration:underline}
+.star{overflow-x:auto;margin-top:26px}.star img{width:100%;min-width:640px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}footer p{margin:0 auto;max-width:1240px}
+@media(max-width:760px){.two,.boards{grid-template-columns:minmax(0,1fr)}li a{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="sun hero"><div class="two">
+  <div>
+    <h1>Load Shedder</h1>
+    <p>Switches off large electric loads when the house needs the power for something else, and meters each one.</p>
+    <p>Everything we build runs on 24 V DC, Class 2, and never touches line voltage.</p>
+    <div class="go"><a href="docs/Load%20Shedder%20PRD.html">Read the PRD</a><a href="firmware/simulator.html">Try the display</a></div>
+  </div>
+  <a href="drawings/box-3d.html" title="Open the box in 3D"><img src="docs/images/front-box.jpg" width="1370" height="1370" alt="A two-circuit box with its door open: contactors, fuses and sensors on the left, the controller and metering modules on the right"></a>
+</div></section>
+
+<section>
+  <h2>One signal, up to 16 circuits</h2>
+  <p>A dry contact tells the base unit when to shed. It passes that on over CAN to as many as four remote units. Each one opens the contactors of up to four circuits, and returns them one at a time when the signal clears.</p>
+  <div class="star"><img src="docs/images/trunk-star.svg" alt="The base unit in the middle, with its own cable to each of four remote units"></div>
+</section>
+
+<section class="door"><div class="two">
+  <div>
+    <h2>Work the door yourself</h2>
+    <p>The page runs the real firmware for both units against a pretend house. Press the buttons, open the shed contact, weld a contactor or pull a cable, and see what the box does.</p>
+    <div class="go"><a href="firmware/simulator.html">Open the simulator</a></div>
+  </div>
+  <a href="firmware/simulator.html" title="Open the simulator"><img src="docs/images/front-door.png" width="1262" height="496" alt="The door display: Range 6200 W, Dryer 4800 W, together 11.0 kW, with four round buttons beside it"></a>
+</div></section>
+
+<section class="dark">
+  <h2>Two boards</h2>
+  <p>They clip into one DIN rail case system and connect through the rail. Both are at revision A.</p>
+  <div class="boards">
+    <div><img loading="lazy" src="docs/images/board-3d.png" width="1544" height="1152" alt="The controller board"><h3>Controller</h3><p>One in each box. It has the processor, the master switch, CAN, and the door display and buttons. <a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LS-RU-CTRL.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/metering-3d.png" width="1544" height="1152" alt="The metering module"><h3>Metering module</h3><p>One for each circuit. It drives the contactor's relay and measures volts, amps and energy. <a href="docs/Metering%20module%20design.html">Design</a> · <a href="metering/LS-RU-METER.pdf">Schematic</a></p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Everything else</h2>
+  <ul>
+    <li><a href="docs/Load%20Shedder%20PRD.html"><b>PRD</b><span>What the system must do, and how each requirement will be checked</span></a></li>
+    <li><a href="docs/Remote%20unit%20design.html"><b>Remote unit design</b><span>Controller, firmware and its state machines, box, wiring and electrical code</span></a></li>
+    <li><a href="docs/Metering%20module%20design.html"><b>Metering module design</b><span>How one circuit is measured and switched, and how modules number themselves</span></a></li>
+    <li><a href="drawings/box-3d.html"><b>The box in 3D</b><span>Nine versions, with every wire. Click one to pick it out. 7 MB</span></a></li>
+    <li><a href="sim/report.html"><b>Circuit simulations</b><span>Every simulation of the switching, watchdog and sensor circuits, faults included</span></a></li>
+  </ul>
+</section>
+
+<footer><p>Nothing has been built yet. The boards are designed, and the firmware has only run on a computer. <a id="src" hidden>Source on GitHub</a></p></footer>
+<script>{const m=location.hostname.match(/^(.+)\.github\.io$/),r=location.pathname.split("/")[1];if(m&&r){const a=document.getElementById("src");a.href=`https://github.com/${m[1]}/${r}`;a.hidden=false}}</script>
+</html>
