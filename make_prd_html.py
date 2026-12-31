@@ -21,6 +21,7 @@ def diagram(src):
     return re.search(r"<svg.*?</svg>", t, re.S)[0]
 
 def picture(path):  # JPEG when that is smaller
+    if path.endswith(".svg"): return "data:image/svg+xml;base64,"+base64.b64encode(open(path, "rb").read()).decode()
     with tempfile.TemporaryDirectory() as d:
         subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", path, "--out", d+"/p.jpg"], check=True, capture_output=True); p, j = open(path, "rb").read(), open(d+"/p.jpg", "rb").read()
     return "data:image/jpeg;base64,"+base64.b64encode(j).decode() if len(j) < len(p) else "data:image/png;base64,"+base64.b64encode(p).decode()
