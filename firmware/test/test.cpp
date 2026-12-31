@@ -179,6 +179,13 @@ TEST(t47, "one circuit without word from the base says so, and never asks to be 
   NEW; h.box.set[K_CIRCUITS] = 1; h.fitted = 1; for (auto &c : h.box.cset) c[C_CHECKED] = 1; h.run(6000); h.base.accept(1); h.run(120000); CHECK(on(h) == 1);
   h.cable = false; h.run(4000); CHECK(soon(h, "No word from base")); CHECK(!soon(h, "Accept box")); CHECK(on(h) == 0);
 }
+TEST(t48, "the light throbs smoothly in the right colour, is never dark") {
+  NEW; ready(h);
+  auto throbs = [&](bool r, bool g, bool b, int top) { int lo = 255, hi = 0, step = 0, was = -1; bool pure = true; for (int i = 0; i < 700; i++) { h.run(10); auto &o = h.box.out; int v = r ? o.r : g ? o.g : o.b; pure &= (o.r == (r ? v : 0)) && (o.g == (g ? v : 0)) && (o.b == (b ? v : 0)); if (was >= 0) step = std::max(step, abs(v - was)); was = v; lo = std::min(lo, v); hi = std::max(hi, v); } CHECK(pure); CHECK(lo > 0 && lo <= top / 8 + 1); CHECK(hi >= top - 2 && hi <= top); CHECK(step <= 5); };
+  throbs(false, true, false, 255); h.press(0); throbs(true, true, false, 255); h.press(0); h.box.set[K_RGB] = 10; throbs(false, true, false, 25); h.box.set[K_RGB] = 100;
+  h.cable = false; h.run(5000); throbs(false, false, true, 255); h.cable = true; h.run(40000);
+  h.c[1].coil_open = true; h.run(60000); int lit = 0; for (int i = 0; i < 400; i++) { h.run(10); CHECK(!h.box.out.g && !h.box.out.b); lit += h.box.out.r > 0; } CHECK(lit > 180 && lit < 220);
+}
 TEST(t46, "home takes turns with the big total and the graph, and a press never switches unseen") {
   for (int n = 1; n <= 4; n++) for (int k = 0; k < 4; k++) {
     NEW; h.box.set[K_CIRCUITS] = n; h.fitted = n; for (auto &c : h.box.cset) c[C_CHECKED] = 1; h.box.set[K_CYCLE] = k; h.box.set[K_CYCLE_S] = 5; h.run(6000); h.base.accept(1); h.run(120000); CHECK(on(h) == n);

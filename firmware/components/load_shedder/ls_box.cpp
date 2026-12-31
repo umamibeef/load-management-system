@@ -196,8 +196,9 @@ void Box::tick(uint32_t ms) {
 void Box::light() {
   bool bad = false; for (int f = 0; f < FAULTS; f++) if (f != F_PERMIT) for (bool b : active[f]) bad |= b;
   bool forced = false; for (int c = 0; c < circuits(); c++) forced |= mode[c] != M_AUTO;
-  uint8_t v = (uint8_t) (set[K_RGB] * 255 / 100); out.r = out.g = out.b = 0;
-  if (bad) out.r = now % 500 < 250 ? v : 0; else if (!accepted()) out.b = now % 2000 < 1000 ? v : 0; else if (forced) out.r = out.g = v; else out.g = now % 2000 < 80 ? v : 0;
+  // Throbs once every 3 s. Worked out here and not by a timer or the dimmer's own fade, so the throbbing stops when this loop does
+  const uint32_t p = now % 3000, t = (p < 1500 ? p : 3000 - p) * 255 / 1500, top = (uint32_t) set[K_RGB] * 255 / 100; const uint8_t v = (uint8_t) top, soft = (uint8_t) (top * (26 + 229 * t * t / 65025) / 255); out.r = out.g = out.b = 0;      // squared, because the eye sees low light better
+  if (bad) out.r = now % 500 < 250 ? v : 0; else if (!accepted()) out.b = soft; else out.g = soft, out.r = forced ? soft : 0;
 }
 void Box::report() {
   if (!number) { if (now - new_at_ > 2000 + (serial[5] * 7u + now / 1000 * 13u) % 2000) { new_at_ = now; send(ID_NEW | (uint32_t) serial[3] << 16 | (uint32_t) serial[4] << 8 | serial[5], serial, 6); } return; }

@@ -33,6 +33,7 @@ class RemoteUnit : public Component, public i2c::I2CDevice {
   void display_();
   void save_();
   // control task only
+  uint8_t lit_[3] = {};      // what the RGB LED was last told
   ls::Box box_; ls::Ui ui_{box_}; CanPort can_; uint32_t drawn_ = 0, hour_ = 0; int rail_ = 0;
   // shared, under the lock
   portMUX_TYPE lock_ = portMUX_INITIALIZER_UNLOCKED; ls::Reading rd_[ls::CH]; ls::Screen scr_; bool light_ = true, scanned_ = false; uint8_t blob_[500]; int blob_n_ = 0; uint8_t cal_ch_ = 255; int32_t cal_dv_ = 0, cal_ma_ = 0, sensor_[ls::CH] = {50, 50, 50, 50};

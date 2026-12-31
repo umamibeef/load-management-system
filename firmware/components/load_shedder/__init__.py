@@ -47,6 +47,7 @@ async def to_code(config):
     if config["role"] == "remote_unit":
         cg.add_define("USE_LOAD_SHEDDER_REMOTE")
         include_builtin_idf_component("esp_adc")
+        include_builtin_idf_component("esp_driver_ledc")
         await i2c.register_i2c_device(var, config)
         cg.add(var.set_display(await cg.get_variable(config[CONF_DISPLAY_ID])))
     else:
