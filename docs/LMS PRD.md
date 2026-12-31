@@ -490,7 +490,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 | X2 | Be weatherproof (NEMA 4X), for use outdoors out of direct sun, with the air inside from -25 to +55 C at full load |
 | X3 | Keep line voltage and low voltage apart with one straight, flame-rated partition. Low-voltage wires that start on the line side must run in a grounded steel duct |
 | X4 | Cover live terminals against touch with the door open |
-| X5 | Carry a label that names every breaker feeding it and says that it is not a disconnect |
+| X5 | Carry a label, in English and French, that names every breaker feeding it and says that it is not a disconnect |
 | X6 | Meet the Canadian Electrical Code, and be fit for a field evaluation to SPE-1000 |
 
 ## Safety and certification requirements

@@ -1,50 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1060" width="1680" height="1060" font-family="Helvetica, Arial, sans-serif"><rect width="1680" height="1060" fill="#fff"/><text x="50.0" y="56.0" font-size="32" text-anchor="start" font-weight="bold" fill="#212121">Labels for the box</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1350" width="1680" height="1350" font-family="Helvetica, Arial, sans-serif"><rect width="1680" height="1350" fill="#fff"/><text x="50.0" y="56.0" font-size="32" text-anchor="start" font-weight="bold" fill="#212121">Labels for the box</text>
 <text x="50.0" y="88.0" font-size="19" text-anchor="start" font-weight="normal" fill="#212121">Warning label: outside of the door, one version per box size. Print on outdoor label stock. The blanks are filled in at installation.</text>
-<rect x="50.0" y="130.0" width="760.0" height="376.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
+<rect x="50.0" y="130.0" width="760.0" height="450.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
 <rect x="50.0" y="130.0" width="760.0" height="84.0" fill="#ff8f00" stroke="#212121" stroke-width="3" rx="14"/>
 <text x="430.0" y="188.0" font-size="40" text-anchor="middle" font-weight="bold" fill="#212121">⚠ WARNING / AVERTISSEMENT</text>
-<text x="80.0" y="258.0" font-size="25" text-anchor="start" font-weight="bold" fill="#212121">Turn off this breaker before opening the box:</text>
-<text x="80.0" y="290.0" font-size="23" text-anchor="start" font-weight="normal" fill="#212121">Coupez ce disjoncteur avant d'ouvrir le boîtier :</text>
-<text x="80.0" y="342.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">1.  Panel ____________   Breaker ______   Load ____________________</text>
-<text x="80.0" y="396.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
-<text x="80.0" y="426.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">Les contacteurs ne sont pas un sectionneur. Ils peuvent se fermer seuls.</text>
-<text x="80.0" y="462.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">Test for voltage before touching. / Vérifiez l'absence de tension.</text>
-<rect x="50.0" y="550.0" width="760.0" height="422.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
-<rect x="50.0" y="550.0" width="760.0" height="84.0" fill="#ff8f00" stroke="#212121" stroke-width="3" rx="14"/>
-<text x="430.0" y="608.0" font-size="40" text-anchor="middle" font-weight="bold" fill="#212121">⚠ WARNING / AVERTISSEMENT</text>
-<text x="80.0" y="678.0" font-size="25" text-anchor="start" font-weight="bold" fill="#212121">2 circuits feed this box. Turn off ALL these breakers first:</text>
-<text x="80.0" y="710.0" font-size="23" text-anchor="start" font-weight="normal" fill="#212121">2 circuits alimentent ce boîtier. Coupez TOUS ces disjoncteurs :</text>
-<text x="80.0" y="762.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">1.  Panel ____________   Breaker ______   Load ____________________</text>
-<text x="80.0" y="808.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">2.  Panel ____________   Breaker ______   Load ____________________</text>
-<text x="80.0" y="862.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
-<text x="80.0" y="892.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">Les contacteurs ne sont pas un sectionneur. Ils peuvent se fermer seuls.</text>
-<text x="80.0" y="928.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">Test for voltage before touching. / Vérifiez l'absence de tension.</text>
-<rect x="870.0" y="130.0" width="760.0" height="514.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
+<text x="80.0" y="256.0" font-size="20" text-anchor="start" font-weight="bold" fill="#212121">Turn off this breaker before opening the box:</text>
+<text x="80.0" y="286.0" font-size="20" text-anchor="start" font-weight="bold" fill="#212121">Coupez ce disjoncteur avant d'ouvrir le boîtier :</text>
+<text x="80.0" y="342.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">1.</text>
+<rect x="110.0" y="342.0" width="200.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="110.0" y="362.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Panel / Panneau</text>
+<rect x="330.0" y="342.0" width="170.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="330.0" y="362.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Breaker / Disjoncteur</text>
+<rect x="520.0" y="342.0" width="260.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="520.0" y="362.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
+<text x="80.0" y="418.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
+<text x="80.0" y="448.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Les contacteurs ne sont pas un sectionneur. Ils peuvent se fermer seuls.</text>
+<text x="80.0" y="490.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Test for voltage before touching.</text>
+<text x="80.0" y="520.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Vérifiez l'absence de tension avant de toucher.</text>
+<rect x="50.0" y="620.0" width="760.0" height="516.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
+<rect x="50.0" y="620.0" width="760.0" height="84.0" fill="#ff8f00" stroke="#212121" stroke-width="3" rx="14"/>
+<text x="430.0" y="678.0" font-size="40" text-anchor="middle" font-weight="bold" fill="#212121">⚠ WARNING / AVERTISSEMENT</text>
+<text x="80.0" y="746.0" font-size="20" text-anchor="start" font-weight="bold" fill="#212121">2 circuits feed this box. Turn off ALL these breakers first:</text>
+<text x="80.0" y="776.0" font-size="20" text-anchor="start" font-weight="bold" fill="#212121">2 circuits alimentent ce boîtier. Coupez d'abord TOUS ces disjoncteurs :</text>
+<text x="80.0" y="832.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">1.</text>
+<rect x="110.0" y="832.0" width="200.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="110.0" y="852.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Panel / Panneau</text>
+<rect x="330.0" y="832.0" width="170.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="330.0" y="852.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Breaker / Disjoncteur</text>
+<rect x="520.0" y="832.0" width="260.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="520.0" y="852.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
+<text x="80.0" y="898.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">2.</text>
+<rect x="110.0" y="898.0" width="200.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="110.0" y="918.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Panel / Panneau</text>
+<rect x="330.0" y="898.0" width="170.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="330.0" y="918.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Breaker / Disjoncteur</text>
+<rect x="520.0" y="898.0" width="260.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="520.0" y="918.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
+<text x="80.0" y="974.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
+<text x="80.0" y="1004.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Les contacteurs ne sont pas un sectionneur. Ils peuvent se fermer seuls.</text>
+<text x="80.0" y="1046.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Test for voltage before touching.</text>
+<text x="80.0" y="1076.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Vérifiez l'absence de tension avant de toucher.</text>
+<rect x="870.0" y="130.0" width="760.0" height="648.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
 <rect x="870.0" y="130.0" width="760.0" height="84.0" fill="#ff8f00" stroke="#212121" stroke-width="3" rx="14"/>
 <text x="1250.0" y="188.0" font-size="40" text-anchor="middle" font-weight="bold" fill="#212121">⚠ WARNING / AVERTISSEMENT</text>
-<text x="900.0" y="258.0" font-size="25" text-anchor="start" font-weight="bold" fill="#212121">4 circuits feed this box. Turn off ALL these breakers first:</text>
-<text x="900.0" y="290.0" font-size="23" text-anchor="start" font-weight="normal" fill="#212121">4 circuits alimentent ce boîtier. Coupez TOUS ces disjoncteurs :</text>
-<text x="900.0" y="342.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">1.  Panel ____________   Breaker ______   Load ____________________</text>
-<text x="900.0" y="388.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">2.  Panel ____________   Breaker ______   Load ____________________</text>
-<text x="900.0" y="434.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">3.  Panel ____________   Breaker ______   Load ____________________</text>
-<text x="900.0" y="480.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">4.  Panel ____________   Breaker ______   Load ____________________</text>
-<text x="900.0" y="534.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
-<text x="900.0" y="564.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">Les contacteurs ne sont pas un sectionneur. Ils peuvent se fermer seuls.</text>
-<text x="900.0" y="600.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">Test for voltage before touching. / Vérifiez l'absence de tension.</text>
-<text x="870.0" y="676.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Nameplate: outside of the box</text>
-<rect x="870.0" y="690.0" width="760.0" height="340.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
-<text x="900.0" y="742.0" font-size="32" text-anchor="start" font-weight="bold" fill="#212121">LMS-R4 REMOTE UNIT</text>
-<text x="900.0" y="788.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Maker</text>
-<text x="1140.0" y="788.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">______________________________</text>
-<text x="900.0" y="822.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Model / serial</text>
-<text x="1140.0" y="822.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">______________________________</text>
-<text x="900.0" y="856.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Supply</text>
-<text x="1140.0" y="856.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">____ circuits, 120 V / 240 V AC, 60 Hz</text>
-<text x="900.0" y="890.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Largest breaker</text>
-<text x="1140.0" y="890.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">____ A for each circuit</text>
-<text x="900.0" y="924.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Short-circuit rating</text>
-<text x="1140.0" y="924.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">______ kA, set by the evaluator</text>
-<text x="900.0" y="958.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Control supply</text>
-<text x="1140.0" y="958.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">24 V DC, Class 2</text>
-<text x="900.0" y="992.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Approval</text>
-<text x="1140.0" y="992.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">evaluator's mark goes here</text></svg>
+<text x="900.0" y="256.0" font-size="20" text-anchor="start" font-weight="bold" fill="#212121">4 circuits feed this box. Turn off ALL these breakers first:</text>
+<text x="900.0" y="286.0" font-size="20" text-anchor="start" font-weight="bold" fill="#212121">4 circuits alimentent ce boîtier. Coupez d'abord TOUS ces disjoncteurs :</text>
+<text x="900.0" y="342.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">1.</text>
+<rect x="930.0" y="342.0" width="200.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="930.0" y="362.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Panel / Panneau</text>
+<rect x="1150.0" y="342.0" width="170.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="1150.0" y="362.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Breaker / Disjoncteur</text>
+<rect x="1340.0" y="342.0" width="260.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="1340.0" y="362.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
+<text x="900.0" y="408.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">2.</text>
+<rect x="930.0" y="408.0" width="200.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="930.0" y="428.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Panel / Panneau</text>
+<rect x="1150.0" y="408.0" width="170.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="1150.0" y="428.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Breaker / Disjoncteur</text>
+<rect x="1340.0" y="408.0" width="260.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="1340.0" y="428.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
+<text x="900.0" y="474.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">3.</text>
+<rect x="930.0" y="474.0" width="200.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="930.0" y="494.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Panel / Panneau</text>
+<rect x="1150.0" y="474.0" width="170.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="1150.0" y="494.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Breaker / Disjoncteur</text>
+<rect x="1340.0" y="474.0" width="260.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="1340.0" y="494.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
+<text x="900.0" y="540.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">4.</text>
+<rect x="930.0" y="540.0" width="200.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="930.0" y="560.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Panel / Panneau</text>
+<rect x="1150.0" y="540.0" width="170.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="1150.0" y="560.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Breaker / Disjoncteur</text>
+<rect x="1340.0" y="540.0" width="260.0" height="1.5" fill="#212121" stroke="#212121" stroke-width="0" />
+<text x="1340.0" y="560.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
+<text x="900.0" y="616.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
+<text x="900.0" y="646.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Les contacteurs ne sont pas un sectionneur. Ils peuvent se fermer seuls.</text>
+<text x="900.0" y="688.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Test for voltage before touching.</text>
+<text x="900.0" y="718.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Vérifiez l'absence de tension avant de toucher.</text>
+<text x="870.0" y="826.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Nameplate: outside of the box. The evaluator sets the short-circuit rating and adds the approval mark.</text>
+<rect x="870.0" y="840.0" width="760.0" height="480.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
+<text x="900.0" y="888.0" font-size="28" text-anchor="start" font-weight="bold" fill="#212121">LMS-R4 REMOTE UNIT</text>
+<text x="900.0" y="922.0" font-size="28" text-anchor="start" font-weight="bold" fill="#212121">UNITÉ DISTANTE LMS-R4</text>
+<text x="900.0" y="962.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Maker</text>
+<text x="900.0" y="982.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Fabricant</text>
+<text x="1170.0" y="972.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">____________________________________</text>
+<text x="900.0" y="1012.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Model / serial</text>
+<text x="900.0" y="1032.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Modèle / n° de série</text>
+<text x="1170.0" y="1022.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">____________________________________</text>
+<text x="900.0" y="1062.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Supply</text>
+<text x="900.0" y="1082.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Alimentation</text>
+<text x="1170.0" y="1072.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">____ circuits, 120 V / 240 V AC / c.a., 60 Hz</text>
+<text x="900.0" y="1112.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Largest breaker</text>
+<text x="900.0" y="1132.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Disjoncteur maximal</text>
+<text x="1170.0" y="1122.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">____ A for each circuit / par circuit</text>
+<text x="900.0" y="1162.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Short-circuit rating</text>
+<text x="900.0" y="1182.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Tenue aux courts-circuits</text>
+<text x="1170.0" y="1172.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">______ kA</text>
+<text x="900.0" y="1212.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Control supply</text>
+<text x="900.0" y="1232.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Alimentation de commande</text>
+<text x="1170.0" y="1222.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">24 V DC / c.c., Class 2 / classe 2</text>
+<text x="900.0" y="1262.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Approval</text>
+<text x="900.0" y="1282.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Homologation</text>
+<text x="1170.0" y="1272.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">____________________________________</text></svg>

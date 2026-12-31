@@ -732,7 +732,7 @@ Four circuits use every channel. `drawings/make_box4.py` draws four 240 V, four 
 
 ![Warning labels and nameplate](images/labels.png)
 
-- **Labels:** the warning label names every breaker that feeds the box and says a contactor is not a disconnect. The short-circuit rating and approval on the nameplate stay blank until the evaluator sets them. Have the French text checked.
+- **Labels:** the warning label names every breaker that feeds the box and says a contactor is not a disconnect. Every line on the warning label and nameplate is in English and French. The short-circuit rating and approval on the nameplate stay blank until the evaluator sets them. Have the French text checked.
 
 `drawings/make_labels.py` draws both.
 
