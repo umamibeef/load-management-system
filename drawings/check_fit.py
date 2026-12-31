@@ -26,7 +26,7 @@ for name,inst,p,ix,ends in D:
     V=[p[k:k+3] for k in range(0,len(p),3)]; ix=ix or list(range(len(V))); F=[ix[k:k+3] for k in range(0,len(ix),3)]
     if ends: key='WIRE '+name[:38]+' @%d,%d'%(ends[0][0],ends[0][1])
     elif inst: key=inst+' '+name[:30]
-    elif re.match('Controller$|Switching module.*board$',name): key=name[:26]
+    elif re.match('Controller$|Switching module.*board$',name): key=name.split(':')[0]
     else:
         key=name[:34]+' #%d'%len(G) if not re.match('DIN rail,',name) else name[:20]
     g=G.setdefault(key,[[],[],ends,name]); o=len(g[0]); g[0].extend(V); g[1].extend([[a+o for a in t] for t in F])

@@ -1,6 +1,6 @@
 """Renders the controller and modules on their rail with Blender's path tracer. make_pictures.sh runs it:
 blender -b -P render_rail.py -- <folder with neutral.json, four.json from box-3d.html> <output folder> <samples> [picture ...]"""
-import bpy, json, math, sys
+import bpy, json, math, re, sys
 from mathutils import Vector
 SRC, OUT, N, *ONLY = sys.argv[sys.argv.index("--")+1:]; S = .01  # one unit is 100 mm
 bpy.ops.wm.read_factory_settings(use_empty=True); scene = bpy.context.scene
@@ -65,7 +65,7 @@ def load(version, dx=0, more=0):
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(32)); o.select_set(False)
         if lift and n.startswith(last(d)): o.location.y -= lift*S
 lift = 0
-last = lambda d: max(o[0][:26] for o in d if o[0].startswith("Switching module, channel"))
+last = lambda d: max(o[0].split(":")[0] for o in d if re.match(r"Switching module, channel \d+:", o[0]))
 def area(at, to, size, watts, tint=(1, 1, 1)):
     l = bpy.data.lights.new("light", "AREA"); l.shape = "RECTANGLE"; l.size, l.size_y = size; l.energy = watts; l.color = tint; o = bpy.data.objects.new("light", l); o.location = at; o.rotation_euler = (Vector(to)-Vector(at)).to_track_quat("-Z", "Y").to_euler(); scene.collection.objects.link(o)
 def stage(width=0):
