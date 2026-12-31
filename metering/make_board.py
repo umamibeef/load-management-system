@@ -73,7 +73,7 @@ for l in (pcbnew.F_Cu, pcbnew.B_Cu):
     z.SetAssignedPriority(5); z.SetLocalClearance(mm(.25)); z.SetMinThickness(mm(.25)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); bd.Add(z)
 via(NET("OUT"), (55.4, 1.5), (55.4, 3), (55.4, 4.5), (59.9, 1.5), (59.9, 3), (59.9, 4.5))
 track(NET("OUT"), .8, pcbnew.B_Cu, (59.9, 4.5), (58.7, 5.7), (58.7, 18.15), (60.9, 20.35))
-a, b = pin("J5", 2), pin("J4", 1); track(NET("V24_COM"), .6, pcbnew.B_Cu, a, (a[0]+2.3, a[1]), (a[0]+4.7, 36.4), (b[0]-1.45, 36.4), b)
+a, b = pin("J5", 2), pin("J4", 1); track(NET("V24_COM"), .6, pcbnew.B_Cu, a, (a[0]+2.3, a[1]), (a[0]+2.3+a[1]-36.4, 36.4), (b[0]-1.45, 36.4), b)
 a, b = pin("R23", 1), pin("J4", 3); track(NET("FB_WIRE"), .5, pcbnew.F_Cu, a, (a[0]+.7, b[1]), b); a, b = pin("R23", 2), pin("U2", 1); track(NET("FB_A"), .5, pcbnew.F_Cu, a, (b[0], a[1]-(b[0]-a[0]) if b[0] > a[0] else a[1]), b)
 track("GND", .5, pcbnew.F_Cu, pin("U2", 2), pin("U2", 3))
 # the metering chip's ground pins go straight to the pad under it, and that to the back
@@ -92,7 +92,7 @@ def free(i, gap, via):   # clear of other nets; a via also stays out of GND pads
             for net, pad, m, shape, b in others:
                 if m == l and b.Intersects(bb) and (net != "GND" or via and pad) and q.Collide(shape, mm(gap if net != "GND" else .1)): return False
     return True
-AREA = pcbnew.SHAPE_POLY_SET(); AREA.NewOutline(); [AREA.Append(mm(x), mm(y)) for x, y in P[:-1]]; AREA.Inflate(-mm(.6), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.01))
+AREA = pcbnew.SHAPE_POLY_SET(); AREA.NewOutline(); [AREA.Append(mm(x), mm(y)) for x, y in P[:-1]]; AREA.Inflate(-mm(.6), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.01)); sys.path.insert(0, "../hardware"); import octo; AREA = octo.square(AREA)
 def hole(x, y):
     if FX-.6 < x < FX+FW+.6 and FY-.6 < y < FY+FH+.6 or x > 59.8 and y > 25.6: return None     # not in the label, and not where there is no GND copper
     v = pcbnew.PCB_VIA(bd); v.SetPosition(V(x, y)); v.SetWidth(mm(.7)); v.SetDrill(mm(.35)); v.SetNet(gnd); q = v.GetPosition(); near = [t.GetPosition() for t in bd.GetTracks() if t.GetClass() == "PCB_VIA"]
@@ -113,8 +113,13 @@ for f in F.values():
             for a in range(0, 360, 15):
                 x, y = px+r*math.cos(math.radians(a)), py+r*math.sin(math.radians(a)); v = hole(x, y)
                 if not v: continue
-                t = pcbnew.PCB_TRACK(bd); t.SetStart(p.GetPosition()); t.SetEnd(v.GetPosition()); t.SetWidth(mm(.3)); t.SetLayer(pcbnew.F_Cu); t.SetNet(gnd)
-                if free(t, .2, False): keepit(v); keepit(t); done = True; break
+                A, Z = p.GetPosition(), v.GetPosition(); dx, dy = Z.x-A.x, Z.y-A.y; m = min(abs(dx), abs(dy)); d = pcbnew.VECTOR2I(m if dx > 0 else -m, m if dy > 0 else -m)      # level or upright, then 45 degrees, or the other way round
+                for bend in (A+d, Z-d):
+                    ts = []
+                    for s, e in ((A, bend), (bend, Z)):
+                        if (s-e).EuclideanNorm() > 2000: q = pcbnew.PCB_TRACK(bd); q.SetStart(s); q.SetEnd(e); q.SetWidth(mm(.3)); q.SetLayer(pcbnew.F_Cu); q.SetNet(gnd); ts.append(q)
+                    if all(free(q, .2, False) for q in ts): keepit(v); [keepit(q) for q in ts]; done = True; break
+                if done: break
             if done: break
         if not done: print("no via for", f.GetReference(), p.GetNumber())
 if "bare" not in sys.argv and os.path.exists("tracks.json"):
@@ -133,6 +138,8 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
 print(f"{len(taken)} of {len(F)} parts placed")
 pcbnew.SaveBoard(OUT, bd); bd = pcbnew.LoadBoard(OUT); isl = lambda m: [z.SetIslandRemovalMode(m) for z in bd.Zones() if not z.GetIsRuleArea()]; isl(pcbnew.ISLAND_REMOVAL_MODE_NEVER); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones())
 if "bare" not in sys.argv: sys.path.insert(0, "../hardware"); import join_ground; join_ground.join(bd, [pcbnew.BOX2I(V(FX-.3, FY-.3), V(FW+.6, FH+.6))])
+sys.path.insert(0, "../hardware"); import octo; bent = octo.fix(bd); wrong = octo.check(bd)
+if bent or wrong[0] or wrong[1]: print("NOT AT 45 DEGREES:", bent, *wrong)
 isl(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones()); pcbnew.SaveBoard(OUT, bd)
 # KiCad gives bare copper shapes the net of whatever they touch, so its rule check cannot see a label frame that sits on a signal. This does
 frame = {d.GetNetname() for d in pcbnew.LoadBoard(OUT).GetDrawings() if d.IsOnCopperLayer()}

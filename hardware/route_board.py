@@ -2,8 +2,11 @@
 """Tracks and copper areas for the controller.
 
 The copper that matters is drawn here by hand: power and the converter.
-The ordinary signals are in tracks.json. A small router of our own laid them, KiCadRoutingTools (github.com/drandyhaas/KiCadRoutingTools) finished them, and three were moved by hand.
-make_board.py calls apply(). If parts move, tracks.json no longer fits: run prepare_route.py and route again.
+The ordinary signals are in tracks.json, laid by route.cpp. octo.py checks that everything is level, upright or at 45 degrees.
+If parts move, tracks.json no longer fits. Then:
+  make_board.py bare; prepare_route.py in.kicad_pcb; route_input.py in.kicad_pcb r.txt
+  clang++ -O3 -std=c++17 route.cpp -o route; ./route r.txt <seed> 40 1.8 35 > t.txt      (a few seeds, about 20 seconds each)
+  route_save.py t.txt r.txt.gnd; make_board.py
 """
 import json, os, pcbnew
 mm = lambda v: int(round(v*1e6)); V = lambda p: pcbnew.VECTOR2I(mm(p[0]), mm(p[1]))
@@ -11,8 +14,9 @@ F, B = pcbnew.F_Cu, pcbnew.B_Cu
 # Phoenix BC 71,6 case, main board (data sheet 102981, figure 17), drawn the way it hangs: rail vertical, rail pins at the top. x runs across the rail, y down it
 W, H = 86.4, 67.7
 NX0, NX1 = 22.2, 64.2      # between these the board is 0.75 mm narrower on both long sides
-def outline():
-    m = H/2; end = [(0, m-2.15), (1.1, m-2.15), (1.9, m-1.2), (10.1, m-1.2), (10.7, m-.6), (10.7, m+.6), (10.1, m+1.2), (1.9, m+1.2), (1.1, m+2.15), (0, m+2.15)]      # the slot in the middle of each end, for the case's wall
+def outline(area=False):
+    m = H/2; end = [(0, m-2.15), (1.1, m-2.15), (2.05 if area else 1.9, m-1.2), (10.1, m-1.2), (10.7, m-.6), (10.7, m+.6), (10.1, m+1.2), (2.05 if area else 1.9, m+1.2), (1.1, m+2.15), (0, m+2.15)]      # the slot in the middle of each end, for the case's wall
+    hook = [(d, m-c+s*e) for c in (27.08, 9.07) for d, s, e in ((0, -1, 2.3), (.95, -1, 1.35), (.95, 1, 1.35), (0, 1, 2.3))]; end = hook + end      # where the filler plugs hook on, in the upper half of each end
     top = [(0, 0), (NX0-.75, 0), (NX0, .75), (NX1, .75), (NX1+.75, 0), (W, 0)]
     return top + [(W-x, y) for x, y in end] + [(x, H-y) for x, y in top[::-1]] + end[::-1]
 TX, TY = 108.4, 30.3   # the power block is written in an older drawing's position and turned a quarter: (x, y) there becomes (TX - y, TY + x) here
@@ -35,39 +39,36 @@ def apply(bd, auto=True, final=True):
         z.SetAssignedPriority(pri); z.SetLocalClearance(mm(gap)); z.SetMinThickness(mm(.25)); z.SetThermalReliefGap(mm(.3)); z.SetThermalReliefSpokeWidth(mm(.5))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL if solid else pcbnew.ZONE_CONNECTION_THERMAL); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); bd.Add(z)
     rect = lambda a, b, c, d: [(a, b), (c, b), (c, d), (a, d)]
-    turn = lambda pts: [(TX-y, TY+x) for x, y in pts]
-    def ttrack(net, w, *pts, layer=F): track(net, w, *turn(pts), layer=layer)
-    def tvia(net, *pts, **k): via(net, *turn(pts), **k)
-    def tpour(net, layer, pts, *a): pour(net, layer, turn(pts), *a)
     # ---- the trunk's 24 V, from its plug past the shield pin to the fuse
     pad = lambda ref, n: next(p for p in bd.FindFootprintByReference(ref).Pads() if n in (p.GetNumber(), p.GetNetname().split("/")[-1])).GetPosition()
     a, b = pad("J1", "2"), pad("F1", "TRUNK_24V"); a, b = (a.x/1e6, a.y/1e6), (b.x/1e6, b.y/1e6); track("TRUNK_24V", 1.5, a, (a[0]+1.2, a[1]), (a[0]+1.2+a[1]-b[1], b[1]), b)
-    # ---- trunk power, from the fuse along the row
-    ttrack("FUSED", 1.5, (10.91, 87.2), (10.6, 82)); ttrack("FUSED", 1.5, (11, 81), (13.4, 79), (15.8, 76.8)); tpour("FUSED", F, [(8.8, 79.2), (12.2, 79.2), (12.2, 75), (17.4, 75), (17.4, 78.9), (14.6, 78.9), (14.6, 89.6), (8.8, 89.6)], 5, True)
-    ttrack("+24V", 1.5, (16.2, 81.9), (28.7, 81.9)); ttrack("+24V", 1.2, (20.65, 79.5), (20.65, 81.9)); ttrack("+24V", .8, (28.7, 81.9), (30.5, 80.1), (30.5, 77.4), (31.6, 76.4)); tpour("+24V", F, [(15.1, 79.5), (22, 78.4), (22, 80.8), (29.9, 80), (29.9, 75.6), (32.4, 75.6), (32.4, 77.6), (31, 78.4), (31, 83.4), (15.1, 83.4)], 5, True)
-    tvia("+24V", (18.2, 82.4));
-    # ---- 3.3 V converter
-    ttrack("VIN", 1, (28.7, 76), (28.7, 73.6), (27.4, 72.6)); ttrack("VIN", .6, (27.2, 72.05), (27.2, 73)); ttrack("VIN", 1, (28.7, 73.6), (30.3, 72.2), (33.4, 72.4)); tpour("VIN", F, [(26.3, 71.7), (28.9, 71.7), (29.4, 71.2), (34.9, 71.2), (34.9, 73.5), (29.8, 74.5), (29.8, 78.3), (27.6, 78.3), (27.6, 74), (26.3, 73.6)], 6, True)
-    ttrack("VIN", .8, (27.4, 73.2), (25.9, 74.7), (18.4, 74.7), (17.9, 74.2), (17.9, 69.6), (16.4, 68.3))
-    ttrack("Net-(U2-SW)", .6, (27.2, 71.09), (27.2, 68.7)); ttrack("Net-(U2-SW)", 1, (27.4, 69), (29.4, 67.6), (31, 66.8)); tpour("Net-(U2-SW)", F, [(26.2, 67.9), (29.2, 67.9), (30.1, 66), (34.4, 66), (34.4, 67.6), (30.4, 68), (28.4, 69.8), (28.2, 71.5), (26.3, 71.5)], 7, True)
-    ttrack("Net-(U2-CB)", .3, (24.5, 71.09), (24.93, 68.7))
-    ttrack("FB", .25, (24.5, 73), (23.4, 73), (23.1, 72.7), (23.1, 71), (21.9, 69.8), (20.9, 70.8), (20.9, 72), (19.9, 73))
-    ttrack("+3V3", 1, (20.2, 66.2), (28.4, 66.2), (29.3, 65.3), (29.3, 64), (30.2, 63.1), (35.2, 63.1)); ttrack("+3V3", .3, (19.9, 66), (19.9, 69.8)); tpour("+3V3", F, [(19.5, 65.2), (28.6, 65.2), (28.9, 62.3), (34.6, 62.3), (34.6, 64), (30.4, 64), (29.8, 64.8), (29.8, 67.1), (19.5, 67.1)], 7, True)
+    # Every edge below is level, upright or at 45 degrees. octo.py checks it at each build
+    # ---- trunk power: fuse, clamp, first diode, storage capacitor, second diode
+    pour("FUSED", F, [(18.8, 39.4), (19.1, 39.1), (28.6, 39.1), (28.9, 39.4), (28.9, 42.3), (29.6, 43), (33.4, 43), (33.9, 43.5), (33.9, 47.2), (33.5, 47.6), (30.5, 47.6), (30, 47.1), (30, 45.6), (28.7, 44.3), (19.2, 44.3), (18.8, 43.9)], 5, True)
+    pour("+24V", F, [(25, 45.3), (28.7, 45.3), (29.1, 45.7), (29.1, 49.2), (30.1, 50.2), (30.1, 51.7), (29.6, 52.2), (28.3, 52.2), (27.5, 53), (27.5, 56.5), (28.9, 57.9), (28.9, 59.9), (30.2, 61.2), (32.4, 61.2), (32.9, 61.7), (32.9, 62.6), (32.6, 62.9), (26.6, 62.9), (24.7, 61), (24.7, 45.6)], 5, True)
+    # ---- 3.3 V converter: the input capacitors at VIN, the switching node kept small, the output under the coil's other end
+    pour("VIN", F, [(30.3, 57.9), (33.8, 57.9), (34.95, 56.75), (36.65, 56.75), (36.65, 58.6), (37.3, 59.25), (37.3, 61.5), (37, 61.8), (37, 65), (36.7, 65.3), (35.2, 65.3), (34.9, 65), (34.9, 61.6), (33.5, 60.2), (30.3, 60.2), (30, 59.9), (30, 58.2)], 6, True)
+    track("VIN", .8, (35, 57.5), (33.7, 56.2), (33.7, 49.2), (34.4, 48.5), (38.6, 48.5), (40.1, 47))
+    pour("Net-(U2-SW)", F, [(36.97, 56.75), (37.9, 56.75), (38.25, 56.4), (40.3, 56.4), (40.6, 56.7), (40.6, 59.2), (41.6, 60.2), (42.2, 60.2), (42.5, 60.5), (42.5, 62.6), (42.2, 62.9), (40.9, 62.9), (40.6, 62.6), (40.6, 60.2), (38.9, 58.5), (36.97, 58.5)], 7, True)
+    track("Net-(U2-CB)", .3, (37.3, 54.8), (39.19, 54.8), (39.58, 55.19))
+    track("FB", .25, (35.41, 54.8), (35.41, 52.2), (38.6, 52.2))
+    pour("+3V3", F, [(41.6, 49.6), (43, 49.6), (43.3, 49.9), (43.3, 59), (43.8, 59.5), (46, 59.5), (46.4, 59.9), (46.4, 64.6), (46.1, 64.9), (44.6, 64.9), (44.3, 64.6), (44.3, 61.6), (42.3, 59.6), (41.6, 59.6), (41.3, 59.3), (41.3, 49.9)], 7, True)
+    track("+3V3", .5, (42.3, 50.2), (38.6, 50.2))
     # ---- USB supply
-    ttrack("VBUS_F", .8, (13.5, 64.2), (11.4, 66.3), (10.2, 67.9)); ttrack("VBUS_F", .8, (10.1, 68.3), (9.1, 70), (9.1, 72)); ttrack("VBUS_F", .3, (9.1, 72.9), (10.2, 74.05), (15.4, 74.05), (16.2, 73.3))
-    ttrack("VBUS", .8, (9.05, 63.4), (11.3, 63.4)); tvia("VBUS", (11.3, 63.4))
+    track("VBUS_F", .8, (44.2, 43.8), (42.6, 43.8), (40.1, 41.3), (40.1, 39.36), (36.26, 39.36)); track("VBUS_F", .3, (36.26, 39.36), (34.35, 39.36), (34.35, 45.64), (35.2, 46.49))
+
     # ---- each GND pad of the power parts gets its own via to the back
-    for a, *b in (((30.3, 69.9), (31.5, 69.9)), ((10.4, 76.4), (8.7, 76.4)), ((23.6, 63.1), (23.6, 64.2)), ((27.3, 63.1), (27.3, 64.2)), ((24.5, 72.05), (25.1, 72.05), (25.7, 71.4), (25.7, 70.4)), ((12.2, 72.1), (13.3, 72.1)),
-                  ((21.9, 73), (21.9, 71.8)), ((33.4, 69.4), (33.4, 70.5)), ((20.2, 63.1), (21.2, 63.1)), ((16.2, 71.2), (16.2, 70.1)), ((33.9, 76.4), (34.9, 76.4)), ((32.5, 79.6), (32.5, 80.7))):
-        ttrack("GND", .3, a, *b); tvia("GND", b[-1], d=.7, h=.35)
+    for a, b in (((38.5, 60.62), (38.5, 61.8)), ((31.95, 40.7), (31.95, 39)), ((45.34, 53.95), (44.2, 53.95)), ((45.34, 57.65), (44.2, 57.65)), ((36.35, 54.8), (36.35, 56)), ((36.26, 42.49), (36.26, 43.6)),
+                 ((35.41, 50.2), (36.6, 50.2)), ((39.04, 63.74), (37.9, 63.74)), ((45.26, 50.49), (45.26, 51.5)), ((37.2, 46.49), (38.3, 46.49)), ((31.97, 64.16), (31.97, 65.2))):
+        track("GND", .3, a, b); via("GND", b, d=.7, h=.35)
     # ---- the USB socket. Its pins are in two facing rows, the data pair crosses over between them, and every track passes above or below the socket's two metal pegs
-    track("USBC_DN", .2, (80.84, 26.22), (81.21, 26.22), (82, 27.01), (82.36, 27.01)); track("USBC_DN", .2, (80.84, 26.22), (79.92, 26.22), (79.92, 25.75), (79.72, 25.55), (79, 25.55), (78.4, 26.15), (76.3, 26.15), (74.83, 27.62), (60.6, 27.62), (59, 29.2))
-    track("USBC_DP", .2, (82.36, 26.22), (83.28, 26.22), (83.28, 25.75), (83.48, 25.55), (84.2, 25.55), (84.6, 25.95), (84.6, 26.3)); via("USBC_DP", (84.6, 26.3), (77.6, 27.6), d=.6, h=.3); track("USBC_DP", .25, (84.6, 26.3), (83.7, 27.2), (78, 27.2), (77.6, 27.6), layer=B)
-    track("USBC_DP", .2, (80.84, 27.01), (79.92, 27.01), (79.92, 27.45), (79.77, 27.6), (75.9, 27.6), (75.39, 28.11), (61.9, 28.11), (61.3, 28.71), (61.3, 29.9), (60.1, 31.09), (59, 31.09))
-    track("CC1", .2, (80.84, 27.8), (80.34, 27.8), (80.04, 28.1), (78.9, 28.1), (77.5, 29.5), (73.4, 29.5)); track("CC2", .2, (82.36, 25.43), (83, 25.43), (83.38, 25.05), (85.2, 25.05), (85.5, 25.35), (85.5, 30.4), (84.8, 31.1), (74.6, 31.1), (74.1, 31.6), (73.4, 31.6))
-    for y in (24.64, 28.59): track("VBUS", .3, (80.84, y), (82.36, y))
-    track("VBUS", .2, (80.84, 24.64), (80.34, 24.64), (79.93, 25.05), (77.9, 25.05)); track("VBUS", .3, (82.36, 28.59), (82.86, 28.59), (83.45, 28), (84.6, 28)); via("VBUS", (77.9, 25.05), (84.6, 28), d=.6, h=.3); track("VBUS", .4, (84.6, 28), (78.7, 28), (78.1, 28.6), (77, 28.6), (76.6, 28.2), (76.6, 25.6), (77.15, 25.05), (77.9, 25.05), layer=B)
-    for y, v in ((23.85, 24.2), (29.38, 29)): track("GND", .3, (79.45, v), (80.84, y), (82.36, y), (83.75, v))
+    track("USBC_DN", .2, (80.19, 26.22), (80.56, 26.22), (81.35, 27.01), (81.71, 27.01)); track("USBC_DN", .2, (80.19, 26.22), (79.27, 26.22), (79.27, 25.75), (79.07, 25.55), (78.35, 25.55), (77.75, 26.15), (76.3, 26.15), (74.83, 27.62), (60.58, 27.62), (59, 29.2))
+    track("USBC_DP", .2, (81.71, 26.22), (82.63, 26.22), (82.63, 25.75), (82.83, 25.55), (83.55, 25.55), (83.95, 25.95), (83.95, 26.3)); via("USBC_DP", (83.95, 26.3), (76.95, 27.6), d=.6, h=.3); track("USBC_DP", .25, (83.95, 26.3), (83.05, 27.2), (77.35, 27.2), (76.95, 27.6), layer=B)
+    track("USBC_DP", .2, (80.19, 27.01), (79.27, 27.01), (79.27, 27.45), (79.12, 27.6), (75.9, 27.6), (75.39, 28.11), (61.9, 28.11), (61.3, 28.71), (61.3, 29.9), (60.11, 31.09), (59, 31.09))
+    track("CC1", .2, (80.19, 27.8), (79.69, 27.8), (79.39, 28.1), (78.25, 28.1), (76.85, 29.5), (73.4, 29.5)); track("CC2", .2, (81.71, 25.43), (82.35, 25.43), (82.73, 25.05), (84.55, 25.05), (84.85, 25.35), (84.85, 30.4), (84.15, 31.1), (74.6, 31.1), (74.1, 31.6), (73.4, 31.6))
+    for y in (24.64, 28.59): track("VBUS", .3, (80.19, y), (81.71, y))
+    track("VBUS", .2, (80.19, 24.64), (79.69, 24.64), (79.28, 25.05), (77.25, 25.05)); track("VBUS", .3, (81.71, 28.59), (82.21, 28.59), (82.8, 28), (83.95, 28)); via("VBUS", (77.25, 25.05), (83.95, 28), d=.6, h=.3); track("VBUS", .4, (83.95, 28), (78.05, 28), (77.45, 28.6), (76.35, 28.6), (76.1, 28.2), (76.1, 25.6), (76.5, 25.05), (77.25, 25.05), layer=B)
+    for y, v in ((23.85, 24.2), (29.38, 29)): d = abs(v-y); track("GND", .3, (78.8, v), (78.8+d, y), (83.1-d, y), (83.1, v))
     # ---- the signals
     if auto and os.path.exists("tracks.json"):
         for t in json.load(open("tracks.json")):
@@ -75,7 +76,7 @@ def apply(bd, auto=True, final=True):
             else: v = pcbnew.PCB_TRACK(bd); v.SetStart(pcbnew.VECTOR2I(t[1], t[2])); v.SetEnd(pcbnew.VECTOR2I(t[3], t[4])); v.SetWidth(t[5]); v.SetLayer(B if t[6] else F)
             v.SetNet(bd.FindNet(t[0])); bd.Add(v)
     if final:
-        s = pcbnew.SHAPE_POLY_SET(); s.NewOutline(); [s.Append(mm(x), mm(y)) for x, y in outline()]; s.Inflate(-mm(.6), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.01)); q = s.Outline(0)
+        s = pcbnew.SHAPE_POLY_SET(); s.NewOutline(); [s.Append(mm(x), mm(y)) for x, y in outline(True)]; s.Inflate(-mm(.6), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.01)); q = s.Outline(0)
         for layer in (F, B): pour("GND", layer, [(q.CPoint(k).x/1e6, q.CPoint(k).y/1e6) for k in range(q.PointCount())], 0)
 
 def stitch(bd, step=2.5, grid=True):
@@ -83,7 +84,7 @@ def stitch(bd, step=2.5, grid=True):
     import math
     gnd = bd.FindNet("GND") or bd.FindNet("/GND"); LAY = (F, B); words = [d.GetBoundingBox() for d in bd.GetDrawings() if d.GetClass() == "PCB_TEXT" or d.GetLayer() == pcbnew.F_SilkS and d.GetClass() == "PCB_SHAPE" and d.GetShape() == pcbnew.SHAPE_T_RECT]; poly = pcbnew.SHAPE_LINE_CHAIN()
     for p in outline(): poly.Append(mm(p[0]), mm(p[1]))
-    poly.SetClosed(True); cut = pcbnew.BOX2I(V((55, -1)), pcbnew.VECTOR2I(mm(19), mm(8.2)))   # under the antenna
+    poly.SetClosed(True); cut = pcbnew.BOX2I(V((55.3, -1)), pcbnew.VECTOR2I(mm(19), mm(8.2)))   # under the antenna
     rec = lambda i: [(i.GetNetname() == gnd.GetNetname(), i.GetClass() == "PAD", l, i.GetEffectiveShape(l), i.GetBoundingBox()) for l in LAY if i.IsOnLayer(l)]
     seen = [r for i in [*bd.GetTracks(), *bd.GetPads()] for r in rec(i)]; near = [t.GetPosition() for t in bd.GetTracks() if t.GetClass() == "PCB_VIA"]
     holes = [(p.GetPosition(), p.GetDrillSize().x/2) for p in bd.GetPads() if p.GetDrillSize().x]; other = [z for z in bd.Zones() if z.GetNetname() != gnd.GetNetname()]
@@ -109,8 +110,13 @@ def stitch(bd, step=2.5, grid=True):
             for a in range(0, 360, 15):
                 x, y = px+r*math.cos(math.radians(a)), py+r*math.sin(math.radians(a)); v = hole(x, y)
                 if not v: continue
-                t = pcbnew.PCB_TRACK(bd); t.SetStart(p.GetPosition()); t.SetEnd(v.GetPosition()); t.SetWidth(mm(.3)); t.SetLayer(F); t.SetNet(gnd)
-                if free(t, .21, False): keep(v); keep(t); done = True; break
+                A, Z = p.GetPosition(), v.GetPosition(); dx, dy = Z.x-A.x, Z.y-A.y; m = min(abs(dx), abs(dy)); d = pcbnew.VECTOR2I(m if dx > 0 else -m, m if dy > 0 else -m)      # level or upright, then 45 degrees, or the other way round
+                for bend in (A+d, Z-d):
+                    ts = []
+                    for s, e in ((A, bend), (bend, Z)):
+                        if (s-e).EuclideanNorm() > 2000: q = pcbnew.PCB_TRACK(bd); q.SetStart(s); q.SetEnd(e); q.SetWidth(mm(.3)); q.SetLayer(F); q.SetNet(gnd); ts.append(q)
+                    if all(free(q, .21, False) for q in ts): keep(v); [keep(q) for q in ts]; done = True; break
+                if done: break
             if done: break
         if not done: none.append(p.GetParentFootprint().GetReference()+"."+p.GetNumber())
     y = 1.5 if grid else H

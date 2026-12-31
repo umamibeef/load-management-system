@@ -213,7 +213,7 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 - `LS-RU-METER.kicad_pro`: the KiCad project. `LS-RU-METER.pdf` is the schematic printout.
 - `make_schematic.py` and `make_board.py` write the schematic and the board, and overwrite any edits made by hand.
-- `place_input.py` and `place.cpp` find the places of the parts: the shortest connections with the fewest crossings, inside the board's outline. The result is in `placement.json`.
+- `place_input.py` and `../hardware/place.cpp` find the places of the parts: the shortest connections with the fewest crossings, inside the board's outline. The result is in `placement.json`.
 - `parts.csv`: the parts on the board, written by `make_parts.py`.
 
 ## Sources

@@ -284,7 +284,7 @@ None of these is our own design. They sit on the line-voltage side of the partit
 
 - **Case:** Phoenix Contact BC 71,6. It is 71.6 mm along the rail, 89.7 mm across it and 62.2 mm deep. The base is black, the upper part is light grey with vents, and a clear lid over the middle hinges open. The STATUS light shows through the lid. The PWR and CAN lights are under the grey part, so take that off to see them.
 - **Rail:** upright, with the controller at the top and the metering modules below it, touching each other. An end bracket at each end stops them sliding. **Fit only as many module slots as the box has circuits, up to four, and cut the rail to length:** 97 mm plus 17.8 mm for each module. That leaves no slot, and no room beside the end bracket, for a fifth module.
-- **Board:** 86.4 x 67.7 mm, 1.6 mm thick, two layers, black solder mask with white printing. The notches at the sides are for the case. No screws.
+- **Board:** 86.4 x 67.7 mm, 1.6 mm thick, two layers, black solder mask with white printing. The notches at the sides are for the case and its filler plugs. No screws.
 - **Plugs:** the case has an open strip at each end, 11 mm wide. TRUNK is in the lower half of the left strip. BUTTONS and DISPLAY are in the lower half of the right one. Snap-in filler plugs close the upper halves. USB and the test header are behind the right-hand filler plug.
 - **Antenna:** the radio is off, and nothing depends on it. The processor's antenna is at the top edge, so wireless can be used later. The case is plastic, but its range inside this box, beside a steel plate, has not been checked.
 
@@ -436,12 +436,12 @@ Who may do the work also depends on the province. Ontario and BC let many homeow
 
 ![The controller board from above](images/board-top.png)
 
-`hardware/make_board.py` places and builds it, and also checks for overlaps. All 121 parts fit. `images/board-3d.png` shows it in 3D.
+`hardware/make_board.py` places and builds it, and also checks for overlaps and for any track or copper area that is not level, upright or at 45 degrees. The connectors, the processor, the buttons and the power section have chosen places. `hardware/place.cpp` searched for the places of all other parts, for short connections with few crossings. All 121 parts fit. `images/board-3d.png` shows it in 3D.
 
-- **Lower left:** trunk power. It goes from J1 to the fuse, then through the surge clamp, the polarity diode and the bulk capacitor to the 3.3 V converter. The CAN clamps, the echo absorber and the CAN chip sit beside the CAN pins.
+- **Lower left:** trunk power. It goes from J1 to the fuse, then through the surge clamp, the polarity diode and the bulk capacitor to the 3.3 V converter. The CAN clamps and the echo absorber sit beside the CAN pins, and the CAN chip is just above the fuse row.
 - **Upper left:** the label, the power and CAN lights, the watchdog with its timing parts, and the master switch it controls.
 - **Top middle:** the rail bus pins, on the back, with the filters for the four feedback wires below them.
-- **Upper right:** the processor, the test header and USB.
+- **Upper right:** the processor, the test header at the edge, and USB. The processor is as far right as it can go: the case's wall stands on the board from 9.45 to 11.88 mm in from the edge.
 - **Lower right:** the status light, RESET and BOOT in one row, then four identical rows for the buttons, next to their plug.
 - **Label:** a bare copper frame carries the names of the system, unit and board, the number of channels, the revision and the rating, with a white strip to write the serial number on.
 - **Printing:** connectors have a title and a name on every pin. Lights, buttons and the fuse are labelled with what they do. Other part names are in the KiCad files only.
@@ -460,8 +460,8 @@ The schematic is a KiCad 10 project in `hardware/`: open `LS-RU-CTRL.kicad_pro`.
 
 - Every part comes from the project's own library, `LS-parts`, which holds its symbol, footprint and maker's part number.
 - `hardware/make_schematic.py` wrote the files and `hardware/make_board.py` builds the board. Both overwrite edits made by hand, so stop running them once you edit in KiCad.
-- `hardware/route_board.py` draws the power copper. The other tracks are in `hardware/tracks.json`. They came from [KiCadRoutingTools](https://github.com/drandyhaas/KiCadRoutingTools) and a small router of our own. If a part moves, run `hardware/prepare_route.py` and route again.
-- KiCad's electrical rule check passes with no errors or warnings. The design rule check passes with no errors and nothing left unconnected. Its remaining warnings are short track ends, one doubled hole and three notes about footprints.
+- `hardware/route_board.py` draws the power copper. The other tracks are in `hardware/tracks.json`. They came from our own router, `hardware/route.cpp`. If a part moves, route again: the steps are at the top of `hardware/route_board.py`.
+- KiCad's electrical rule check passes with no errors or warnings. The design rule check passes with no errors and nothing left unconnected. Its remaining warnings are three notes about footprints.
 - Every part has a 3D shape. The RGB light, fuse holder, resettable fuses and USB socket use simple shapes from `hardware/make_3d.py`. The USB socket's height, 10.5 mm, comes from the seller's page and is not confirmed.
 
 ## Safety and certification

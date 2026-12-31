@@ -16,7 +16,10 @@ def keep(name, layers, a, b, c, d):
     for p in ((a, b), (c, b), (c, d), (a, d)): o.Append(rb.mm(p[0]), rb.mm(p[1]))
     bd.Add(z)
 keep("converter", (B,), 27.5, 44, 46.5, 66.5)      # an unbroken GND area under the converter
-keep("antenna", BOTH, 55.2, 0, 74, 6.9); keep("label", (F,), .4, .9, 9.3, 30.9)
+for net, layer, pts, pri in rb.POURS:      # no foreign tracks through the power areas that nothing else has to leave
+    if net in ("FUSED", "VIN", "Net-(U2-SW)"):
+        z = pcbnew.ZONE(bd); z.SetIsRuleArea(True); z.SetZoneName("power"); z.SetLayer(layer); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False); z.SetDoNotAllowZoneFills(False); o = z.Outline(); o.NewOutline(); [o.Append(rb.mm(x), rb.mm(y)) for x, y in pts]; bd.Add(z)
+keep("antenna", BOTH, 54.6, 0, 74.6, 7.3); keep("label", (F,), .4, .9, 9.3, 30.9)
 for d in bd.GetDrawings():      # no via holes in the printed words
     if d.GetClass() == "PCB_TEXT" and d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
         b = d.GetBoundingBox(); keep("text", BOTH, *(v/1e6 for v in (b.GetLeft(), b.GetTop()+2e5, b.GetRight(), b.GetBottom()-2e5))); list(bd.Zones())[-1].SetDoNotAllowTracks(False)
