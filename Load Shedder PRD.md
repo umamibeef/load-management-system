@@ -6,15 +6,16 @@ This document says what the Load Shedder must do and why. How it is built is in 
 
 ## Purpose
 
-When a home has less power than its appliances want, during an outage for example, the Load Shedder must turn off chosen circuits, and turn them back on when there is enough power again. It must do this without anyone touching a breaker, and it must fail towards off.
+When a signal says so, the Load Shedder must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home that runs on a SolarEdge battery inverter during an outage and cannot carry its large appliances. The Load Shedder must do this without anyone touching a breaker, and it must fail towards off.
 
 ## The system
 
-![One base unit with a cable to each remote unit](images/trunk-star.svg)
+![A shed signal into the base unit, and a cable to each remote unit](images/trunk-star.svg)
 
 | Element | Purpose |
 | --- | --- |
-| Base unit, LS-BU | Decides what to shed, powers the remote units, keeps names and history |
+| Shed signal | A dry contact from other equipment that says when to shed. Here, a SolarEdge Home Load Controller |
+| Base unit, LS-BU | Passes the shed signal on to the circuits, powers the remote units, keeps names and history |
 | 24 V supply | Powers everything on the low-voltage side |
 | Trunk cables | One to each remote unit, with 24 V and CAN |
 | CAN network | Carries permits, states and readings |
@@ -26,16 +27,18 @@ When a home has less power than its appliances want, during an outage for exampl
 
 **How one shed must work**
 
-1. The base unit clears a circuit's permit in its next CAN message.
-2. The controller turns off that circuit's command.
-3. The circuit module turns off its 24 V output, and the interface relay opens.
-4. The relay cuts the contactor's coil, and the contactor opens the circuit.
-5. The contactor's feedback contact and the metered amps confirm it, and the remote unit reports it to the base unit.
+1. The shed signal's contact opens.
+2. The base unit clears the permits and sends them on CAN at once.
+3. The controller turns off each circuit's command.
+4. The circuit module turns off its 24 V output, and the interface relay opens.
+5. The relay cuts the contactor's coil, and the contactor opens the circuit.
+6. The contactor's feedback contact and the metered amps confirm it, and the remote unit reports it to the base unit.
 
 **What must happen when something stops**
 
 | If this stops | Then |
 | --- | --- |
+| The shed signal: wire broken, or its source without power | Every circuit is shed |
 | The base unit | Every remote unit opens its circuits within 3 seconds |
 | The 24 V | Every contactor opens at once |
 | One trunk cable, broken or unplugged | That remote unit opens its circuits. The others carry on |
@@ -51,7 +54,8 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Name | What it is | Short code |
 | --- | --- | --- |
 | Load Shedder | The whole system | LS |
-| Base unit | The one box that decides what to shed and powers the remote units | LS-BU |
+| Shed signal | The dry contact that tells the base unit when to shed. Closed means that the circuits may be on |  |
+| Base unit | The one box that takes the shed signal and powers the remote units | LS-BU |
 | Remote unit 1, 2, 3... | A box with four channels, so it can switch up to four circuits. The base unit gives it its number, and a person can give it a name. | LS-RU |
 | Controller | The main board, one in each remote unit | LS-RU-CTRL |
 | Circuit module | The plug-in board that switches and meters one circuit, one to four in each remote unit | LS-RU-METER |
@@ -118,15 +122,38 @@ Safety outranks every other requirement here. Where a requirement conflicts with
 
 Each case must work for each circuit on its own.
 
+## Shed signal requirements
+
+The base unit does not decide when to shed. Other equipment decides, and tells it with one contact.
+
+| ID | Requirement | Why |
+| --- | --- | --- |
+| G1 | The base unit must take its shed signal from a dry contact. Closed means that the circuits may be on, and open means shed | Any equipment with a relay can drive it. A broken wire then sheds, and so does a relay that lets go when it loses power |
+| G2 | The base unit must feed the contact from its own 24 V, with at least 10 mA, through an isolated input | Relay contacts need some current to stay clean. A wiring fault must not reach the processor |
+| G3 | When the contact opens, every circuit that follows the signal must be told to open within 0.2 seconds | The inverter carries those loads until they are off |
+| G4 | The contact must have been closed for 60 seconds without a break before any circuit is turned back on. The same wait applies after the base unit starts | Power can come and go when an outage begins or ends. The SolarEdge radio link can take up to a minute to connect |
+| G5 | The state of the signal, and every change of it, must be shown and recorded | It tells a shed apart from a fault |
+| G6 | The wires to the contact must have line-rated insulation wherever they share an enclosure with line voltage | The source is powered from the line |
+
+**With a SolarEdge Home Load Controller** (SEM-DCS-N08-00, [data sheet](https://knowledge-center.solaredge.com/sites/kc/files/se-home-load-controller-datasheet-nam.pdf)):
+
+- **Contact:** wire the signal to NO and COM of one of its two outputs. The contacts are potential-free and rated 8 A at 30 V DC.
+- **Set it as Nonessential,** which is SolarEdge's default. It then [switches off for the whole outage](https://knowledge-center.solaredge.com/sites/kc/files/se-smart-energy-configurations-and-operations-application-note-nam.pdf) and returns to its earlier state when the grid is back.
+- **Leave it switched on, with no time limit,** when the grid is up. Any schedule or solar-surplus mode set on it would shed the circuits too.
+- **Place:** indoors, in its own enclosure. It is rated for -10 to +50 C and has no protection against water. It needs 120 or 240 V that stays on in an outage.
+- **Compatible inverters:** SolarEdge Home Hub and Home Wave, with the SolarEdge Home Network card.
+
+SolarEdge does not say how quickly the contact opens after the grid fails, what the contact does when the radio link or its own power is lost, how much current the contact needs, or whether its isolation is enough for a Class 2 circuit. These must be tested or confirmed with SolarEdge before the design is fixed.
+
 ## Base unit requirements
 
 | ID | The base unit must | Why |
 | --- | --- | --- |
-| B1 | Decide for each circuit whether it may be on, and send that as a permit once a second | Remote units open after 3 seconds without one |
-| B2 | Build each permit in the same loop that makes the decisions, with a counter that goes up by one each time | A crashed program whose CAN hardware keeps repeating the last message must not look alive |
-| B3 | Shed the lowest priority first until the load fits, and restore the highest priority first when there is room | The household chooses what matters. Each circuit has a priority from 1 to 10 |
+| B1 | Turn the shed signal into a permit for each circuit, and send the permits once a second and at every change | Remote units open after 3 seconds without one |
+| B2 | Build each permit in the same loop that reads the shed signal, with a counter that goes up by one each time | A crashed program whose CAN hardware keeps repeating the last message must not look alive |
+| B3 | Let a person choose which circuits follow the shed signal, and in what order they come back on. By default every circuit follows it | A circuit may be in a box for metering or control only |
 | B4 | Turn circuits back on one at a time, 5 seconds apart | Several large loads starting together could overload the source again |
-| B5 | Start with every permit off after a restart, until it knows how much power there is | The safe state is off |
+| B5 | Start with every permit off after a restart, until G4 is met | The safe state is off |
 | B6 | Have a socket for each of four remote units, with 24 V, GND, CAN high, CAN low and shield | Each remote unit has its own cable |
 | B7 | Fuse the 24 V of each socket separately | A damaged cable must take down one remote unit, not all |
 | B8 | Meet the CAN network requirements, with the bus resistors where the cables meet | |
@@ -339,15 +366,15 @@ A box must have no slot for more modules than it has circuits, and never more th
 
 1. Every requirement above verified on the bench, including the tests that insert faults.
 2. One remote unit run on a real circuit indoors for 30 days without a missed or wrong switching.
-3. The whole system run with every cable at its real length, including a power cut and a cut trunk cable.
+3. The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, and real grid outages with the SolarEdge system. The inverter must not trip.
 4. Field evaluation passed before a box is left in permanent service.
 
 ## Open questions
 
 Decisions that change the requirements:
 
-1. **What tells the base unit to shed:** a transfer switch or generator, a battery inverter, or its own meter on the main service?
+1. **One shed signal for the whole system, or several?** One is assumed. A SolarEdge site can have up to ten load controllers, so circuits could be shed in groups.
 2. **Base unit hardware and screen:** a bought controller or our own board, and a screen on it, a web page on the home network, or both?
 3. **One CAN bus or one port for each remote unit?** Separate ports keep a damaged cable from stopping every box.
 4. **Province:** it decides who may install this and how the box is approved.
-5. **Values to confirm:** the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2's 200 mA, and the CAN message list.
+5. **Values to confirm:** the 60 second wait (G4), the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2's 200 mA, and the CAN message list.

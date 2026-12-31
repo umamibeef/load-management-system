@@ -4,13 +4,13 @@ nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;
 main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px;line-height:1.2}h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:24px}h3{margin-top:30px;font-size:19px}h1,h2,h3,h4{scroll-margin-top:12px}
 .t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
-@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="metering/Circuit%20module%20design.html">Open Circuit module design</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#circuit-module-requirements">Circuit module requirements</a><a class="h2" href="#door-display-and-button-requirements">Door display and button requirements</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-shedder-prd">Load Shedder: PRD</h1>
+@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="metering/Circuit%20module%20design.html">Open Circuit module design</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#shed-signal-requirements">Shed signal requirements</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#circuit-module-requirements">Circuit module requirements</a><a class="h2" href="#door-display-and-button-requirements">Door display and button requirements</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-shedder-prd">Load Shedder: PRD</h1>
 <p>Dec 30, 2026 · @Michel Kakulphimp</p>
 <p>This document says what the Load Shedder must do and why. How it is built is in the <a href="Remote%20unit%20design.html">remote unit design</a> and the <a href="metering/Circuit%20module%20design.html">circuit module design</a>.</p>
 <h2 id="purpose">Purpose</h2>
-<p>When a home has less power than its appliances want, during an outage for example, the Load Shedder must turn off chosen circuits, and turn them back on when there is enough power again. It must do this without anyone touching a breaker, and it must fail towards off.</p>
+<p>When a signal says so, the Load Shedder must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home that runs on a SolarEdge battery inverter during an outage and cannot carry its large appliances. The Load Shedder must do this without anyone touching a breaker, and it must fail towards off.</p>
 <h2 id="the-system">The system</h2>
-<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAwIDQwMCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMTEwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmZmYiLz4KPHJlY3QgeD0iNDMwIiB5PSIyNCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI5NiIgZmlsbD0iI2VlZjJmNCIgc3Ryb2tlPSIjMWYyOTMzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0NDYiIHk9IjUwIiBmb250LXdlaWdodD0iYm9sZCI+QmFzZSB1bml0PC90ZXh0Pjx0ZXh0IHg9IjQ0NiIgeT0iNzQiIGZvbnQtc2l6ZT0iMTQiPjI0IFYgc3VwcGx5IGFuZCBDQU48L3RleHQ+PHRleHQgeD0iNDQ2IiB5PSI5NiIgZm9udC1zaXplPSIxNCI+dHdvIDEyMCDOqSBhY3Jvc3MgQ0FOPC90ZXh0Pgo8cGF0aCBkPSJNNDY2IDEyMFYxNjYuMEgxNDBWMjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjZhOGYiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjMwIiB5PSIyNjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjI5MzMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQ0IiB5PSIyODciIGZvbnQtd2VpZ2h0PSJib2xkIj5SZW1vdGUgdW5pdCAxPC90ZXh0Pjx0ZXh0IHg9IjQ0IiB5PSIzMTEiIGZvbnQtc2l6ZT0iMTQiPkF0IHRoZSByYW5nZSBjYWJsZTwvdGV4dD48dGV4dCB4PSI0NCIgeT0iMzM1IiBmb250LXNpemU9IjE0Ij4xIHRvIDQgY2lyY3VpdHM8L3RleHQ+PHRleHQgeD0iNDQiIHk9IjM1OCIgZm9udC1zaXplPSIxNCI+RWNobyBhYnNvcmJlciBvbiB0aGUgYm9hcmQ8L3RleHQ+CjxwYXRoIGQ9Ik01MjIgMTIwVjE5MC4wSDQwNVYyNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBiNmE4ZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMjk1IiB5PSIyNjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjI5MzMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjMwOSIgeT0iMjg3IiBmb250LXdlaWdodD0iYm9sZCI+UmVtb3RlIHVuaXQgMjwvdGV4dD48dGV4dCB4PSIzMDkiIHk9IjMxMSIgZm9udC1zaXplPSIxNCI+QXQgdGhlIGRyeWVyIGNhYmxlPC90ZXh0Pjx0ZXh0IHg9IjMwOSIgeT0iMzM1IiBmb250LXNpemU9IjE0Ij4xIHRvIDQgY2lyY3VpdHM8L3RleHQ+PHRleHQgeD0iMzA5IiB5PSIzNTgiIGZvbnQtc2l6ZT0iMTQiPkVjaG8gYWJzb3JiZXIgb24gdGhlIGJvYXJkPC90ZXh0Pgo8cGF0aCBkPSJNNTc4IDEyMFYxOTAuMEg2NzBWMjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjZhOGYiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjU2MCIgeT0iMjYwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjExMiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWYyOTMzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI1NzQiIHk9IjI4NyIgZm9udC13ZWlnaHQ9ImJvbGQiPlJlbW90ZSB1bml0IDM8L3RleHQ+PHRleHQgeD0iNTc0IiB5PSIzMTEiIGZvbnQtc2l6ZT0iMTQiPkF0IHRoZSB3YXRlciBoZWF0ZXIgY2FibGU8L3RleHQ+PHRleHQgeD0iNTc0IiB5PSIzMzUiIGZvbnQtc2l6ZT0iMTQiPjEgdG8gNCBjaXJjdWl0czwvdGV4dD48dGV4dCB4PSI1NzQiIHk9IjM1OCIgZm9udC1zaXplPSIxNCI+RWNobyBhYnNvcmJlciBvbiB0aGUgYm9hcmQ8L3RleHQ+CjxwYXRoIGQ9Ik02MzQgMTIwVjE2Ni4wSDkzNVYyNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBiNmE4ZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iODI1IiB5PSIyNjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjI5MzMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjgzOSIgeT0iMjg3IiBmb250LXdlaWdodD0iYm9sZCI+UmVtb3RlIHVuaXQgNDwvdGV4dD48dGV4dCB4PSI4MzkiIHk9IjMxMSIgZm9udC1zaXplPSIxNCI+QXQgYW5vdGhlciBhcHBsaWFuY2XigJlzIGNhYmxlPC90ZXh0Pjx0ZXh0IHg9IjgzOSIgeT0iMzM1IiBmb250LXNpemU9IjE0Ij4xIHRvIDQgY2lyY3VpdHM8L3RleHQ+PHRleHQgeD0iODM5IiB5PSIzNTgiIGZvbnQtc2l6ZT0iMTQiPkVjaG8gYWJzb3JiZXIgb24gdGhlIGJvYXJkPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iNjAiIGZvbnQtc2l6ZT0iMTUiPkVhY2ggcmVtb3RlIHVuaXQgaGFzIGl0cyBvd24gY2FibGU6IDI0IFYgYW5kIENBTi48L3RleHQ+PHRleHQgeD0iMzAiIHk9IjgyIiBmb250LXNpemU9IjE1Ij5VcCB0byA5NSBtIGVhY2ggb24gMjIgQVdHLjwvdGV4dD48L3N2Zz4=" alt="One base unit with a cable to each remote unit"></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAwIDQwMCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2Ij48cmVjdCB3aWR0aD0iMTEwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmZmYiLz4KPHJlY3QgeD0iNDMwIiB5PSIyNCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI5NiIgZmlsbD0iI2VlZjJmNCIgc3Ryb2tlPSIjMWYyOTMzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0NDYiIHk9IjUwIiBmb250LXdlaWdodD0iYm9sZCI+QmFzZSB1bml0PC90ZXh0Pjx0ZXh0IHg9IjQ0NiIgeT0iNzQiIGZvbnQtc2l6ZT0iMTQiPjI0IFYgc3VwcGx5IGFuZCBDQU48L3RleHQ+PHRleHQgeD0iNDQ2IiB5PSI5NiIgZm9udC1zaXplPSIxNCI+dHdvIDEyMCDOqSBhY3Jvc3MgQ0FOPC90ZXh0Pgo8cGF0aCBkPSJNNDY2IDEyMFYxNjYuMEgxNDBWMjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjZhOGYiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjMwIiB5PSIyNjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjI5MzMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQ0IiB5PSIyODciIGZvbnQtd2VpZ2h0PSJib2xkIj5SZW1vdGUgdW5pdCAxPC90ZXh0Pjx0ZXh0IHg9IjQ0IiB5PSIzMTEiIGZvbnQtc2l6ZT0iMTQiPkF0IHRoZSByYW5nZSBjYWJsZTwvdGV4dD48dGV4dCB4PSI0NCIgeT0iMzM1IiBmb250LXNpemU9IjE0Ij4xIHRvIDQgY2lyY3VpdHM8L3RleHQ+PHRleHQgeD0iNDQiIHk9IjM1OCIgZm9udC1zaXplPSIxNCI+RWNobyBhYnNvcmJlciBvbiB0aGUgYm9hcmQ8L3RleHQ+CjxwYXRoIGQ9Ik01MjIgMTIwVjE5MC4wSDQwNVYyNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBiNmE4ZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iMjk1IiB5PSIyNjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjI5MzMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjMwOSIgeT0iMjg3IiBmb250LXdlaWdodD0iYm9sZCI+UmVtb3RlIHVuaXQgMjwvdGV4dD48dGV4dCB4PSIzMDkiIHk9IjMxMSIgZm9udC1zaXplPSIxNCI+QXQgdGhlIGRyeWVyIGNhYmxlPC90ZXh0Pjx0ZXh0IHg9IjMwOSIgeT0iMzM1IiBmb250LXNpemU9IjE0Ij4xIHRvIDQgY2lyY3VpdHM8L3RleHQ+PHRleHQgeD0iMzA5IiB5PSIzNTgiIGZvbnQtc2l6ZT0iMTQiPkVjaG8gYWJzb3JiZXIgb24gdGhlIGJvYXJkPC90ZXh0Pgo8cGF0aCBkPSJNNTc4IDEyMFYxOTAuMEg2NzBWMjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwYjZhOGYiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjU2MCIgeT0iMjYwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjExMiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWYyOTMzIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI1NzQiIHk9IjI4NyIgZm9udC13ZWlnaHQ9ImJvbGQiPlJlbW90ZSB1bml0IDM8L3RleHQ+PHRleHQgeD0iNTc0IiB5PSIzMTEiIGZvbnQtc2l6ZT0iMTQiPkF0IHRoZSB3YXRlciBoZWF0ZXIgY2FibGU8L3RleHQ+PHRleHQgeD0iNTc0IiB5PSIzMzUiIGZvbnQtc2l6ZT0iMTQiPjEgdG8gNCBjaXJjdWl0czwvdGV4dD48dGV4dCB4PSI1NzQiIHk9IjM1OCIgZm9udC1zaXplPSIxNCI+RWNobyBhYnNvcmJlciBvbiB0aGUgYm9hcmQ8L3RleHQ+CjxwYXRoIGQ9Ik02MzQgMTIwVjE2Ni4wSDkzNVYyNjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBiNmE4ZiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHJlY3QgeD0iODI1IiB5PSIyNjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjI5MzMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjgzOSIgeT0iMjg3IiBmb250LXdlaWdodD0iYm9sZCI+UmVtb3RlIHVuaXQgNDwvdGV4dD48dGV4dCB4PSI4MzkiIHk9IjMxMSIgZm9udC1zaXplPSIxNCI+QXQgYW5vdGhlciBhcHBsaWFuY2XigJlzIGNhYmxlPC90ZXh0Pjx0ZXh0IHg9IjgzOSIgeT0iMzM1IiBmb250LXNpemU9IjE0Ij4xIHRvIDQgY2lyY3VpdHM8L3RleHQ+PHRleHQgeD0iODM5IiB5PSIzNTgiIGZvbnQtc2l6ZT0iMTQiPkVjaG8gYWJzb3JiZXIgb24gdGhlIGJvYXJkPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iNjAiIGZvbnQtc2l6ZT0iMTUiPkVhY2ggcmVtb3RlIHVuaXQgaGFzIGl0cyBvd24gY2FibGU6IDI0IFYgYW5kIENBTi48L3RleHQ+PHRleHQgeD0iMzAiIHk9IjgyIiBmb250LXNpemU9IjE1Ij5VcCB0byA5NSBtIGVhY2ggb24gMjIgQVdHLjwvdGV4dD48cmVjdCB4PSI4MDAiIHk9IjI0IiB3aWR0aD0iMjcwIiBoZWlnaHQ9Ijk2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjI5MzMiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjgxNCIgeT0iNTAiIGZvbnQtd2VpZ2h0PSJib2xkIj5TaGVkIHNpZ25hbDwvdGV4dD48dGV4dCB4PSI4MTQiIHk9Ijc0IiBmb250LXNpemU9IjE0Ij5Tb2xhckVkZ2UgSG9tZSBMb2FkIENvbnRyb2xsZXI8L3RleHQ+PHRleHQgeD0iODE0IiB5PSI5NiIgZm9udC1zaXplPSIxNCI+Q29udGFjdCBvcGVuOiBzaGVkPC90ZXh0PjxwYXRoIGQ9Ik04MDAgNzJINjgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNDUzMDkiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02ODQgNjVMNjcxIDcyTDY4NCA3OVoiIGZpbGw9IiNiNDUzMDkiLz48L3N2Zz4=" alt="A shed signal into the base unit, and a cable to each remote unit"></p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -19,8 +19,12 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </thead>
 <tbody><tr>
+<td>Shed signal</td>
+<td>A dry contact from other equipment that says when to shed. Here, a SolarEdge Home Load Controller</td>
+</tr>
+<tr>
 <td>Base unit, LS-BU</td>
-<td>Decides what to shed, powers the remote units, keeps names and history</td>
+<td>Passes the shed signal on to the circuits, powers the remote units, keeps names and history</td>
 </tr>
 <tr>
 <td>24 V supply</td>
@@ -57,8 +61,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tbody></table></div>
 <p><strong>How one shed must work</strong></p>
 <ol>
-<li>The base unit clears a circuit&#39;s permit in its next CAN message.</li>
-<li>The controller turns off that circuit&#39;s command.</li>
+<li>The shed signal&#39;s contact opens.</li>
+<li>The base unit clears the permits and sends them on CAN at once.</li>
+<li>The controller turns off each circuit&#39;s command.</li>
 <li>The circuit module turns off its 24 V output, and the interface relay opens.</li>
 <li>The relay cuts the contactor&#39;s coil, and the contactor opens the circuit.</li>
 <li>The contactor&#39;s feedback contact and the metered amps confirm it, and the remote unit reports it to the base unit.</li>
@@ -72,6 +77,10 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </thead>
 <tbody><tr>
+<td>The shed signal: wire broken, or its source without power</td>
+<td>Every circuit is shed</td>
+</tr>
+<tr>
 <td>The base unit</td>
 <td>Every remote unit opens its circuits within 3 seconds</td>
 </tr>
@@ -116,8 +125,13 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>LS</td>
 </tr>
 <tr>
+<td>Shed signal</td>
+<td>The dry contact that tells the base unit when to shed. Closed means that the circuits may be on</td>
+<td></td>
+</tr>
+<tr>
 <td>Base unit</td>
-<td>The one box that decides what to shed and powers the remote units</td>
+<td>The one box that takes the shed signal and powers the remote units</td>
 <td>LS-BU</td>
 </tr>
 <tr>
@@ -275,6 +289,56 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <p>Each case must work for each circuit on its own.</p>
+<h2 id="shed-signal-requirements">Shed signal requirements</h2>
+<p>The base unit does not decide when to shed. Other equipment decides, and tells it with one contact.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G1</td>
+<td>The base unit must take its shed signal from a dry contact. Closed means that the circuits may be on, and open means shed</td>
+<td>Any equipment with a relay can drive it. A broken wire then sheds, and so does a relay that lets go when it loses power</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>The base unit must feed the contact from its own 24 V, with at least 10 mA, through an isolated input</td>
+<td>Relay contacts need some current to stay clean. A wiring fault must not reach the processor</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>When the contact opens, every circuit that follows the signal must be told to open within 0.2 seconds</td>
+<td>The inverter carries those loads until they are off</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>The contact must have been closed for 60 seconds without a break before any circuit is turned back on. The same wait applies after the base unit starts</td>
+<td>Power can come and go when an outage begins or ends. The SolarEdge radio link can take up to a minute to connect</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>The state of the signal, and every change of it, must be shown and recorded</td>
+<td>It tells a shed apart from a fault</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>The wires to the contact must have line-rated insulation wherever they share an enclosure with line voltage</td>
+<td>The source is powered from the line</td>
+</tr>
+</tbody></table></div>
+<p><strong>With a SolarEdge Home Load Controller</strong> (SEM-DCS-N08-00, <a href="https://knowledge-center.solaredge.com/sites/kc/files/se-home-load-controller-datasheet-nam.pdf">data sheet</a>):</p>
+<ul>
+<li><strong>Contact:</strong> wire the signal to NO and COM of one of its two outputs. The contacts are potential-free and rated 8 A at 30 V DC.</li>
+<li><strong>Set it as Nonessential,</strong> which is SolarEdge&#39;s default. It then <a href="https://knowledge-center.solaredge.com/sites/kc/files/se-smart-energy-configurations-and-operations-application-note-nam.pdf">switches off for the whole outage</a> and returns to its earlier state when the grid is back.</li>
+<li><strong>Leave it switched on, with no time limit,</strong> when the grid is up. Any schedule or solar-surplus mode set on it would shed the circuits too.</li>
+<li><strong>Place:</strong> indoors, in its own enclosure. It is rated for -10 to +50 C and has no protection against water. It needs 120 or 240 V that stays on in an outage.</li>
+<li><strong>Compatible inverters:</strong> SolarEdge Home Hub and Home Wave, with the SolarEdge Home Network card.</li>
+</ul>
+<p>SolarEdge does not say how quickly the contact opens after the grid fails, what the contact does when the radio link or its own power is lost, how much current the contact needs, or whether its isolation is enough for a Class 2 circuit. These must be tested or confirmed with SolarEdge before the design is fixed.</p>
 <h2 id="base-unit-requirements">Base unit requirements</h2>
 <div class="t"><table>
 <thead>
@@ -286,18 +350,18 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>B1</td>
-<td>Decide for each circuit whether it may be on, and send that as a permit once a second</td>
+<td>Turn the shed signal into a permit for each circuit, and send the permits once a second and at every change</td>
 <td>Remote units open after 3 seconds without one</td>
 </tr>
 <tr>
 <td>B2</td>
-<td>Build each permit in the same loop that makes the decisions, with a counter that goes up by one each time</td>
+<td>Build each permit in the same loop that reads the shed signal, with a counter that goes up by one each time</td>
 <td>A crashed program whose CAN hardware keeps repeating the last message must not look alive</td>
 </tr>
 <tr>
 <td>B3</td>
-<td>Shed the lowest priority first until the load fits, and restore the highest priority first when there is room</td>
-<td>The household chooses what matters. Each circuit has a priority from 1 to 10</td>
+<td>Let a person choose which circuits follow the shed signal, and in what order they come back on. By default every circuit follows it</td>
+<td>A circuit may be in a box for metering or control only</td>
 </tr>
 <tr>
 <td>B4</td>
@@ -306,7 +370,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>B5</td>
-<td>Start with every permit off after a restart, until it knows how much power there is</td>
+<td>Start with every permit off after a restart, until G4 is met</td>
 <td>The safe state is off</td>
 </tr>
 <tr>
@@ -947,16 +1011,16 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <ol>
 <li>Every requirement above verified on the bench, including the tests that insert faults.</li>
 <li>One remote unit run on a real circuit indoors for 30 days without a missed or wrong switching.</li>
-<li>The whole system run with every cable at its real length, including a power cut and a cut trunk cable.</li>
+<li>The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, and real grid outages with the SolarEdge system. The inverter must not trip.</li>
 <li>Field evaluation passed before a box is left in permanent service.</li>
 </ol>
 <h2 id="open-questions">Open questions</h2>
 <p>Decisions that change the requirements:</p>
 <ol>
-<li><strong>What tells the base unit to shed:</strong> a transfer switch or generator, a battery inverter, or its own meter on the main service?</li>
+<li><strong>One shed signal for the whole system, or several?</strong> One is assumed. A SolarEdge site can have up to ten load controllers, so circuits could be shed in groups.</li>
 <li><strong>Base unit hardware and screen:</strong> a bought controller or our own board, and a screen on it, a web page on the home network, or both?</li>
 <li><strong>One CAN bus or one port for each remote unit?</strong> Separate ports keep a damaged cable from stopping every box.</li>
 <li><strong>Province:</strong> it decides who may install this and how the box is approved.</li>
-<li><strong>Values to confirm:</strong> the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2&#39;s 200 mA, and the CAN message list.</li>
+<li><strong>Values to confirm:</strong> the 60 second wait (G4), the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2&#39;s 200 mA, and the CAN message list.</li>
 </ol>
 </main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>
