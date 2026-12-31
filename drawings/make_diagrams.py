@@ -28,12 +28,12 @@ SHEETS = {
 def draw(key, d):
     g = Page(100, 70); v240, ntr = d["v240"], d["n"]; C2 = PUR if v240 else NEU; motor = key == "motor"; both = v240 and ntr
     t, p, box, term, dot = g.text, g.wire, g.box, g.term, g.dot; B_ = dict(w="bold")
-    box(1, 1, 99, 69, r=0, w=3); box(1, 1, 99, 5, "#eef2f4", r=0, w=3)
+    box(1, 1, 99, 69, w=3); box(1, 1, 99, 5, "#eef2f4", w=3)
     t(2, 2.7, "WIRING DIAGRAM / SCHÉMA DE CÂBLAGE", 26, **B_); t(2, 4.2, "LMS-R remote unit. One circuit, one switching module. Channel / canal: ______", 17)
     t(98, 2.7, f"{d['en']} / {d['fr']}", 26, "end", **B_); t(98, 4.2, d["ex"], 17, "end")
     # ---- wiring, left. One column for each big wire, one row for each pair of terminals
     G, N, L2, L1 = 5, (8 if v240 else 10) if ntr else None, 12 if v240 else None, 16; hot = [(L1, RED, "L1")] + ([(L2, PUR, "L2")] if v240 else [])
-    box(2, 13, 52, 47, "#fff7f5", "none"); box(52, 13, 65, 47, "#f2f7fc", "none"); box(2, 13, 65, 47, "none", SOFT, dash=True, r=0); p(SOFT, (52, 13), (52, 47), w=4)
+    box(2, 13, 52, 47, "#fff7f5", "none"); box(52, 13, 65, 47, "#f2f7fc", "none"); box(2, 13, 65, 47, "none", SOFT, dash=True); p(SOFT, (52, 13), (52, 47), w=4)
     t(19, 46.3, "Inside the box / Dans le boîtier", 15, c=SOFT); t(51.3, 46.3, "LINE VOLTAGE / TENSION DU SECTEUR", 15, "end", RED, "bold"); t(64.5, 46.3, "24 V, CLASS 2 / CLASSE 2", 15, "end", LOW, "bold"); t(52, 12.6, "partition", 15, "middle", SOFT)
     box(2, 6, 18, 11, dash=True, c=SOFT); t(19, 7, "Panel / Panneau", 17, **B_); t(19, 8.2, f"{'2' if v240 else '1'}-pole breaker / Disjoncteur {'bipolaire' if v240 else 'unipolaire'}"); t(19, 9.4, "Breaker no. / N° ______    ______ A")
     for x, c, n in hot:
@@ -106,7 +106,7 @@ def draw(key, d):
     y = 41; box(67, y, 98, y+2, "#eef2f4"); t(67.6, y+1.3, "THIS CIRCUIT / CE CIRCUIT", 17, **B_); y += 2
     rows = list(d["rows"]) + [("Contactor screws", "Vis du contacteur", MARK), ("Fuses F1, F2" if v240 else "Fuse F1", "Fusibles" if v240 else "Fusible", "______ A, class CC, 600 V"), ("Size for the outage limit", "Puissance", "____________ W"),
         ("Size while starting", "Au démarrage", "____________ W" + ("" if motor else ", 0 without a motor")), ("Rest time", "Temps de repos", "30 s, or 300 s if the compressor has no delay of its own" if motor else "30 s or more"), ("Priority", "Priorité", "______")]
-    for e, f, s in rows: box(67, y, 98, y+2, "#fff", "#aab4ba", 1, r=0); t(67.6, y+.9, e, 15, **B_); t(67.6, y+1.7, f, 14, c=SOFT); t(77.4, y+1.3, s, 15); y += 2
+    for e, f, s in rows: box(67, y, 98, y+2, "#fff", "#aab4ba", 1); t(67.6, y+.9, e, 15, **B_); t(67.6, y+1.7, f, 14, c=SOFT); t(77.4, y+1.3, s, 15); y += 2
     # ---- legend and warning
     box(2, 57, 65, 59, "#eef2f4"); t(2.6, 58.3, "PARTS / PIÈCES", 16, **B_)
     L = [("K1", "contactor / contacteur"), ("K2", "relay, 24 V / relais, Phoenix PLC-RSC-24DC/21"), ("F1, F2" if v240 else "F1", "fuse / fusible"), ("S1", "override switch / commutateur de commande manuelle"), ("T1", "voltage transformer / transformateur de tension"), ("T2, T3" if both else "T2", "current transformer / transformateur de courant"), ("NC", "opens when K1 is on / contact repos")] + ([("TB", "neutral terminal / borne du neutre")] if ntr else [])
