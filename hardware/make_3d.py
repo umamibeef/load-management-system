@@ -1,4 +1,4 @@
-"""Simple 3D shapes for the three parts KiCad has no model for. Sizes in mm, from the makers' drawings or the footprint outline.
+"""Simple 3D shapes for the parts KiCad has no model for. Sizes in mm, from the makers' drawings or the footprint outline.
 Imported by make_schematic.py."""
 import os, re
 def box(cx, cy, z, w, h, d, rgb, metal=0):
@@ -11,7 +11,9 @@ def rgb():
 def fuse1812(): return box(0, 0, .02, 3.7, 3.2, .8, GREEN) + "".join(box(x*2.05, 0, 0, .45, 3.2, .85, METAL, 1) for x in (1, -1))
 def holder():
     return box(0, 0, 0, 9.7, 5, 1.2, BLACK) + "".join(box(0, y*2.25, 1.2, 9.7, .5, 2.4, BLACK) for y in (1, -1)) + "".join(box(x*3.6, 0, 1.2, 2, 3.4, 2.5, METAL, 1) for x in (1, -1)) + box(0, 0, 1.3, 5.2, 2.6, 2.4, WHITE)
-SHAPES = {"LED_RGB_Guiguang_GL5050RGB01-A": rgb, "Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder": fuse1812, "Fuseholder_Littelfuse_Nano2_154x": holder}
+def usb():   # upright USB-C socket. The seller lists 10.5 mm as its length, taken here as the height. Not checked against the maker's drawing
+    return "".join(box(0, y*1.45, .1, 8.9, .3, 10.4, METAL, 1) for y in (1, -1)) + "".join(box(x*4.3, 0, .1, .3, 3.2, 10.4, METAL, 1) for x in (1, -1)) + box(0, 0, .1, 8.4, 2.7, 3, BLACK) + box(0, 0, 3, 6.6, .7, 6.8, BLACK)
+SHAPES = {"USB_C_Receptacle_G-Switch_GT-USB-7051x": usb, "LED_RGB_Guiguang_GL5050RGB01-A": rgb, "Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder": fuse1812, "Fuseholder_Littelfuse_Nano2_154x": holder}
 def apply():
     os.makedirs("3d", exist_ok=True)
     for n, f in SHAPES.items():

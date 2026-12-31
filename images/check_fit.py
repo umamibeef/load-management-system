@@ -26,7 +26,7 @@ for name,inst,p,ix,ends in D:
     V=[p[k:k+3] for k in range(0,len(p),3)]; ix=ix or list(range(len(V))); F=[ix[k:k+3] for k in range(0,len(ix),3)]
     if ends: key='WIRE '+name[:38]+' @%d,%d'%(ends[0][0],ends[0][1])
     elif inst: key=inst+' '+name[:30]
-    elif re.match('Control board|Metering board',name): key=name[:16]
+    elif re.match('Controller$|Circuit module.*board$',name): key=name[:26]
     else:
         key=name[:34]+' #%d'%len(G) if not re.match('DIN rail,',name) else name[:20]
     g=G.setdefault(key,[[],[],ends,name]); o=len(g[0]); g[0].extend(V); g[1].extend([[a+o for a in t] for t in F])
@@ -39,16 +39,16 @@ def skip(a,b):
     P=lambda x,y:(re.search(x,A) and re.search(y,B)) or (re.search(x,B) and re.search(y,A))
     if P('^Box',r'gland|cable|socket|plug|^\d+\. '): return 1
     if P('gland|Original','gland|Original|^\\d+\\. |M12'): return 1
-    if P('Trunk','Trunk|^14'): return 1
+    if P('Trunk','Trunk|^13'): return 1
     if P('unnamed','.*'): return 1
     if P('Nylon','Clear cover|Steel back'): return 1
     if P('push-on','^\\d+\\. |^Contactor'): return 1
     if P('Wiring duct','Wiring duct|Partition'): return 1
-    if P('^Metering','^Metering|^1[123]\\. |^DIN rail') or P(' plug: |Qwiic plug','^Control board|^(9|1\\d)\\. '): return 1   # a board inside its case, wires in their terminals, plugs in their sockets
+    if P('^Circuit module|^Controller','^Circuit module|^Controller|^Bus|^(9|1\\d)\\. |^DIN rail') or P(' plug: ','^Controller|^(9|1\\d)\\. ') or P('^Bus','^DIN rail|^End bracket'): return 1   # a board inside its case, wires in their terminals, plugs in their sockets
     if P('^Box','Clear door') or P('Partition|Wiring duct|Grommet',r'^(9|1\d)\. ') or P('^DIN rail,','file|Override|relay|KN-P4') or P('^Feedback','^Contactor'): return 1
     lo=r'^(9|1\d)\. '; hv=r'^[123]\. '
     if re.search(lo,A) and re.search(lo,B): return 1
-    if P('^Control board','clip') or P('^Steel back','^Ground terminal|^Box|^Voltage sensor'): return 1  # touching faces; the clamp foot is drawn open in the maker's file; the plate rests on the box
+    if P('^Steel back','^Ground terminal|^Box|^Voltage sensor'): return 1  # touching faces; the clamp foot is drawn open in the maker's file; the plate rests on the box
     return 0
 from collections import defaultdict
 R=[]

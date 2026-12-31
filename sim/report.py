@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs every simulation and writes sim/report.html, one page with everything in it (needs ngspice). Takes about 20 seconds."""
+"""Runs every simulation and writes sim/report.html, one page with everything in it (needs ngspice). Takes about 30 seconds."""
 import csv, html, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import transistors as T
@@ -44,7 +44,7 @@ def curve(temp):
 
 if __name__ == "__main__":
     ex = ThreadPoolExecutor(5); run = lambda f: subprocess.run([sys.executable, f"{H}/{f}"], capture_output=True, text=True)
-    jt, jw = ex.submit(run, "transistors.py"), ex.submit(run, "watchdog.py"); jf = ex.submit(run, "supply_fault.py"); jm, jx = ex.submit(run, "metering_input.py"), ex.submit(run, "miswired_channel.py"); jc = [ex.submit(curve, t) for t in (-40, 25, 85)]
+    jt, jw = ex.submit(run, "transistors.py"), ex.submit(run, "watchdog.py"); jf = ex.submit(run, "supply_fault.py"); jm, jx = ex.submit(run, "metering_input.py"), ex.submit(run, "miswired_channel.py"); jn, js = ex.submit(run, "numbering.py"), ex.submit(run, "can_star.py"); jc = [ex.submit(curve, t) for t in (-40, 25, 85)]
     sh = "Lw x1 y1 0.7u\nRw y1 z1 0.1\nSsh z1 0 c 0 SW\n.model SW SW(VT=0.5 RON=0.1 ROFF=1e9)\nVk c 0 PULSE(0 1 5u 10n 10n 100u 1m)"
     ws = ex.submit(wave, sh, "i(Vm1)", ".tran 2n 11u"); wo = ex.submit(wave, "", "v(o1)", ".tran 0.05u 80u", "Vwd wd 0 PULSE(0 3.3 10u 0.1u 0.1u 30u 1m)")
     chart("current_limit", "Current an output can deliver", list(zip(("-40 °C", "25 °C", "85 °C"), [j.result() for j in jc])), (0, 28), (0, 25), range(0, 29, 4), range(0, 26, 5), "Output voltage, V (0 is a dead short). Trunk at 28 V.", "Current, mA", ((14, 7.5, "The relay needs about 10 mA", "middle"),), (" V", " mA"))
@@ -74,7 +74,10 @@ if __name__ == "__main__":
     XR = [[c.strip() for c in re.split(r"\|", l)] for l in x.stdout.splitlines()[1:-1]]; xs = x.stdout.splitlines()[-1]; xgood = x.returncode == 0 and " 0 are missed" in xs
     if len(XR) != 24: raise SystemExit(f"expected 24 wire orders, got {len(XR)}: {x.stderr}")
     mt = re.search(r"worst with 5 % capacitors ([\d.]+) degrees = ([\d.]+) %", m.stdout).groups()
-    good = not nfail and w.returncode == 0 and mgood and xgood
+    nu, cs = jn.result(), js.result(); NR = [[c.strip() for c in l.split("|")] for l in nu.stdout.splitlines()[:-1]]; ns = nu.stdout.splitlines()[-1]; CR = [[c.strip() for c in l.split("|")] for l in cs.stdout.splitlines()[1:-1]]
+    if len(CR) != 14 or nu.stderr or cs.stderr: raise SystemExit(nu.stderr+cs.stderr)
+    NW = {"ok": "Works", "caught": "Caught", "MISSED": '<span class="bad">Not caught</span>'}
+    good = not nfail and w.returncode == 0 and mgood and xgood and nu.returncode == 0 and cs.returncode == 0
     open(H+"/report.html", "w").write(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Load Shedder remote unit, simulation report</title>
 <style>
@@ -91,7 +94,7 @@ figure {{ margin:20px 0; background:var(--card); padding:14px }} figcaption {{ f
 details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {{ font-size:14px }}
 </style></head><body><main>
 <h1>Load Shedder remote unit, simulation report</h1>
-<div class="sum"><b>{npass} of {npass+nfail} checks on the transistor circuits pass. The calculated watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its 100 ms limit. The metering inputs {'pass' if mgood else 'FAIL'} all {mok} cases. {'Every' if xgood else 'NOT every'} wrongly wired CHANNEL plug is caught.</b><br>These are simulations and calculations. No board has been built or measured.</div>
+<div class="sum"><b>{npass} of {npass+nfail} checks on the transistor circuits pass. The calculated watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its 100 ms limit. The metering inputs {'pass' if mgood else 'FAIL'} all {mok} cases. {'Every' if xgood else 'NOT every'} wrong order of a module's contactor wires is caught. CAN at 50 kbit/s {'works' if cs.returncode == 0 else 'FAILS'} with a separate cable to each box.</b><br>These are simulations and calculations. No board has been built or measured.</div>
 <ul>
 <li>The relay gets at least {min(f(r, 'relay V') for r in lo):.1f} V with 20 V at J1. It needs 18.5 V.</li>
 <li>A shorted output is held to {span(S, 'short mA')} mA, and the other three stay on.</li>
@@ -100,8 +103,8 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 <li>{len(keepwd)} of the {len(F)} faults tried leave the master switch stuck on. If the processor then hangs with an output commanded on, that output stays on. The master switch test is there to find these faults first.</li>
 </ul>
 <h2>What was simulated</h2>
-{table(("Circuit", "Method", "Limits"), [("Master switch and four outputs", "ngspice, with Diodes Inc's models of the three transistor types", "The relay is modelled as 2.7 kΩ, which draws 9 mA at 24 V. The MMBT5551 on the parts list is made by onsemi, so its model is a near match."), ("CAN light", "ngspice, same models", "The LED model is generic."), ("Watchdog timing", "Worst-case calculation from TI's data for the same type of chip", "The chip itself is not simulated, so its behaviour at power-up is unknown.")])}
-<p>The 3.3 V converter, the switchover between trunk and USB power, the inputs, the CAN signals and surges were not simulated. Faults in the watchdog chip, the 3.3 V supply and the processor were reviewed by hand. That review is in the PRD.</p>
+{table(("Circuit", "Method", "Limits"), [("Master switch and four outputs", "ngspice, with Diodes Inc's models of the three transistor types", "The relay is modelled as 2.7 kΩ, which draws 9 mA at 24 V. The MMBT5551 on the parts list is made by onsemi, so its model is a near match."), ("CAN light", "ngspice, same models", "The LED model is generic."), ("CAN cables", "ngspice, ideal cables with echoes and no loss", "Real cable loses some signal, which shortens the echoes. The driver and the cable are typical values, not measured."), ("Watchdog timing", "Worst-case calculation from TI's data for the same type of chip", "The chip itself is not simulated, so its behaviour at power-up is unknown.")])}
+<p>The 3.3 V converter, the switchover between trunk and USB power, the button and feedback inputs, and surges on the trunk were not simulated. Faults in the watchdog chip, the 3.3 V supply and the processor were reviewed by hand. That review is in the PRD.</p>
 <h2>Outputs on, off and shorted</h2>
 <p>Covers {len(S)} combinations of supply voltage, temperature from -40 to 85 °C, and weak or typical transistors.</p>
 {table(("Check", "Worst result", "Limit", ""), [
@@ -120,12 +123,12 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 <h2>Power arriving with the processor dead</h2>
 {table(("How the 24 V arrives", "Highest output voltage", ""), [(n, re.search(r"peaks at (.*)", next(l for l in L if k in l))[1], ok(k)) for n, k in (("Plugged in, rising in 10 µs", "fast plug-in"), ("Rising slowly over 10 ms", "(slow"))])}
 <h2>One failed part at a time</h2>
-<p>Every part of the master switch and of output 1 was shorted and opened in turn, {len(F)} faults in all, at the highest trunk voltage and 25 °C. The other three outputs use the same circuit.</p>
+<p>Every part of the controller's master switch and of one module's output was shorted and opened in turn, {len(F)} faults in all, at the highest trunk voltage and 25 °C. The other three outputs use the same circuit.</p>
 {table(("What was stopped", "Faults that leave an output on", "Which"), [("The command and the heartbeat", str(sum(f(r, "both off V") > 2 for r in F)), ""), ("The command only", str(len(keepcmd)), ", ".join(keepcmd)), ("The heartbeat only", str(len(keepwd)), ", ".join(keepwd))])}
-<p>The faults in the second row fail one output's own switch. Those in the third row fail the master switch. In both cases the matching sense pin reads about 2.4 V when it should read 0, so the firmware can report the fault.</p>
+<p>The faults in the second row fail one output's own switch. Those in the third row fail the master switch. In both cases the matching check pin reads on when it should read off, so the firmware can report the fault.</p>
 <details><summary>All {len(F)} faults</summary>{faults}</details>
-<h2>Processor pins</h2>
-<p>The processor reads each output and the master rail through a 100 kΩ and 10 kΩ divider. If a 100 kΩ resistor shorts, about 27 V reaches the divider's midpoint. A 10 kΩ resistor in front of each pin (R93 to R97) keeps the current low. The limit used here is 3 mA. The pin's own protection is modelled as a generic diode to 3.3 V.</p>
+<h2>Pins that read the 24 V</h2>
+<p>The processor reads the master rail, and each module's converter chip reads its own output, through a divider. If the top resistor shorts, about 27 V reaches the middle of the divider. A 10 kΩ resistor in front of each pin (R93 on the controller, R27 on the module) keeps the current low. The limit used here is 3 mA. The pin's own protection is modelled as a generic diode to 3.3 V.</p>
 {table(("Fault", "Current into the pin"), [(name(r), f"{f(r, 'worst pin current mA'):.2f} mA") for r in P])}
 <p class="note">Every other fault puts less than 0.05 mA into a pin.</p>
 <h2>Watchdog timing</h2>
@@ -135,15 +138,22 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 {table(("Case", "Calculated", ""), [(l.split(": ", 2)[1], l.split(": ", 2)[2], '<span class="ok">Pass</span>' if l.startswith("pass") else '<span class="bad">FAIL</span>') for l in jf.result().stdout.strip().splitlines()])}
 <h2>CAN light</h2>
 {table(("Temperature", "Current when lit", ""), [(f"{a} °C", f"{b} mA", ok(f"] {int(a):3} C: {b} mA on")) for a, b in can])}
-<h2>A CHANNEL plug wired in the wrong order</h2>
+<h2>A module's contactor wires in the wrong order</h2>
 <p>The relay's two wires and the feedback contact's two wires were tried in all 24 orders. The last column is what the firmware's wiring check would say. That firmware is not written yet.</p>
 <p><b>{xs.capitalize()}.</b> In two of the orders the relay sits between COM and GND, so the load turns on with the output off.</p>
 <details><summary>All 24 orders</summary>{table(("OUT, GND, COM, FB", "Output off", "Output on", "Wiring check"), [(", ".join(re.split(r"  +", a)), b_, c_, d_) for a, b_, c_, d_ in XR])}</details>
-<h2>Metering board inputs</h2>
+<h2>Voltage and current inputs of a module</h2>
 <p>Both sensor inputs were run in normal use, with a grounded sensor, a 6 kV surge on the mains, 8 kV static, 28 V DC on the sensor terminals, wires swapped, and each part failing one at a time. {mok} cases were judged. {'All pass' if mgood else 'NOT all pass'}. The two inputs match in timing to {mt[0]} degrees at worst, which is {mt[1]} % in watts at a power factor of 0.5, before calibration.</p>
 <details><summary>Every case</summary><pre style="overflow-x:auto;font-size:12px">{esc(m.stdout)}</pre></details>
+<h2>How the modules number themselves</h2>
+<p>Every gap, missing module, loose contact and short on the two numbering wires was tried. The firmware refuses to switch anything unless exactly modules 0 to n-1 answer. <b>{ns.capitalize()}.</b></p>
+<p>Not caught: the first of four modules with a numbering contact shorted to 3.3 V, which moves every number by one or more, and a fifth module, which repeats number 0. Never fit more than four, and confirm each circuit by switching it at commissioning.</p>
+<details><summary>All {len(NR)} cases</summary>{table(("Case", "Where", "Circuits set up", "Number each module takes", "Result"), [(a.capitalize(), b_, c_, d_, NW[e_]) for a, b_, c_, d_, e_ in NR])}</details>
+<h2>CAN with a cable to each box</h2>
+<p>The boxes sit where the appliance cables are, so each one gets its own cable from the base unit. Echoes come back from the ends of such cables. In every box, R1 and C32 absorb them. The table shows how long the line takes to settle after each bit, for the worst sender. At 50 kbit/s about 15 µs are available.</p>
+{table(("Cables", "Settles within, µs", "Lowest signal, V", "20 kbit/s", "50 kbit/s", "125 kbit/s", "250 kbit/s"), CR)}
 <h2>To measure on the first board</h2>
-<ul><li>How long the outputs take to drop with the heartbeat stuck high, then stuck low</li><li>That the outputs stay off through power-up, reset and programming</li><li>Current and temperature of a shorted output, and that it recovers</li><li>The current the relay draws, and the voltage at which it drops out</li></ul>
+<ul><li>How long the outputs take to drop with the heartbeat stuck high, then stuck low</li><li>That the outputs stay off through power-up, reset and programming</li><li>Current and temperature of a shorted output, and that it recovers</li><li>The current the relay draws, and the voltage at which it drops out</li><li>CAN errors with the real cables, all boxes connected</li></ul>
 <p class="note">To run everything again: <code>python3 sim/report.py</code>. The numbers are in <code>sim/results</code> and the transistor models in <code>sim/models</code>.</p>
 </main><script>
 document.querySelectorAll(".plot").forEach(p => {{

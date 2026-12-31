@@ -101,19 +101,28 @@ screwplug(4, 3.81, 16.03, 11.1, 16.1, 2.6, "plug4"); screwplug(5, 3.81, 19.84, 1
 for n in (4, 5):   # Molex KK 254 crimp housing 22-01-3047 / 22-01-3057, size approximate
     w = 2.54*n; xs = [2.54*(i-(n-1)/2) for i in range(n)]
     save(f"kk{n}", ("#eceae0", B(-w/2, -2.6, 2.6, w, 5.3, 12.7).cut([B(x-.8, -.9, 14, 1.6, 1.8, 2) for x in xs])))
-# --- Phoenix BC 17,8 case on the rail: 17.8 wide, 89.7 tall, 62.2 deep, stepped at both ends for its terminals. Outline from the data sheet, details approximate.
-# Drawn see-through so that the board inside shows. Origin: middle of the rail, the rail's front face
-half = [(44.85, 1), (44.85, 13), (31.8, 13), (31.8, 30), (21.6, 30), (21.6, 62.2)]; H_ = prism([(-y, z) for y, z in half]+[(y, z) for y, z in half[::-1]], -8.8, 17.6)
-clip_ = B(-8.8, -17.8, .2, 17.6, 35.6, 3.2)
-term = [B(-8.3, s*37.9-5.7, 13.2, 16.6, 11.4, 17.3).cut([C(x, s*37.9, 26, 1.9, 8) for x in (-5, 0, 5)]+[B(x-1.5, s*42.9-2, 17, 3, 4, 4) for x in (-5, 0, 5)]) for s in (-1, 1)]+[B(-8.3, s*27.6-5.4, 30.2, 16.6, 10.8, 17.3).cut([C(x, s*27.6, 43, 1.9, 8) for x in (-5, 0, 5)]+[B(x-1.5, s*32.6-2, 34, 3, 4, 4) for x in (-5, 0, 5)]) for s in (-1, 1)]
-save("bc178", ("#8f989d", H_.common(B(-9, -50, 0, 18, 100, 54.5)).cut(clip_), .32), ("#cfe6f2", H_.common(B(-9, -50, 54.5, 18, 100, 9)), .3), ("#2e7d32", Part.makeCompound(term)),
-     (STEEL, Part.makeCompound([C(x, s*y, z, 1.8, .6) for x in (-5, 0, 5) for s in (-1, 1) for y, z in ((37.9, 26), (27.6, 43))])))
-save("qwiic", ("#eceae0", B(-3, 0, .3, 6, 5.5, 2.5)))   # JST SH 4-pin housing. Lies flat, its wires leave upward, away from the board. Size approximate
+# --- Phoenix BC cases on the upright rail: 89.7 across, 62.2 deep, stepped at both ends. Outline from the data sheet, details approximate. Drawn see-through so that the board inside shows.
+# Origin: middle of the rail across, the middle of the case along it, the rail's front face
+def across(half, h): return Part.Face(Part.makePolygon([V(-x, -h/2, z) for x, z in half]+[V(x, -h/2, z) for x, z in half[::-1]]+[V(-half[0][0], -h/2, half[0][1])])).extrude(V(0, h, 0))
+def foot(h): return B(-17.8, -h/2-1, .2, 35.6, h+2, 3.2)
+H_ = across([(44.85, 1), (44.85, 13), (31.8, 13), (31.8, 30), (21.6, 30), (21.6, 62.2)], 17.6)
+term, scr = [], []   # screw terminals Phoenix MKDSO 2,5/3 at both ends, in two steps
+for s_ in (-1, 1):
+    for x, w, z in ((37.9, 11.4, 13.2), (27.6, 10.8, 30.2)):
+        term.append(B(s_*x-w/2, -8.3, z, w, 16.6, 17.3).cut([C(s_*x, y, z+12.8, 1.9, 8) for y in (-5, 0, 5)]+[B(s_*(x+w/2)-2, y-1.5, z+3.8, 4, 3, 4) for y in (-5, 0, 5)])); scr += [C(s_*x, y, z+12.8, 1.8, .6) for y in (-5, 0, 5)]
+def trim(s, lo, hi): return s.common(B(-50, -60, lo, 100, 120, hi-lo))
+GREY, BASE, LID = "#c6cbca", "#23282b", "#cfe6f2"   # light grey top, black base and a clear lid, as Phoenix sells them
+hollow = B(-20.4, -7.6, 4, 40.8, 15.2, 60)
+save("bc178", (BASE, trim(H_, 0, 13).cut([foot(17.6), hollow])), (GREY, trim(H_, 13, 58).cut(hollow)), (LID, trim(H_, 58, 62.2), .12), ("#2e7d32", Part.makeCompound(term)), (STEEL, Part.makeCompound(scr)))
+b = across([(44.85, 1), (44.85, 13), (33.8, 13), (33.8, 46), (22.5, 46), (22.5, 62.2)], 71.4)
+room = fuse(B(-43.4, -34.5, 4, 86.8, 69, 9.1), B(-32.2, -34.5, 13, 64.4, 69, 31.4), B(-20.6, -34.5, 40, 41.2, 69, 30))
+vents = [B(s_*28.2-3.6, -28+7*i, 40, 7.2, 1.6, 10) for s_ in (-1, 1) for i in range(9)]
+fill = [B(s_*39.4-5.4, .1, 13, 10.8, 35.4, 31) for s_ in (-1, 1)]   # filler plugs, 35.6 mm, over the empty upper half of each connector strip
+save("bc716", (BASE, trim(b, 0, 13).cut([foot(71.4), room])), (GREY, trim(b, 13, 60).cut([room]+vents)), (GREY, Part.makeCompound([f.cut(B(-43.3, .8, 12, 86.6, 34, 30.5)) for f in fill])), (LID, trim(b, 60, 62.2), .12))
 # --- WAGO 221-413: 18.8 x 18.6 x 8.4. Wires enter at the top (+y). Origin: middle
 b = prism([(-9.3, 0), (9.3, 0), (9.3, 6.4), (7.4, 8.4), (-7.6, 8.4), (-9.3, 6)], -9.4, 18.8).cut([B(-8.7+6.0*i, -6.5, 1, 5.4, 17, 4.6) for i in range(3)])
 save("wago", ("#dfe7ea", b, .45), ("#ef6a1a", Part.makeCompound([rnd(B(-8.8+6.0*i, -3.6, 6.2, 5.6, 12.6, 2.3), .6, up) for i in range(3)])), (COPPER, B(-8.6, -6.2, 1.2, 17.2, 3, 1)))
-# --- Hammond 1427DINCLIP (origin: rail centre, board face) and Lapp SKINTOP ST NPT glands (1 in and 3/4 in reduced). Gland: outside of the wall at y = 0, pointing up
-s = Part.read(f"{HERE}/models/1427DINCLIP.stp"); s.translate(V(20.9, 0, -5)); s.transformShape(FreeCAD.Matrix(0, 0, 1, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 1)); save("clip", ("#2a2f33", s), tol=.15)
+# --- Lapp SKINTOP ST NPT glands (1 in and 3/4 in reduced). Gland: outside of the wall at y = 0, pointing up
 for n, af, thr, L, tl, bore in (("gland1", 42, 33, 60, 15, 20), ("gland34", 33, 26.4, 53, 15, 14)):
     body = fuse(hexa(0, af, 9), C(0, 9, 0, af*.45, 7, "y"), hexa(16, af*.95, 16), C(0, 32, 0, af*.42, L-tl-32, "y"), C(0, -tl, 0, thr/2, tl, "y")).cut(C(0, -tl-1, 0, bore/2, L+2, "y"))
     save(n, ("#33383c", body), ("#4a5156", hexa(-11.5, af, 6).cut(C(0, -13, 0, thr/2, 9, "y"))))

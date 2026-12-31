@@ -27,7 +27,7 @@ def join(bd, no_via=(), via=(.6, .3), width=.25, gap=.205, say=True, small=6):
         for z in zones:
             if z.IsOnLayer(l) and z.GetNetname() != G: s = pcbnew.SHAPE_POLY_SET(z.Outline()); s.Inflate(mm(r+.26), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, mm(.01)); paint(bar[k], s); s.Inflate(mm(R-r), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, mm(.01)); paint(vbar, s)
     o = pcbnew.SHAPE_POLY_SET(); bd.GetBoardPolygonOutlines(o, False) if bd.GetBoardPolygonOutlines.__code__.co_argcount > 1 else bd.GetBoardPolygonOutlines(o)
-    s = pcbnew.SHAPE_POLY_SET(o); s.Deflate(mm(.55+r), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, mm(.01)); ins = np.zeros((NX, NY), bool); paint(ins, s); bar = [b | ~ins for b in bar]; vbar |= ~ins
+    s = pcbnew.SHAPE_POLY_SET(o); s.Deflate(mm(.55+r), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, mm(.01)); ins = np.zeros((NX, NY), bool); paint(ins, s); bar = [b | ~ins for b in bar]; s.Deflate(mm(R-r), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, mm(.01)); vin = np.zeros((NX, NY), bool); paint(vin, s); vbar |= ~vin
     for p in pads:
         if p.GetDrillSize().x: s = pcbnew.SHAPE_POLY_SET(); p.TransformShapeToPolygon(s, LAY[0], mm(max(0, .25+via[1]/2)), mm(.01), pcbnew.ERROR_OUTSIDE); paint(vbar, s)
     for t in bd.GetTracks():

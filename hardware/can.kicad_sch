@@ -450,6 +450,162 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "LS-parts:C_4n7_TH"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7n 100V X7R"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LS-parts:C_Disc_D3.8mm_W2.6mm_P2.50mm"
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C315C472K1R5TA" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "C_4n7_TH_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_4n7_TH_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "LS-parts:GND"
 		(power global)
 		(pin_numbers
@@ -555,173 +711,6 @@
 					)
 				)
 				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-(symbol "LS-parts:Jumper_120R"
-		(pin_numbers
-			(hide yes)
-		)
-		(pin_names
-			(offset 0)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "JP"
-			(at 0 2.794 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Fit to terminate"
-			(at 0 -2.286 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LS-parts:PinHeader_1x02_P2.54mm_Vertical"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Jumper, 2-pole, open"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "Jumper SPST"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PZ254V-11-02P" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "Jumper_120R_0_0"
-			(circle
-				(center -2.032 0)
-				(radius 0.508)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(circle
-				(center 2.032 0)
-				(radius 0.508)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "Jumper_120R_0_1"
-			(arc
-				(start -1.524 1.27)
-				(mid 0 1.778)
-				(end 1.524 1.27)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "Jumper_120R_1_1"
-			(pin passive line
-				(at -5.08 0 0)
-				(length 2.54)
-				(name "A"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 5.08 0 180)
-				(length 2.54)
-				(name "B"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1636,9 +1625,9 @@
 (wire (pts (xy 68.58 71.12) (xy 63.5 71.12)) (stroke (width 0) (type default)) (uuid "b2d1660f-98aa-5f1e-ae21-1117c3115372"))
 (wire (pts (xy 88.9 63.5) (xy 165.1 63.5)) (stroke (width 0) (type default)) (uuid "a57d249f-cd6d-5fe1-85f5-1abd15572544"))
 (wire (pts (xy 88.9 68.58) (xy 165.1 68.58)) (stroke (width 0) (type default)) (uuid "64d68297-4e4b-576d-9d21-d07379510fb9"))
-(wire (pts (xy 104.14 50.8) (xy 101.6 50.8)) (stroke (width 0) (type default)) (uuid "0be0c053-7240-5d46-88cb-d9c82daa9c30"))
+(wire (pts (xy 105.41 50.8) (xy 101.6 50.8)) (stroke (width 0) (type default)) (uuid "4186b81f-5b5e-563a-bda3-899318c942c5"))
 (wire (pts (xy 101.6 50.8) (xy 101.6 63.5)) (stroke (width 0) (type default)) (uuid "a4f42b1b-afc2-5c73-8bea-a8bebe0cf0de"))
-(wire (pts (xy 114.3 50.8) (xy 124.46 50.8)) (stroke (width 0) (type default)) (uuid "8e0eacbd-d647-54fb-b255-e09b214f087e"))
+(wire (pts (xy 113.03 50.8) (xy 124.46 50.8)) (stroke (width 0) (type default)) (uuid "40d078c6-0abb-523c-ae2f-45d730f98a81"))
 (wire (pts (xy 124.46 50.8) (xy 124.46 53.34)) (stroke (width 0) (type default)) (uuid "bf152087-d9ee-5118-9219-ce1c6d9f9c0e"))
 (wire (pts (xy 124.46 60.96) (xy 124.46 68.58)) (stroke (width 0) (type default)) (uuid "a5aa76b3-a93e-58bc-bb12-746532114545"))
 (wire (pts (xy 137.16 63.5) (xy 137.16 72.39)) (stroke (width 0) (type default)) (uuid "3da324cd-5bf2-5ebd-afa3-39460ed3e762"))
@@ -1652,7 +1641,7 @@
 (junction (at 124.46 68.58) (diameter 0) (color 0 0 0 0) (uuid "328791e9-e9cf-5708-85be-d994b96f859f"))
 (junction (at 137.16 63.5) (diameter 0) (color 0 0 0 0) (uuid "393caee5-4c07-5099-8698-6f8107e6dee6"))
 (junction (at 152.4 68.58) (diameter 0) (color 0 0 0 0) (uuid "ee2cc4b7-8341-5f68-958d-f878f6343d87"))
-(text "CAN TRUNK: surge clamps at the connector, termination only on the last box." (exclude_from_sim no) (at 17.780 20.320 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "94ad38e7-6ac4-5408-a9d4-2f8f6213c197"))
+(text "CAN TRUNK: surge clamps at the connector. R1 and C32 absorb echoes, so each box can have its own cable from the base unit. Run at 50 kbit/s." (exclude_from_sim no) (at 17.780 20.320 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "6aea34a5-a3da-56a1-890c-83a8ceb137d6"))
 (global_label "CAN_TX" (shape passive) (at 66.04 60.96 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6b041659-012d-5987-a1d1-9c5594f75002") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "CAN_RX" (shape passive) (at 66.04 66.04 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ef37dfe5-5818-53c7-bd33-fc4ab0ce8e85") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "LS-parts:+3V3") (at 78.74 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a1448413-c5b8-5e62-9866-25f503711af9") (property "Reference" "#PWR044" (at 78.74 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 78.74 50.800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 78.74 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 78.74 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "7b184448-e83b-5cbc-98a0-e1395a56985d")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR044") (unit 1)))))
@@ -1661,7 +1650,7 @@
 (symbol (lib_id "LS-parts:GND") (at 63.5 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "31ce58a2-cd84-55f8-91c8-95f773bdc4be") (property "Reference" "#PWR046" (at 63.5 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 63.5 81.280 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 63.5 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 63.5 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "df115cf9-cd7c-5069-bb9c-a251f866d0e9")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR046") (unit 1)))))
 (global_label "CANH" (shape passive) (at 165.1 63.5 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e07c33a1-2fd5-5888-acfb-0a4a322d6fca") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "CANL" (shape passive) (at 165.1 68.58 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a03bfb09-fca3-5027-9bf4-edf7e48dfcc6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LS-parts:Jumper_120R") (at 109.22 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "962afc37-6a4a-5c89-a458-00344e0d2a1f") (property "Reference" "JP1" (at 104.140 44.196 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Fit to terminate" (at 104.140 46.482 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:PinHeader_1x02_P2.54mm_Vertical" (at 109.220 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 109.220 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "PZ254V-11-02P" (at 109.220 50.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "08924c15-1d02-512e-816f-46e1405f931f"))(pin "2" (uuid "c70752a1-6ebd-5b15-9f09-2f722694265e"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "JP1") (unit 1)))))
+(symbol (lib_id "LS-parts:C_4n7_TH") (at 109.22 50.8 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a5c4eafa-d934-52d4-aafb-0efdf79cc570") (property "Reference" "C32" (at 109.220 47.400 90) (effects (font (size 1.27 1.27))))(property "Value" "4.7n 100V X7R" (at 109.220 54.200 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LS-parts:C_Disc_D3.8mm_W2.6mm_P2.50mm" (at 109.220 50.800 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 109.220 50.800 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "C315C472K1R5TA" (at 109.220 50.800 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "7da33e93-ba17-51d0-9a0c-648cd8cca2d5"))(pin "2" (uuid "88838156-e7b6-54e0-9977-1b7540b69b0d"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "C32") (unit 1)))))
 (symbol (lib_id "LS-parts:R_1206") (at 124.46 57.15 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3bcba39e-2989-5f5b-af3b-c6ee4624e7fb") (property "Reference" "R1" (at 127.000 55.880 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "120 0.25W" (at 127.000 58.420 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder" (at 124.460 57.150 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 124.460 57.150 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "d491feeb-eee5-5cf0-9b1f-e86f1353a11d"))(pin "2" (uuid "d623acd8-a45a-549a-8abc-638d8404664a"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "R1") (unit 1)))))
 (symbol (lib_id "LS-parts:GND") (at 137.16 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "81f513ff-4ab6-5ce1-ad3d-a3fe5f712fad") (property "Reference" "#PWR047" (at 137.16 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 137.16 85.090 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 137.16 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 137.16 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "60287c98-71a5-5b69-9dba-f2cc4927f208")) (instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR047") (unit 1)))))
 (symbol (lib_id "LS-parts:SMBJ33CA") (at 137.16 76.2 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b4050bab-91f3-572b-b2eb-33badfecc34f") (property "Reference" "D5" (at 139.700 74.930 90) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "SMBJ33CA" (at 139.700 77.470 90) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LS-parts:D_SMB_Handsoldering" (at 137.160 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 137.160 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "SMBJ33CA" (at 137.160 76.200 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a4054369-ca36-5523-9fd8-3c3e13fc01e1"))(pin "2" (uuid "955fe96f-21f6-5fda-a9aa-0c5d15d702a9"))(instances (project "LS-RU-CTRL" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "D5") (unit 1)))))

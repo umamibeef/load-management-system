@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Writes the KiCad schematic, project library and footprints for the metering board, LS-RU-METER.
-Uses the same helper as the control board, ../hardware/kisch.py. Stop running it once the schematic is edited by hand: it overwrites."""
+"""Writes the KiCad schematic, project library and footprints for the circuit module, LS-RU-METER.
+Uses the same helper as the controller, ../hardware/kisch.py. Stop running it once the schematic is edited by hand: it overwrites."""
 import os, re, shutil, subprocess, sys, tempfile
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, "../hardware")
 from kisch import *
@@ -16,7 +16,7 @@ dev("R_0805", "R", "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder", v
 dev("TVS_43", "D_TVS", "Diode_SMD:D_SOD-123F", mpn="SMF4L43CA", value="SMF4L43CA"); dev("TVS_5", "D_Zener", "Diode_SMD:D_SOD-123F", mpn="SMF5.0A", value="SMF5.0A")
 dev("LED_G", "LED", "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder", mpn="XL-2012SYGC", value="yellow-green")
 dev("Crystal_8M", "Crystal", "Crystal:Crystal_SMD_HC49-SD", mpn="ECS-81.92-18-5PLX-AGN-TR", value="8.192 MHz")
-# the terminals of the BC 17,8 case. R sits at the left end of the board and L at the right end, seen from the parts
+# the sensor terminals of the BC 17,8 case, at the left end of the board seen from the parts. Power and data come through the rail
 for n, m in (("Terminal_R", "2854092"), ("Terminal_L", "2854102")): add(n, std("Connector", "Screw_Terminal_01x03", n), mpn=m); pr.lib[n] = setprop(pr.lib[n], "Footprint", "LS-parts:Phoenix_MKDSO_2.5_3_"+n[-1])
 add("Rail_Pins", std("Connector_Generic", "Conn_02x09_Odd_Even", "Rail_Pins"), "Connector_PinHeader_2.54mm:PinHeader_2x09_P2.54mm_Horizontal", mpn="TSW-109-08-G-D-RA")
 for n in ("GND", "+3V3", "PWR_FLAG"): add(n, std("power", n))
@@ -25,26 +25,47 @@ L, R = -12.7, 12.7
 add("SC18IS602B", custom("SC18IS602B", "U", 10.16, 12.7, [("12","VDD","power_in",0,15.24,270), ("4","VSS","power_in",0,-15.24,90), ("7","SDA","bidirectional",L,10.16,0), ("8","SCL","input",L,7.62,0), ("3","~{RESET}","input",L,2.54,0), ("14","A0","input",L,-2.54,0), ("15","A1","input",L,-5.08,0), ("16","A2","input",L,-7.62,0),
     ("1","~{SS0}","output",R,10.16,180), ("2","~{SS1}","output",R,7.62,180), ("11","SPICLK","output",R,5.08,180), ("6","MOSI","output",R,2.54,180), ("5","MISO","input",R,0,180), ("9","~{INT}","open_collector",R,-5.08,180), ("10","SS2","output",R,-7.62,180), ("13","SS3","output",R,-10.16,180)]),
     "Package_SO:TSSOP-16_4.4x5mm_P0.65mm", mpn="SC18IS602BIPW,128")
-add("Channel_Dial", std("Switch", "SW_Coded_SH-7010", "Channel_Dial"), mpn="94HAB10RAT", value="Channel")
-pr.lib["Channel_Dial"] = setprop(pr.lib["Channel_Dial"], "Footprint", "LS-parts:Grayhill_94H_RA")
+S89, S23 = "Package_TO_SOT_SMD:SOT-89-3_Handsoldering", "Package_TO_SOT_SMD:SOT-23_Handsoldering"
+add("BCX53-16", std("Transistor_BJT", "BCX53", "BCX53-16"), S89, mpn="BCX53-16"); add("MMBT5551", std("Transistor_BJT", "MMBT5551L", "MMBT5551"), S23, mpn="MMBT5551LT1G"); add("MMBT5401", std("Transistor_BJT", "MMBT3906", "MMBT5401"), S23, mpn="MMBT5401")
+add("LTV-354T-A", std("Isolator", "LTV-354T", "LTV-354T-A"), "Package_SO:SO-4_4.4x3.6mm_P2.54mm", mpn="LTV-354T-A")
+dev("R_3k3_1210", "R", "Resistor_SMD:R_1210_3225Metric_Pad1.30x2.65mm_HandSolder", mpn="RC1210FR-073K3L", value="3.3k 0.5W")
+add("74HC4052", custom("74HC4052", "U", 10.16, 15.24, [("16","VCC","power_in",-2.54,17.78,270), ("8","GND","power_in",2.54,-17.78,90), ("7","VEE","power_in",-2.54,-17.78,90), ("13","X","passive",R,10.16,180), ("3","Y","passive",R,-2.54,180), ("10","A","input",L,-7.62,0), ("9","B","input",L,-10.16,0), ("6","~{E}","input",L,-12.7,0),
+    ("12","X0","passive",L,12.7,0), ("14","X1","passive",L,10.16,0), ("15","X2","passive",L,7.62,0), ("11","X3","passive",L,5.08,0), ("1","Y0","passive",L,2.54,0), ("5","Y1","passive",L,0,0), ("2","Y2","passive",L,-2.54,0), ("4","Y3","passive",L,-5.08,0)]), "Package_SO:TSSOP-16_4.4x5mm_P0.65mm", mpn="74HC4052PW")
+add("74LVC1G04", custom("74LVC1G04", "U", 5.08, 5.08, [("5","VCC","power_in",0,7.62,270), ("3","GND","power_in",0,-7.62,90), ("2","A","input",-7.62,0,0), ("4","Y","output",7.62,0,180), ("1","NC","no_connect",-7.62,-2.54,0)]), "Package_TO_SOT_SMD:SOT-23-5_HandSoldering", mpn="74LVC1G04GV")
 def two(s, sym, ref, x, y, a, b, val=None, rot=0, q=()): s.place(ref, sym, x, y, {"1": a, "2": b}, rot=rot, val=val, quiet=q)
 
-# ---------------------------------------------------------------- the link sockets, the channel number and the I2C to SPI converter
-s = Sheet(pr, "link", "Link sockets, channel number and converter", "A4")
-s.text("LINK: the cable from J6 on the control board", 4, 4)
-s.place("J3", "Terminal_L", 14, 10, {"1": "+3V3", "2": "", "3": "GND"}, val="LINK power", tpos=((-1, -3.6), (-1, -2.7))); s.place("J4", "Terminal_L", 14, 18, {"1": "LINK_SDA", "2": "", "3": "LINK_SCL"}, val="LINK data", tpos=((-1, -3.6), (-1, -2.7)))
-s.text("RAIL: on to the next case", 28, 4); N = {3: "GND", 4: "LINK_SDA", 5: "+3V3", 6: "LINK_SCL", 7: "GND"}
-s.place("J5", "Rail_Pins", 34, 13, {str(2*k-1+b): N.get(k, "") for k in range(1, 10) for b in (0, 1)}, tpos=((-1, -6.4), (-1, -5.5)))
+# ---------------------------------------------------------------- the rail bus, the automatic channel number and the I2C to SPI converter
+s = Sheet(pr, "link", "Rail bus, channel number and converter", "A4")
+s.text("RAIL BUS: all modules share contacts 1 to 14. Contacts 15 and 16 stop here and start again.", 4, 4)
+# contact numbers of the rail connector, from the BC data sheet, figure 11. Seen from the front, the left contact of each pair comes first
+CONTACTS = (("2", "1"), ("4", "3"), ("5", "6"), ("7", "8"), ("10", "9"), ("12", "11"), ("14", "13"), ("15a", "15b"), ("16a", "16b"))
+BUS = {"1": "V24_OUT", "2": "V24_COM", "3": "GND", "4": "CMD3", "5": "+3V3", "6": "LINK_SDA", "7": "LINK_SCL", "8": "FB0", "9": "FB1", "10": "FB2", "11": "FB3", "12": "CMD0", "13": "CMD1", "14": "CMD2", "15a": "N0", "15b": "NEXT0", "16a": "N1", "16b": "N0"}
+s.place("J5", "Rail_Pins", 30, 14, {str(2*k+1+b): BUS[CONTACTS[k][1-b]] for k in range(9) for b in (0, 1)}, tpos=((-1, -6.4), (-1, -5.5)))   # odd pins are the row farther from the board, on the right seen from the front
 for i, n in enumerate(("+3V3", "GND")): pr.pwr += 1; s.place(f"#FLG{pr.pwr:03d}", "PWR_FLAG", 48+6*i, 13, {"1": n}, hide=True, tpos=((-2, -2.6), (-2, -2.6)))
-s.text("CHANNEL NUMBER: turn the dial to 1, 2, 3 or 4", 62, 4)
-s.place("SW1", "Channel_Dial", 72, 13, {"C": "+3V3", "1": "CHANNEL_1", "2": "CHANNEL_2", "4": "CHANNEL_4", "8": "CHANNEL_8"}, tpos=((-3, -5), (-3, -4.1)))
-for k, n in enumerate(("CHANNEL_1", "CHANNEL_2", "CHANNEL_4", "CHANNEL_8")): two(s, "R_0805", f"R{12+k}", 86+8*k, 14, n, "GND", "10k")
-s.text("CONVERTER: I2C from the remote unit to SPI for the metering chip. Address is 0x28 plus the channel number, so 0x29 to 0x2C", 4, 24)
-s.place("U1", "SC18IS602B", 20, 35, {"12": "+3V3", "4": "GND", "7": "LINK_SDA", "8": "LINK_SCL", "3": "RESET", "14": "CHANNEL_1", "15": "CHANNEL_2", "16": "CHANNEL_4", "1": "CS", "2": "", "11": "SCLK", "6": "MOSI", "5": "MISO", "9": "", "10": "", "13": "CHANNEL_8"}, tpos=((1.5, -7.2), (1.5, -6.3)))
-two(s, "C_0805", "C6", 38, 35, "+3V3", "GND", "100n"); two(s, "R_0805", "R9", 46, 35, "+3V3", "RESET", "10k"); two(s, "C_0805", "C5", 54, 35, "RESET", "GND", "100n")
-for k, n in enumerate(("CS", "MISO")): two(s, "R_0805", f"R{10+k}", 62+8*k, 35, "+3V3", n, "10k")
-s.text("WIRING CHECK: the light is on only if the LINK power wires are right. The clamp takes reversed wires until F4 on the control board opens.", 4, 47)
-two(s, "TVS_5", "D5", 14, 55, "GND", "+3V3", rot=90); two(s, "R_0805", "R16", 30, 53, "+3V3", "ON_A", "1k"); s.place("LED1", "LED_G", 38, 53, {"2": "ON_A", "1": "GND"}, rot=90, val="ON")
+s.text("CHANNEL NUMBER: each module reads two wires and sends the next number on. 00, 10, 11, 01 are channels 0 to 3.", 62, 4, 1.6)
+s.text("R12 and R13 pull a loose contact to 0, so the numbers repeat and the firmware sees it", 72, 21, 1.4, False)
+s.place("U5", "74LVC1G04", 76, 13, {"2": "N1", "4": "NEXT0", "5": "+3V3", "3": "GND", "1": ""}, tpos=((2.5, -3.4), (2.5, -2.6))); two(s, "C_0805", "C17", 88, 13, "+3V3", "GND", "100n")
+two(s, "R_0805", "R12", 98, 13, "N0", "GND", "100k"); two(s, "R_0805", "R13", 108, 13, "GND", "N1", "100k")
+s.text("CONVERTER: I2C to SPI for the metering chip. Addresses for channels 0 to 3: 0x28, 0x29, 0x2B, 0x2A", 4, 26)
+s.place("U1", "SC18IS602B", 20, 38, {"12": "+3V3", "4": "GND", "7": "LINK_SDA", "8": "LINK_SCL", "3": "RESET", "14": "N0", "15": "N1", "16": "GND", "1": "CS", "2": "", "11": "SCLK", "6": "MOSI", "5": "MISO", "9": "", "10": "", "13": "OUT_SENSE"}, tpos=((1.5, -7.2), (1.5, -6.3)))
+two(s, "C_0805", "C6", 38, 38, "+3V3", "GND", "100n"); two(s, "R_0805", "R9", 46, 38, "+3V3", "RESET", "10k"); two(s, "C_0805", "C5", 54, 38, "RESET", "GND", "100n")
+for k, n in enumerate(("CS", "MISO")): two(s, "R_0805", f"R{10+k}", 62+8*k, 38, "+3V3", n, "10k")
+s.text("SELECTOR: joins this module to its own command and feedback wires", 78, 26)
+s.place("U4", "74HC4052", 98, 40, {"16": "+3V3", "8": "GND", "7": "GND", "6": "GND", "10": "N0", "9": "N1", "13": "CMD", "3": "FB", "12": "CMD0", "14": "CMD1", "11": "CMD2", "15": "CMD3", "1": "FB0", "5": "FB1", "4": "FB2", "2": "FB3"}, tpos=((3, -8), (3, -7.2))); two(s, "C_0805", "C16", 114, 40, "+3V3", "GND", "100n")
+s.text("ON LIGHT, and a clamp on the 3.3 V", 4, 52)
+two(s, "TVS_5", "D5", 14, 60, "GND", "+3V3", rot=90); two(s, "R_0805", "R16", 30, 58, "+3V3", "ON_A", "1k"); s.place("LED1", "LED_G", 38, 58, {"2": "ON_A", "1": "GND"}, rot=90, val="ON")
+
+# ---------------------------------------------------------------- the output and the feedback input, the same circuits as before on the controller
+s = Sheet(pr, "output", "Output and feedback", "A4")
+s.text("OUTPUT: 0.6 V across 33 ohm limits a short to about 20 mA. V24_OUT comes through the controller's master switch", 4, 4)
+s.place("Q1", "BCX53-16", 40, 20, {"3": "OUT_E", "1": "OUT_B", "2": "OUT"}); s.place("Q2", "MMBT5401", 24, 20, {"1": "OUT_E", "2": "V24_OUT", "3": "OUT_B"}); s.place("Q3", "MMBT5551", 56, 20, {"1": "OUT_DB", "3": "OUT_D", "2": "GND"})
+for k, (ref, a, b, v) in enumerate((("R20", "V24_OUT", "OUT_E", "33"), ("R21", "V24_OUT", "OUT_B", "10k"), ("R22", "OUT_B", "OUT_D", "10k"), ("R23", "CMD", "OUT_DB", "4.7k"), ("R24", "OUT_DB", "GND", "47k"), ("R28", "OUT", "OUT_L", "22k"))): two(s, "R_0805", ref, 10+12*k, 34, a, b, v)
+s.place("LED2", "LED_G", 84, 34, {"2": "OUT_L", "1": "GND"}, rot=90, val="OUT")
+s.text("CHECK: the converter reads whether the output is on. About 3.1 V at 24 V", 4, 44)
+two(s, "R_0805", "R25", 10, 52, "OUT", "OUT_DIV", "100k"); two(s, "R_0805", "R26", 22, 52, "OUT_DIV", "GND", "15k"); two(s, "R_0805", "R27", 34, 52, "OUT_DIV", "OUT_SENSE", "10k")
+s.text("FEEDBACK: low means the contactor's contact is closed", 4, 62)
+two(s, "R_3k3_1210", "R30", 12, 72, "FB_WIRE", "FB_A"); s.place("U3", "LTV-354T-A", 28, 72, {"1": "FB_A", "2": "GND", "3": "GND", "4": "FB"}); two(s, "R_0805", "R32", 46, 70, "+3V3", "FB_L", "2.2k"); s.place("LED3", "LED_G", 58, 70, {"2": "FB_L", "1": "FB"}, rot=90, val="FB")
+s.text("CONTACTOR", 76, 62); s.place("J3", "Terminal_L", 84, 72, {"1": "OUT", "2": "", "3": "GND"}, val="COIL", tpos=((-1, -3.6), (-1, -2.7))); s.place("J4", "Terminal_L", 104, 72, {"1": "V24_COM", "2": "", "3": "FB_WIRE"}, val="FEEDBACK", tpos=((-1, -3.6), (-1, -2.7)))
 
 # ---------------------------------------------------------------- the metering chip and its two inputs
 s = Sheet(pr, "meter", "Metering chip and inputs", "A3")
@@ -67,29 +88,22 @@ for j in range(4):
     s.wire((ox+29, y), (ox+29, y+.5)); two(s, "C_0805", f"C{j+1}", ox+29, y+2, o, "GND", "3.3n C0G", q="1")
 
 for n, src in FPD.items(): shutil.copy(src, f"LS-parts.pretty/{n}.kicad_mod")
-# Grayhill 94H right-angle dial, from its drawing: the face is at y = 0, looking toward -y. Seen from above, the rows are 4 C 1 and 2 C 8
-P = [("4", -2.54, 3.96), ("C", 0, 3.96), ("1", 2.54, 3.96), ("2", -2.54, 6.5), ("C", 0, 6.5), ("8", 2.54, 6.5)]; rc = lambda x0, y0, x1, y1, l, w: f'  (fp_rect (start {x0} {y0}) (end {x1} {y1}) (stroke (width {w}) (type solid)) (fill none) (layer "{l}"))\n'
-open("LS-parts.pretty/Grayhill_94H_RA.kicad_mod", "w").write('(footprint "Grayhill_94H_RA" (version 20240108) (generator "make_schematic") (layer "F.Cu")\n  (descr "Grayhill 94HAB10RAT, right-angle rotary coded switch")\n  (attr through_hole)\n  (property "Reference" "REF**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n  (property "Value" "94HAB10RAT" (at 0 10 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))\n'
-    + rc(-5.59, 0, 5.33, 7.16, "F.Fab", .1) + rc(-5.7, .6, 5.44, 7.65, "F.SilkS", .12) + rc(-5.9, -.5, 5.7, 7.9, "F.CrtYd", .05) + "".join(f'  (pad "{n}" thru_hole circle (at {x} {y}) (size 1.6 1.6) (drill 0.9) (layers "*.Cu" "*.Mask"))\n' for n, x, y in P) + ")\n")
+rc = lambda x0, y0, x1, y1, l, w: f'  (fp_rect (start {x0} {y0}) (end {x1} {y1}) (stroke (width {w}) (type solid)) (fill none) (layer "{l}"))\n'
 # the case's terminals, from the board drawing in the BC data sheet: pins 5 mm apart in a line. Pole 2 is the middle one seen from outside, but not the middle pin. The body stands outside the board edge, 2.4 mm from the pins. ASSUMED: 1.3 mm holes; check them against the terminal's own drawing
 for side, sg in (("R", -1), ("L", 1)):
     a, b = sorted((sg*2.4, sg*13.4)); order = ("3", "1", "2") if sg < 0 else ("2", "1", "3")
     open(f"LS-parts.pretty/Phoenix_MKDSO_2.5_3_{side}.kicad_mod", "w").write(f'(footprint "Phoenix_MKDSO_2.5_3_{side}" (version 20240108) (generator "make_schematic") (layer "F.Cu")\n  (descr "Phoenix Contact MKDSO 2,5/3-{side}, terminal of the BC case")\n  (attr through_hole)\n  (property "Reference" "REF**" (at 0 -7 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))\n  (property "Value" "MKDSO 2,5/3-{side}" (at 0 7 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))\n'
         + rc(a, -7.4, b, 7.4, "F.Fab", .1) + rc(-1.7, -6.6, 1.7, 6.6, "F.CrtYd", .05) + "".join(f'  (pad "{n}" thru_hole circle (at 0 {5*(q-1)}) (size 2.4 2.4) (drill 1.3) (layers "*.Cu" "*.Mask"))\n' for q, n in enumerate(order)) + ")\n")
-# a simple 3D shape for the dial
-from make_3d import box, WHITE, BLACK
-os.makedirs("3d", exist_ok=True); open("3d/Grayhill_94H_RA.wrl", "w").write("#VRML V2.0 utf8\n" + box(-.13, -3.58, .1, 10.92, 7.16, 10.16, WHITE) + box(0, 0, 2.3, 6.4, .5, 6.4, "0.2 0.35 0.6") + box(0, .15, 5.1, 4.6, .5, .8, WHITE))
-f = "LS-parts.pretty/Grayhill_94H_RA.kicad_mod"; q = open(f).read().rstrip()[:-1]; open(f, "w").write(q + '  (model "${KIPRJMOD}/3d/Grayhill_94H_RA.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))\n)\n')
 for n, b in pr.lib.items():
     q = re.search(r'"Footprint" "LS-parts:([^"]*)"', b)
     if not q: continue
     pads = set(re.findall(r'\(pad "([^"]+)"', open(f"LS-parts.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
     if ps ^ pads: print("PIN AND PAD MISMATCH", n, ps ^ pads)
-write(pr, "Load Shedder remote unit: metering board")
+write(pr, "Load Shedder remote unit: circuit module")
 if not os.path.exists("LS-RU-METER.kicad_pro"): open("LS-RU-METER.kicad_pro", "w").write('{"meta": {"filename": "LS-RU-METER.kicad_pro", "version": 1}}\n')
 
 # ---------------------------------------------------------------- check KiCad reads the same circuit that was intended
-CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 with tempfile.TemporaryDirectory() as d:
     r = subprocess.run([CLI, "sch", "export", "netlist", "-o", d+"/n.net", "LS-RU-METER.kicad_sch"], capture_output=True, text=True)
     if r.returncode: sys.exit(r.stdout + r.stderr)

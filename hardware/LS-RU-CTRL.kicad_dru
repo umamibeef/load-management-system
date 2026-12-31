@@ -1,12 +1,8 @@
 (version 1)
-# The four feedback wires come from the line-voltage compartment, so other tracks and copper areas stay 5 mm away.
-# Exceptions: their own 24 V supply, and the GND return of each optocoupler.
-(rule "input wires to other tracks"
-  (constraint clearance (min 5mm))
-  (condition "A.hasNetclass('INPUT_WIRE') && !B.hasNetclass('INPUT_WIRE') && (B.Type == 'Track' || B.Type == 'Via') && B.NetName != '/+24V' && B.NetName != '+24V' && B.NetName != '/IN_COM' && B.NetName != 'IN_COM' && B.NetName != '/GND' && B.NetName != 'GND'"))
-(rule "input wires to copper areas"
-  (constraint clearance (min 5mm))
-  (condition "A.hasNetclass('INPUT_WIRE') && B.Type == 'Zone'"))
+# The upright USB socket's own peg holes are closer to its pads than the usual edge distance. The maker's drawing has them there.
+(rule "USB peg holes"
+  (constraint edge_clearance (min 0.3mm))
+  (condition "A.Reference == 'J5' || B.Reference == 'J5'"))
 # The USB socket's own pins are 0.15 mm apart in its maker's drawing
 (rule "USB socket pins"
   (constraint clearance (min 0.14mm))

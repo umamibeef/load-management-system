@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simulates the two inputs of the metering board in ngspice. Run: python3 metering_input.py
+"""Simulates the voltage and current inputs of a circuit module in ngspice. Run: python3 metering_input.py
 ATM90E26 data sheet: up to 600 mV RMS between a pair of inputs to read correctly; each pin -1 V to VDD (3.3 V) at most.
 The data sheet gives no safe current into a pin. ASSUMED here: outside that voltage range the chip's own protection diodes conduct, and 10 mA for a
 short event or 1 mA continuously does no harm.

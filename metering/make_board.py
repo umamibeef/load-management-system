@@ -1,10 +1,10 @@
-"""Builds the metering board: parts, printing, tracks and copper areas. Run with KiCad's own Python:
+"""Builds the circuit module: parts, printing, tracks and copper areas. Run with KiCad's own Python:
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 make_board.py
 Overwrites LS-RU-METER.kicad_pcb. The tracks are in tracks.json; if parts move, route again (add the word bare to leave the tracks out)."""
 import json, math, os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; OUT = "LS-RU-METER.kicad_pcb"
+CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"); OUT = "LS-RU-METER.kicad_pcb"
 W, H = 84.3, 51                          # board size
 net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LS-RU-METER.kicad_sch"], check=True, capture_output=True)
 head, nets = open(net).read().split("(nets", 1); bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; V = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y)); F = {}
@@ -34,15 +34,22 @@ for p in f.Pads(): p.GetNumber() in ("5", "6", "13", "14") and p.SetLocalZoneCon
 f.SetOrientationDegrees(90); p1, p2, p3 = [next(p for p in f.Pads() if p.GetNumber() == n).GetPosition() for n in "123"]     # tips of the pins 2.1 mm above the board's bottom edge
 flip = p2.y < p1.y; f.SetOrientationDegrees(270 if flip else 90); p1, p2, p17 = [next(p for p in f.Pads() if p.GetNumber() == n).GetPosition() for n in ("1", "2", "17")]
 o = f.GetPosition(); f.SetPosition(pcbnew.VECTOR2I(mm(CX)-(p1.x+p17.x)//2+o.x, mm(H-2.1-10.04)-p2.y+o.y)); x0, y0, w0, h0 = box(f); taken["J5"] = (x0, y0, w0, h0)
-at("SW1", CX, .3)
 # one row of parts for each sensor wire, next to its terminal, the same order in all four
 for k, (x, y) in enumerate(((26.1, 13.2), (26.1, 16), (15.6, 29.8), (15.6, 32.6))):
     for r, dx in zip((f"D{k+1}", f"R{(1, 2, 7, 8)[k]}", f"R{(3, 4, 5, 6)[k]}", f"C{k+1}") if k < 2 else (f"D{k+1}", f"R{k+3}", f"R{k+5}", f"C{k+1}"), (2.2, 6.5, 10.4, 14.3)): cen(r, x+dx, y)
-cen("U2", 49.3, 14.2, 90 if False else 270); cen("Y1", 49, 22.2); cen("C12", 45, 26.3); cen("C13", 53, 26.3)
-for r, x, y in (("C10", 56.2, 11.4), ("C11", 58.3, 10.6), ("C9", 56.2, 15.5), ("C8", 57.2, 26.2), ("C7", 57.2, 20.2)): cen(r, x, y, 90 if r != "C8" else 0)
-cen("U1", 62.6, 31.2); cen("C6", 65, 35.4); cen("D5", 65, 37.9); cen("R10", 65, 40.4); cen("R11", 65, 42.7)
-for k, r in enumerate(("R12", "R13", "R14", "R15", "R9", "C5")): cen(r, 42.5+2.4*k, 31.2, 90)
-cen("LED1", 51.2, 2.2); cen("R16", 55.4, 2.2)
+cen("U2", 49.3, 15, 270); cen("Y1", 49, 22.7); cen("C12", 45, 26.95); cen("C13", 53, 26.95)
+for r, x, y in (("C10", 56.1, 11.6), ("C11", 58.3, 11.6), ("C9", 56.1, 15.5), ("C8", 57.2, 26.6), ("C7", 57.2, 20.6)): cen(r, x, y, 90 if r != "C8" else 0)
+# the lights along the front edge, each with its resistor
+for k, (l, r) in enumerate((("LED1", "R16"), ("LED2", "R28"), ("LED3", "R32"))): cen(l, 26+9*k, 2.2); cen(r, 30+9*k, 2.2)
+# output: driver, current limit and the transistor that switches the coil, then the check of its output
+for k, r in enumerate(("R23", "R24", "R25", "R26", "R27")): cen(r, 25.6+2.4*k, 8.4, 90)
+cen("Q3", 40.2, 8.2, 90); cen("R22", 43.6, 7.1, 90); cen("Q2", 47.2, 6.1, 90); cen("R21", 50.4, 6.4, 90); cen("R20", 52.8, 6.4, 90); cen("Q1", 57.6, 5.4, 90)
+# automatic channel number, and the parts that hold the converter's lines
+cen("U5", 27.2, 21.6, 90); cen("C17", 30.4, 21.4, 90)
+for k, r in enumerate(("R12", "R13", "R9", "C5")): cen(r, 32.9+2.4*k, 21.4, 90)
+cen("U4", 36.4, 31.4); cen("C16", 41.4, 31.4, 90); cen("U1", 46.4, 31.4); cen("C6", 51.4, 31.4, 90); cen("R10", 53.7, 31.4, 90); cen("R11", 56, 31.4, 90); cen("D5", 58.4, 31.4, 90)
+# feedback: resistor and optocoupler beside the terminal, 5 mm from everything else
+cen("U3", 64.7, 33, 180); cen("R30", 67, 40.6, 90)
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 L = list(taken.items())
@@ -60,8 +67,24 @@ def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
 FX, FY, FW, FH = 25.9, 17.9, 16.6, 9.6      # the label is on the back, where there are no parts
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.B_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
 bw = lambda t, x, y, z: word(t, FX+FW-x, y, z, left=True, layer=pcbnew.B_SilkS)
-bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("METERING BOARD", 1, FY+3.7, 1); bw("REV B  3.3 V ONLY", 1, FY+5.5, .9); word("ON", 51.2, 4.6, .9); rect(FX+1, FY+6.8, FW-2, 1.8, pcbnew.B_SilkS)
+bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("CIRCUIT MODULE", 1, FY+3.7, 1); bw("REV C  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.8, FW-2, 1.8, pcbnew.B_SilkS)
 # ---- tracks and the GND areas, which fill both sides
+NET = lambda n: next(k for k in (str(q) for q in bd.GetNetsByName()) if k.split("/")[-1] == n)
+# drawn by hand: the output transistor's cooling area on both sides, the two 24 V feeds, and the feedback wire
+def track(net, w, layer, *pts):
+    for a, b in zip(pts, pts[1:]): t = pcbnew.PCB_TRACK(bd); t.SetStart(V(*a)); t.SetEnd(V(*b)); t.SetWidth(mm(w)); t.SetLayer(layer); t.SetNet(bd.FindNet(net)); t.SetLocked(True); bd.Add(t)
+def via(net, *pts):
+    for p in pts: v = pcbnew.PCB_VIA(bd); v.SetPosition(V(*p)); v.SetWidth(mm(.7)); v.SetDrill(mm(.35)); v.SetNet(bd.FindNet(net)); v.SetLocked(True); bd.Add(v)
+COOL = (54.6, .7, 60.8, 6.6)
+for l in (pcbnew.F_Cu, pcbnew.B_Cu):
+    z = pcbnew.ZONE(bd); z.SetLayer(l); z.SetNet(bd.FindNet(NET("OUT"))); o = z.Outline(); o.NewOutline(); x0, y0, x1, y1 = COOL
+    for p in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)): o.Append(mm(p[0]), mm(p[1]))
+    z.SetAssignedPriority(5); z.SetLocalClearance(mm(.25)); z.SetMinThickness(mm(.25)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); bd.Add(z)
+via(NET("OUT"), (55.4, 1.5), (55.4, 3), (55.4, 4.5), (59.9, 1.5), (59.9, 3), (59.9, 4.5))
+track(NET("OUT"), .8, pcbnew.B_Cu, (59.9, 4.5), (58.7, 5.7), (58.7, 18.15), (60.9, 20.35))
+a, b = pin("J5", 2), pin("J4", 1); track(NET("V24_COM"), .6, pcbnew.B_Cu, a, (a[0]+2.3, a[1]), (a[0]+4.7, 36.4), (b[0]-1.45, 36.4), b)
+a, b = pin("R30", 1), pin("J4", 3); track(NET("FB_WIRE"), .5, pcbnew.F_Cu, a, (a[0]+.7, b[1]), b); a, b = pin("R30", 2), pin("U3", 1); track(NET("FB_A"), .5, pcbnew.F_Cu, a, (b[0], a[1]-(b[0]-a[0]) if b[0] > a[0] else a[1]), b)
+track("GND", .5, pcbnew.F_Cu, pin("U3", 2), pin("U3", 3))
 # each GND pad gets its own via to the back, before the other tracks. A loose grid of them, at the end, ties the two sides together
 gnd = bd.FindNet("GND"); LAY = (pcbnew.F_Cu, pcbnew.B_Cu); words = [d.GetBoundingBox() for d in bd.GetDrawings() if d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)]
 def rec(i): return [(i.GetNetname(), i.GetClass() == "PAD", l, i.GetEffectiveShape(l), i.GetBoundingBox()) for l in LAY if i.IsOnLayer(l)]
@@ -77,9 +100,15 @@ def free(i, gap, via):   # clear of other nets; a via also stays out of GND pads
 AREA = pcbnew.SHAPE_POLY_SET(); AREA.NewOutline(); [AREA.Append(mm(x), mm(y)) for x, y in P[:-1]]; AREA.Inflate(-mm(.6), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.01))
 def hole(x, y):
     v = pcbnew.PCB_VIA(bd); v.SetPosition(V(x, y)); v.SetWidth(mm(.7)); v.SetDrill(mm(.35)); v.SetNet(gnd); q = v.GetPosition(); near = [t.GetPosition() for t in bd.GetTracks() if t.GetClass() == "PCB_VIA"]
-    ok = AREA.Contains(V(x, y)) and AREA.Outline(0).Distance(V(x, y), True) > mm(.45) and not any(abs(x-c) < 1.5 and y > 36 for c in (CX-16.5, CX+16.5))
+    ok = not (COOL[0]-.7 < x < COOL[2]+.7 and y < COOL[3]+.7) and AREA.Contains(V(x, y)) and AREA.Outline(0).Distance(V(x, y), True) > mm(.45) and not any(abs(x-c) < 1.5 and y > 36 for c in (CX-16.5, CX+16.5))
     return v if ok and free(v, .22, True) and not any(b.Contains(q) for b in words) and all((p-q).EuclideanNorm() > mm(1) for p in near) else None
 def keepit(i): bd.Add(i); others.extend(rec(i))
+saved = []
+if "bare" not in sys.argv and os.path.exists("tracks.json"):   # the saved tracks count as taken before the GND vias look for a place
+    for t in json.load(open("tracks.json")):
+        if len(t) == 5: v = pcbnew.PCB_VIA(bd); v.SetPosition(pcbnew.VECTOR2I(t[1], t[2])); v.SetWidth(t[3]); v.SetDrill(t[4])
+        else: v = pcbnew.PCB_TRACK(bd); v.SetStart(pcbnew.VECTOR2I(t[1], t[2])); v.SetEnd(pcbnew.VECTOR2I(t[3], t[4])); v.SetWidth(t[5]); v.SetLayer(pcbnew.B_Cu if t[6] else pcbnew.F_Cu)
+        v.SetNet(bd.FindNet(t[0])); saved.append(v); others.extend(rec(v))
 for f in F.values():
     for p in f.Pads():
         if p.GetNetname() != "GND" or p.GetDrillSize().x: continue
@@ -93,12 +122,11 @@ for f in F.values():
             if done: break
         if not done: print("no via for", f.GetReference(), p.GetNumber())
 if "bare" not in sys.argv and os.path.exists("tracks.json"):
-    for t in json.load(open("tracks.json")):
-        if len(t) == 5: v = pcbnew.PCB_VIA(bd); v.SetPosition(pcbnew.VECTOR2I(t[1], t[2])); v.SetWidth(t[3]); v.SetDrill(t[4])
-        else: v = pcbnew.PCB_TRACK(bd); v.SetStart(pcbnew.VECTOR2I(t[1], t[2])); v.SetEnd(pcbnew.VECTOR2I(t[3], t[4])); v.SetWidth(t[5]); v.SetLayer(pcbnew.B_Cu if t[6] else pcbnew.F_Cu)
-        v.SetNet(bd.FindNet(t[0])); keepit(v)
+    for v in saved: keepit(v)
     for x in range(3, int(W), 6):
-        for y in range(4, int(H), 6): v = hole(x, y); v and keepit(v)
+        for y in range(4, int(H), 6):
+            if x > 61 and y > 32: continue   # clear of the feedback wire
+            v = hole(x, y); v and keepit(v)
 for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z = pcbnew.ZONE(bd); z.SetLayer(layer); z.SetNet(bd.FindNet("GND")); o = z.Outline(); o.NewOutline()
     q = AREA.Outline(0); [o.Append(q.CPoint(k).x, q.CPoint(k).y) for k in range(q.PointCount())]
@@ -107,6 +135,6 @@ print(f"{len(taken)} of {len(F)} parts placed")
 pcbnew.SaveBoard(OUT, bd); bd = pcbnew.LoadBoard(OUT); isl = lambda m: [z.SetIslandRemovalMode(m) for z in bd.Zones() if not z.GetIsRuleArea()]; isl(pcbnew.ISLAND_REMOVAL_MODE_NEVER); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones())
 if "bare" not in sys.argv: sys.path.insert(0, "../hardware"); import join_ground; join_ground.join(bd)
 isl(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones()); pcbnew.SaveBoard(OUT, bd)
-# black solder mask, white printing: the same layer stack as the control board
-s = open("../hardware/LS-RU-CTRL.kicad_pcb").read(); a = s.index("\t\t(stackup\n"); stack = s[a:s.index("\n\t\t)\n", a)+5]
-t = open(OUT).read(); open(OUT, "w").write(t.replace("\n\t(setup\n", "\n\t(setup\n" + stack, 1) if "(stackup" not in t else t)
+# black solder mask, white printing: the same layer stack as the controller, but 1.2 mm thick: the BC 17,8 case takes boards up to 1.5 mm
+s = open("../hardware/LS-RU-CTRL.kicad_pcb").read(); a = s.index("\t\t(stackup\n"); stack = s[a:s.index("\n\t\t)\n", a)+5].replace("(thickness 1.51)", "(thickness 1.11)")
+t = open(OUT).read(); open(OUT, "w").write(t.replace("\n\t(setup\n", "\n\t(setup\n" + stack, 1).replace("(thickness 1.6)", "(thickness 1.2)", 1) if "(stackup" not in t else t)

@@ -1,5 +1,13 @@
 (version 1)
-# Some GND pins of the chips reach the front copper by one bridge only, because their neighbours are in the way.
+# Some GND pins of the chips and the rail pins reach the front copper by one bridge only, because their neighbours are in the way.
 (rule "chip GND pins"
   (constraint min_resolved_spokes 1)
-  (condition "A.Reference == 'U1' || A.Reference == 'U2'"))
+  (condition "A.Reference == 'U1' || A.Reference == 'U2' || A.Reference == 'J5'"))
+# The feedback wire comes from the line-voltage compartment, so other tracks and copper areas stay 5 mm away.
+# Exceptions: their own 24 V supply, and the GND return of each optocoupler.
+(rule "input wires to other tracks"
+  (constraint clearance (min 5mm))
+  (condition "A.hasNetclass('INPUT_WIRE') && !B.hasNetclass('INPUT_WIRE') && (B.Type == 'Track' || B.Type == 'Via') && B.NetName != '/output/V24_COM' && B.NetName != '/link/V24_COM' && B.NetName != '/V24_COM' && B.NetName != 'V24_COM' && B.NetName != '/GND' && B.NetName != 'GND'"))
+(rule "input wires to copper areas"
+  (constraint clearance (min 5mm))
+  (condition "A.hasNetclass('INPUT_WIRE') && B.Type == 'Zone'"))

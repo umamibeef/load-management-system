@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """SPICE check of every transistor circuit on the board, using Diodes Inc's own models (needs ngspice).
 
-Circuit: master switch plus all four channels, as drawn in hardware/outputs.kicad_sch, and the CAN light.
+Circuit: the controller's master switch (hardware/outputs.kicad_sch), four circuit modules (metering/output.kicad_sch) and the CAN light.
+Each module's command arrives through its 74HC4052 selector, taken as 200 ohm.
 Relay: 2.7 k (9 mA at 24 V) with a freewheel diode. This is an estimate, not a Phoenix model.
 Run:  python3 sim/transistors.py
 """
@@ -19,8 +20,8 @@ def parts():
     for i in "1234":
         for n, k, nodes, v in (("Rsense", "R", "m e", 33), ("Qlimit", "Q", "b e m", "MMBT5401"), ("Qswitch", "Q", "o b e", "BCX5316"),
                                ("Rbe", "R", "m b", 10e3), ("Rbase", "R", "b d", 10e3), ("Qdriver", "Q", "d db 0", "MMBT5551"),
-                               ("Rcmd", "R", "cmd db", 4700), ("Rpull", "R", "db 0", 47e3), ("Rtop", "R", "o ov", 100e3), ("Rbot", "R", "ov 0", 10e3), ("Rpin", "R", "ov os", 10e3),
-                               ("Cs", "C", "os 0", 100e-9), ("Rled", "R", "o l", 22e3), ("Dled", "D", "l 0", "LED")):
+                               ("Rmux", "R", "cmd cm", 200), ("Rcmd", "R", "cm db", 4700), ("Rpull", "R", "db 0", 47e3), ("Rtop", "R", "o ov", 100e3), ("Rbot", "R", "ov 0", 15e3), ("Rpin", "R", "ov os", 10e3),
+                               ("Rled", "R", "o l", 22e3), ("Dled", "D", "l 0", "LED")):
             p[n+i] = [k, " ".join(x if x in "m0" else x+i for x in nodes.split()), v]
     return p
 
@@ -28,7 +29,7 @@ def deck(p, vs, wd, cmd, temp, load, gain, extra=""):
     s = f"outputs\n{vs}\n{wd}\n" + "\n".join(f"Vc{i} cmd{i} 0 {c}" for i, c in zip("1234", cmd)) + "\n"
     for n, (k, nodes, v) in p.items(): s += (f"{k}{n} {nodes} {v}\n")
     for i, r in zip("1234", load): s += f"Vm{i} o{i} x{i} 0\nRL{i} x{i} 0 {r}\nDf{i} 0 x{i} DW\nCw{i} x{i} 0 1n\n"
-    for i, n in enumerate(("ms", "os1", "os2", "os3", "os4")): s += f"Dpin{i} {n} pc{i} DW\nVpin{i} pc{i} p33 0\n"   # each processor pin clamps to 3.3 V
+    for i, n in enumerate(("ms", "os1", "os2", "os3", "os4")): s += f"Dpin{i} {n} pc{i} DW\nVpin{i} pc{i} p33 0\n"   # each reading pin clamps to 3.3 V
     s += "Vp33 p33 0 3.3\n"
     m = MODELS
     for t, b in BF.items(): m = re.sub(rf"(MODEL {t} .*? BF=){b}\b", lambda k: k[1] + str(b*gain), m)
@@ -48,8 +49,8 @@ def op(p, vr, wd, cmd, temp=25, load=(2700,)*4, gain=1):
     v = "v(m) v(s) v(e1) v(ms) " + " ".join(f"v(o{i}) v(os{i}) i(Vm{i})" for i in "1234") + " " + " ".join(f"i(Vpin{i})" for i in range(5))
     return spice(deck(p, f"Vs s 0 {vr}", f"Vwd wd 0 {wd}", cmd, temp, load, gain, f".control\nop\nprint {v}\n.endc\n.end\n"))
 
-# output 1's parts as named on the schematic
-REF = dict(Rsense1="R21", Qlimit1="Q8", Qswitch1="Q2", Rbe1="R22", Rbase1="R23", Qdriver1="Q9", Rcmd1="R24", Rpull1="R25", Rtop1="R26", Rbot1="R27", Rpin1="R94", Cs1="C17", Rled1="R28", Dled1="LED4")
+# one module's parts as named on its schematic. The others are on the controller
+REF = {k: "module "+v for k, v in dict(Rsense1="R20", Qlimit1="Q2", Qswitch1="Q1", Rbe1="R21", Rbase1="R22", Qdriver1="Q3", Rmux1="U4", Rcmd1="R23", Rpull1="R24", Rtop1="R25", Rbot1="R26", Rpin1="R27", Rled1="R28", Dled1="LED2").items()}
 fails = 0
 def say(good, msg):
     global fails; fails += not good; print(f"[{'PASS' if good else 'FAIL'}] {msg}")
@@ -73,7 +74,8 @@ if __name__ == "__main__":
     hot = max(min(r[1], 55) + 125*r[5] for r in rows); say(hot < 125, f"shorted transistor if never switched off: about {hot:.0f} C at worst, in a 55 C box (own limit 125, part limit 150)")
     say(min(r[6] for r in rows) >= 18.5, f"other outputs while one is shorted: {min(r[6] for r in rows):.2f} V or more")
     say(max(r[7] for r in rows) < 0.5, f"output voltage when off: {max(r[7] for r in rows)*1e3:.1f} mV")
-    print(f"       sense pin: {min(r[8] for r in rows):.2f} to {max(r[8] for r in rows):.2f} V on, {max(r[9] for r in rows):.2f} V shorted")
+    say(min(r[8] for r in rows) > 2.31 and max(r[9] for r in rows) < .8, f"output check pin: {min(r[8] for r in rows):.2f} V or more when on (a sure 1 is above 2.31), {max(r[9] for r in rows):.2f} V or less when shorted (a sure 0 is below 0.8)")
+    print(f"       check pin: {min(r[8] for r in rows):.2f} to {max(r[8] for r in rows):.2f} V on, {max(r[9] for r in rows):.2f} V shorted")
 
     # 2. timing
     print("2. Turning on and off, a sudden short, and power-up")
@@ -98,7 +100,7 @@ if __name__ == "__main__":
     print("3. One failed part at a time: can output 1 stay on?")
     P = parts(); faults = []
     for n, (k, nodes, v) in P.items():
-        if n[-1] in "234" and n[0] in "RQCD" and not re.match(r"[RQC]\d", n): continue
+        if re.match(r"[RQCD][a-z]+[234]$", n): continue
         ns = nodes.split()
         if k == "Q":
             c, b, e = ns
@@ -129,9 +131,9 @@ if __name__ == "__main__":
         if B > 2: by_wd.append((tag, B, wdoff["v(ms)"]))
         if A > 2 and B > 2: bad.append(f"{tag}: neither switch alone clears it")
     save("faults", ["part", "fault", "on V", "command off V", "heartbeat stopped V", "both off V", "sense on V", "sense command off V", "master sense heartbeat stopped V", "other outputs on V", "worst pin current mA"], table)
-    worst = max(table, key=lambda r: r[-1]); say(worst[-1] < 3, f"highest current into any processor pin in any fault: {worst[-1]:.2f} mA ({worst[0]} {worst[1]})")
+    worst = max(table, key=lambda r: r[-1]); say(worst[-1] < 3, f"highest current into any reading pin in any fault: {worst[-1]:.2f} mA ({worst[0]} {worst[1]})")
     say(not bad, f"{len(faults)} faults tried; with both the command and the heartbeat removed, none leaves an output on" if not bad else "; ".join(bad))
-    print("   Faults the command alone cannot clear (stopping the heartbeat does), and what the output's sense pin reads:")
+    print("   Faults the command alone cannot clear (stopping the heartbeat does), and what the output's check pin reads:")
     for t, v, s in by_cmd: print(f"     {t:28} {v:5.1f} V   sense {s:.2f} V")
     print("   Faults the heartbeat alone cannot clear (the command does), and what the master sense pin reads:")
     for t, v, s in by_wd: print(f"     {t:28} {v:5.1f} V   sense {s:.2f} V")

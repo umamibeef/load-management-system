@@ -1,24 +1,27 @@
-# Load Shedder remote unit, metering board: PRD
+# Load Shedder remote unit, circuit module: PRD
 
-![Metering board](../images/metering-top.png)
+![A circuit module in 3D](../images/metering-3d.png)
 
-The metering board (LS-RU-METER) measures volts, amps, watts and energy on one circuit. Use one board per channel, up to four. Each board sits in its own 17.8 mm wide case on a DIN rail. The cases clip on side by side and connect to each other through the rail, and one cable runs from J6 on the control board to any one of them. Metering is optional.
+A circuit module (LS-RU-METER) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy. Fit one module for each circuit, one to four.
 
-![The board in 3D, before its terminals are fitted](../images/metering-3d.png)
+Each module sits in its own 17.8 mm case and clips onto the DIN rail below the controller. The connector in the rail gives it power, its command and its data. The only wires you connect are the eight for its own circuit. There is no address to set and no program to load.
+
+![The board from above](../images/metering-top.png)
 
 ## Requirements
 
 | # | Requirement | How it is met |
 | --- | --- | --- |
-| 1 | One channel per board, linked, up to four | A connector in the rail joins the cases, and a numbered dial sets the channel |
-| 2 | Current and voltage for each circuit, on any line | Each board has its own CT input and its own voltage input |
-| 3 | The board never touches line voltage, so it stays on the Class 2 side | Every input comes from the isolated side of a voltage transformer or a CT. See Isolation |
-| 4 | Connects to the remote unit as it is | Uses the I2C bus on J6 |
-| 5 | A fault on this board cannot turn an output on or hold one on | It connects by 3.3 V, GND and the two data wires it shares with the display |
-| 6 | Based on proven circuits | See Circuit |
-| 7 | Repairable | Every solder joint is visible, 0805 parts, through-hole terminals. A case clips off the rail and opens without tools. The two chips have 0.65 mm pin spacing, finer than the control board's 0.95 mm rule |
-| 8 | Works from -25 to +55 C in the box | Both chips and the crystal are rated -40 to +85 C. No temperature rating was found for the case, which is polycarbonate, UL 94 V-0 |
-| 9 | A wiring or setup mistake does no damage, and shows | See Wiring and setup mistakes. The exception is 24 V on the LINK terminals |
+| 1 | One module per circuit, up to four | The connector in the rail joins them. Each takes its channel number, 0 to 3, from its place on the rail |
+| 2 | Switches one interface relay | A 24 V output with a current limit, on its own command wire. The controller's watchdog can cut the 24 V |
+| 3 | Reads the contactor's feedback contact | An isolated input on its own feedback wire |
+| 4 | Current and voltage for each circuit, on any line | Each module has its own CT input and its own voltage input |
+| 5 | The board never touches line voltage, so it stays on the Class 2 side | See Isolation |
+| 6 | A metering fault cannot turn an output on or hold one on | The command does not go through the metering chips or I2C |
+| 7 | Based on proven circuits | See Circuit |
+| 8 | Repairable | Every solder joint is visible, 0805 parts, through-hole terminals. A case clips off the rail and opens without tools. The metering chip, converter and selector have 0.65 mm pin spacing, finer than the controller's 0.95 mm rule |
+| 9 | Works from -25 to +55 C in the box | The metering chip, converter and crystal are rated -40 to +85 C. No temperature rating was found for the case, which is polycarbonate, UL 94 V-0 |
+| 10 | A wiring or setup mistake does no damage, and shows | See Wiring and setup mistakes |
 
 ## Isolation
 
@@ -27,44 +30,60 @@ The metering board (LS-RU-METER) measures volts, amps, watts and energy on one c
 - **Fuse:** use the fused tap that already feeds the circuit's contactor coil if the fuse suits the sensor's 14 AWG leads. Otherwise give the sensor its own fuse.
 - **Current:** a CT goes around each circuit's insulated wire. Only its 0.333 V output comes to the board.
 - **Wiring:** keep the sensor outputs apart from line-voltage wiring, or use line-rated insulation where they share a compartment.
+- **Output:** it drives the 24 V coil of a PLC-RSC-24DC/21 interface relay, which is tested at 4 kV between coil and contact.
+- **Feedback:** the wires go to a separate auxiliary contact on the contactor. They pass through the line-voltage compartment, so use line-rated insulation. On the board they keep 5 mm from other circuits. The exceptions are their own 24 V supply and the far side of the optocoupler, 4.3 mm away because of the part's size.
 - **Not used:** clamp-on sensors that read voltage through the wire's insulation. They need calibration in place, and published designs report errors from about 1 % to 7 %.
 
 ## Connectors
 
+The rail stands upright, so a module lies on its side: sensors at the left end, contactor wires at the right end.
+
 | Ref | Part | Connections |
 | --- | --- | --- |
-| J1 | Phoenix MKDSO 2,5/3-R, 2854092, upper step at the bottom end | VOLTAGE: + (white) and − (black) from the voltage sensor |
-| J2 | The same, lower step at the bottom end | CURRENT: + and − from the CT |
-| J3 | Phoenix MKDSO 2,5/3-L, 2854102, upper step at the top end | LINK power: 3V3 and GND |
-| J4 | The same, lower step at the top end | LINK data: SDA and SCL |
-| J5 | 2 x 9 pin header, 2.54 mm, right angle | Goes into the connector in the rail. Carries 3V3, GND, SDA and SCL to the cases on either side |
-| SW1 | Grayhill 94HAB10RAT, rotary switch marked 0 to 9 | CHANNEL. Lift the clear lid and turn it to 1, 2, 3 or 4 with a small screwdriver, with the power off |
+| J1 VOLTAGE | Phoenix MKDSO 2,5/3-R, 2854092, upper step, left end | + (white) and − (black) from the voltage sensor |
+| J2 CURRENT | The same, lower step, left end | + and − from the CT |
+| J3 COIL | Phoenix MKDSO 2,5/3-L, 2854102, upper step, right end | OUT to the interface relay's A1, GND to its A2 |
+| J4 FEEDBACK | The same, lower step, right end | COM to one side of the contactor's normally closed auxiliary contact, FB to the other. COM is 24 V that the module supplies, so never connect a supply to it |
+| J5 | 2 x 9 pin header, 2.54 mm, right angle | Goes into the connector in the rail |
 
 The middle position of every terminal block is left empty, so a stray strand cannot join the two wires. Each terminal takes one wire, stripped 8 mm.
 
-**Joining the cases**
+**The rail bus.** The full contact list is in the [controller PRD](../LS-RU-CTRL%20PRD.md). A module uses:
 
-- A Phoenix HBUS connector lies in the rail behind each pair of cases, and each case plugs onto it as it clips on. One 2-case connector is enough for two circuits. Three cases need the 3-case one, and four need two 2-case ones.
-- Its contacts are arranged so that a case clipped on upside down still gets correct power. It just does not answer.
+- 24 V for its output and 24 V for its feedback contact, 3.3 V and GND.
+- The I2C data and clock wires, for metering.
+- One of the four command wires and one of the four feedback wires, picked by its number.
+- Contacts 15 and 16, where the number comes in from above and the next number goes out below.
 
-**Link cable**
+## How a module gets its number
 
-- One 300 or 400 mm Qwiic / STEMMA QT cable. One end plugs into J6. Cut the other plug off and fit ferrules: black to GND, red to 3V3, blue to SDA, yellow to SCL.
-- The four-circuit box needs the 400 mm one. The others can use 300 mm.
-- It goes to any one case. The others get everything through the rail.
-- **3.3 V only:** never connect 24 V or 5 V to the LINK terminals.
+Contacts 15 and 16 of the rail connector do not run straight through. Each slot's outgoing side meets the next slot's incoming side.
 
-Two boards must not have the same number. If two circuits are on the same line, one voltage sensor could feed both boards, but this has not been checked.
+| Module | Number wires in (N0, N1) | Channel | I2C address |
+| --- | --- | --- | --- |
+| First, next to the controller | 0, 0 | 0 | 0x28 |
+| Second | 1, 0 | 1 | 0x29 |
+| Third | 1, 1 | 2 | 0x2B |
+| Fourth | 0, 1 | 3 | 0x2A |
+
+- One inverter, U5, makes the next number from this one.
+- The same two wires set the converter's address and tell the selector, U4, which command and feedback wires to use.
+- R12 and R13 pull both wires to GND, so a loose contact reads as 0. `sim/numbering.py` tried every gap, missing module, loose contact and short. Every gap, missing module and loose contact either changes nothing or is caught by the firmware's count. An earlier version pulled N1 up, and there a loose contact could shift all four numbers unnoticed.
+- A fifth module would take number 0 again, so never fit more than four.
 
 ## Circuit
 
+- **Output:** the same circuit that was simulated for the controller before the channels moved here. Q1 (BCX53-16) switches the 24 V, R20 and Q2 limit the current to 15 to 23 mA, and Q3 drives it from the command wire. The relay needs about 10 mA. R24 holds the output off when no command arrives. LED2, OUT, lights when it is on.
+- **Output check:** R25, R26 and R27 feed the output's voltage to a spare pin on the converter, so the firmware can see an output that is on when it should not be.
+- **Feedback:** the contact switches about 7 mA at 24 V through R30 and the optocoupler U3. LED3, FB, lights when the contact is closed, which means the contactor is open. The controller filters the signal.
+- **Selector, U4:** a 74HC4052, an analog switch with two groups of four. One group picks the command wire and the other the feedback wire.
 - **Metering chip, U2:** Microchip ATM90E26. It follows Microchip application note 46102, and was compared with the open-source ATM90E26 breakout board by whatnick. The CT uses the chip's second current input, the one the note uses for CTs.
-- **Converter, U1:** NXP SC18IS602B. The metering chip speaks SPI and the remote unit's plug is I2C. The dial sets its address, 0x28 plus the channel number, so 0x29 to 0x2C. The converter reads the dial only at power-up. The display board is at 0x21, so they do not clash.
+- **Converter, U1:** NXP SC18IS602B. The metering chip speaks SPI and the rail carries I2C. The number wires set its address, and it reads them only at power-up. The display board is at 0x21, so they do not clash.
 - **Voltage input:** each wire goes through 10 k to a 100 k resistor and a 3.3 nF filter. A 240 V circuit gives the chip about 0.31 V and a 120 V circuit about 0.15 V. The chip’s limit is 0.6 V. Neither wire is joined to GND.
 - **Current input:** the same parts as the voltage input, except for 10 k from each wire to GND in place of the 100 k. The two inputs therefore have the same delay, and either one survives the other's wires. 0.333 V CTs read correctly up to 1.8 times their rating. Do not use CTs with a current output, because there is no load resistor for them.
-- **Surge clamps:** one SMF4L43CA on each of the four sensor wires. They stay off at 24 V, so with the 10 k resistors the board survives trunk power on any sensor terminal.
-- **Link power:** D5, an SMF5.0A clamp, conducts if 3.3 V and GND are swapped, until the resettable fuse F4 on the control board opens. A green ON light shows that the link power is the right way round.
-- **Supply:** about 14 mA per board, including the light.
+- **Surge clamps:** one SMF4L43CA on each of the four sensor wires. They stay off at 24 V, so with the 10 k resistors the module survives trunk power on any sensor terminal.
+- **3.3 V clamp:** D5, an SMF5.0A. The 3.3 V comes from the controller through its resettable fuse F4. LED1, ON, shows that it is there.
+- **Supply:** about 15 mA per module from the 3.3 V, including its lights.
 
 ### Differences from the reference circuits
 
@@ -79,7 +98,9 @@ Two boards must not have the same number. If two circuits are on the same line, 
 
 `sim/metering_input.py` runs both inputs in ngspice. Every judged case passes: normal use, a grounded sensor, a 6 kV surge on the mains, 8 kV static, 28 V DC trunk power on any or all of the sensor terminals, sensor wires swapped, and each part failing one at a time. With 5 % capacitors the two inputs match in timing to 0.13 degrees, which is 0.4 % in watts at a power factor of 0.5, before calibration.
 
-- **Not covered:** line voltage reaching the output wires, through a failed sensor or a wiring mistake. That would destroy the board.
+The output is in `sim/transistors.py`, with the controller's master switch and four modules: the lowest and highest trunk voltage, -40 to 85 C, strong and weak transistors, shorts, and 75 single-part faults. All 19 checks pass. With the command and the watchdog both off, no single fault leaves the output on. `sim/miswired_channel.py` covers wrong orders of the four contactor wires. All results are in `sim/report.html`.
+
+- **Not covered:** line voltage reaching the sensor wires, through a failed sensor or a wiring mistake. That would destroy the board.
 - **Assumed:** the data sheet gives no safe current into a pin. The script assumes 10 mA for a short event and 1 mA continuously. The voltage sensor's output resistance (10 ohm) and the capacitance between its sides (100 pF) are also assumed.
 
 ## Accuracy
@@ -88,48 +109,54 @@ The voltage sensor is specified at 1 %, from about 23 to 299 V, with a timing sh
 
 ## Firmware
 
-- Run the bus at 100 kHz. Look for boards at 0x29 to 0x2C at start-up, for channels 1 to 4, and report which ones answer.
-- A board that answers at 0x28, 0x2D, 0x2E or 0x2F has its dial in a wrong position. Report it. Position 9 answers as channel 1. The dial's "8" contact is also wired to a spare pin on the converter, so read that pin to tell 9 from 1, and report it.
-- Two boards set to the same channel share an address. Report a fault if the number of boards found is lower than at commissioning.
-- Set the converter to SPI mode 3 and 115 kHz. The chip's limit is 160 kHz, so the default of 1843 kHz does not work.
+The controller runs all of this. A module has no program.
+
+- Run the bus at 100 kHz. At start-up, look for modules at 0x28, 0x29, 0x2B and 0x2A.
+- **With n circuits set up, exactly modules 0 to n-1 must answer. If not, keep every output off and report which are missing.**
+- Read the output check on the converter's fourth select pin, SS3, set up as an input. If it is high with the command off, treat it as a failed output: stop the heartbeat and report it.
+- Set the converter to SPI mode 3 and 115 kHz. The metering chip's limit is 160 kHz, so the default of 1843 kHz does not work.
 - Each read or write is 3 bytes: a 7-bit register address with a read or write bit, then 16 bits of data.
 - Set LNSel in the MMode register to the N line, with a gain of 1. That selects the CT input.
 - Negative watts mean that the CT or the voltage sensor is connected backwards. Report it, and do not hide the sign.
-- Take part in the control board's wiring check: when channel N turns on, amps must rise on board N and on no other.
-- If a board stops answering, report a metering fault and mark its readings as missing. Shedding carries on.
+- Take part in the controller's wiring check: when channel N turns on, amps must rise on module N and on no other.
+- If a module stops answering while running, report it and mark its readings as missing. Its circuit keeps following commands, because those have their own wire.
 
 ## Mechanical
 
-- **Case:** Phoenix Contact BC 17,8, a stepped rail housing 17.8 mm wide, 89.7 mm tall and 62.2 mm deep from the rail. It stands on the rail below the control board, with the sensor terminals at the bottom and LINK at the top. An end bracket on the free side stops the row from sliding.
-- **Board:** 84.3 x 51 mm in the outline Phoenix gives for this case, 2 layers, black solder mask, 44 parts. No screws.
+- **Case:** Phoenix Contact BC 17,8, a stepped rail housing. It takes 17.8 mm of rail, is 89.7 mm across the rail and 62.2 mm deep. Modules sit directly below the controller, touching each other, and an end bracket below the last one stops them sliding.
+- **Board:** 84.3 x 51 mm in the outline Phoenix gives for this case, 1.2 mm thick, 2 layers, black solder mask, 62 parts. The case takes boards up to 1.5 mm. No screws.
+- **Lights:** ON, OUT and FB show through the clear lid.
 - **Fit:** checked in 3D in all nine box versions, with the case shape taken from the data sheet and its details approximate.
 
-Parts for one case:
+Parts for one module:
 
 | Part | Phoenix number | Notes |
 | --- | --- | --- |
 | Lower part, BC 17,8 UT HBUS BK | 2896241 | With the opening for the rail connector |
 | Upper part, BC 17,8 OTU MKDSO KMGY | 2279732 | For terminals at both ends |
 | Clear hinged lid, BC 17,8 DKL S TRANS | 2896102 | About US$3.50, sold in packs of 10 |
-| Rail connector, HBUS 35,6-16P-2S BK | 2896319 | One for every two cases. HBUS 53,6-16P-3S, 2896322, joins three. A single case needs none |
+
+The rail connectors are listed in the controller PRD.
 
 ## Wiring and setup mistakes
 
 | Mistake | What happens | How it is found |
 | --- | --- | --- |
+| COIL and FEEDBACK wires in the wrong order | No damage. Of the 24 possible orders, 2 work and 22 are caught. Two of the 22, with A1 on COM and A2 on GND, turn the load on at once, whatever the controller does. Several others short 24 V to GND, which fuse F3 or the output's current limit stops | The wiring check. A flickering contactor also fails it |
+| Interface relay's A1 and A2 swapped | The relay should not work, and nothing should be damaged. This assumes that its coil conducts one way only | The contactor never closes, and feedback stays on |
+| Feedback wired to a normally open contact | Reads the opposite of the truth | The wiring check, with the command off |
 | + and − swapped on either sensor | No damage. Watts read negative | The firmware reports it |
 | Voltage and current sensors swapped | No damage. Readings are wrong | Volts read near zero with the load off |
 | 24 V on any or all of the sensor terminals | No damage | No sensible volts or amps |
+| 24 V on OUT | The relay stays on, whatever the controller does | The output check reads high with the command off, and the wiring check fails |
+| 24 V on FB | No damage | Feedback never goes off |
+| Left and right ends mixed up: contactor wires on the sensor terminals | No damage. 24 V stays on the module's right end | The contactor never closes |
+| Sensor wires on COIL or FEEDBACK | 24 V reaches the sensor's output winding, which could overheat | No readings. Check the marks on the board before power is applied |
 | Current sensor on another circuit's wire | Amps follow the wrong circuit | The wiring check |
-| 3V3 and GND swapped at LINK | D5 conducts and fuse F4 on the control board opens. The display and metering stop, and shedding carries on | The ON light stays off |
-| SDA and SCL swapped at LINK | No damage. No board answers, and the display may stop too | ON light is lit, but every board is reported missing |
-| **24 V on a LINK terminal** | **Destroys the chips on every metering board, and maybe the display board** | Prevented by the marking "3.3 V ONLY", the colours of the cable, and LINK being at the other end from the sensors |
-| Dial at 0, 5, 6, 7, 8 or 9 | The board answers in a place no channel uses, or with its "8" contact on | The firmware reports a wrong dial |
-| Two dials at the same number | Two boards answer together, and the readings are not reliable | Fewer boards found than at commissioning. When first set up, compare the count with the number of cases |
-| Dial does not match the circuit | Readings go to the wrong channel | The wiring check |
-| Case clipped on upside down | No damage. It does not answer | Reported missing, and the terminals are at the wrong ends |
+| Two modules' wires swapped as complete sets | The wrong circuit is shed | Only by a person confirming which load goes off |
+| A gap between modules, or one missing | The numbers are wrong or one does not answer | The firmware's count. All outputs stay off |
 
-The sensor rows were simulated. The others were worked out from the circuit, not tested.
+The sensor rows and the wire orders were simulated. The others were worked out from the circuit, not tested.
 
 ## Wiring one circuit
 
@@ -165,17 +192,17 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 ## Open points
 
-1. **Space:** the voltage sensor and one metering case fit in the single-circuit box, the Bud NBF-32422. See the box drawing in the control board PRD. Two of each fit in the two-circuit box, the Bud NBF-32428. Four of each fit in the four-circuit box, the Bud NBF-32440.
-2. **Supply at the far end:** four boards and the display draw about 80 mA through fuse F4 on the control board. At F4's highest resistance, 4.4 ohm, that leaves about 2.95 V. The chip runs down to 2.8 V, but its accuracy is only guaranteed from 3.0 V. Measure it with four boards.
+1. **Space:** the voltage sensor and one module fit in the single-circuit box, the Bud NBF-32422. See the box drawing in the controller PRD. Two of each fit in the two-circuit box, the Bud NBF-32428. Four of each fit in the four-circuit box, the Bud NBF-32440.
+2. **Supply at the far end:** four modules and the display draw about 80 mA through fuse F4 on the controller. At F4's highest resistance, 4.4 ohm, that leaves about 2.95 V. The metering chip runs down to 2.8 V, but its accuracy is only guaranteed from 3.0 V. Measure it with four modules.
 3. **Chip select timing:** the metering chip needs its select line held for about 3.7 microseconds after the last clock. The converter's data sheet does not give this figure. If it is too short, firmware can hold the line itself by using that pin as a general output.
-4. **Shared bus:** the display and metering boards share the two data wires, so a shorted link also stops the display. Use one link cable of 400 mm or less until longer ones are tested.
+4. **Shared bus:** the display and the modules share the two data wires, so a fault there also stops the display. Shedding carries on.
 5. **Parts:** stock changes, and the sources for the SC18IS602B disagreed. Check it before ordering. Confirm the crystal's pads against its drawing.
 6. **Fuse and approval:** the electrician or inspector confirms the voltage sensor's fuse and the installation.
 7. **Voltage sensor:** ask Magnelab for its operating temperature (this box needs -25 to +55 C), and whether its output counts as Class 2.
 8. **Two CTs in parallel:** calculated, not tested. Check it on the bench with a load on L1 only, on L2 only, and on both.
 9. **Current sensor temperature:** the CTML-0350 is rated -20 to +55 C, but this box needs -25 C. Ask Continental about -25 C, or choose another CT. The box must also stay under +55 C at full load.
 10. **Terminal pins:** the board's holes for the Phoenix terminals are 1.3 mm. That size is assumed, because the drawing found does not give it. Try one terminal and one case on a bare board, and check which way round the three poles come out, before ordering a batch.
-11. **Link cable:** the wires of a Qwiic cable are thin, 28 AWG. Fold each one double in a 0.25 mm² ferrule, and pull-test it. No ready-made cable of the right length with bare ends was found.
+11. **Feedback contact at low current:** ABB does not give the smallest load for the contactor's auxiliary contact at 24 V. The module puts about 7 mA through it. Ask ABB.
 12. **Case:** ask Phoenix for its temperature rating. The terminals and lids are sold in packs, so check the smallest quantity first.
 13. Nothing has been built or measured. The figures above are calculated or simulated.
 
@@ -191,10 +218,8 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 - [Application note 46102, Microchip](https://www.microchip.com/en-us/application-notes/an46102)
 - [ATM90E26 breakout, whatnick](https://github.com/whatnick/ATM90E26_Breakout)
 - [SC18IS602B data sheet, NXP](https://www.nxp.com/docs/en/data-sheet/SC18IS602B.pdf)
-- [94H rotary switch data sheet, Grayhill](https://grayhill.com/wp-content/uploads/media/94h-datasheet.pdf)
 - [BC series case data sheet, Phoenix Contact](https://media.digikey.com/pdf/data%20sheets/phoenix%20contact%20pdfs/bc_series_installation_component_housing.pdf)
 - [MKDSO 2,5/3-L terminal, Phoenix Contact](https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdso-25-3-l-kmgy-2854102)
-- Qwiic cables from Adafruit: [300 mm](https://www.adafruit.com/products/5384) and [400 mm](https://www.adafruit.com/products/5385)
 - [SPT-0375 data sheet, Magnelab](https://www.powermeterstore.com/pdfs/cache/www.powermeterstore.com/magnelab/potential_transformer/spt_0375_600/datasheet/magnelab_spt_0375_600_potential_transformer_datasheet.pdf)
 - [TR40VA040 data sheet, Functional Devices](https://hosted.functionaldevices.com/downloads/datasheets/TR40VA040.pdf)
 - [Non-contact voltage measurement errors, IEEE TIM 2018](https://doi.org/10.1109/TIM.2018.2809079) and [2026 comparison](https://www.sciencedirect.com/science/article/abs/pii/S0263224126009358), read as search results

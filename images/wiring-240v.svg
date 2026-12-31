@@ -77,7 +77,7 @@
 <polyline points="224,645 1110,645 1110,270 1190,270" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="224,660 1130,660 1130,300 1190,300" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <rect x="1190" y="130" width="270" height="190" rx="6" fill="#e8f5e9" stroke="#222222" stroke-width="2"/>
-<text x="1325" y="155" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Metering case, bottom terminals</text>
+<text x="1325" y="155" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Circuit module, left end</text>
 <text x="1200" y="195" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">VOLTAGE +  (white)</text>
 <text x="1200" y="225" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">VOLTAGE −  (black)</text>
 <text x="1200" y="275" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">CURRENT +</text>
@@ -87,13 +87,14 @@
 <polyline points="440,510 1190,510" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <polyline points="440,540 1190,540" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/>
 <rect x="1190" y="345" width="270" height="220" rx="6" fill="#e8f5e9" stroke="#222222" stroke-width="2"/>
-<text x="1325" y="370" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Control board, CHANNEL plug</text>
-<text x="1200" y="405" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">OUT</text>
-<text x="1200" y="435" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">GND</text>
-<text x="1200" y="515" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">COM</text>
-<text x="1200" y="545" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">FB</text>
+<text x="1325" y="370" font-size="16" text-anchor="middle" fill="#222222" font-weight="bold">Circuit module, right end</text>
+<text x="1200" y="405" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">COIL: OUT</text>
+<text x="1200" y="435" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">COIL: GND</text>
+<text x="1200" y="515" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">FEEDBACK: COM</text>
+<text x="1200" y="545" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">FEEDBACK: FB</text>
 <circle cx="-20" cy="-20" r="6" fill="#c62828"/>
 <text x="1020" y="695" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Current sensor + and −: follow the markings on the CT.</text>
-<text x="1020" y="720" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Dot = joined, always at a terminal. Lines that cross without a dot are not joined.</text>
+<text x="1020" y="795" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">The two ends are the same circuit module.</text>
+<text x="1020" y="720" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Dot = joined, always at a terminal. No dot = not joined.</text>
 <text x="1020" y="745" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Fuse sizes and wiring method: confirm with the electrician.</text>
 <text x="1020" y="770" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Ground wire not shown. It runs straight through and is bonded.</text></svg>

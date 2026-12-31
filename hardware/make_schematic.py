@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the KiCad schematic, project library and footprints for the control board.
+"""Writes the KiCad schematic, project library and footprints for the controller.
 
 Run it from this folder. Once you start editing in KiCad, stop running it: it overwrites.
 """
@@ -45,14 +45,15 @@ add("74HC123D", std("74xx", "74HC123", "74HC123D"), "Package_SO:SOIC-16_3.9x9.9m
 add("USBLC6-2SC6", std("Power_Protection", "USBLC6-2SC6"), "Package_TO_SOT_SMD:SOT-23-6_Handsoldering", mpn="USBLC6-2SC6")
 add("LTV-354T-A", std("Isolator", "LTV-354T", "LTV-354T-A"), "Package_SO:SO-4_4.4x3.6mm_P2.54mm", mpn="LTV-354T-A", lcsc="C10802")
 add("SW_Button", std("Switch", "SW_Push", "SW_Button"), "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92", mpn="PTS645SK43SMTR92LFS")
-P5, P4 = [f"Connector_Phoenix_MC:PhoenixContact_MCV_1,5_{n}-G-3.81_1x{n:02d}_P3.81mm_Vertical" for n in (5, 4)]
+P5 = "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_5-G-3.81_1x05_P3.81mm_Vertical"
 add("Phoenix_5", std("Connector", "Screw_Terminal_01x05", "Phoenix_5"), P5, mpn="1803455", value="Phoenix 1803455")
-add("Phoenix_4", std("Connector", "Screw_Terminal_01x04", "Phoenix_4"), P4, mpn="1803442", value="Phoenix 1803442")
-add("Link_Socket", std("Connector_Generic_MountingPin", "Conn_01x04_MountingPin", "Link_Socket"), "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", mpn="SM04B-SRSS-TB(LF)(SN)", value="Qwiic socket")
+
+
 add("KK_4", std("Connector_Generic", "Conn_01x04", "KK_4"), "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical", mpn="22-23-2041", value="Molex 22-23-2041")
 add("KK_5", std("Connector_Generic", "Conn_01x05", "KK_5"), "Connector_Molex:Molex_KK-254_AE-6410-05A_1x05_P2.54mm_Vertical", mpn="22-23-2051", value="Molex 22-23-2051")
-add("Jumper_120R", std("Jumper", "Jumper_2_Open", "Jumper_120R"), "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", mpn="PZ254V-11-02P", value="Fit to terminate")
-add("USB_C", std("Connector", "USB_C_Receptacle_USB2.0_16P", "USB_C"), "Connector_USB:USB_C_Receptacle_GCT_USB4085", mpn="USB4085-GF-A")
+dev("C_4n7_TH", "C", "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm", mpn="C315C472K1R5TA", value="4.7n 100V X7R")
+add("USB_C", std("Connector", "USB_C_Receptacle_USB2.0_16P", "USB_C"), "Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x", mpn="GT-USB-7051A", lcsc="C2843970")
+add("Rail_Pins", std("Connector_Generic", "Conn_02x09_Odd_Even", "Rail_Pins"), "Connector_PinHeader_2.54mm:PinHeader_2x09_P2.54mm_Vertical", mpn="PZ254V-12-18P", value="Rail bus pins, fitted on the back")
 add("Header_Test", std("Connector_Generic", "Conn_01x06", "Header_Test"), "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical", mpn="PZ254V-11-06P", value="Test header, not fitted")
 for n in ("GND", "+3V3", "+24V", "PWR_FLAG"): add(n, std("power", n))
 add("LMR51606XFDBVR", custom("LMR51606XFDBVR", "U", 7.62, 10.16, [("5","VIN","power_in",-10.16,5.08,0),("4","EN","input",-10.16,0,0),("2","GND","power_in",0,-12.7,90),("1","CB","passive",10.16,7.62,180),("6","SW","power_out",10.16,0,180),("3","FB","input",10.16,-7.62,180)]), "Package_TO_SOT_SMD:SOT-23-6_Handsoldering", mpn="LMR51606XFDBVR")
@@ -118,12 +119,11 @@ flag(s, "GND", 100, 34); s.wire((100, 34), (100, 35)); s.pw("GND", 100, 35)
 # ================================================================ processor
 s = Sheet(pr, "processor", "Processor and USB", "A4")
 s.text("PROCESSOR", 4, 4)
-# with the module turned right, pins 1 to 14 face the top connectors, 15 to 26 the outputs and lights, 27 to 40 the inputs
-# the voltage-sensing signals must stay on GPIO1 to 10
+# the antenna points up and the rail pins are on the module's left, so pins 4 to 12 carry the bus, 15 to 26 the watchdog, CAN and light, 27 to 40 the buttons and test header
+# MASTER_SENSE must stay on GPIO1 to 10
 N = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN", "13": "USB_DN", "14": "USB_DP", "27": "BOOT", "36": "UART_RX", "37": "UART_TX",
-     "4": "", "5": "LID_SCL", "8": "LID_SDA", "6": "MASTER_SENSE", "7": "OUT1_SENSE", "12": "OUT2_SENSE", "17": "OUT3_SENSE", "18": "OUT4_SENSE", "9": "RGB_R", "10": "RGB_G", "11": "RGB_B",
-     "19": "CMD1", "20": "CMD2", "21": "CMD3", "22": "CMD4", "23": "HEARTBEAT", "24": "", "25": "", "28": "CAN_TX", "29": "CAN_RX",
-     "30": "IN1", "31": "IN2", "32": "IN3", "33": "IN4", "34": "IN5", "35": "IN6", "38": "IN7", "39": "IN8", "15": "", "26": "", "16": ""}
+     "4": "CMD3", "5": "SDA", "6": "SCL", "7": "FB0_IN", "8": "FB1_IN", "9": "FB2_IN", "10": "FB3_IN", "11": "CMD0", "12": "CMD1", "17": "CMD2", "18": "MASTER_SENSE", "19": "HEARTBEAT", "20": "CAN_TX", "21": "CAN_RX",
+     "22": "RGB_R", "23": "RGB_G", "24": "RGB_B", "28": "BTN3", "29": "BTN2", "30": "BTN1", "31": "BTN0", **{k: "" for k in ("15", "16", "25", "26", "32", "33", "34", "35", "38", "39")}}
 s.place("U1", "ESP32-S3-WROOM-1-N8", 34, 26, N, tpos=((2, -11.6), (2, -10.7)))
 s.text("Pins IO3, IO45 and IO46 set the start-up mode. Leave them open.", 22, 42, 1.5, False)
 two(s, "C_10u", 50, 12, "+3V3", "GND", "10u"); two(s, "C_0805", 57, 12, "+3V3", "GND", "100n")
@@ -148,12 +148,12 @@ s.place("J7", "Header_Test", 62, 56, dict(zip("123456", ("+3V3", "UART_TX", "UAR
 
 # ================================================================ CAN
 s = Sheet(pr, "can", "CAN", "A4")
-s.text("CAN TRUNK: surge clamps at the connector, termination only on the last box.", 4, 4)
+s.text("CAN TRUNK: surge clamps at the connector. R1 and C32 absorb echoes, so each box can have its own cable from the base unit. Run at 50 kbit/s.", 4, 4)
 s.place("U4", "TCAN3414DR", 28, 22, {"1": "CAN_TX", "4": "CAN_RX", "8": "GND", "5": "GND", "3": "+3V3", "2": "GND", "7": "CANH", "6": "CANL"}, quiet=("7", "6", "8", "5"), tpos=((2.5, -5.6), (2.5, -4.7)))
 s.wire((24, 23), (22, 23), (22, 26)); s.wire((24, 24), (22, 24)); s.pw("GND", 22, 26)
 s.wire((32, 21), (62, 21)); s.wire((32, 23), (62, 23)); s.label("CANH", 62, 21, 0); s.label("CANL", 62, 23, 0)
-s.place("JP1", "Jumper_120R", 40, 16, {"1": "CANH", "2": "TERM"}, quiet="12", tpos=((-2, -2.6), (-2, -1.7))); s.wire((38, 16), (37, 16), (37, 21))
-two(s, "R_1206", 46, 18.5, "TERM", "CANL", "120 0.25W", ref="R1", q="12"); s.wire((42, 16), (46, 16), (46, 17)); s.wire((46, 20), (46, 23))
+two(s, "C_4n7_TH", 40, 16, "CANH", "TERM", ref="C32", rot=90, q="12"); s.wire((38.5, 16), (37, 16), (37, 21))
+two(s, "R_1206", 46, 18.5, "TERM", "CANL", "120 0.25W", ref="R1", q="12"); s.wire((41.5, 16), (46, 16), (46, 17)); s.wire((46, 20), (46, 23))
 two(s, "SMBJ33CA", 51, 26, "CANH", "GND", ref="D5", rot=270, q="1"); s.wire((51, 21), (51, 24.5)); two(s, "SMBJ33CA", 57, 26, "CANL", "GND", ref="D9", rot=270, q="1"); s.wire((57, 23), (57, 24.5))
 two(s, "C_10u", 10, 14, "+3V3", "GND", "10u"); two(s, "C_0805", 17, 14, "+3V3", "GND", "100n")
 s.text("CAN LIGHT: on while anyone is talking", 4, 38)
@@ -163,7 +163,7 @@ n_ref["Q"] = 6
 
 # ================================================================ outputs
 s = Sheet(pr, "outputs", "Outputs", "A3")
-s.text("MASTER SWITCH: on only while the watchdog sees the heartbeat. Feeds all four outputs.", 4, 4)
+s.text("MASTER SWITCH: on only while the watchdog sees the heartbeat. Feeds the outputs of all the circuit modules.", 4, 4)
 ox, oy = 14, 12
 s.pw("+24V", ox, oy-1); s.wire((ox, oy-1), (ox, oy+1.5)); s.wire((ox, oy), (ox+6, oy), (ox+6, oy+.5))
 s.place("Q1", "BCX53-16", ox+1, oy+3.5, {"3": "+24V", "1": "MASTER_B", "2": "MASTER"}, rot=180, quiet="312", tpos=((-7, -.6), (-7, .4)))
@@ -174,25 +174,19 @@ two(s, "R_0805", ox-1.5, oy+11, "WD_OK", "MASTER_DB", "4.7k", rot=90, q="2"); s.
 s.wire((ox, oy+5.5), (ox, oy+7.5), (ox-3, oy+7.5)); s.label("MASTER", ox-3, oy+7.5, 180)
 two(s, "R_0805", ox+16, oy+2, "MASTER", "MASTER_DIV", "100k", q="2"); two(s, "R_0805", ox+16, oy+6, "MASTER_DIV", "GND", "10k", q="1"); s.wire((ox+16, oy+3.5), (ox+16, oy+4.5)); s.wire((ox+16, oy+4), (ox+18.5, oy+4)); two(s, "R_0805", ox+20, oy+4, "MASTER_DIV", "MASTER_SENSE", "10k", ref="R93", rot=90, q="12"); s.wire((ox+21.5, oy+4), (ox+26, oy+4)); s.label("MASTER_SENSE", ox+26, oy+4, 0)
 two(s, "C_0805", ox+24, oy+6, "MASTER_SENSE", "GND", "100n", q="1"); s.wire((ox+24, oy+4), (ox+24, oy+4.5))
-s.text("R93 to R97 protect the processor if a 100k resistor shorts", ox+3, oy+19)
-def channel(i, ox, oy):
-    M, E, B, D, O = "MASTER", f"CH{i}_E", f"CH{i}_B", f"CH{i}_D", f"OUT{i}"
-    s.text(f"OUTPUT {i}: 0.6 V across 33 ohm limits a short to about 20 mA", ox-10, oy-6)
-    s.label(M, ox, oy-1, 90); s.wire((ox, oy-1), (ox, oy+.5)); s.wire((ox, oy), (ox+13, oy), (ox+13, oy+1.5)); s.wire((ox+4, oy), (ox+4, oy+1.5))
-    two(s, "R_0805", ox, oy+2, M, E, "33", q="12"); s.wire((ox, oy+3.5), (ox+1, oy+3.5))
-    s.place(nx("Q"), "MMBT5401", ox+3, oy+3.5, {"1": E, "2": M, "3": B}, mir="x", quiet="123")
-    s.place(f"Q{i+1}", "BCX53-16", ox+1, oy+6.5, {"3": E, "1": B, "2": O}, rot=180, quiet="312", tpos=((-7.5, -.6), (-7.5, .4))); s.wire((ox, oy+3.5), (ox, oy+4.5)); s.wire((ox+3, oy+6.5), (ox+13, oy+6.5)); s.wire((ox+4, oy+5.5), (ox+4, oy+6.5))
-    two(s, "R_0805", ox+13, oy+3, M, B, "10k", q="12"); s.wire((ox+13, oy+4.5), (ox+13, oy+7)); two(s, "R_0805", ox+13, oy+8.5, B, D, "10k", q="12"); s.wire((ox+13, oy+10), (ox+13, oy+11))
-    s.place(nx("Q"), "MMBT5551", ox+12, oy+13, {"1": f"CH{i}_DB", "3": D, "2": "GND"}, quiet="13")
-    two(s, "R_0805", ox+.5, oy+13, f"CMD{i}", f"CH{i}_DB", "4.7k", rot=90, q="2"); s.wire((ox+2, oy+13), (ox+10, oy+13)); two(s, "R_0805", ox+4, oy+15.5, f"CH{i}_DB", "GND", "47k", q="1"); s.wire((ox+4, oy+13), (ox+4, oy+14))
-    s.wire((ox, oy+8.5), (ox, oy+10), (ox-3, oy+10)); s.label(O, ox-3, oy+10, 180)
-    S, V = f"OUT{i}_SENSE", f"OUT{i}_DIV"
-    two(s, "R_0805", ox+22, oy+3, O, V, "100k", q="2"); two(s, "R_0805", ox+22, oy+7, V, "GND", "10k", q="1"); s.wire((ox+22, oy+4.5), (ox+22, oy+5.5)); s.wire((ox+22, oy+5), (ox+24.5, oy+5)); two(s, "R_0805", ox+26, oy+5, V, S, "10k", ref=f"R{93+i}", rot=90, q="12"); s.wire((ox+27.5, oy+5), (ox+32, oy+5)); s.label(S, ox+32, oy+5, 0)
-    two(s, "C_0805", ox+30, oy+7, S, "GND", "100n", q="1"); s.wire((ox+30, oy+5), (ox+30, oy+5.5))
-    two(s, "R_0805", ox+40, oy+3, O, f"CH{i}_L", "22k", q="2"); s.place(nx("LED"), "LED_YG", ox+40, oy+6, {"2": f"CH{i}_L", "1": "GND"}, rot=90, quiet="2", val=f"OUT{i}")
-for i, (x, y) in enumerate(((63, 12), (113, 12), (13, 46), (63, 46)), 1): channel(i, x, y)
-s.text("CHANNEL PLUGS: the relay coil on OUT and GND, the contactor's feedback contact on COM and FB", 4, 74)
-for k in range(4): s.place(f"J{11+k}", "Phoenix_4", 16+36*k, 84, {"1": f"OUT{k+1}", "2": "GND", "3": "IN_COM", "4": f"IN{k+1}_WIRE"}, val=f"Channel {k+1}", mir="y", tpos=((-2, -4.2), (-2, -3.4)))
+s.text("R93 protects the processor if a 100k resistor shorts", ox+3, oy+19)
+
+# ================================================================ the rail bus
+s = Sheet(pr, "bus", "Rail bus", "A4")
+s.text("RAIL BUS: one plug-in module per circuit. Contacts 1 to 14 reach every module. 15 and 16 number the modules, starting at 0 next to this board.", 4, 4)
+# contact numbers of the rail connector, from the BC data sheet, figure 11. Seen from the front with the rail lying down, the left contact of each pair comes first. ../metering uses the same table
+CONTACTS = (("2", "1"), ("4", "3"), ("5", "6"), ("7", "8"), ("10", "9"), ("12", "11"), ("14", "13"), ("15a", "15b"), ("16a", "16b"))
+BUS = {"1": "MASTER", "2": "IN_COM", "3": "GND", "4": "CMD3", "5": "LID_3V3", "6": "SDA", "7": "SCL", "8": "FB0", "9": "FB1", "10": "FB2", "11": "FB3", "12": "CMD0", "13": "CMD1", "14": "CMD2", "15a": "", "15b": "GND", "16a": "", "16b": "GND"}
+s.place("J2", "Rail_Pins", 22, 16, {str(2*k+1+b): BUS[CONTACTS[k][1-b]] for k in range(9) for b in (0, 1)}, tpos=((-1, -6.4), (-1, -5.5)))
+s.text("FEEDBACK: low means the contactor's contact is closed. About 10 ms of filtering. The isolators are on the modules.", 4, 30)
+for k in range(4):
+    x = 10+26*k; two(s, "R_0805", x, 40, "+3V3", f"FB{k}", "10k", ref=f"R{21+k}"); two(s, "R_0805", x+7, 40, f"FB{k}", f"FB{k}_IN", "10k", ref=f"R{25+k}"); two(s, "C_0805", x+14, 40, f"FB{k}_IN", "GND", "1u", ref=f"C{17+k}")
+n_ref.update(R=52, C=20, LED=3)
 
 # ================================================================ watchdog
 s = Sheet(pr, "watchdog", "Watchdog", "A4")
@@ -213,28 +207,29 @@ two(s, "R_0805", 60, 48, "+3V3", "WD_3V3", "220", ref="R92"); two(s, "BZT52C5V1"
 s.text("R92, D11 and R98 keep this chip alive if the 3.3 V supply fails high,", 56, 58, 1.5, False); s.text("so it still turns the outputs off when the processor dies.", 56, 60, 1.5, False)
 
 # ================================================================ inputs
-s = Sheet(pr, "inputs", "Inputs", "A3")
-s.text("INPUTS: each contact connects COM to its input. IN1 to IN4 are the contactor feedbacks, on the channel plugs. IN5 to IN8 are the lid buttons, on J3.", 4, 4)
-s.place("J3", "KK_5", 24, 18, {"1": "IN_COM", **{str(k+2): f"IN{k+5}_WIRE" for k in range(4)}}, val="Buttons", mir="y", tpos=((-2, -4.2), (-2, -3.4)))
+s = Sheet(pr, "inputs", "Buttons", "A4")
+s.text("BUTTONS: each lid button connects COM to its input. Button 0 is for channel 0, and so on.", 4, 4)
+s.place("J3", "KK_5", 24, 18, {"1": "IN_COM", **{str(k+2): f"BTN{k}_WIRE" for k in range(4)}}, val="Buttons", mir="y", tpos=((-2, -4.2), (-2, -3.4)))
 two(s, "PTC_0A2", 42, 15, "+24V", "IN_COM", ref="F3")
-s.text("Low at the processor means the contact is closed. About 10 ms of filtering.", 4, 28, 1.5, False)
+s.text("Low at the processor means the button is pressed. About 10 ms of filtering.", 4, 28, 1.5, False)
+n_ref.update(R=71, C=25)
 def inp(i, x, y):
-    X = f"IN{i}_RAW"; s.text(f"IN{i}: " + (f"contactor {i} feedback" if i < 5 else f"button {i-4}"), x-6, y-11, 1.8)
-    two(s, "R_3k3_1210", x+2, y, f"IN{i}_WIRE", f"IN{i}_A", rot=90, q="2"); s.wire((x+3.5, y), (x+6, y))
-    s.place(f"U{i+6}", "LTV-354T-A", x+9, y+1, {"1": f"IN{i}_A", "2": "GND", "3": "GND", "4": X}, quiet="14", tpos=((-2, -4), (-2, -3.1)))
+    I = f"BTN{i}"; X = I+"_RAW"; s.text(f"BUTTON {i}", x-6, y-11, 1.8)
+    two(s, "R_3k3_1210", x+2, y, I+"_WIRE", I+"_A", rot=90, q="2"); s.wire((x+3.5, y), (x+6, y))
+    s.place(f"U{i+11}", "LTV-354T-A", x+9, y+1, {"1": I+"_A", "2": "GND", "3": "GND", "4": X}, quiet="14", tpos=((-2, -4), (-2, -3.1)))
     s.wire((x+12, y), (x+25.5, y)); two(s, "R_0805", x+15, y-2.5, "+3V3", X, "10k", q="2"); s.wire((x+15, y-1), (x+15, y))
-    two(s, "R_0805", x+21, y-6, "+3V3", f"IN{i}_L", "2.2k", q="2"); s.place(nx("LED"), "LED_YG", x+21, y-2.5, {"2": f"IN{i}_L", "1": X}, rot=90, quiet="12", val=f"FB{i}" if i < 5 else f"B{i-4}"); s.wire((x+21, y-4.5), (x+21, y-4)); s.wire((x+21, y-1), (x+21, y))
-    two(s, "R_0805", x+27, y, X, f"IN{i}", "10k", rot=90, q="12"); s.wire((x+28.5, y), (x+33, y)); s.label(f"IN{i}", x+33, y, 0); two(s, "C_0805", x+31, y+2.5, f"IN{i}", "GND", "1u", q="1"); s.wire((x+31, y), (x+31, y+1))
-for k in range(8): inp(k+1, 12 + 50*(k % 3), 44 + 20*(k//3))
+    two(s, "R_0805", x+21, y-6, "+3V3", I+"_L", "2.2k", q="2"); s.place(nx("LED"), "LED_YG", x+21, y-2.5, {"2": I+"_L", "1": X}, rot=90, quiet="12", val=f"B{i}"); s.wire((x+21, y-4.5), (x+21, y-4)); s.wire((x+21, y-1), (x+21, y))
+    two(s, "R_0805", x+27, y, X, I, "10k", rot=90, q="12"); s.wire((x+28.5, y), (x+33, y)); s.label(I, x+33, y, 0); two(s, "C_0805", x+31, y+2.5, I, "GND", "1u", q="1"); s.wire((x+31, y), (x+31, y+1))
+for k in range(4): inp(k, 12 + 50*(k % 2), 44 + 20*(k//2))
 
 # ================================================================ address, display, metering
-s = Sheet(pr, "lid", "Display and metering", "A4")
-nx("C"); nx("R"); nx("R")   # C30, R88 and R89 are no longer used, and the parts after them keep their numbers
-s.text("DISPLAY AND METERING: share one protected supply and one pair of wires.", 4, 34)
-two(s, "PTC_0A2", 10, 44, "+3V3", "LID_3V3", ref="F4"); two(s, "C_0805", 18, 44, "LID_3V3", "GND", "100n"); two(s, "R_0805", 26, 44, "+3V3", "LID_SDA", "4.7k"); two(s, "R_0805", 34, 44, "+3V3", "LID_SCL", "4.7k")
-s.place("D10", "USBLC6-2SC6", 48, 44, {"1": "LID_SDA", "6": "LID_SDA", "3": "LID_SCL", "4": "LID_SCL", "2": "GND", "5": "+3V3"}, tpos=((3, -3), (3, -2.1)))
-s.place("J4", "KK_4", 68, 44, {"1": "LID_3V3", "2": "GND", "3": "LID_SDA", "4": "LID_SCL"}, val="Display", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((66, 44), (60, 44), (60, 48)); s.pw("GND", 60, 48)
-s.place("J6", "Link_Socket", 88, 44, {"1": "GND", "2": "LID_3V3", "3": "LID_SDA", "4": "LID_SCL", "MP": "GND"}, val="Metering link", tpos=((2.2, -2), (2.2, -1.1)), quiet="1"); s.wire((86, 43), (80, 43), (80, 48)); s.pw("GND", 80, 48)
+s = Sheet(pr, "lid", "Display", "A4")
+n_ref.update(C=30, R=89)   # numbers of parts that moved to the circuit modules are not used again
+s.text("DISPLAY AND CIRCUIT MODULES: share one protected supply and one pair of wires.", 4, 34)
+two(s, "PTC_0A2", 10, 44, "+3V3", "LID_3V3", ref="F4"); two(s, "C_0805", 18, 44, "LID_3V3", "GND", "100n"); two(s, "R_0805", 26, 44, "+3V3", "SDA", "4.7k"); two(s, "R_0805", 34, 44, "+3V3", "SCL", "4.7k")
+s.place("D10", "USBLC6-2SC6", 48, 44, {"1": "SDA", "6": "SDA", "3": "SCL", "4": "SCL", "2": "GND", "5": "+3V3"}, tpos=((3, -3), (3, -2.1)))
+s.place("J4", "KK_4", 68, 44, {"1": "LID_3V3", "2": "GND", "3": "SDA", "4": "SCL"}, val="Display", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((66, 44), (60, 44), (60, 48)); s.pw("GND", 60, 48)
+
 
 for n, src in FPD.items(): shutil.copy(src, f"LS-parts.pretty/{n}.kicad_mod")
 # no solder paste under the ESP32's hidden pad, so the module can be replaced with an iron
@@ -255,25 +250,13 @@ for n, b in pr.lib.items():
     if not q: continue
     pads = set(re.findall(r'\(pad "([^"]+)"', open(f"LS-parts.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
     if ps - pads or (pads - ps): print("PIN AND PAD MISMATCH", n, "no pad:", sorted(ps-pads), "no pin:", sorted(pads-ps))
-open("LS-parts.pretty/DIN_Clip_Hole_4.3mm.kicad_mod", "w").write('''(footprint "DIN_Clip_Hole_4.3mm"
-\t(version 20240108) (generator "make_schematic") (layer "F.Cu")
-\t(descr "Screw hole for Hammond 1427DINCLIP, #6 pan head screw")
-\t(property "Reference" "H**" (at 0 -4.6 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
-\t(property "Value" "DIN clip screw" (at 0 4.6 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
-\t(attr exclude_from_pos_files exclude_from_bom)
-\t(fp_circle (center 0 0) (end 3.5 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
-\t(fp_circle (center 0 0) (end 3.7 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
-\t(fp_circle (center 0 0) (end 3.7 0) (stroke (width 0.05) (type solid)) (fill no) (layer "B.CrtYd"))
-\t(pad "" np_thru_hole circle (at 0 0) (size 4.3 4.3) (drill 4.3) (layers "*.Cu" "*.Mask"))
-)
-''')
 import make_3d; make_3d.apply()
-write(pr, "Load Shedder remote unit: control board")
+write(pr, "Load Shedder remote unit: controller")
 if not os.path.exists("LS-RU-CTRL.kicad_pro"): open("LS-RU-CTRL.kicad_pro", "w").write('{"meta": {"filename": "LS-RU-CTRL.kicad_pro", "version": 1}}\n')
 
 # ---------------------------------------------------------------- check KiCad reads the same circuit that was intended
 import subprocess, tempfile
-CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 with tempfile.TemporaryDirectory() as d:
     r = subprocess.run([CLI, "sch", "export", "netlist", "-o", d+"/n.net", "LS-RU-CTRL.kicad_sch"], capture_output=True, text=True)
     if r.returncode: sys.exit(r.stdout + r.stderr)
