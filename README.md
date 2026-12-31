@@ -6,7 +6,7 @@ In a power outage, the house runs from solar panels and a battery through an inv
 
 A base unit reads the shed signal. Up to four remote units, each with its own cable, switch and meter up to four circuits each. Everything we build runs on 24 V DC, Class 2.
 
-![Four cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Grid back: the LMS turns the large loads on again one at a time](docs/images/why.svg)
+![Five cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Cooking in an outage: the range is on, and the other large loads stay off. Grid back: the LMS turns the large loads on again one at a time](docs/images/why.jpg)
 
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 
@@ -56,5 +56,6 @@ The repository is the website: GitHub Pages serves its files as they are, with n
 The 3D view, its pictures and the simulation results are in the repository. Some of the files they were made from belong to other companies, so those are left out. You need them only to run these scripts again:
 
 - **Rail pictures:** `drawings/make_pictures.sh` needs Google Chrome and Blender 5.
+- **House pictures:** `drawings/make_house.sh` needs Google Chrome and Blender 5.
 - **3D view:** run `drawings/get_models.sh`, then `drawings/make_models.py` with FreeCAD. They write `drawings/part-models.json`, which `make_box_3d.py` reads.
 - **Transistor simulations:** download the SPICE models of BCX5316, MMBT5551 and MMBT5401 from diodes.com and save each one in `sim/models/` as a `.txt` file.
