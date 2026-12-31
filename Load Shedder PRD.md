@@ -237,17 +237,19 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 
 | ID | From | Message | How often |
 | --- | --- | --- | --- |
-| 0x010 | Base unit | Permit: counter, and one bit for each circuit of every remote unit | Once a second |
+| 0x010 | Base unit | Permit: counter, one bit for each circuit of every remote unit, state of the shed signal, which boxes are accepted | Once a second, and at every change |
 | 0x100 + N | Remote unit | Alarm: a new fault, with its code | When it happens, then once a minute while it lasts |
 | 0x200 + N | Remote unit | State: each circuit's command, feedback and mode, 24 V level, temperature, counter | Once a second, and on a change |
 | 0x300 + 16N + C | Remote unit | Volts, amps and watts of one circuit | Once a second |
 | 0x400 + 16N + C | Remote unit | Energy of one circuit, and its power factor | Once a second |
-| 0x500 + N | Base unit | Requests: master switch test, wiring check, number of circuits, restart | When needed |
-| 0x600 + N | Base unit | Names, in several parts | When changed, and at start-up |
+| 0x500 + N | Base unit | Requests: master switch test, wiring check, number of circuits, restart, circuit mode, and reading or changing any setting | When needed |
+| 0x580 + N | Remote unit | Answer to a request: done or refused, and the value | In answer |
+| 0x600 + N | Base unit | Names, in three parts | When changed, at start-up, and one every 2 seconds in turn |
+| 0x680 + N | Remote unit | A name changed at the door, in three parts | When changed |
 | 29-bit ID with the end of the serial number | New remote unit | “I am new”, with the full serial number | Every few seconds, at a random moment, until answered |
 | 0x7E0 | Base unit | “Serial number X, you are number N” | In answer |
 
-- **Load:** one permit, four states and 32 readings a second, with two to spare, make 39 messages. At up to 2.7 ms each that is about 11 percent of the bus. Below about 30 percent, waiting times stay short.
+- **Load:** one permit, four states, 32 readings and two parts of names a second make 39 messages. At up to 2.7 ms each that is about 11 percent of the bus. Below about 30 percent, waiting times stay short.
 - **How fast a shed is:** the base unit sends an extra permit at once when something changes, so a circuit goes off a few milliseconds later, plus the relay and contactor. The once-a-second rhythm only covers a lost message.
 - **Two units with the same number** would send the same ID with different contents and cause errors. The serial number in the answer prevents it, and a unit that sees its own ID from another unit stops sending and reports a fault.
 - **Software updates over CAN:** out of scope. At this speed 1 MB takes at least six minutes with nothing else on the bus. Use USB.
@@ -319,6 +321,143 @@ A box must have no slot for more modules than it has circuits, and never more th
 | D3 | Have one button for each circuit, beside its line: tap for automatic or forced off, hold 3 seconds for forced on |
 | D4 | Keep the box's weather rating around the display and buttons |
 | D5 | Keep the buttons working at -25 C. The display may go blank below -20 C |
+
+## Firmware requirements
+
+One firmware must serve every remote unit, and one the base unit. These rules add to [Required behaviours](#required-behaviours). The exact screens, messages and storage are in the [design document](Remote%20unit%20design.md).
+
+### Structure
+
+| ID | The firmware must |
+| --- | --- |
+| F1 | Decide every output in one short loop, once a millisecond, that never waits for the display, the meters, the network or flash |
+| F2 | Keep the switching rules separate from the hardware, so that the same code can be tested on a computer against simulated faults |
+| F3 | Build with an established open-source framework, and use its drivers for the display, I2C, network and updates wherever they exist |
+| F4 | Restart itself if it hangs, and report why it restarted |
+| F5 | Be updated over USB. A remote unit must contain no radio software. The base unit may also be updated over the home network, with a password |
+| F6 | Keep settings, names and numbers through a power cut at any moment, a cut during saving included, and lose at most an hour of energy counting |
+| F7 | Never erase flash while a circuit is on |
+
+### Home screen
+
+The display must show one line per circuit, beside its button, and redraw within half a second of a change.
+
+| Part of the line | Must show |
+| --- | --- |
+| Name | The first 8 letters. A longer name must scroll, unless that is turned off |
+| Status | On, or the reason it is off, from the list below |
+| Reading | Watts, amps, volts, or watts and amps in turn, as set. `--` when it is missing |
+
+| Status | Means |
+| --- | --- |
+| `ON` | On, in automatic |
+| `F-ON`, `F-OFF` | Forced on, forced off |
+| `SHED` | Off because of the shed signal, or waiting for its turn to come back |
+| `WAIT` | Resting after it opened. The reading must count down the seconds |
+| `BASE?` | Off because no permit arrives |
+| `NEW` | Off because nobody has accepted this box at the base unit |
+| `SETUP` | Off until the modules are right and the wiring check has passed |
+| `SHORT` | Its relay wire is shorted, and will be tried again |
+
+A fault of a circuit must alternate with its line. A fault of the whole box must take turns with the bottom line. For 5 seconds after a start, the bottom line must show the box's name and number.
+
+![The main screens, drawn by the firmware itself](images/lcd-screens.png)
+
+### Buttons
+
+| Press | On the home screen | In a menu |
+| --- | --- | --- |
+| Tap | Automatic or forced off | Choose the words beside the button |
+| Hold | After 3 seconds, forced on | Bottom button: go back. `+` and `-`: run on, faster after 2 seconds |
+| Top and bottom together for 2 seconds | Open the menu | Nothing |
+
+- A tap must count when the button is let go, so that a hold is never also a tap.
+- Two buttons pressed together must never switch a circuit.
+- The first press while the display is dark must only turn on its light.
+- A button that is stuck, or held down during a start, must do nothing until it is let go.
+- A menu must close by itself when nobody presses anything, after 60 seconds unless set otherwise.
+- Restarting, testing, checking wiring, clearing, forgetting and erasing must ask first.
+
+### Menus
+
+| Menu | Must offer |
+| --- | --- |
+| Live readings | For each circuit: volts, amps, watts, power factor, hertz, energy used and sent back, why it is on or off, and whether the contactor is closed. For the box: 24 V level, temperature, running time, shed signal, age of the last permit, CAN, number, modules, last master switch test, serial number, firmware version and the last restart |
+| Faults | Every active fault with its meaning, what to do and how long it has lasted, the last 24 changes, and clearing |
+| Circuits | For each: mode, name, all its settings, wiring check, meter calibration, and setting its energy to zero |
+| Settings | Every setting of the box, in groups |
+| Set up the box | Number of circuits, wiring check, box name, master switch test, forget the number, restart, factory reset |
+| Help | What the buttons and the status words mean |
+
+### Settings
+
+Every setting must be changeable at the door and from the base unit, and each must keep to its limits wherever it is changed. A setting that affects safety must only go in the safe direction.
+
+| Setting | Range | At first | Notes |
+| --- | --- | --- | --- |
+| Circuits | 0 to 4 | 0 | A change calls for a new wiring check of every circuit |
+| Permit limit | 1 to 3 s | 3 s | Never longer |
+| Rest time | 30 to 600 s | 30 s | Never shorter |
+| Contactor time | 200 to 2000 ms | 500 ms | How long a contactor may take before a mismatch is a fault |
+| Test every | 7 to 35 days | 35 days | When a missing master switch test is reported |
+| Hold to force | 3 to 10 s | 3 s | |
+| Forced for | none, or up to 24 h | none | Ends a forced-on circuit by itself |
+| Menu code | none, or 4 digits | none | |
+| Home shows | watts, amps, volts, both | watts | |
+| Light off | never, or 1 to 60 min | 5 min | |
+| Home after | 15 to 300 s | 60 s | |
+| Scroll names | yes, no | yes | |
+| Status light | 10 to 100 % | 100 % | |
+| Low 24 V | 18.5 to 23.0 V | 19.0 V | Warning |
+| Too cold, too hot | -25 to 10 C, 30 to 55 C | -25 C, 55 C | Warnings |
+| Temp. adjust | -30 to +10 C | 0 C | Measured once on the bench |
+| Report every | 1 to 5 s | 1 s | Readings on CAN |
+
+| Setting of each circuit | Range | At first | Notes |
+| --- | --- | --- | --- |
+| Mode | automatic, forced off, forced on | automatic | Forced on is never saved |
+| Name | up to 20 characters | Circuit 0 to 3 | Kept by the base unit too |
+| Voltage | 120 or 240 V | 240 V | A change calls for a new wiring check |
+| Sensor rating | 5 to 200 A | 50 A | The same |
+| Breaker | 15 to 60 A | 40 A | Warns above 80 percent of it for a minute |
+| May force on | yes, no | yes | |
+| May send back | yes, no | no | Whether reverse power is normal, as with solar or a battery |
+
+| Setting of the base unit | Range | At first |
+| --- | --- | --- |
+| Wait after the shed signal | 60 to 600 s | 60 s |
+| Time between circuits | 5 to 60 s | 5 s |
+| Hour of the monthly test | 0 to 23 | 10 |
+| For each circuit: follows the shed signal | yes, no | yes |
+| For each circuit: place in the return order | 0 to 15 | In order of number |
+
+### Faults
+
+| Fault | Raised when | Circuits |
+| --- | --- | --- |
+| Master switch stuck | The 24 V is there without proof of life, at start or in the test | All stay off until a restart |
+| Output stuck on | An output has 24 V without a command | All stay off until a restart |
+| On, should be off | The contactor does not follow the command | Keep following commands. Stays listed until cleared |
+| Off, should be on | The same | The same |
+| Relay wire shorted | An output has no 24 V for a second while commanded on | Off, tried again each minute |
+| Wrong module count | Modules are missing or extra at start | All stay off |
+| No word from base | No valid permit | All off |
+| CAN bus fault | The CAN controller has left the bus | All off after the permit limit |
+| Number used twice | Another box sends with this number | This box stops sending, so the base unit turns them off. Stays listed until cleared |
+| 24 V is too low | Below the limit for 2 seconds | No change |
+| Too hot or too cold | Outside the limits | No change |
+| Master test overdue | No passed test within the set time | No change |
+| Meter not answering | No reading for 5 seconds | No change |
+| Over 80% of breaker | For a minute | No change |
+| Power flows backward | More than 50 W, on a circuit where it is not expected | No change |
+| Wiring check failed | Any step of the check fails | That circuit stays off |
+| Settings were lost | The saved copy cannot be read | All start forced off |
+| Display is missing | The display does not answer | No change |
+| Cannot save now | No erased flash is left while circuits are on | No change |
+
+### Verification
+
+Every rule above must have an automatic test that runs the firmware against a simulated box: button presses, cut cables, welded contactors, dead meters, wrong wiring and power cuts. All must pass before a version is loaded onto a board. The bench tests of the other requirements then repeat the important ones on real parts.
 
 ## Line-voltage requirements
 

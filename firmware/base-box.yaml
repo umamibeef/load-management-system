@@ -1,0 +1,18 @@
+# One remote unit on the base unit's page. b = its number
+binary_sensor:
+  - { platform: template, name: "Box ${b} answers", lambda: "return id(base).online(${b});" }
+sensor:
+  - { platform: template, name: "Box ${b} supply", unit_of_measurement: V, device_class: voltage, accuracy_decimals: 1, update_interval: 10s, lambda: "return id(base).supply(${b});" }
+  - { platform: template, name: "Box ${b} temperature", unit_of_measurement: "°C", device_class: temperature, accuracy_decimals: 0, update_interval: 30s, lambda: "return id(base).temperature(${b});" }
+  - { platform: template, name: "Box ${b} faults", accuracy_decimals: 0, update_interval: 5s, lambda: "return id(base).faults(${b});" }
+text_sensor:
+  - { platform: template, name: "Box ${b} state", update_interval: 2s, lambda: "return id(base).state(${b});" }
+text:
+  - { platform: template, name: "Box ${b} name", mode: text, min_length: 1, max_length: 20, update_interval: 10s, lambda: "return id(base).name(${b}, 4);", set_action: [{ lambda: "id(base).set_name(${b}, 4, x);" }] }
+button:
+  - { platform: template, name: "Box ${b} accept", on_press: [{ lambda: "id(base).accept(${b});" }] }
+  - { platform: template, name: "Box ${b} replace with the new box", on_press: [{ lambda: "id(base).replace(${b});" }] }
+  - { platform: template, name: "Box ${b} forget", on_press: [{ lambda: "id(base).forget(${b});" }] }
+  - { platform: template, name: "Box ${b} test the master switch", on_press: [{ lambda: "id(base).test(${b});" }] }
+  - { platform: template, name: "Box ${b} clear old faults", on_press: [{ lambda: "id(base).clear(${b});" }] }
+  - { platform: template, name: "Box ${b} restart", on_press: [{ lambda: "id(base).restart(${b});" }] }

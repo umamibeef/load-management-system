@@ -1,0 +1,24 @@
+# The remote unit. The same file, unchanged, goes into every one. No radio: it has no wifi or bluetooth section.
+#   esphome run remote-unit.yaml
+packages:
+  common: !include common.yaml
+esphome:
+  name: ls-remote-unit
+  project: { name: load_shedder.remote_unit, version: "0.1.0" }
+i2c:
+  sda: GPIO5
+  scl: GPIO6
+  frequency: 100kHz
+  timeout: 13ms   # a metering chip may hold the clock for up to 10 ms
+  scan: false
+display:
+  - platform: lcd_pcf8574
+    id: door
+    address: 0x27
+    dimensions: 20x4
+    update_interval: never   # the component redraws when something changed
+    lambda: id(unit).draw(it);
+load_shedder:
+  role: remote_unit
+  id: unit
+  display_id: door

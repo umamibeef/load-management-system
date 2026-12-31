@@ -1,0 +1,125 @@
+// Runs the real firmware against the pretend house. Build and run with ./test.sh
+#include <cstdio>
+#include <cstring>
+#include <string>
+#include <vector>
+#include <memory>
+#include "house.h"
+#include "../components/load_shedder/ls_meter.h"
+using namespace ls;
+static int bad = 0, good = 0; static const char *name_ = "";
+static void check(bool ok, const char *what, int line) { ok ? good++ : bad++; if (!ok) printf("FAIL line %d, %s: %s\n", line, name_, what); }
+#define CHECK(x) check(x, #x, __LINE__)
+static bool shows(House &h, const char *t) { h.ui.draw(); for (auto &r : h.ui.scr.c) if (strstr(r, t)) return true; return false; }
+static void show(House &h, const char *t = "") { h.ui.draw(); printf("  +--------------------+ %s\n", t); for (auto &r : h.ui.scr.c) printf("  |%s|\n", r); }
+static bool soon(House &h, const char *t, int ms = 9000) { for (int i = 0; i < ms; i += 50) { if (shows(h, t)) return true; h.run(50); } return false; }
+static void ready(House &h, int n = 4) {      // a box that is set up, accepted and running
+  h.fitted = n; h.box.set[K_CIRCUITS] = n; for (int i = 0; i < CH; i++) h.box.cset[i][C_CHECKED] = 1; h.run(9000); h.base.accept(1); h.run(60000 + 5000 * n + 35000);
+}
+static int on(House &h) { int n = 0; for (auto &c : h.c) n += c.closed; return n; }
+static void pick(House &h, const char *t) {      // presses the button beside the words, paging down when needed
+  for (int p = 0; p < 9; p++) { h.ui.draw(); for (int r = 0; r < 4; r++) if (strstr(h.ui.scr.c[r], t)) { h.press(r); return; } h.press(3); }
+  printf("FAIL %s: no menu line \"%s\"\n", name_, t); show(h); bad++;
+}
+struct T { const char *n; void (*f)(); }; static std::vector<T> all; struct Add { Add(const char *n, void (*f)()) { all.push_back({n, f}); } };
+#define TEST(id, text) static void id(); static Add r_##id(text, id); static void id()
+#define NEW auto hp = std::make_unique<House>(); House &h = *hp
+
+TEST(t1, "nothing turns on until set up, accepted and permitted") {
+  NEW; h.run(5000); CHECK(on(h) == 0); CHECK(shows(h, "New box, not set up")); CHECK(h.box.number == 1);
+  h.press(3); CHECK(shows(h, "4 circuits?")); h.press(2); CHECK(h.box.circuits() == 4); h.run(90000); CHECK(on(h) == 0);      // counted, not accepted, not checked
+  h.base.accept(1); h.run(120000); CHECK(on(h) == 0);      // accepted, not checked
+}
+TEST(t2, "circuits come on one at a time after the 60 s wait") {
+  NEW; h.fitted = 4; h.box.set[K_CIRCUITS] = 4; for (auto &c : h.box.cset) c[C_CHECKED] = 1; h.run(5000); h.base.accept(1); while (h.t < 59500) { h.step(); if (on(h)) break; } CHECK(on(h) == 0);
+  uint32_t at[5] = {0}; int seen = 0; while (h.t < 120000) { h.step(); if (on(h) > seen) at[++seen] = h.t; } CHECK(seen == 4); for (int i = 2; i <= 4; i++) CHECK(at[i] - at[i - 1] >= 4900);
+}
+TEST(t3, "shed opens every circuit within 0.2 s, and they wait 60 s") {
+  NEW; ready(h); CHECK(on(h) == 4); h.base.contact = false; h.run(200); CHECK(on(h) == 0); CHECK(shows(h, "SHED")); h.base.contact = true; h.run(30000); h.base.contact = false; h.run(100); h.base.contact = true; h.run(59000); CHECK(on(h) == 0); h.run(20000); CHECK(on(h) == 4);
+}
+TEST(t4, "a circuit that ignores the shed signal stays on") { NEW; ready(h); h.base.box[0].follow[2] = false; h.base.contact = false; h.run(500); CHECK(on(h) == 1 && h.c[2].closed); }
+TEST(t5, "no permit for 3 s drops everything, forced on too") {
+  NEW; ready(h); h.press(1, 3200); CHECK(h.box.mode[1] == M_ON); h.cable = false; uint32_t t0 = h.t; while (on(h) && h.t - t0 < 9000) h.step(); CHECK(h.t - t0 <= 3300); CHECK(h.t - t0 > 1900); CHECK(shows(h, "BASE?")); h.cable = true; h.run(20000); CHECK(on(h) == 0); h.run(40000); CHECK(on(h) == 4);
+}
+TEST(t6, "a permit with a counter that stands still does not count") { NEW; ready(h); h.cable = false; Frame f; f.id = ID_PERMIT; f.n = 5; f.d[0] = 7; f.d[1] = 255; f.d[3] = FL_ACCEPT; for (int i = 0; i < 50; i++) { h.box.receive(f); h.run(100); } CHECK(on(h) == 0); }
+TEST(t7, "lost permits stay lost when the clock wraps after 49 days") { NEW; ready(h); h.cable = false; h.run(4000); CHECK(!h.box.permit_seen); h.box.now = 0; CHECK(!h.box.permit_ok()); }
+TEST(t8, "tap, tap back, hold for forced on") {
+  NEW; ready(h); h.press(0); h.run(100); CHECK(!h.c[0].closed && h.box.mode[0] == M_OFF && shows(h, "F-OFF")); h.press(0); CHECK(h.box.mode[0] == M_AUTO); CHECK(shows(h, "WAIT")); h.run(31000); CHECK(h.c[0].closed);
+  h.base.contact = false; h.run(300); CHECK(on(h) == 0); h.press(0, 3200); CHECK(h.box.mode[0] == M_ON); h.run(31000); CHECK(on(h) == 1 && h.c[0].closed && shows(h, "F-ON")); h.press(0); h.run(100); CHECK(on(h) == 0 && h.box.mode[0] == M_AUTO);
+}
+TEST(t9, "two buttons together never switch a circuit") { NEW; ready(h); h.menu(); CHECK(shows(h, "Live readings")); CHECK(on(h) == 4); for (auto m : h.box.mode) CHECK(m == M_AUTO); h.button[1] = true; h.run(30); h.button[2] = true; h.run(5000); h.button[1] = h.button[2] = false; h.run(200); for (auto m : h.box.mode) CHECK(m == M_AUTO); }
+TEST(t10, "bounce, a stuck button and a button held at the start") {
+  NEW; h.button[2] = true; ready(h); CHECK(h.box.mode[2] == M_AUTO); h.button[2] = false; h.run(200); CHECK(h.box.mode[2] == M_AUTO);
+  for (int i = 0; i < 40; i++) h.button[1] = i & 1, h.run(5); h.button[1] = false; h.run(200); CHECK(h.box.mode[1] == M_AUTO);
+}
+TEST(t11, "the first press in the dark only turns the light on") { NEW; ready(h); h.run(301000); CHECK(!h.ui.light); h.press(0); CHECK(h.ui.light && h.box.mode[0] == M_AUTO); h.press(0); CHECK(h.box.mode[0] == M_OFF); }
+TEST(t12, "forced off survives a restart, forced on does not") { NEW; ready(h); h.press(0); h.press(1, 3200); h.reboot(); h.run(1000); CHECK(h.box.mode[0] == M_OFF && h.box.mode[1] == M_AUTO); h.run(120000); CHECK(!h.c[0].closed && h.c[1].closed); }
+TEST(t13, "welded contactor and dead coil are told apart") {
+  NEW; ready(h); h.c[1].welded = true; h.c[2].coil_open = true; h.run(1500); CHECK(h.box.active[F_STAYS_OFF][2]); CHECK(soon(h, "STAYS OFF")); h.base.contact = false; h.run(1500); CHECK(h.box.active[F_STUCK_ON][1]); CHECK(soon(h, "STUCK ON")); CHECK(h.box.out.r == 0 || h.box.out.r > 200);
+  h.c[1].welded = h.c[2].coil_open = false; h.run(1000); CHECK(h.box.active[F_STUCK_ON][1]); h.menu(); pick(h, "Faults"); pick(h, "Clear"); h.press(2); h.run(500); CHECK(!h.box.active[F_STUCK_ON][1]);
+}
+TEST(t14, "a dead meter shows as missing and its circuit keeps switching") { NEW; ready(h); h.c[3].meter_dead = true; h.run(7000); CHECK(h.box.active[F_METER][3]); CHECK(h.c[3].closed); bool dash = false; for (int i = 0; i < 40; i++) h.run(200), h.ui.draw(), dash |= strstr(h.ui.scr.c[3], "--") != nullptr; CHECK(dash); h.base.contact = false; h.run(300); CHECK(!h.c[3].closed); CHECK(!h.base.box[0].m[3].ok); }
+TEST(t15, "a missing or extra module at the start keeps every output off") { for (int k = 3; k <= 4; k++) { NEW; h.fitted = k; h.box.set[K_CIRCUITS] = 7 - k; for (auto &c : h.box.cset) c[C_CHECKED] = 1; h.run(5000); h.base.accept(1); h.run(120000); CHECK(on(h) == 0); CHECK(h.box.active[F_MODULES][0]); CHECK(shows(h, "SETUP")); } }
+TEST(t16, "an output stuck on stops the heartbeat and every circuit") { NEW; ready(h); h.base.contact = false; h.run(3000); h.c[2].output_stuck = true; h.run(3000); CHECK(h.box.active[F_OUTPUT][2] && h.box.locked && !h.rail && on(h) == 0); h.base.contact = true; h.run(120000); CHECK(on(h) == 0); }
+TEST(t17, "a master switch that failed on is found at start and by the test") { { NEW; h.watchdog_stuck = true; ready(h); CHECK(h.box.active[F_MASTER][0] && on(h) == 0); } NEW; ready(h); h.watchdog_stuck = true; h.base.request(1, RQ_TEST); h.run(2000); CHECK(h.box.active[F_MASTER][0] && on(h) == 0); }
+TEST(t18, "the master switch test passes and the circuits come back") { NEW; ready(h); h.menu(); pick(h, "Set up"); pick(h, "Test master"); h.press(2); h.run(200); CHECK(h.box.testing); h.run(1500); CHECK(!h.box.testing && h.box.test_ok); h.run(35000); CHECK(on(h) == 4); }
+TEST(t19, "a program that stops drops the outputs within 100 ms") { NEW; ready(h); h.stalled = true; h.run(100 + 26); CHECK(on(h) == 0); }
+TEST(t20, "a shorted relay wire is switched off and tried again each minute") { NEW; ready(h); h.c[0].relay_short = true; h.run(3000); CHECK(h.box.active[F_SHORT][0] && !h.box.out.cmd[0]); CHECK(on(h) == 3); h.c[0].relay_short = false; h.run(70000); CHECK(h.c[0].closed && !h.box.active[F_SHORT][0]); }
+static void wiring(House &h, int c) { h.menu(); pick(h, "Set up"); pick(h, "Check wiring"); h.ui.draw(); pick(h, h.box.name[c]); h.press(2); }
+TEST(t21, "the wiring check, from the first power-up to a working circuit") {
+  NEW; h.fitted = 2; h.run(4000); h.press(3); h.press(2); h.press(3); h.base.accept(1); h.run(2000);
+  for (int c = 0; c < 2; c++) { wiring(h, c); CHECK(soon(h, "running now?", 45000)); CHECK(h.c[c].closed && on(h) == 1); h.press(2); CHECK(soon(h, "Did it stop?")); h.press(2); CHECK(shows(h, "Wiring check: OK")); CHECK(h.box.cset[c][C_CHECKED]); h.press(3); h.run(61000); }
+  h.run(70000); CHECK(on(h) == 2);
+}
+TEST(t22, "the wiring check finds each mistake") {
+  struct { const char *say; void (*brk)(House &); } W[] = {{"Contactor stayed off", [](House &h) { h.c[0].coil_open = true; }}, {"On before command", [](House &h) { h.c[0].welded = true; }}, {"Amps on wrong meter", [](House &h) { h.c[0].ct_on = 1; h.c[1].ct_on = 0; }}, {"Sensor is reversed", [](House &h) { h.c[0].reversed = true; }}, {"Voltage is wrong", [](House &h) { h.c[0].volts = 120; }}, {"Meter silent", [](House &h) { h.c[0].meter_dead = true; }}};
+  for (auto &w : W) { NEW; h.fitted = 2; h.box.set[K_CIRCUITS] = 2; h.run(5000); h.base.accept(1); h.run(2000); w.brk(h); h.run(6000); wiring(h, 0); CHECK(soon(h, w.say, 60000)); CHECK(!h.box.cset[0][C_CHECKED]); h.press(3); h.run(90000); CHECK(!h.box.out.cmd[0]); }
+  NEW; h.fitted = 1; h.box.set[K_CIRCUITS] = 1; h.c[0].load_off = true; h.run(5000); h.base.accept(1); h.run(2000); wiring(h, 0); CHECK(soon(h, "running now?", 60000)); h.press(2); CHECK(soon(h, "Did it stop?")); h.press(2); CHECK(shows(h, "no load seen"));
+}
+TEST(t23, "every setting changes from the menu, keeps to its limits, and is saved") {
+  NEW; ready(h); const char *G[] = {"Display", "Buttons", "Switching", "Warnings", "Network"}; int seen = 0;
+  static const uint8_t K[5][8] = {{K_SHOW, K_LIGHT, K_HOME, K_SCROLL, K_RGB}, {K_HOLD, K_FORCE_MAX}, {K_PERMIT, K_REST, K_CONTACT, K_TEST_DAYS}, {K_LOW24, K_COLD, K_HOT, K_TEMP_ADJ}, {K_REPORT}}; const int N[] = {5, 2, 4, 4, 1};
+  for (int g = 0; g < 5; g++) for (int i = 0; i < N[g]; i++) {
+    int k = K[g][i]; const Def &d = BOX_DEF[k]; for (int dir = 0; dir < 2; dir++) { h.menu(); pick(h, "Settings"); pick(h, G[g]); pick(h, d.name); h.press(dir, 25000); h.press(2); int32_t want = dir ? d.lo : d.hi; if (h.box.set[k] != want) printf("  %s: %d, expected %d\n", d.name, h.box.set[k], want); CHECK(h.box.set[k] == want); for (int b = 0; b < 4 && !h.ui.home(); b++) h.press(3, 900); if (k == K_HOME) h.box.set[k] = 60; if (k == K_LIGHT) h.box.set[k] = 0; }
+    h.box.set[k] = d.def; seen++;
+  }
+  CHECK(seen == BOX_KEYS - 2); CHECK(!h.box.change(false, 0, K_PERMIT, 4)); CHECK(!h.box.change(false, 0, K_REST, 29)); CHECK(!h.box.change(true, 0, C_CHECKED, 1));      // the other two are the number of circuits and the menu code
+  for (int k : {C_FORCE, C_BREAKER, C_REVERSE, C_VOLTS, C_SENSOR}) { h.menu(); pick(h, "Circuits"); h.press(1); pick(h, CIRC_DEF[k].name); int32_t was = h.box.cset[1][k]; h.press(was == CIRC_DEF[k].hi ? 1 : 0); h.press(2); CHECK(h.box.cset[1][k] != was); while (!h.ui.home()) h.press(3, 900); }
+  uint8_t d[512]; h.box.set[K_REST] = 90; int n = h.box.save(d); Box b; CHECK(b.load(d, n)); CHECK(b.set[K_REST] == 90 && b.cset[1][C_VOLTS] == 120 && b.number == 1);
+}
+TEST(t24, "names change at the box and at the base unit") {
+  NEW; ready(h); h.menu(); pick(h, "Circuits"); h.press(0); pick(h, "Name"); h.press(0); h.press(2); h.press(1); h.press(3); CHECK(!strcmp(h.box.name[0], "Dhrcuit 0")); h.run(500); CHECK(!strcmp(h.base.box[0].name[0], "Dhrcuit 0")); h.base.rename(1, 0, "Basement clothes dry"); h.run(300); CHECK(!strcmp(h.box.name[0], "Basement clothes dry")); h.base.rename(1, 4, "Garage"); h.run(300); CHECK(!strcmp(h.box.name[4], "Garage"));
+}
+TEST(t25, "menu code, and the menu closes by itself") {
+  NEW; ready(h); h.box.set[K_CODE] = 1200; h.menu(); CHECK(shows(h, "Enter the code")); h.press(3); CHECK(shows(h, "Wrong code")); h.menu(); h.press(0); h.press(2); h.press(0); h.press(0); h.press(3); CHECK(shows(h, "Live readings")); h.run(61000); CHECK(h.ui.home());
+}
+TEST(t26, "live readings, energy and reverse power") {
+  NEW; h.c[0].load_w = 3600; ready(h); h.menu(); pick(h, "Live"); h.press(0); CHECK(shows(h, "240.0 V") && shows(h, "15.00 A") && shows(h, "3600W") && shows(h, "PF 1.00")); uint64_t e = h.box.used[0]; h.run(3600000); int32_t wh = (int32_t) ((h.box.used[0] - e) / 36000000); CHECK(wh > 3590 && wh < 3610);
+  h.box.cset[1][C_REVERSE] = 1; h.c[1].reversed = true; h.run(5000); CHECK(!h.box.active[F_REVERSED][1] && h.box.sent[1] > 0); h.c[0].reversed = true; h.run(3000); CHECK(h.box.active[F_REVERSED][0]); CHECK(h.base.box[0].m[1].w < 0 && h.base.box[0].m[0].dv == 2400);
+}
+TEST(t27, "overload, low 24 V, temperature and CAN faults") { NEW; h.c[0].load_w = 9000; h.box.cset[0][C_BREAKER] = 40; ready(h); h.run(70000); CHECK(h.box.active[F_OVERLOAD][0] && h.c[0].closed); h.trunk_mv = 19000; h.run(2500); CHECK(h.box.active[F_LOW24][0]); h.temp = 60; h.run(50); CHECK(h.box.active[F_TEMP][0]); h.box.in.bus_off = true; h.run(50); CHECK(soon(h, "CAN bus fault", 30000) || h.box.active[F_CAN][0]); }
+TEST(t28, "numbers, replacement and two new boxes") {
+  NEW; ready(h, 2); h.base.rename(1, 0, "Range"); h.run(3000); Box spare; for (int i = 0; i < 6; i++) spare.serial[i] = (uint8_t) (9 - i); spare.in = h.box.in; h.cable = false; h.run(6000); CHECK(!h.base.box[0].online);
+  auto both = [&](int ms) { while (ms--) { h.step(); spare.tick(h.t); Frame f; while (spare.tx.pop(f)) h.base.receive(f); } }; both(5000); CHECK(h.base.has_waiting && spare.number == 0); CHECK(h.base.replace(1)); Frame f; bool got = false; h.base.tx.pop(f); spare.receive(f); got = spare.number == 1; CHECK(got); CHECK(!strcmp(h.base.box[0].name[0], "Range"));
+  h.box.receive(f); CHECK(h.box.number == 0);      // the old box gives its number up when it sees the new owner
+}
+TEST(t29, "test requests go out once a month, one box at a time") { NEW; ready(h, 1); h.base.box[0].test_day = 0; for (int d = 0; d < 3; d++) h.run(1000); uint32_t before = h.box.test_at; h.base.box[0].test_day = 0u - 40u; h.run(301000); CHECK(h.box.test_at > before); h.run(1000); CHECK(h.base.box[0].test_day == h.base.day); }
+TEST(t30, "requests over CAN read and change settings") { NEW; ready(h, 1); h.base.request(1, RQ_SET, K_REST, 255, 120); h.run(100); CHECK(h.box.set[K_REST] == 120 && h.base.answer.ok); h.base.request(1, RQ_SET, K_PERMIT, 255, 9); h.run(100); CHECK(!h.base.answer.ok && h.box.set[K_PERMIT] == 3); h.base.request(1, RQ_GET, C_SENSOR, 0); h.run(100); CHECK(h.base.answer.ok && h.base.answer.value == 50); h.base.request(1, RQ_MODE, 0, 0, M_OFF); h.run(200); CHECK(!h.c[0].closed); }
+TEST(t31, "metering chip frames match the data sheet") {
+  uint8_t f[40]; CHECK(frame_read(f, 0x02, 32) == 8 && f[7] == 0x5E); uint8_t d[28] = {0}; put16(d, 16); put16(d + 4, 2401); put16(d + 6, 60000); put16(d + 8, 700); put16(d + 10, 32767); put32(d + 12, 250000); put32(d + 16, 600250); Reading r; decode(d, 50, r); CHECK(r.dv == 2401 && r.ma == 12500 && r.dw == 30012 && r.out_on && r.pf == 999); put16(d, 0); decode(d, 50, r); CHECK(r.dw == -30012);
+  uint8_t a[31]; a[0] = 6; a[1] = 31; for (int i = 0; i < 28; i++) a[2 + i] = d[i]; a[30] = frame_sum(a, 30); CHECK(frame_good(a, 28)); a[9] ^= 1; CHECK(!frame_good(a, 28)); CHECK(new_gain(33480, 1000, 2300) == 0 && new_gain(33480, 1000, 920) == 36391);
+}
+struct Mem : Flash { std::vector<uint8_t> m; int cut = -1, erased = 0; explicit Mem(uint32_t n) : m(n, 0xff) {} bool read(uint32_t a, uint8_t *d, uint32_t n) override { memcpy(d, &m[a], n); return true; } bool write(uint32_t a, const uint8_t *d, uint32_t n) override { for (uint32_t i = 0; i < n; i++) { if (cut == 0) return false; if (cut > 0) cut--; m[a + i] &= d[i]; } return true; } bool erase(uint32_t a) override { erased++; memset(&m[a], 0xff, SECTOR); return true; } };
+TEST(t32, "settings survive a power cut at every byte of a save") {
+  for (int cut = 0; cut <= 512; cut++) { Mem f(4 * SECTOR); Store<512> s; s.begin(&f, 4 * SECTOR); uint8_t a[300], b[300], o[500]; memset(a, 1, 300); memset(b, 2, 300); for (int i = 0; i < 5; i++) s.add(a, 300); f.cut = cut; s.add(b, 300); f.cut = -1; Store<512> t; CHECK(t.begin(&f, 4 * SECTOR)); CHECK(t.load(o) == 300 && o[0] == o[299] && (o[0] == 1 || o[0] == 2)); CHECK(t.add(b, 300)); CHECK(t.load(o) == 300 && o[0] == 2); }
+  Mem f(8 * SECTOR); Store<512> s; s.begin(&f, 8 * SECTOR); uint8_t o[500]; int32_t v = 0; for (int day = 0; day < 400; day++) { for (int i = 0; i < 9; i++) { put32(o, ++v); if (!s.add(o, 4)) { while (s.make_room()) {} CHECK(s.add(o, 4)); } } if (day % 7 == 0) { Store<512> t; t.begin(&f, 8 * SECTOR); t.load(o); CHECK(get32(o) == v); s = t; } } CHECK(f.erased > 100);
+}
+TEST(t33, "no screen writes past its 20 columns, whatever is pressed") {
+  NEW; ready(h, 3); uint32_t r = 7; for (int i = 0; i < 20000; i++) { r = r * 1103515245u + 12345u; int b = r >> 16 & 3; if ((r >> 20) % 40 == 0) h.menu(); else h.press(b, (r >> 22) % 12 == 0 ? 900 : 60); if ((r >> 24) % 50 == 0) h.run(3000); h.ui.draw(); for (auto &row : h.ui.scr.c) { if (strlen(row) != 20) { CHECK(!"row length"); return; } for (int k = 0; k < 20; k++) if (row[k] < 32 || row[k] > 126) { CHECK(!"character"); return; } } CHECK(h.box.set[K_PERMIT] <= 3 && h.box.set[K_REST] >= 30); }
+}
+TEST(t34, "every fault text fits the display") { for (auto &f : FAULT_TEXT) { CHECK(f.brief && strlen(f.brief) <= 11); CHECK(strlen(f.full) <= 20 && strlen(f.tip) <= 20); } for (auto &d : BOX_DEF) CHECK(strlen(d.name) <= 14); for (auto &d : CIRC_DEF) CHECK(strlen(d.name) <= 14); }
+TEST(t35, "a box that hears its own number goes silent, and its circuits go off") { NEW; ready(h); Frame f; f.id = ID_STATE + 1; f.n = 8; h.box.receive(f); h.run(6000); CHECK(h.box.active[F_CLASH][0] && !h.base.box[0].online && on(h) == 0); h.box.clear_faults(); h.run(60000); CHECK(on(h) == 4); }
+int main(int argc, char **argv) {
+  for (auto &t : all) { name_ = t.n; int b = bad; t.f(); printf("%s  %s\n", bad == b ? "pass" : "FAIL", t.n); }
+  printf("%zu tests, %d checks passed, %d failed\n", all.size(), good, bad); (void) argc; (void) argv; return bad != 0;
+}

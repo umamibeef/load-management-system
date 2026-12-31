@@ -11,7 +11,7 @@ How the remote unit is built, what has been checked and what is still open. What
 | CAN and power cabling | Simulated and calculated, not measured |
 | Display board, base unit | Not designed |
 | 24 V supply, trunk cable, door buttons | Exact parts not picked |
-| Firmware | Not written |
+| Firmware | Written. 35 tests pass on a computer. Not compiled for the ESP32 or run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -128,7 +128,7 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | Button inputs | One optocoupler per button, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a 0.5 W part in 1210. Filter on the collector, pull-up to 3.3 V. The input’s light is on this side too, because in series with the contact it would cut the current below 5 mA. | Lite-On LTV-354T-A, SOP-4 with 2.54 mm pitch | -55 to 110 C, AC input, 3.75 kV, per LCSC’s listing |
 | Feedback inputs | The optocouplers are on the modules. On the controller, each wire has a 10 k pull-up to 3.3 V, then 10 k and 1 uF, which filters for about 10 to 20 ms. | | |
 | Display port | 3.3 V I2C, shared with the metering modules, so a bad cable there stops only the display and metering. Pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
-| Display board | Not designed yet. Small board on the display’s pins: an MCP23008 drives the display in 4-bit mode and an MMBT3904 switches the backlight, with a trimmer for contrast. Four loose wires with crimped plugs run to J4. | Microchip MCP23008-E/SO, set to I2C address 0x21 | Its address must stay clear of the modules, 0x74 to 0x77 |
+| Display board | Not designed yet. Small board on the display’s pins: a PCF8574 drives the display in 4-bit mode, wired like the common LCD adapter (P0 RS, P1 RW, P2 E, P3 backlight, P4 to P7 data), so ESPHome's own driver runs it. An AO3400A switches the backlight, because the chip's pin gives too little current for an ordinary transistor. A trimmer sets the contrast. Four loose wires with crimped plugs run to J4. | TI PCF8574DW, set to I2C address 0x27 | Its address must stay clear of the modules, 0x74 to 0x77 |
 | USB | Upright surface-mount USB-C receptacle in the right-hand strip of the case, behind the filler plug, 5.1 k resistors on both CC pins. A protection array sits right behind the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s GND. | G-Switch GT-USB-7051A, USBLC6-2SC6 | -40 to 85 C per the seller's page. The footprint is KiCad’s own for this part. USB data is on GPIO19 and GPIO20 of the module. |
 | Status LED | Surface-mount 5 x 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. | GL5050RGB01-A | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Echo absorber | 120 ohm (R1) in series with 4.7 nF, 100 V X7R (C32) across the CAN pair, next to J1. See CAN and trunk wiring. | KEMET C315C472K1R5TA | Voltage and type from the part number. Stock not checked. |
@@ -142,6 +142,102 @@ R1 (120 ohm) and C32 (4.7 nF) at J1 are the echo absorber that the PRD asks for.
 
 At 95 m on 22 AWG and full load, GND at the box sits about 1.4 V above GND at the base unit. The CAN chip reads correctly with the wires up to 30 V away from its own GND, per TI.
 
+## Firmware
+
+The firmware is written and passes its tests on a computer. It has not been compiled for the ESP32 or run on a board.
+
+It is built with [ESPHome](https://esphome.io) 2026.12, on Espressif's ESP-IDF. ESPHome supplies the build, the display driver, I2C, logging, network, web page, Home Assistant link and updates. The switching is our own code in one ESPHome component, because ESPHome's loop can pause for a tenth of a second while it draws the display. A pause of 20 ms can drop every output.
+
+**Try it:** open [firmware/simulator.html](firmware/simulator.html) in a browser. It runs the same code for the remote unit and the base unit, with the display, the four buttons and faults to switch on.
+
+| File in `firmware/` | What it is |
+| --- | --- |
+| `remote-unit.yaml`, `base-unit.yaml` | What to build. `base-box.yaml` and `base-circuit.yaml` are the base unit's page, repeated for each box and circuit |
+| `components/load_shedder/ls_box` | Remote unit: permits, outputs, faults, wiring check, master switch test, energy |
+| `.../ls_ui` | Display and buttons |
+| `.../ls_base` | Base unit: shed signal, permits, numbers, names, return order, monthly test |
+| `.../ls_can.h`, `ls_settings.h` | Every CAN message, and every setting with its limits |
+| `.../ls_meter.h`, `ls_store.h` | The metering chip's messages, and saving in flash |
+| `.../remote_unit`, `base_unit`, `ls_port.h` | The only files that touch the ESP32: pins, CAN controller, analog input, tasks |
+| `test/` | The pretend house and the tests. Run `test/test.sh` |
+| `simulator/` | Source of the page. Run `simulator/build.py` |
+
+### Who does what on the chip
+
+| Task | Runs | Does | If it hangs |
+| --- | --- | --- | --- |
+| Control task, high priority | Every 1 ms | Reads feedback, buttons, 24 V and CAN, decides the outputs, toggles the heartbeat, sets the status light | The heartbeat stops and the outputs go off within 100 ms. The chip restarts after 5 seconds |
+| ESPHome's loop, low priority | When there is time | Reads the meters, draws the display, saves settings, writes the log | Switching carries on. The chip restarts after 5 seconds |
+
+The two exchange copies of the readings, the screen and the settings, held for a few microseconds.
+
+- **Meters:** the loop asks one module, and reads the answer at least 20 ms later. All four take about a quarter of a second. Three failed tries in a row mark a module as silent.
+- **Meter set-up:** at the first start the firmware sets the chip's input gain to 1 and its ranges for our sensors, and saves that in the chip. The ratios are calculated from the data sheet's reference circuit, so readings may be some percent off until the module is calibrated.
+- **Calibration:** run a plain heater, measure volts and amps with a good meter, and enter both under Circuits, Calibrate meter. The chip keeps the result. It needs more than 20 percent of the sensor's rating.
+- **Sensor rating:** the chip always works as if the sensor were rated 100 A, and the controller scales. Changing the rating needs no new calibration.
+- **Display:** ESPHome's `lcd_pcf8574` driver, at address 0x27. The component checks every 2 seconds that the display answers, and starts it again when it comes back.
+- **Saving:** settings go one after another into a 1 MB ring in flash, each with a checksum, so a cut during saving leaves the previous copy. Old space is erased at start, or one piece a second while every output is off. While erasing, no output may turn on. With circuits on without a break, the space lasts about three months of hourly saves, and the last 32 places are kept for settings.
+- **CAN:** the ESP32's own controller, 50 kbit/s. It leaves the bus after too many errors and comes back by itself.
+
+### Menu map
+
+```
+Top and bottom, 2 s
+ Live readings    each circuit: V A W PF / kWh used, sent / why, contactor, Hz
+                  The box: 24 V, temperature, running time / shed signal, permit, CAN
+                           number, modules, accepted / master test, serial, version
+ Faults           each fault, History, Clear
+ Circuits         each circuit: Mode, Name, May force on, Voltage, Sensor rating, Breaker,
+                                May send back, Check wiring, Calibrate meter, Zero the kWh
+ Settings         Display:   Home shows, Light off, Home after, Scroll names, Status light
+                  Buttons:   Hold to force, Forced for, Menu code
+                  Switching: Permit limit, Rest time, Contactor time, Test every
+                  Warnings:  Low 24 V, Too cold, Too hot, Temp. adjust
+                  Network:   Report every
+ Set up the box   Circuits, Check wiring, Box name, Test master switch, Forget box number,
+                  Restart, Factory reset
+ Help
+```
+
+### Changing settings from the base unit
+
+The base unit's page has the names, modes, return order, shed signal choice, box actions and its own three settings. Every other setting goes through the Home Assistant action `change_setting`, with these numbers. The box refuses a value outside its limits.
+
+| Whose | Setting numbers |
+| --- | --- |
+| The box, circuit 4 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor time, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every |
+| A circuit, 0 to 3 | 0 Mode, 1 Wiring checked, 2 Voltage, 3 Sensor rating, 4 Breaker, 5 May force on, 6 May send back |
+
+Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring check.
+
+### What the tests cover
+
+`firmware/test/test.sh` runs 35 tests against the pretend house in about 7 seconds. All pass. They cover:
+
+- start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
+- taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
+- welded contactor, dead coil, shorted relay wire, output stuck on, master switch stuck on, a frozen program
+- a missing or extra module, a dead meter, reverse power, overload, low 24 V
+- the wiring check, with six kinds of mistake
+- every setting changed from its menu to both limits, names from both ends, the menu code
+- a new box, a replacement, the monthly test, and requests over CAN
+- a power cut at each of the 512 bytes of a save
+
+**Not covered:** the ESP32 files. They were only read by a compiler with stand-in headers, which finds typing mistakes and wrong calls between our own files. Timing, the CAN controller, the real metering chip, the display and flash need a board.
+
+### Loading it
+
+1. Install ESPHome 2026.12 or later.
+2. Remote unit: `esphome run firmware/remote-unit.yaml` with USB-C connected. The 24 V is not needed.
+3. Base unit: copy `secrets.example.yaml` to `secrets.yaml`, fill it in, and run `base-unit.yaml`.
+4. On the bench, before any contactor: check with a scope that a stopped program drops the outputs within 100 ms, that saving settings does not, and that the display does not disturb the heartbeat.
+
+### Still open in the firmware
+
+- The base unit's board and pins are not designed. Its file is for a bench board.
+- The base unit keeps faults, switching and hourly energy in 2 MB of flash, enough for over a year at up to about 40 events a day. It can only write them to the log so far. Home Assistant keeps its own history.
+- The two channels of a swapped pair of modules still need a person to find.
+
 ## Firmware behaviour in detail
 
 How the firmware meets the PRD's required behaviours with this hardware.
@@ -150,7 +246,7 @@ How the firmware meets the PRD's required behaviours with this hardware.
 2. **Permit timeout:** The base unit broadcasts a permit once a second, with a separate flag for each circuit and a counter. A permit whose counter has not moved does not count. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again.
 3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. If an output’s check pin or the master rail reads on when it should be off, the firmware stops the heartbeat and leaves it stopped until the board is restarted. A stall of more than about 20 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
 4. **Feedback check:** The firmware compares each feedback input with its command for that circuit. The feedback contact is normally closed, so the input is on when the contactor is open. Input off while commanded open means a welded contactor, a welded interface relay, the override switch in use, or a broken feedback wire. Input on while commanded closed means the contactor did not pull in, usually a lost coil supply. Both are reported on CAN and the display.
-5. **Buttons:** one button each for circuits 0 to 3. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base unit within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart. It is saved in the processor’s own flash. Erasing flash can stop the program long enough to drop every output, so the firmware erases spare space only at start-up, while the outputs are off. Saving a button press is then a short write of about 3 ms. If the saved setting cannot be read, every circuit starts forced off and the fault is reported.
+5. **Buttons:** one button each for circuits 0 to 3. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base unit within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart. It is saved in the processor’s own flash. Erasing flash can stop the program long enough to drop every output, so the firmware erases only while every output is off. Saving a button press is then two short writes of about 1 ms each. If the saved setting cannot be read, every circuit starts forced off and the fault is reported.
 6. **Numbers, names and channels:**
    - **Number:** A new box sends its ESP32 serial number on CAN, with part of that number as the message ID and a random delay, so several new boxes do not collide. The base unit answers with a free number. Both ends store it, and it never changes by itself.
    - **Which box is where:** The boxes share one CAN bus, so the base unit cannot tell where a box is. A person confirms each new box once, by plugging boxes in one at a time or by pressing a button on the box. Outputs stay off until then.
@@ -220,7 +316,7 @@ What happens if a wire goes to the wrong place or something is set wrong. The mo
 | A second unit without its echo absorber, or two bus speeds | CAN errors | The base unit reports the error count |
 | Override switch left on | The load stays on when shed | Feedback does not match the command, and it is reported |
 
-The numbering rows come from `sim/numbering.py`. The rest were worked out from the circuit and the data sheets, not tested. The firmware checks still have to be written.
+The numbering rows come from `sim/numbering.py`. The rest were worked out from the circuit and the data sheets, not tested. The firmware's checks were tested in `firmware/test`.
 
 ## GPIO allocation
 
@@ -256,7 +352,7 @@ The CAN chip's standby and shutdown pins are tied low.
 | Part | Choice | Status |
 | --- | --- | --- |
 | Display | Newhaven NHD-0420AZ-FSW-GBW-33V3, 20 x 4 characters, 3.3 V, -20 to +70 C | Chosen |
-| Display board, LS-RU-DISP | A small board on the display's own pins: MCP23008 I2C chip at address 0x21, a transistor for the backlight, a contrast trimmer | Not designed |
+| Display board, LS-RU-DISP | A small board on the display's own pins: PCF8574 I2C chip at address 0x27, a transistor for the backlight, a contrast trimmer | Not designed |
 | Buttons | APEM IR series, 16 mm, IP67, momentary | Exact part not picked |
 | Cables | Four wires from J4 to the display, five from J3 to the buttons, up to 0.5 m, with a loop at the hinge | Plugs and crimps not picked |
 
@@ -486,7 +582,7 @@ The boards stay certifiable by never touching line voltage. The two sides meet o
 | The first boards have an error | Weeks lost to a second order | Order spares, bring up against the verification column, keep bought modules as the fallback |
 | A field evaluator does not accept an unmarked board | Rework or a certified substitute | Keep the board Class 2 only, order boards with the fabricator’s UL mark, ask the evaluator early |
 | A capacitor loses value in the cold | Unstable supply | Use ceramic capacitors where the values allow |
-| A chosen part is out of stock at the assembler | Delay or a late substitution | Name an alternate for every active part before ordering. The MCP23008 still needs one. |
+| A chosen part is out of stock at the assembler | Delay or a late substitution | Name an alternate for every active part before ordering. For the display board's PCF8574, NXP makes the same chip. |
 
 One controller runs up to four circuits, so its failure opens all four at once. That is the safe direction, and it takes four circuits down together.
 

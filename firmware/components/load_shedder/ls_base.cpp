@@ -1,0 +1,89 @@
+#include "ls_base.h"
+namespace ls {
+static bool same6(const uint8_t *a, const uint8_t *b) { for (int i = 0; i < 6; i++) if (a[i] != b[i]) return false; return true; }
+static void fresh(Unit &u, int n) { u = Unit(); for (int c = 0; c < CH; c++) copy(u.name[c], Txt().s("Circuit ").d(c).b, NAME), u.order[c] = (uint8_t) (n * 4 + c); copy(u.name[CH], Txt().s("Box ").d(n + 1).b, NAME); }
+Base::Base() { for (int i = 0; i < BOXES; i++) fresh(box[i], i); }
+void Base::permit_() {
+  uint8_t d[8] = {++count_, (uint8_t) permits, (uint8_t) (permits >> 8), (uint8_t) (shed ? FL_SIGNAL : wait_left() ? FL_WAITING : 0), (uint8_t) (wait_left() > 255 ? 255 : wait_left())};
+  for (int n = 0; n < BOXES; n++) if (box[n].known && box[n].accepted) d[3] |= (uint8_t) (FL_ACCEPT << n);
+  Frame f; f.id = ID_PERMIT; f.n = 5; for (int i = 0; i < 5; i++) f.d[i] = d[i]; tx.push(f); sent_at_ = now;
+}
+void Base::number_(int n) { Frame f; f.id = ID_NUMBER; f.n = 7; for (int i = 0; i < 6; i++) f.d[i] = box[n].serial[i]; f.d[6] = (uint8_t) (n + 1); tx.push(f); }
+void Base::name_(int n, int w) { const char *s = box[n].name[w]; int l = len(s); for (int p = 0; p < 3; p++) { Frame f; f.id = ID_NAME + n + 1; f.n = 8; f.d[0] = (uint8_t) ((w == CH ? 7 : w) << 4 | p); for (int i = 0; i < 7; i++) f.d[i + 1] = p * 7 + i < l ? (uint8_t) s[p * 7 + i] : 0; tx.push(f); } }
+void Base::request(int n, Req q, uint8_t a, uint8_t b, int32_t v) { if (n < 1 || n > BOXES) return; Frame f; f.id = ID_REQUEST + n; f.n = 8; f.d[0] = q; f.d[1] = a; f.d[2] = b; put32(f.d + 4, v); tx.push(f); }
+bool Base::accept(int n) { if (n < 1 || n > BOXES || !box[n - 1].known) return false; box[n - 1].accepted = dirty = true; event_(n, EV_ACCEPTED, 0, true); permit_(); return true; }
+void Base::forget(int n) { if (n < 1 || n > BOXES || !box[n - 1].known) return; request(n, RQ_FORGET); fresh(box[n - 1], n - 1); permits &= (uint16_t) ~(15 << (4 * (n - 1))); dirty = true; permit_(); }
+bool Base::replace(int n) {
+  if (n < 1 || n > BOXES || !has_waiting) return false; Unit &u = box[n - 1];
+  for (int i = 0; i < 6; i++) u.serial[i] = waiting[i]; u.known = u.accepted = true; u.online = false; u.test_day = day; permits &= (uint16_t) ~(15 << (4 * (n - 1))); has_waiting = false; dirty = true;
+  number_(n - 1); event_(n, EV_ACCEPTED, 0, true); return true;
+}
+bool Base::add() {      // the box that waits gets a free number of its own
+  if (!has_waiting) return false;
+  for (int n = 0; n < BOXES; n++) if (!box[n].known) { fresh(box[n], n); for (int i = 0; i < 6; i++) box[n].serial[i] = waiting[i]; box[n].known = true; box[n].test_day = day; has_waiting = false; dirty = true; number_(n); return true; }
+  return false;
+}
+void Base::rename(int n, int w, const char *s) { if (n < 1 || n > BOXES || w < 0 || w > CH || !s[0]) return; if (!same(box[n - 1].name[w], s)) copy(box[n - 1].name[w], s, NAME), dirty = true; name_(n - 1, w); }
+void Base::receive(const Frame &f) {
+  if (f.ext) {
+    if (f.id < ID_NEW || f.n != 6) return; int free = -1, gone = 0;
+    for (int n = 0; n < BOXES; n++) { if (box[n].known && same6(box[n].serial, f.d)) { number_(n); return; } if (!box[n].known && free < 0) free = n; gone += box[n].known && !box[n].online; }
+    if (free < 0 || gone) { for (int i = 0; i < 6; i++) waiting[i] = f.d[i]; if (!has_waiting) event_(0, EV_NEW_BOX, 0, true); has_waiting = true; waiting_at_ = now; return; }      // could be a replacement: a person decides
+    fresh(box[free], free); for (int i = 0; i < 6; i++) box[free].serial[i] = f.d[i]; box[free].known = true; box[free].test_day = day; dirty = true; number_(free); event_(free + 1, EV_NEW_BOX, 0, true); return;
+  }
+  int n = (int) (f.id & 15) - 1, g = (int) (f.id & 0x780);
+  if ((f.id & 0x700) == ID_POWER || (f.id & 0x700) == ID_ENERGY) {
+    int b = (int) (f.id >> 4 & 15) - 1, c = (int) (f.id & 15); if (b < 0 || b >= BOXES || c >= CH || f.n != 8) return; auto &m = box[b].m[c];
+    if ((f.id & 0x700) == ID_POWER) { m.ok = f.d[7] & 1; m.dv = (uint16_t) get16(f.d); m.ca = (uint16_t) get16(f.d + 2); m.w = (int32_t) ((uint32_t) (f.d[4] | f.d[5] << 8 | f.d[6] << 16) << 8) >> 8; m.at = now; }
+    else { m.used = (uint32_t) get32(f.d); m.sent = (uint32_t) (f.d[4] | f.d[5] << 8 | f.d[6] << 16); m.pf = (int8_t) f.d[7]; }
+    return;
+  }
+  if (n < 0 || n >= BOXES || !box[n].known) return; Unit &u = box[n];
+  if (g == ID_STATE && f.n == 8) {
+    u.at = now; if (!u.online) { u.online = true; event_(n + 1, EV_ONLINE, 0, true); for (int w = 0; w <= CH; w++) name_(n, w); }
+    for (int c = 0; c < CH; c++) { if ((u.on ^ f.d[0] >> 4) >> c & 1) event_(n + 1, EV_SWITCH, c, f.d[0] >> (4 + c) & 1); if ((u.modes ^ f.d[1]) >> (2 * c) & 3) event_(n + 1, EV_MODE, c, (f.d[1] >> (2 * c) & 3) != M_AUTO); }
+    if (u.status & ST_TESTING && !(f.d[6] & ST_TESTING)) { event_(n + 1, EV_TEST, 0, !(f.d[6] & ST_LOCKED)); if (!(f.d[6] & ST_LOCKED)) u.test_day = day; }
+    u.cmd = f.d[0] & 15; u.on = f.d[0] >> 4; u.modes = f.d[1]; u.volts10 = get16(f.d + 2); u.temp = (int8_t) f.d[4]; u.status = f.d[6]; u.faults = f.d[7] & 31; u.circuits = f.d[7] >> 5;
+  } else if (g == ID_ALARM && f.n == 8) event_(n + 1, f.d[0], f.d[1], f.d[2]);
+  else if (g == ID_ANSWER && f.n == 8) answer = {(uint8_t) (n + 1), f.d[1], f.d[2], f.d[3], get32(f.d + 4), true};
+  else if (g == ID_NAME_EDIT && f.n == 8) {
+    int w = f.d[0] >> 4 == 7 ? CH : f.d[0] >> 4, p = f.d[0] & 15; if (w > CH || p > 2) return; for (int i = 0; i < 7; i++) part_[n][w][p * 7 + i] = (char) f.d[i + 1];
+    if (p == 2) part_[n][w][NAME] = 0, copy(u.name[w], part_[n][w], NAME), dirty = true;
+  }
+}
+void Base::tick(uint32_t ms) {
+  now = ms; bool change = false;
+  if (!started_) { started_ = true; raw_at_ = closed_at_ = step_at_ = test_at_ = now; event_(0, EV_START, 0, true); }
+  // ---- the shed signal. Opening counts after 20 ms, closing only after the whole wait without a break
+  if (contact != raw_) { raw_ = contact; raw_at_ = now; }
+  if (now - raw_at_ >= 20 && raw_ != closed_) { closed_ = raw_; closed_at_ = now; change = true; event_(0, closed_ ? EV_CLEAR : EV_SHED, 0, closed_); }
+  shed = !closed_;
+  if (shed) for (int n = 0; n < BOXES; n++) for (int c = 0; c < CH; c++) if (box[n].follow[c]) permits &= (uint16_t) ~(1 << (4 * n + c));
+  // ---- a box that is gone loses its permits, so its circuits also come back one at a time
+  for (int n = 0; n < BOXES; n++) if (box[n].online && now - box[n].at > 5000) { box[n].online = false; permits &= (uint16_t) ~(15 << (4 * n)); event_(n + 1, EV_OFFLINE, 0, false); change = true; }
+  // ---- circuits return one at a time, in the chosen order
+  bool first = !ready_ && !shed && !wait_left(); if (first) ready_ = true;
+  if (now - step_at_ >= (uint32_t) stagger_s * 1000 && ready_) {
+    int best = -1, rank = 999;
+    for (int n = 0; n < BOXES; n++) for (int c = 0; c < CH; c++) { const Unit &u = box[n]; int i = 4 * n + c; if (permits >> i & 1 || !u.accepted || !u.online || c >= u.circuits || (u.follow[c] && (shed || wait_left()))) continue; if (u.order[c] < rank) rank = u.order[c], best = i; }
+    if (best >= 0) { permits |= (uint16_t) (1 << best); step_at_ = now; change = true; event_(best / 4 + 1, EV_RESTORED, best & 3, true); }
+  }
+  if (change || now - sent_at_ >= 1000) permit_();
+  if (has_waiting && now - waiting_at_ > 15000) has_waiting = false;
+  // ---- one name every 2 s in turn, so a box that missed one gets it
+  if (now - name_at_ >= 2000) { name_at_ = now; int n = name_i_ / 5, w = name_i_ % 5; name_i_ = (name_i_ + 1) % (BOXES * 5); if (box[n].online) name_(n, w); }
+  // ---- once a month, one box at a time, at the chosen hour
+  if (now - test_at_ >= 300000 && (hour < 0 || hour == test_hour)) for (int n = 0; n < BOXES; n++) if (box[n].online && box[n].accepted && box[n].circuits && day - box[n].test_day >= 30) { test_at_ = now; request(n + 1, RQ_TEST); break; }
+}
+int Base::save(uint8_t *d) const {
+  int n = 0; d[n++] = 1; d[n++] = (uint8_t) test_hour; put16(d + n, wait_s); put16(d + n + 2, stagger_s); n += 4;
+  for (auto &u : box) { for (uint8_t s : u.serial) d[n++] = s; d[n++] = (uint8_t) (u.known | u.accepted << 1); uint8_t f = 0; for (int c = 0; c < CH; c++) f |= (uint8_t) (u.follow[c] << c), d[n + 1 + c] = u.order[c]; d[n] = f; n += 5; put32(d + n, (int32_t) u.test_day); n += 4; for (auto &t : u.name) for (int i = 0; i < NAME; i++) d[n++] = (uint8_t) t[i]; }
+  return n;
+}
+bool Base::load(const uint8_t *d, int len_) {
+  if (len_ != 6 + BOXES * (16 + (CH + 1) * NAME) || d[0] != 1) return false; int n = 6;
+  test_hour = clampi(d[1], 0, 23); wait_s = clampi(get16(d + 2), 60, 600); stagger_s = clampi(get16(d + 4), 5, 60);
+  for (auto &u : box) { for (uint8_t &s : u.serial) s = d[n++]; u.known = d[n] & 1; u.accepted = d[n++] >> 1 & 1; for (int c = 0; c < CH; c++) u.follow[c] = d[n] >> c & 1, u.order[c] = d[n + 1 + c]; n += 5; u.test_day = (uint32_t) get32(d + n); n += 4; for (auto &t : u.name) { for (int i = 0; i < NAME; i++) t[i] = (char) d[n++]; t[NAME] = 0; } }
+  return true;
+}
+}  // namespace ls

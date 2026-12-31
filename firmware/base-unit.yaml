@@ -1,0 +1,76 @@
+# The base unit: shed signal in, permits out, web page and Home Assistant.
+#   cp secrets.example.yaml secrets.yaml   (fill it in)
+#   esphome run base-unit.yaml
+# The base unit's board is not designed yet. The three pins below are for a bench board.
+# Switching never uses the network. With Wi-Fi down, only the web page and the reports stop.
+packages:
+  common: !include common.yaml
+  box1: !include { file: base-box.yaml, vars: { b: "1" } }
+  box2: !include { file: base-box.yaml, vars: { b: "2" } }
+  box3: !include { file: base-box.yaml, vars: { b: "3" } }
+  box4: !include { file: base-box.yaml, vars: { b: "4" } }
+  b1c0: !include { file: base-circuit.yaml, vars: { b: "1", c: "0" } }
+  b1c1: !include { file: base-circuit.yaml, vars: { b: "1", c: "1" } }
+  b1c2: !include { file: base-circuit.yaml, vars: { b: "1", c: "2" } }
+  b1c3: !include { file: base-circuit.yaml, vars: { b: "1", c: "3" } }
+  b2c0: !include { file: base-circuit.yaml, vars: { b: "2", c: "0" } }
+  b2c1: !include { file: base-circuit.yaml, vars: { b: "2", c: "1" } }
+  b2c2: !include { file: base-circuit.yaml, vars: { b: "2", c: "2" } }
+  b2c3: !include { file: base-circuit.yaml, vars: { b: "2", c: "3" } }
+  b3c0: !include { file: base-circuit.yaml, vars: { b: "3", c: "0" } }
+  b3c1: !include { file: base-circuit.yaml, vars: { b: "3", c: "1" } }
+  b3c2: !include { file: base-circuit.yaml, vars: { b: "3", c: "2" } }
+  b3c3: !include { file: base-circuit.yaml, vars: { b: "3", c: "3" } }
+  b4c0: !include { file: base-circuit.yaml, vars: { b: "4", c: "0" } }
+  b4c1: !include { file: base-circuit.yaml, vars: { b: "4", c: "1" } }
+  b4c2: !include { file: base-circuit.yaml, vars: { b: "4", c: "2" } }
+  b4c3: !include { file: base-circuit.yaml, vars: { b: "4", c: "3" } }
+esphome:
+  name: ls-base-unit
+  project: { name: load_shedder.base_unit, version: "0.1.0" }
+load_shedder:
+  role: base_unit
+  id: base
+  tx_pin: GPIO12
+  rx_pin: GPIO13
+  shed_pin: GPIO10   # low = contact closed = circuits may be on
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s   # a lost network must not restart the base unit
+api:
+  encryption: { key: !secret api_key }
+  reboot_timeout: 0s
+  actions:
+    # Any setting of any box. Circuit 4 is the box itself. The numbers are in the design document
+    - action: change_setting
+      variables: { box: int, circuit: int, setting: int, value: int }
+      then: [{ lambda: "id(base).set_setting(box, circuit, setting, value);" }]
+ota:
+  - platform: esphome
+    password: !secret ota_password
+web_server:
+  version: 3
+  auth: { username: !secret web_user, password: !secret web_password }
+time:
+  - platform: sntp
+    id: clock_time
+interval:
+  - interval: 60s
+    then:
+      - lambda: |-
+          auto t = id(clock_time).now();
+          if (t.is_valid()) id(base).clock(t.hour, (uint32_t) ((t.timestamp + ESPTime::timezone_offset()) / 86400));
+binary_sensor:
+  - { platform: template, name: "Shedding", lambda: "return id(base).shedding();" }
+sensor:
+  - { platform: template, name: "Seconds until circuits come back", update_interval: 1s, accuracy_decimals: 0, lambda: "return id(base).wait_left();" }
+text_sensor:
+  - { platform: template, name: "Last event", update_interval: 1s, lambda: "return id(base).last_event();" }
+number:
+  - { platform: template, name: "Wait after the shed signal", min_value: 60, max_value: 600, step: 10, unit_of_measurement: s, update_interval: 10s, lambda: "return id(base).get_wait();", set_action: [{ lambda: "id(base).set_wait((int) x);" }] }
+  - { platform: template, name: "Time between circuits", min_value: 5, max_value: 60, step: 1, unit_of_measurement: s, update_interval: 10s, lambda: "return id(base).get_stagger();", set_action: [{ lambda: "id(base).set_stagger((int) x);" }] }
+  - { platform: template, name: "Hour of the monthly test", min_value: 0, max_value: 23, step: 1, unit_of_measurement: h, update_interval: 10s, lambda: "return id(base).get_test_hour();", set_action: [{ lambda: "id(base).set_test_hour((int) x);" }] }
+button:
+  - { platform: template, name: "Add the new box", on_press: [{ lambda: "id(base).add();" }] }
+  - { platform: template, name: "Write 30 days of history to the log", on_press: [{ lambda: "id(base).print_history(30);" }] }

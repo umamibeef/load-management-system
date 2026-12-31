@@ -1,0 +1,39 @@
+#pragma once
+// The door display (4 lines of 20) and the four buttons beside its lines.
+#include "ls_box.h"
+namespace ls {
+class Ui {
+ public:
+  Screen scr; bool light = true;
+  explicit Ui(Box &b) : b_(b) { scr.clear(); }
+  void tick(uint32_t now, const bool down[CH]);      // every millisecond, before Box::tick
+  void draw();                                       // about ten times a second
+  bool home() const { return depth_ == 0; }
+  const char *version = "0.1.0"; bool forget_all = false;      // forget_all: factory reset confirmed
+ protected:
+  enum Page : uint8_t { P_HOME, P_MENU, P_LIVE, P_LIVE_C, P_LIVE_BOX, P_FAULTS, P_FAULT, P_LOG, P_CIRCUITS, P_CIRCUIT, P_CAL, P_SETTINGS, P_GROUP, P_SETUP, P_CHECK_PICK, P_CHECK, P_ABOUT, P_NUM, P_TEXT, P_ASK, P_NOTE, P_HELP };
+  enum Act : uint8_t { A_NONE, A_CHECK, A_TEST, A_RESTART, A_FACTORY, A_CLEAR, A_ZERO, A_FORGET, A_CAL, A_COUNT };
+  struct Level { Page p; uint8_t a, top; };
+  void go(Page p, uint8_t a = 0) { if (depth_ < 7) st_[++depth_] = {p, a, 0}; }
+  void back();
+  void press(int k, bool held);
+  void hold(int k);
+  int items() const;
+  Txt item(int i, bool &open) const;
+  void pick(int i);
+  void edit(bool circuit, int ch, int key);
+  void text(uint8_t what, int ch, const char *s, int max, bool digits);
+  void ask(Act a, const char *q1, const char *q2 = "", const char *q3 = "");
+  void note(const char *t1, const char *t2 = "") { copy(q_[0], t1, 20); copy(q_[1], t2, 20); go(P_NOTE); }
+  void act();
+  void finish_text();
+  void home_();
+  int active(int i, int &f, int &c) const;
+  bool list_page() const;
+  Box &b_; Level st_[8] = {{P_HOME, 0, 0}}; int depth_ = 0;
+  uint32_t now_ = 0, since_[CH] = {}, down_at_[CH] = {}, last_ = 0, both_ = 0, rep_ = 0, msg_at_ = 0; bool raw_[CH] = {}, down_[CH] = {}, dead_[CH] = {true, true, true, true}, done_[CH] = {}, chord_ = false, dark_press_ = false, unlocked_ = false;
+  bool ed_circ_ = false; int ed_ch_ = 0, ed_key_ = 0; int32_t val_ = 0;
+  uint8_t tx_what_ = 0; int tx_ch_ = 0, tx_max_ = 20, pos_ = 0; bool digits_ = false; char buf_[NAME + 1] = {0};
+  Act act_ = A_NONE; int act_ch_ = 0; char q_[3][21] = {}; int32_t cal_v_ = 0, cal_a_ = 0; char msg_[21] = {};
+};
+}  // namespace ls

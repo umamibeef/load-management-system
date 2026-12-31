@@ -20,7 +20,7 @@ Watchdog,1,Nexperia 74HC123D,SOIC-16,No,-40 to 125 C,TI CD74HC123M96,About 15000
 Watchdog,2,Samsung CL31B105KBHNNNE 1 uF 50 V X7R 10 percent,1206,No,-55 to 125 C for X7R,Any,About 828000 at LCSC
 Button inputs,4,Lite-On LTV-354T-A,SOP-4 with 2.54 mm pitch,No,AC input; 3.75 kV; -55 to 110 C,Everlight EL354N,About 412000 at LCSC
 Button inputs and master switch,5,Yageo RC1210FR-073K3L 3.3 k 0.5 W,1210,No,-55 to 155 C,Any 0.5 W,About 1700 at LCSC
-Expander,1,Microchip MCP23008-E/SO (on the display board),SOIC-18,No,-40 to 125 C; 25 mA per pin,To find,Rating from data sheet; in stock at LCSC
+Expander,1,TI PCF8574DW (on the display board),SOIC-16 wide,No,2.5 to 6 V; -40 to 85 C,NXP PCF8574T,Rating from search results; stock not checked
 Status LED,1,GL5050RGB01-A,5 x 5 mm RGB common cathode,No,-40 to 85 C,Any 5050 with separate pins,LCSC C51933351; pin numbering is not standard so it has its own footprint
 Lid,1,Newhaven NHD-0420AZ-FSW-GBW-33V3 20x4 LCD,2.54 mm pin row,Soldered to adapter,3.3 V; -20 to 70 C,NHD-0420H1Z-FSW-GBW-33V3,Active; about 1600 at DigiKey on an undated listing
 USB,1,G-Switch GT-USB-7051A upright socket,USB-C surface mount with through-hole tabs,No,-40 to 85 C,,LCSC C2843970; footprint is KiCad's own; height not confirmed
@@ -28,7 +28,7 @@ J1,1,Phoenix 1803455 vertical header with 1803604 plug,3.81 mm 5-way,Plugs,30 to
 J3,1,Molex 22-23-2051 5-way locking header (buttons),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
 Supply selection,1,SS16 (USB),SMA; two large end pads,No,60 V; 1 A,Any,In stock at LCSC
 Resettable fuses,2,Littelfuse 1812L020/60GR (COM and 3.3 V to the rail and display),1812,No,60 V; 0.2 A hold; -40 to 85 C,Bourns MF-MSMF020/60-2,About 26000 at LCSC
-Lid,1,MMBT3904 (backlight switch on the adapter),SOT-23,No,40 V,Any,Millions at LCSC
+Lid,1,AO3400A (backlight switch on the display board),SOT-23,No,30 V; logic level; -55 to 150 C,Any logic-level N MOSFET,Rating from memory; stock not checked
 J4,1,Molex 22-23-2041 4-way locking header (display),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
 Buttons,2,C&K PTS645SK43SMTR92LFS (BOOT and RESET),6 x 6 mm gull wing,No,-40 to 85 C,Any 6 mm,In stock at LCSC
 CAN protection,2,SMBJ33CA suppressor,SMB; two large end pads,No,33 V standoff; 53.3 V clamp at 11.3 A,SMBJ33CA from others,Over 200000 at LCSC across makers
