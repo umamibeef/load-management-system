@@ -264,12 +264,12 @@ float BaseUnit::watts(int b, int c) {
 
 float BaseUnit::volts(int b, int c) {
   GUARD;
-  return m_(b, c).ok && BOX.online ? m_(b, c).dv / 10.0f : NAN;
+  return m_(b, c).has_v && BOX.online ? m_(b, c).dv / 10.0f : NAN;
 }
 
 float BaseUnit::amps(int b, int c) {
   GUARD;
-  return m_(b, c).ok && BOX.online ? m_(b, c).ca / 100.0f : NAN;
+  return m_(b, c).has_a && BOX.online ? m_(b, c).ca / 100.0f : NAN;
 }
 
 float BaseUnit::used(int b, int c) {
@@ -370,15 +370,42 @@ bool BaseUnit::follows(int b, int c) {
   return BOX.follow[c & 3];
 }
 
-void BaseUnit::set_order(int b, int c, int o) {
+void BaseUnit::set_priority(int b, int c, int p) {
   GUARD;
-  BOX.order[c & 3] = (uint8_t) o;
+  BOX.priority[c & 3] = (uint8_t) (ls::clampi(p, 1, 16) - 1);
   base_.dirty = true;
 }
 
-int BaseUnit::order(int b, int c) {
+int BaseUnit::priority(int b, int c) {
   GUARD;
-  return BOX.order[c & 3];
+  return BOX.priority[c & 3] + 1;
+}
+
+void BaseUnit::set_size(int b, int c, int watts) {
+  GUARD;
+  BOX.size[c & 3] = (uint8_t) ((ls::clampi(watts, 0, 25000) + 99) / 100);
+  base_.dirty = true;
+}
+
+int BaseUnit::size(int b, int c) {
+  GUARD;
+  return BOX.size[c & 3] * 100;
+}
+
+void BaseUnit::set_limit(int watts) {
+  GUARD;
+  base_.limit = ls::clampi(watts, 0, 50000) / 100;
+  base_.dirty = true;
+}
+
+int BaseUnit::get_limit() {
+  GUARD;
+  return base_.limit * 100;
+}
+
+int BaseUnit::counted() {
+  GUARD;
+  return base_.counted() * 100;
 }
 
 void BaseUnit::accept(int b) {

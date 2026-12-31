@@ -407,6 +407,10 @@ void Ui::pick_circuit_(int c, int i) {
         note("Meter not answering");
         break;
       }
+      if (!b_.watts_ok(c)) {
+        note(b_.no_sensors(c) ? "No sensors connected" : "No reading to correct");
+        break;
+      }
       cal_v_ = clampi(b_.in.rd[c].dv, CAL_V.lo, CAL_V.hi);
       cal_a_ = clampi(div_round(b_.in.rd[c].ma, 100), CAL_A.lo, CAL_A.hi);
       go(P_CAL, c);

@@ -43,8 +43,14 @@ class BaseUnit : public Component {
   void set_mode(int b, int c, const std::string &m);
   void set_follow(int b, int c, bool f);
   bool follows(int b, int c);
-  void set_order(int b, int c, int o);
-  int order(int b, int c);
+  // 1 comes first. Sizes and the limit in watts, 0 = not entered
+  void set_priority(int b, int c, int p);
+  int priority(int b, int c);
+  void set_size(int b, int c, int watts);
+  int size(int b, int c);
+  void set_limit(int watts);
+  int get_limit();
+  int counted();
   void accept(int b);
   void add();
   void replace(int b);

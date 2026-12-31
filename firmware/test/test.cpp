@@ -1123,7 +1123,7 @@ TEST(t44, "the base unit's page: every setting can be read and changed by name")
     const bool ob = k < BOX_KEYS;
     const int key = ob ? k : k - BOX_KEYS;
     const Def &d = ob ? BOX_DEF[key] : CIRC_DEF[key];
-    if (!ob && key <= C_CHECKED) {
+    if (!ob && (key <= C_CHECKED || key >= C_HAS_V)) {  // the last two are found, not set
       continue;
     }
     const int32_t was = ob ? h.box.set[key] : h.box.cset[2][key];
@@ -1171,7 +1171,7 @@ TEST(t44, "the base unit's page: every setting can be read and changed by name")
     for (auto &d : BOX_DEF) {
       CHECK(in(d.name));
     }
-    for (int k = C_CHECKED + 1; k < CIRC_KEYS; k++) {
+    for (int k = C_CHECKED + 1; k < C_HAS_V; k++) {
       CHECK(in(CIRC_DEF[k].name));
     }
   }
@@ -1629,6 +1629,183 @@ TEST(t50, "the state diagrams in the design document are what the firmware does"
   CHECK(same_("circuit", doc[1], circ));
   CHECK(same_("wiring check", doc[3], wire));
   CHECK(same_("base unit", doc[5], base));
+}
+
+TEST(t51, "sensors are optional: the wiring check passes without them and says what it found") {
+  struct {
+    bool no_volts, no_amps;
+    const char *say;
+  } W[] = {{false, false, "Passed"}, {false, true, "no load seen"}, {true, false, "no volts"}, {true, true, "no sensors"}};
+  for (auto &w : W) {
+    NEW;
+    h.fitted = 1;
+    h.box.set[K_CIRCUITS] = 1;
+    h.c[0].no_volts = w.no_volts;
+    h.c[0].no_amps = w.no_amps;
+    h.run(5000);
+    h.base.accept(1);
+    h.run(2000);
+    wiring(h, 0);
+    CHECK(soon(h, "running now?", 60000));
+    h.press(2);
+    CHECK(soon(h, "Did it stop?"));
+    h.press(2);
+    CHECK(shows(h, w.say));
+    h.press(3);
+    h.run(100000);
+    CHECK(h.c[0].closed && h.box.fault_count() == 0);
+    CHECK(h.box.volts_ok(0) == !w.no_volts && h.box.amps_ok(0) == !w.no_amps);
+    const auto &m = h.base.box[0].m[0];
+    CHECK(m.has_v == !w.no_volts && m.has_a == !w.no_amps && m.ok == (!w.no_volts && !w.no_amps));
+    CHECK(shows(h, w.no_volts && w.no_amps ? "No sensors connected" : w.no_volts ? "-- V" : w.no_amps ? "-- A" : "kW"));
+    h.base.contact = false;
+    h.run(300);
+    CHECK(!h.c[0].closed);
+  }
+}
+
+TEST(t52, "a sensor plugged in later is noticed and remembered, and one that is lost reads as missing") {
+  NEW;
+  h.c[1].no_volts = h.c[1].no_amps = true;
+  ready(h, 2);
+  CHECK(h.box.watts_ok(0) && h.box.no_sensors(1));
+  h.ui.draw();
+  CHECK(strstr(h.ui.scr.c[1], "ON") && !strstr(h.ui.scr.c[1], "--"));
+  CHECK(!shows(h, "together"));  // one circuit alone is no total
+  h.c[1].no_volts = h.c[1].no_amps = false;
+  h.run(2000);
+  CHECK(h.box.watts_ok(1) && shows(h, "together"));
+  h.reboot();
+  h.run(1500);
+  CHECK(h.box.watts_ok(1));  // remembered while its circuit is still off
+  h.run(60000);
+  h.c[1].no_volts = true;
+  h.run(2000);
+  h.ui.draw();
+  CHECK(h.c[1].closed && !h.box.watts_ok(1) && !h.base.box[0].m[1].ok);
+  CHECK(!h.box.change(true, 0, C_HAS_V, 1) && !h.box.change(true, 0, C_HAS_A, 1));
+}
+
+// Four circuits with sizes in 100 W, the first one first
+static void sized(House &h, int32_t limit, int a, int b, int c, int d) {
+  ready(h);
+  const int s[] = {a, b, c, d};
+  for (int i = 0; i < CH; i++) {
+    h.base.box[0].size[i] = (uint8_t) s[i];
+  }
+  h.base.limit = limit;
+}
+
+static std::string who(House &h) {
+  std::string s;
+  for (auto &c : h.c) {
+    s += c.closed ? '1' : '0';
+  }
+  return s;
+}
+
+TEST(t53, "in an outage everything goes off, then what fits comes back by priority") {
+  NEW;
+  sized(h, 90, 60, 40, 30, 20);
+  h.base.contact = false;
+  h.run(200);
+  CHECK(who(h) == "0000");
+  h.run(59000);
+  CHECK(who(h) == "0000");
+  h.run(20000);
+  CHECK(who(h) == "1010");  // 60 + 30. The 40 does not fit, and then nothing is left for the 20
+  CHECK(h.base.counted() == 90);
+  h.base.box[0].priority[0] = 9;
+  h.run(60000);
+  CHECK(who(h) == "0111");  // 40 + 30 + 20
+  h.base.contact = true;
+  h.run(30000);
+  CHECK(who(h) == "0111");  // stays as it is during the wait
+  h.run(60000);
+  CHECK(who(h) == "1111");
+}
+
+TEST(t54, "holding a button in an outage makes room by turning off the lowest priorities") {
+  NEW;
+  sized(h, 90, 40, 30, 20, 60);
+  h.base.contact = false;
+  h.run(90000);
+  CHECK(who(h) == "1110");
+  h.press(3, 3300);
+  // How long are more on than fit?
+  int over = 0;
+  for (int i = 0; i < 2000; i++) {
+    h.run(1);
+    over += h.base.counted() > 90;
+  }
+  CHECK(who(h) == "0101" && over == 0);
+  h.press(3);
+  h.run(60000);
+  CHECK(who(h) == "1110");
+  h.press(1);  // forced off: its place goes to nobody larger, and it does not come back by itself
+  h.run(40000);
+  CHECK(who(h) == "1010");
+  h.press(1);
+  h.run(40000);
+  CHECK(who(h) == "1110");
+}
+
+TEST(t55, "no limit, no size, or a forced circuit of unknown size: nothing is assumed to fit") {
+  {
+    NEW;
+    sized(h, 0, 10, 10, 10, 10);
+    h.base.contact = false;
+    h.run(200000);
+    CHECK(who(h) == "0000");
+  }
+  NEW;
+  sized(h, 90, 10, 0, 10, 0);
+  h.base.contact = false;
+  h.run(100000);
+  CHECK(who(h) == "1010");
+  h.press(3, 3300);
+  h.run(500);
+  CHECK(who(h) == "0001");
+  h.press(3);
+  h.base.box[0].follow[1] = false;  // not our business in an outage, but its size counts
+  h.base.box[0].size[1] = 85;
+  h.run(100000);
+  CHECK(who(h) == "0100");
+}
+
+TEST(t56, "the outage limit holds whatever is pressed, and the new settings are saved") {
+  NEW;
+  sized(h, 90, 40, 30, 20, 60);
+  std::mt19937 r(7);
+  h.base.contact = false;
+  h.run(500);
+  int long_ = 0, over = 0;
+  for (int i = 0; i < 400; i++) {
+    const int c = (int) (r() % 4);
+    r() % 5 ? h.box.tap(c) : h.box.force_on(c);
+    if (r() % 9 == 0) {
+      h.base.box[0].priority[c] = (uint8_t) (r() % 16);
+    }
+    for (int k = 0; k < 4000; k++) {
+      h.run(1);
+      int32_t forced = 0;
+      for (int j = 0; j < CH; j++) {
+        forced += h.box.mode[j] == M_ON ? h.base.box[0].size[j] : 0;
+      }
+      int32_t sum = 0;
+      for (int j = 0; j < CH; j++) {
+        sum += h.c[j].closed ? h.base.box[0].size[j] : 0;
+      }
+      over = sum > (forced > 90 ? forced : 90) ? over + 1 : 0;
+      long_ = over > long_ ? over : long_;
+    }
+  }
+  CHECK(long_ < 100);
+  uint8_t d[500];
+  const int n = h.base.save(d);
+  Base b;
+  CHECK(n <= 500 && b.load(d, n) && b.limit == 90 && b.box[0].size[3] == 60);
+  CHECK(b.box[0].priority[2] == h.base.box[0].priority[2]);
 }
 
 int main(int argc, char **argv) {

@@ -66,6 +66,8 @@ constexpr uint32_t PROVE_MS = 200;       // the start: each half of the master s
 constexpr uint32_t SHORT_MS = 1000;      // no 24 V at a relay for this long: its wire is shorted
 constexpr uint32_t RETRY_MS = 60000;     // then off for this long
 constexpr uint32_t OVERLOAD_MS = 60000;  // over 80 % of the breaker for this long is a fault
+// A sensor is there once it reads this much: 20 V, 0.3 A. An empty terminal reads about nothing
+constexpr int32_t SEEN_DV = 200, SEEN_MA = 300;
 constexpr uint32_t CHECK_OFF_MS = 3000, CHECK_ON_MS = 5000, CHECK_OPEN_MS = 2000, ANSWER_MS = 120000;  // wiring check
 
 struct LogEntry {
@@ -99,7 +101,7 @@ class Box {
   Check check = CK_NONE;
   int check_ch = -1;
   const char *check_msg = "";
-  bool check_amps = false, check_ok = false;
+  bool check_volts = false, check_amps = false, check_ok = false;
   bool testing = false, test_ok = true, restart = false, loading = true;
   uint32_t test_at = 0;
   const char *reset_reason = "power on";
@@ -147,6 +149,17 @@ class Box {
 
   bool present(int ch) const { return in.rd[ch].valid && now - in.rd[ch].at < 5000; }
 
+  // The sensors are optional. A contactor that is on proves that the circuit is live, so no volts then is no reading
+  bool volts_ok(int ch) const {
+    return present(ch) && cset[ch][C_HAS_V] && !(contactor_on(ch) && in.rd[ch].dv < SEEN_DV);
+  }
+
+  bool amps_ok(int ch) const { return present(ch) && cset[ch][C_HAS_A]; }
+
+  bool watts_ok(int ch) const { return volts_ok(ch) && amps_ok(ch); }
+
+  bool no_sensors(int ch) const { return present(ch) && !cset[ch][C_HAS_V] && !cset[ch][C_HAS_A]; }
+
  protected:
   void fault(Fault f, int ch, bool on);
   void send(uint32_t id, const uint8_t *d, int n = 8);
@@ -158,6 +171,7 @@ class Box {
   bool switch_circuits_(bool run, bool acc);
   void compare_(int c);
   void add_energy_(int c);
+  void notice_sensors_(int c);
   void check_reading_(int c);
   void test_master_();
   void test_when_idle_(bool idle);

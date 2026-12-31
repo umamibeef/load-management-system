@@ -170,7 +170,7 @@ Both are built from one source folder, so the CAN messages, the settings and the
 | `.../lms_ui_draw.cpp` | What each page shows |
 | `.../lms_glyph.h` | The symbols and the pieces of bars, graphs and big digits, as dots |
 | `.../lms_lcd.h` | When to start, check and redraw the display |
-| `.../lms_base` | Base unit: shed signal, permits, numbers, names, return order, monthly test |
+| `.../lms_base` | Base unit: shed signal, permits, priorities, numbers, names, monthly test |
 | `.../lms_can.h`, `lms_settings.h` | Every CAN message, and every setting with its limits |
 | `.../lms_meter.h`, `lms_store.h` | The metering chip's messages, and saving in flash |
 | `.../remote_unit`, `base_unit`, `lms_port.h` | The only files that touch the ESP32: pins, CAN controller, analog input, tasks |
@@ -224,26 +224,28 @@ Top and bottom, 2 s
 
 ### Changing settings from the base unit
 
-The base unit's page has the names, modes, return order, shed signal choice, box actions and its own three settings. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`.
+The base unit's page has the names, modes, priorities, sizes, shed signal choice, box actions and its own four settings, the outage limit among them. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`.
 
 The Home Assistant action `change_setting` does the same with these numbers. The box refuses a value outside its limits.
 
 | Whose | Setting numbers |
 | --- | --- |
 | The box, circuit 4 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every, 18 Also show, 19 Turns of |
-| A circuit, 0 to 3 | 0 Mode, 1 Wiring checked, 2 Voltage, 3 Sensor rating, 4 Breaker, 5 May force on, 6 May send back |
+| A circuit, 0 to 3 | 0 Mode, 1 Wiring checked, 2 Voltage, 3 Sensor rating, 4 Breaker, 5 May force on, 6 May send back, 7 Volts sensor, 8 Amps sensor |
 
-Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring check.
+Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring check. Volts sensor and Amps sensor say what the box has found, so they can be read but not set to yes.
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 50 tests against the pretend house in about 10 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 56 tests against the pretend house in about 10 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
 - welded contactor, dead coil, shorted relay wire, output stuck on, master switch stuck on, a frozen program
 - a missing or extra module, a dead meter, reverse power, overload, low 24 V
 - the wiring check, with six kinds of mistake
+- circuits with both sensors, one or none, a sensor plugged in later, and one that is lost
+- priorities in an outage: what fits, making room for a forced circuit, missing sizes, and 400 random presses that never leave the limit exceeded for 0.1 second
 - every setting changed from its menu to both limits, names from both ends, the menu code
 - the display: every screen reaches the glass unchanged and no text is cut off or written over, it follows a button within half a second, and it comes back after a loose plug or static
 - the base unit's page: every setting read and changed by name, and the history pages in both directions
@@ -306,6 +308,7 @@ How the firmware meets the PRD's required behaviours with this hardware.
     - Command off: the feedback input must be on, and the output's check pin must read low.
     - Command on: the feedback input must go off, the check pin must read high, and neither may flicker.
     - Turning on channel N must raise the amps on module N and on no other module, with positive watts. This finds a current sensor on the wrong circuit and reversed sensors. It needs a load that is drawing current, so without one the display says that this part was not tested.
+    - No volts and no amps means that no sensors are plugged in. The check then passes on the feedback alone and ends with "Passed, no sensors". The contactor's coil is fed from the circuit it switches, so a closed contactor proves that the circuit is live.
     - The person confirms that the right load came on and went off. Nothing else can find two circuits that are swapped completely.
 
 ## State machines
@@ -441,8 +444,8 @@ It is not clear when a known box is missing, because the new one may replace it,
 
 ```mermaid
 stateDiagram-v2
-  state "Shedding: no permits" as Shedding
-  state "Waiting: contact closed, no permits yet" as Waiting
+  state "Shedding: no permits, or only what fits" as Shedding
+  state "Waiting: contact closed, no new permits yet" as Waiting
   state "Allowing: one more circuit every 5 s" as Allowing
   [*] --> Shedding
   Shedding --> Waiting: contact closed for 20 ms
@@ -452,6 +455,9 @@ stateDiagram-v2
 ```
 
 - Circuits that do not follow the shed signal keep their permits in all three states.
+- With an outage limit set, some circuits get permits while shedding, after 60 seconds, one every 5 seconds. Those that are on when the contact closes stay on through the wait.
+- **What fits:** the base unit starts with the limit and takes off the sizes of circuits that are forced on or do not follow the signal. It then goes down the list by priority and takes each circuit that still fits. A smaller one further down may fit where a larger one did not.
+- **Making room:** it works this out again on every pass, once a millisecond. A circuit that no longer fits loses its permit at once. A forced circuit turns on at its own box first, and the message about it reaches the base unit a few milliseconds later.
 - A box that is silent for 5 seconds loses its permits. When it is back, its circuits return one at a time.
 
 ### The display's pages

@@ -11,7 +11,7 @@ enum : uint32_t {
   // +N box: command bits | contactor-on bits << 4, modes (2 bits each), 24 V in 10 mV (2), temperature, counter,
   // status, active faults
   ID_STATE = 0x200,
-  ID_POWER = 0x300,      // +16N+C box: 0.1 V (2), 10 mA (2), W signed (3), 1 = valid
+  ID_POWER = 0x300,      // +16N+C box: 0.1 V (2), 10 mA (2), W signed (3), valid: 1 W, 2 V, 4 A
   ID_ENERGY = 0x400,     // +16N+C box: 10 Wh used (4), 10 Wh sent back (3), power factor in percent
   ID_REQUEST = 0x500,    // +N base: request, a, b, spare, value (4)
   ID_ANSWER = 0x580,     // +N box: request, a, b, 1 = done, value (4)

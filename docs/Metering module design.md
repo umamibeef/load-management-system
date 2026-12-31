@@ -4,7 +4,7 @@ How the metering module is built. What it must do is in the [PRD](LMS%20PRD.md).
 
 ![A metering module in its case, pulled off the rail below three others](images/rail-add.jpg)
 
-A metering module (LMS-M) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy. Fit one module for each circuit, one to four.
+A metering module (LMS-M) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy if its sensors are plugged in. They are optional: an empty sensor terminal reads about zero, because 4.7 k resistors hold the inputs at GND. Fit one module for each circuit, one to four.
 
 Each module sits in its own 17.8 mm case and clips onto the DIN rail below the controller. The connector in the rail gives it power, its command and its data. The only wires you connect are the eight for its own circuit. There is no address to set and no program to load.
 
@@ -197,6 +197,7 @@ The sensor rows and the wire orders were simulated. The others were worked out f
   - The board then sees the average of the two currents. Times the L1 to L2 voltage, that is the total power, including the 120 V parts. No change to the board, its scaling or its channel count.
   - The extra error is at most about half the percentage difference between the L1 and L2 voltages. If they differ by 2 %, that is about 1 %.
   - The amps shown are the average of L1 and L2, not the higher one.
+  - If the current sensor never worked, or was left out, no fault is reported. The wiring check says which sensors it found.
   - If one current sensor comes loose or faces the wrong way, the reading is wrong with no fault reported. At commissioning, compare it with a clamp meter on each hot.
 - **Low-voltage wires on the line side:** the sensor outputs and the feedback pair start there. They go into a lidded steel duct that passes through the partition. Voltage and current pairs share the duct but are never joined. Only the two current sensors of one 240 V circuit are joined, in their own connectors.
 - **Polarity:** if the watts read negative, swap the two CURRENT wires.

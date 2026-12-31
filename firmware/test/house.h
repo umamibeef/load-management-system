@@ -8,7 +8,7 @@ namespace ls {
 struct Circuit {
   int32_t load_w = 3000, volts = 240;
   bool welded = false, coil_open = false, relay_short = false, meter_dead = false, module_out = false, reversed = false,
-       output_stuck = false, load_off = false;
+       output_stuck = false, load_off = false, no_volts = false, no_amps = false;
   bool closed = false;
   uint32_t since = 0;
   int ct_on = -1;
@@ -103,9 +103,9 @@ struct House {
         bool on = q.closed && !q.load_off;
         r.answers = r.valid = true;
         r.at = bt;
-        r.dv = k.closed ? k.volts * 10 : 0;
-        r.ma = on ? q.load_w * 1000 / q.volts : 0;
-        r.dw = (k.reversed ? -1 : 1) * (k.closed && on ? q.load_w * 10 : 0);
+        r.dv = k.closed && !k.no_volts ? k.volts * 10 : 0;
+        r.ma = on && !k.no_amps ? q.load_w * 1000 / q.volts : 0;
+        r.dw = (k.reversed ? -1 : 1) * (k.closed && on && !k.no_volts && !k.no_amps ? q.load_w * 10 : 0);
         r.mhz = 60000;
         r.pf = on ? 1000 : 0;
         r.out_on = rail && !k.relay_short && (box.out.cmd[i] || k.output_stuck);

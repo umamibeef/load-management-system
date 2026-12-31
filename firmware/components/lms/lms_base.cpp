@@ -15,7 +15,7 @@ static void fresh(Unit &u, int n) {
   u = Unit();
   for (int c = 0; c < CH; c++) {
     copy(u.name[c], Txt().s("Circuit ").d(c).b, NAME);
-    u.order[c] = (uint8_t) (n * 4 + c);
+    u.priority[c] = (uint8_t) (n * 4 + c);
   }
   copy(u.name[CH], Txt().s("Box ").d(n + 1).b, NAME);
 }
@@ -209,6 +209,8 @@ void Base::hear_meter_(const Frame &f) {
   auto &m = box[b].m[c];
   if ((f.id & 0x700) == ID_POWER) {
     m.ok = f.d[7] & 1;
+    m.has_v = f.d[7] & 2;
+    m.has_a = f.d[7] & 4;
     m.dv = (uint16_t) get16(f.d);
     m.ca = (uint16_t) get16(f.d + 2);
     m.w = (int32_t) ((uint32_t) (f.d[4] | f.d[5] << 8 | f.d[6] << 16) << 8) >> 8;
@@ -306,14 +308,77 @@ void Base::read_signal_() {
     closed_at_ = now;
     change_ = true;
     event_(0, closed_ ? EV_CLEAR : EV_SHED, 0, closed_);
+    // Everything goes off first. What fits under the limit comes back after the wait
+    for (int i = 0; i < BOXES * CH && !closed_; i++) {
+      if (box[i / CH].follow[i % CH]) {
+        permits &= (uint16_t) ~(1 << i);
+      }
+    }
   }
   shed = !closed_;
-  if (shed) {
-    for (int n = 0; n < BOXES; n++) {
-      for (int c = 0; c < CH; c++) {
-        if (box[n].follow[c]) {
-          permits &= (uint16_t) ~(1 << (4 * n + c));
-        }
+}
+
+int32_t Base::counted() const {
+  int32_t sum = 0;
+  for (int i = 0; i < BOXES * CH; i++) {
+    const Unit &u = box[i / CH];
+    sum += u.online && u.on >> (i % CH) & 1 ? u.size[i % CH] : 0;
+  }
+  return sum;
+}
+
+// Which circuits may be on together in an outage: by priority, as long as their sizes fit under the limit. A smaller
+// one further down may still fit where a larger one does not
+uint16_t Base::fits_() const {
+  if (!limit) {
+    return 0;
+  }
+  uint16_t todo = 0, yes = 0;
+  int32_t left = limit;
+  for (int i = 0; i < BOXES * CH; i++) {
+    const Unit &u = box[i / CH];
+    const int c = i % CH, m = u.modes >> (2 * c) & 3;
+    if (!u.accepted || !u.online || c >= u.circuits || m == M_OFF) {
+      continue;
+    }
+    if (m == M_ON && !u.size[c]) {
+      return 0;  // forced on by a person, and nobody said how large it is: no room for others
+    }
+    if (m == M_ON || !u.follow[c]) {
+      left -= u.size[c];  // on whatever happens
+    } else if (u.size[c]) {
+      todo |= (uint16_t) (1 << i);
+    }
+  }
+  while (todo) {
+    int best = -1;
+    for (int i = 0; i < BOXES * CH; i++) {
+      if (todo >> i & 1 && (best < 0 || box[i / CH].priority[i % CH] < box[best / CH].priority[best % CH])) {
+        best = i;
+      }
+    }
+    todo &= (uint16_t) ~(1 << best);
+    if (box[best / CH].size[best % CH] <= left) {
+      left -= box[best / CH].size[best % CH];
+      yes |= (uint16_t) (1 << best);
+    }
+  }
+  return yes;
+}
+
+// During an outage, and until the wait after it is over: whatever no longer fits loses its permit at once
+void Base::make_room_() {
+  if (!shed && !wait_left()) {
+    return;
+  }
+  room_ = fits_();
+  for (int i = 0; i < BOXES * CH; i++) {
+    const int n = i / CH, c = i % CH;
+    if (box[n].follow[c] && permits >> i & 1 && !(room_ >> i & 1)) {
+      permits &= (uint16_t) ~(1 << i);
+      change_ = true;
+      if ((box[n].modes >> (2 * c) & 3) == M_AUTO) {
+        event_(n + 1, EV_ROOM, c, false);
       }
     }
   }
@@ -331,9 +396,10 @@ void Base::drop_silent_() {
   }
 }
 
-// Circuits return one at a time, in the chosen order
+// Circuits return one at a time, by priority. In an outage only those that fit
 void Base::return_one_() {
-  if (!shed && !wait_left()) {
+  const bool settled = now - closed_at_ >= (uint32_t) wait_s * 1000, outage = shed || wait_left();
+  if (settled && (!shed || limit)) {
     ready_ = true;
   }
   if (now - step_at_ >= (uint32_t) stagger_s * 1000 && ready_) {
@@ -342,11 +408,11 @@ void Base::return_one_() {
       for (int c = 0; c < CH; c++) {
         const Unit &u = box[n];
         int i = 4 * n + c;
-        if (permits >> i & 1 || !u.accepted || !u.online || c >= u.circuits || (u.follow[c] && (shed || wait_left()))) {
+        if (permits >> i & 1 || !u.accepted || !u.online || c >= u.circuits || (u.follow[c] && outage && !(shed && settled && room_ >> i & 1))) {
           continue;
         }
-        if (u.order[c] < rank) {
-          rank = u.order[c];
+        if (u.priority[c] < rank) {
+          rank = u.priority[c];
           best = i;
         }
       }
@@ -394,6 +460,7 @@ void Base::tick(uint32_t ms) {
   }
   read_signal_();
   drop_silent_();
+  make_room_();
   return_one_();
   if (change_ || now - sent_at_ >= 1000) {
     permit_();
@@ -408,11 +475,12 @@ void Base::tick(uint32_t ms) {
 
 int Base::save(uint8_t *d) const {
   int n = 0;
-  d[n++] = 1;
+  d[n++] = 2;
   d[n++] = (uint8_t) test_hour;
   put16(d + n, wait_s);
   put16(d + n + 2, stagger_s);
-  n += 4;
+  put16(d + n + 4, limit);
+  n += 6;
   for (auto &u : box) {
     for (uint8_t s : u.serial) {
       d[n++] = s;
@@ -421,10 +489,11 @@ int Base::save(uint8_t *d) const {
     uint8_t f = 0;
     for (int c = 0; c < CH; c++) {
       f |= (uint8_t) (u.follow[c] << c);
-      d[n + 1 + c] = u.order[c];
+      d[n + 1 + c] = u.priority[c];
+      d[n + 1 + CH + c] = u.size[c];
     }
     d[n] = f;
-    n += 5;
+    n += 9;
     put32(d + n, (int32_t) u.test_day);
     n += 4;
     for (auto &t : u.name) {
@@ -437,13 +506,14 @@ int Base::save(uint8_t *d) const {
 }
 
 bool Base::load(const uint8_t *d, int len_) {
-  if (len_ != 6 + BOXES * (16 + (CH + 1) * NAME) || d[0] != 1) {
+  if (len_ != 8 + BOXES * (20 + (CH + 1) * NAME) || d[0] != 2) {
     return false;
   }
-  int n = 6;
+  int n = 8;
   test_hour = clampi(d[1], 0, 23);
   wait_s = clampi(get16(d + 2), 60, 600);
   stagger_s = clampi(get16(d + 4), 5, 60);
+  limit = clampi(get16(d + 6), 0, 500);
   for (auto &u : box) {
     for (uint8_t &s : u.serial) {
       s = d[n++];
@@ -452,9 +522,10 @@ bool Base::load(const uint8_t *d, int len_) {
     u.accepted = d[n++] >> 1 & 1;
     for (int c = 0; c < CH; c++) {
       u.follow[c] = d[n] >> c & 1;
-      u.order[c] = d[n + 1 + c];
+      u.priority[c] = d[n + 1 + c];
+      u.size[c] = d[n + 1 + CH + c];
     }
-    n += 5;
+    n += 9;
     u.test_day = (uint32_t) get32(d + n);
     n += 4;
     for (auto &t : u.name) {
@@ -468,7 +539,7 @@ bool Base::load(const uint8_t *d, int len_) {
 }
 
 bool event_has_circuit(const Event &e) {
-  return e.ch < CH && (e.code < FAULTS || e.code == EV_SWITCH || e.code == EV_MODE || e.code == EV_RESTORED);
+  return e.ch < CH && (e.code < FAULTS || e.code == EV_SWITCH || e.code == EV_MODE || e.code == EV_RESTORED || e.code == EV_ROOM);
 }
 
 int event_text(const Event &e, char *out, int n) {
@@ -482,11 +553,12 @@ int event_text(const Event &e, char *out, int n) {
                                   "Base unit started",
                                   "Contactor",
                                   "Mode",
-                                  "Master switch test"};
+                                  "Master switch test",
+                                  "Off to make room"};
   Txt t;
   if (e.code < FAULTS) {
     t.s(FAULT_TEXT[e.code].full).s(e.on ? "" : ": over");
-  } else if (e.code < EV_SHED || e.code > EV_TEST) {
+  } else if (e.code < EV_SHED || e.code > EV_ROOM) {
     t.s("Unknown event ").d(e.code);
   } else {
     t.s(T[e.code - EV_SHED])

@@ -59,7 +59,7 @@ constexpr Def BOX_DEF[BOX_KEYS] = {
     {"Turns of", "s", 5, 60, 5, 10, F_NUM},
 };
 
-enum CircKey : uint8_t { C_MODE, C_CHECKED, C_VOLTS, C_SENSOR, C_BREAKER, C_FORCE, C_REVERSE, CIRC_KEYS };
+enum CircKey : uint8_t { C_MODE, C_CHECKED, C_VOLTS, C_SENSOR, C_BREAKER, C_FORCE, C_REVERSE, C_HAS_V, C_HAS_A, CIRC_KEYS };
 
 constexpr Def CIRC_DEF[CIRC_KEYS] = {
     {"Mode", "", 0, 1, 1, 0, F_MODE},             // forced on is never saved
@@ -69,6 +69,9 @@ constexpr Def CIRC_DEF[CIRC_KEYS] = {
     {"Breaker", "A", 15, 60, 5, 40, F_NUM},  // warns above 80 % of it
     {"May force on", "", 0, 1, 1, 1, F_YESNO},
     {"May send back", "", 0, 1, 1, 0, F_YESNO},  // reverse power is expected, for example solar or a battery
+    // Never set by hand: a sensor counts as plugged in once it has read something. The wiring check starts this over
+    {"Volts sensor", "", 0, 1, 1, 0, F_YESNO},
+    {"Amps sensor", "", 0, 1, 1, 0, F_YESNO},
 };
 
 inline Txt show_value(const Def &d, int32_t v) {

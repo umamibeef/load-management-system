@@ -28,7 +28,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <section class="sun hero"><div class="two">
   <div>
     <h1>Load Management System</h1>
-    <p>Turns off large loads in a power outage so they do not overload the inverter, and meters each circuit.</p>
+    <p>Turns off large loads in a power outage so they do not overload the inverter. You choose which ones come first. It can also meter each circuit.</p>
     <p>Everything we build runs on 24 V DC, Class 2, and never touches line voltage.</p>
     <div class="go"><a href="docs/LMS%20PRD.html">Read the PRD</a><a href="firmware/simulator.html">Try the display</a></div>
   </div>
@@ -50,13 +50,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <section>
   <h2>One signal, up to 16 circuits</h2>
   <p>A dry contact tells the base unit when to shed. It passes that on over CAN to as many as four remote units. Each one opens the contactors of up to four circuits, and returns them one at a time when the signal clears.</p>
+  <p>Each circuit has a priority and a size. Set a limit for outages, and the base unit keeps the most important loads running as long as they fit under it. Turn on the range to cook, and a lower priority load such as the heat pump turns off to make room.</p>
   <div class="star"><img src="docs/images/trunk-star.svg" alt="The base unit in the middle, with its own cable to each of four remote units"></div>
 </section>
 
 <section>
   <h2>One metering module for each circuit</h2>
   <p>Every box starts with one controller. Each circuit adds one metering module, up to four, on the same rail. A connector in the rail brings the module its power and data, and the module takes its number from its position. There is no address to set and nothing to program.</p>
-  <p>Each circuit also has its own contactor and sensors, so the box is sized for the number of circuits.</p>
+  <p>Each circuit also has its own contactor, so the box is sized for the number of circuits. The voltage and current sensors are optional. Leave them unplugged and the circuit still switches, without readings.</p>
   <a class="wide" href="drawings/box-3d.html#v=four&amp;only=rail&amp;hide=1&amp;lift=75" title="Turn it around in 3D"><img src="docs/images/rail-modules.jpg" width="1920" height="900" alt="The same controller on a DIN rail three times: with one, two and four metering modules clipped on below it"></a>
 </section>
 

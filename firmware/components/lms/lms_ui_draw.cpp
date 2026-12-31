@@ -83,11 +83,21 @@ void Ui::big_(int r, int x, const Txt &t) {
 int32_t Ui::total_() const {
   int32_t w = 0;
   for (int c = 0; c < b_.circuits(); c++) {
-    if (b_.present(c)) {
+    if (b_.watts_ok(c)) {
       w += b_.in.rd[c].dw;
     }
   }
   return w;
+}
+
+// A total is only worth showing when every circuit has both sensors
+bool Ui::whole_() const {
+  for (int c = 0; c < b_.circuits(); c++) {
+    if (!b_.cset[c][C_HAS_V] || !b_.cset[c][C_HAS_A]) {
+      return false;
+    }
+  }
+  return true;
 }
 
 int32_t Ui::limit_() const {
@@ -104,7 +114,7 @@ void Ui::record_() {
   }
   took_at_ = now_;
   for (int c = 0; c <= CH; c++) {
-    sum_[c] += (c == CH ? total_() : b_.present(c) ? b_.in.rd[c].dw : 0) / 100;
+    sum_[c] += (c == CH ? total_() : b_.watts_ok(c) ? b_.in.rd[c].dw : 0) / 100;
   }
   // The last column is still filling
   taken_++;
@@ -202,7 +212,7 @@ void Ui::line_(int c) {  // one circuit on its own line
   }
   Why w = b_.why(c);
   // Full = the breaker's rating
-  if (w == W_ON && b_.present(c)) {
+  if (w == W_ON && b_.amps_ok(c)) {
     bar_(c, 10, 4, b_.in.rd[c].ma, b_.cset[c][C_BREAKER] * 1000);
   } else {
     scr.put(c, 10, state_word_(w));
@@ -213,9 +223,14 @@ void Ui::line_(int c) {  // one circuit on its own line
   if (show == 3) {
     show = t >> 1 & 1;
   }
+  if (show == 0 && !b_.watts_ok(c) && b_.amps_ok(c)) {
+    show = 1;  // without volts there are no watts
+  }
   if (w == W_REST) {
     v.d(b_.rest_left(c)).c('s');
-  } else if (!b_.present(c)) {
+  } else if (b_.no_sensors(c)) {
+    // Nothing to show, and nothing missing
+  } else if (!(show == 0 ? b_.watts_ok(c) : show == 1 ? b_.amps_ok(c) : b_.volts_ok(c))) {
     v.s("--");
   } else if (show == 0) {
     v = watts5(r.dw);
@@ -248,7 +263,7 @@ int Ui::view_() const {
 void Ui::one_() {  // a box with one circuit gives it the whole screen
   const Reading &r = b_.in.rd[0];
   const Why w = b_.why(0);
-  const bool lost = !b_.permit_ok() && w == W_NO_PERMIT, ok = b_.present(0);
+  const bool lost = !b_.permit_ok() && w == W_NO_PERMIT, has_v = b_.volts_ok(0), has_a = b_.amps_ok(0);
   const int f = b_.first_fault(0);
   const uint32_t t = now_ / 2000;
   static const char *const SAY[][2] = {{"", ""},
@@ -260,7 +275,8 @@ void Ui::one_() {  // a box with one circuit gives it the whole screen
                                        {"Not set up yet", "See menu: wiring"},
                                        {"Relay wire shorted", "Retries each minute"},
                                        {"Waits for a yes", "at the base unit"},
-                                       {"No reading, but the", "circuit still works"}};
+                                       {"No reading, but the", "circuit still works"},
+                                       {"Switched on", "No sensors connected"}};
   const char *st = state_word_(w);
   scr.put(0, 0, Txt().c(icon_(0)).c(' ').s(b_.name[0], 17 - len(st)));
   scr.right(0, st);
@@ -272,24 +288,28 @@ void Ui::one_() {  // a box with one circuit gives it the whole screen
     big_(1, 1, Txt().d(b_.rest_left(0)));
     scr.right(1, "seconds");
     scr.right(2, "until on");
-  } else if (on && ok) {
+  } else if (on && (has_v || has_a)) {
     int show = b_.set[K_SHOW];
     if (show == 3) {
       show = t >> 1 & 1;
     }
-    const Txt a = Txt().d(div_round(r.ma, 100), 1).c('A'), v = Txt().d(div_round(r.dv, 10)).c('V');
+    // One sensor alone: show what it reads
+    show = !has_v ? 1 : !has_a ? 2 : show;
+    const Txt a = has_a ? Txt().d(div_round(r.ma, 100), 1).c('A') : Txt().s("-- A"),
+              v = has_v ? Txt().d(div_round(r.dv, 10)).c('V') : Txt().s("-- V"),
+              p = has_v && has_a ? watts5(r.dw) : Txt().s("-- W");
     big_(1, 0, show == 0 ? big_kw(r.dw) : show == 1 ? Txt().d(div_round(r.ma, 100), 1) : Txt().d(div_round(r.dv, 10)));
     scr.put(2, 12, show == 0 ? "kW" : show == 1 ? "A" : "V");
-    scr.right(1, show == 2 ? watts5(r.dw) : v);
-    scr.right(2, show == 1 ? watts5(r.dw) : a);
+    scr.right(1, show == 2 ? p : v);
+    scr.right(2, show == 1 ? p : a);
   } else {
-    const auto &q = SAY[on ? 9 : lost ? W_NO_PERMIT : w == W_NO_PERMIT ? 8 : w];
+    const auto &q = SAY[on ? (b_.no_sensors(0) ? 10 : 9) : lost ? W_NO_PERMIT : w == W_NO_PERMIT ? 8 : w];
     scr.put(1, 0, q[0]);
     scr.put(2, 0, q[1]);
   }
   if (w == W_REST) {
     wide_bar_(3, b_.set[K_REST] - b_.rest_left(0), b_.set[K_REST]);
-  } else if (ok) {
+  } else if (has_a) {
     wide_bar_(3, r.ma, b_.cset[0][C_BREAKER] * 1000);
   }
 }
@@ -376,7 +396,7 @@ void Ui::home_() {
     home_new_();
     return;
   }
-  if (const int view = view_()) {
+  if (const int view = whole_() ? view_() : 0) {
     home_total_(view);
     return;
   }
@@ -392,13 +412,13 @@ void Ui::home_() {
   if (m.n && (n < 4 || msg_[0] || now_ < 5000 || now_ / 2000 % 3 == 2)) {
     scr.blank(3);
     scr.put(3, 0, m);
-  } else if (n == 2) {
+  } else if (n == 2 && whole_()) {
     big_(2, 0, big_kw(total_()));
     scr.right(2, "together");
     scr.put(3, 13, "kW");
     scr.right(3, Txt().d(limit_() > 0 ? clampi((int32_t) ((int64_t) total_() * 100 / limit_()), 0, 999) : 0).c('%'));
   }
-  if (n == 3 || (n == 2 && m.n)) {
+  if (whole_() && (n == 3 || (n == 2 && m.n))) {
     if (const int r = n == 3 ? 3 : 2; r == 2 || !m.n) {
       scr.put(r, 0, Txt().c(icon(I_HOUSE)).s("Together"));
       bar_(r, 10, 4, total_() / 10, limit_() / 10);
@@ -428,6 +448,11 @@ void Ui::draw_list_() {
 void Ui::draw_total_() {
   const Level &l = st_[depth_];
   more_();
+  if (!whole_()) {
+    scr.put(0, 0, "No total: a circuit");
+    scr.put(1, 0, "has no sensors");
+    return;
+  }
   if (l.top) {
     graph_(CH, "All");
     return;
@@ -441,9 +466,9 @@ void Ui::draw_circuit_() {
   const Level &l = st_[depth_];
   const int c = l.a;
   const Reading &r = b_.in.rd[c];
-  bool ok = b_.present(c);
+  const bool has_v = b_.volts_ok(c), has_a = b_.amps_ok(c), has_w = has_v && has_a;
   more_();
-  auto val = [&](Txt t) {
+  auto val = [](bool ok, Txt t) {
     return ok ? t : Txt().s("--");
   };
   if (l.top == 1) {
@@ -456,14 +481,14 @@ void Ui::draw_circuit_() {
   }
   if (l.top == 0) {
     const int32_t full = b_.cset[c][C_BREAKER] * 1000;
-    scr.put(1, 0, val(Txt().d(r.dv, 1).s(" V")));
-    scr.right(1, val(Txt().d(div_round(r.ma, 10), 2).s(" A")));
-    if (!ok) {
-      scr.put(2, 0, "--");
+    scr.put(1, 0, val(has_v, Txt().d(r.dv, 1).s(" V")));
+    scr.right(1, val(has_a, Txt().d(div_round(r.ma, 10), 2).s(" A")));
+    if (!has_a) {
+      scr.put(2, 0, b_.no_sensors(c) ? "No sensors connected" : "--");
       return;
     }
     bar_(2, 0, 9, r.ma, full);
-    scr.put(2, 10, watts5(r.dw));
+    scr.put(2, 10, val(has_w, watts5(r.dw)));
     scr.right(2, Txt().d(clampi(r.ma / (full / 100), 0, 999)).c('%'));
   } else if (l.top == 2) {
     scr.put(1, 0, Txt().c(icon(I_IN)).s(" Used"));
@@ -482,9 +507,9 @@ void Ui::draw_circuit_() {
     scr.right(2, b_.contactor_on(c) ? "on" : "off");
   } else {
     scr.put(1, 0, "Power factor");
-    scr.right(1, val(Txt().d(div_round(r.pf, 10), 2)));
+    scr.right(1, val(has_w, Txt().d(div_round(r.pf, 10), 2)));
     scr.put(2, 0, "Frequency");
-    scr.right(2, val(Txt().d(div_round(r.mhz, 100), 1).s(" Hz")));
+    scr.right(2, val(has_v, Txt().d(div_round(r.mhz, 100), 1).s(" Hz")));
   }
 }
 

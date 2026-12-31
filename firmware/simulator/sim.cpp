@@ -85,7 +85,7 @@ OUT void *glass() {  // what the display shows: 80 character codes, then the bac
 }
 
 // Every screen, found a piece at a time. The live house is set aside meanwhile
-using Finder = Screens<260>;
+using Finder = Screens<270>;
 alignas(16) static unsigned char finder_[sizeof(Finder)], aside[sizeof(House)];
 static bool begun = false;
 static Finder &fd = *reinterpret_cast<Finder *>(finder_);
@@ -189,6 +189,18 @@ OUT int get(int what, int i) {
   if (what == 25) {
     return h.box.first_fault(i);
   }
+  if (what == 26) {
+    return h.base.limit * 100;
+  }
+  if (what == 27) {
+    return h.base.box[0].priority[i] + 1;
+  }
+  if (what == 28) {
+    return h.base.box[0].size[i] * 100;
+  }
+  if (what == 29) {
+    return h.base.counted() * 100;
+  }
   if (what == 23) {
     const Circuit &c = h.c[i];
     return c.welded         ? 1
@@ -198,6 +210,7 @@ OUT int get(int what, int i) {
            : c.reversed     ? 5
            : c.output_stuck ? 6
            : c.load_off     ? 7
+           : c.no_volts     ? 8
                             : 0;
   }
   return 0;
@@ -252,6 +265,20 @@ OUT void set(int what, int i, int v) {
       c.reversed = v == 5;
       c.output_stuck = v == 6;
       c.load_off = v == 7;
+      c.no_volts = c.no_amps = v == 8;
+      if (v == 8) {
+        h.box.in.rd[i].dv = h.box.in.rd[i].ma = h.box.in.rd[i].dw = 0;
+        h.box.cset[i][C_HAS_V] = h.box.cset[i][C_HAS_A] = 0;  // as if the wiring check had found none
+      }
+      break;
+    case 12:
+      h.base.limit = v / 100;
+      break;
+    case 13:
+      h.base.box[0].priority[i] = (uint8_t) (v - 1);
+      break;
+    case 14:
+      h.base.box[0].size[i] = (uint8_t) (v / 100);
       break;
   }
 }

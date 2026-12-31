@@ -160,7 +160,7 @@ bool Box::change(bool circuit, int ch, int key, int32_t v, bool by_person) {
   }
   const Def &d = circuit ? CIRC_DEF[key] : BOX_DEF[key];
   // Out of range is refused, never bent to fit
-  if (v < d.lo || v > d.hi || (circuit && key == C_CHECKED && v)) {
+  if (v < d.lo || v > d.hi || (circuit && (key == C_CHECKED || key == C_HAS_V || key == C_HAS_A) && v)) {
     return false;
   }
   int32_t &s = circuit ? cset[ch][key] : set[key];
@@ -235,7 +235,7 @@ bool Box::start_check(int ch) {
   check_at_ = now;
   check_msg = "";
   check_ok = false;
-  cset[ch][C_CHECKED] = 0;
+  cset[ch][C_CHECKED] = cset[ch][C_HAS_V] = cset[ch][C_HAS_A] = 0;
   dirty = true;
   return true;
 }
@@ -261,7 +261,12 @@ void Box::answer_check(bool yes) {
       end("Wrong load came on", false);
     }
   } else if (check == CK_ASK_OFF) {
-    end(yes ? (check_amps ? "Passed" : "Passed, no load seen") : "Load did not go off", yes);
+    end(!yes                       ? "Load did not go off"
+        : check_volts && check_amps ? "Passed"
+        : check_volts               ? "Passed, no load seen"
+        : check_amps                ? "Passed, no volts"
+                                    : "Passed, no sensors",
+        yes);
   } else if (check == CK_DONE) {
     check = CK_NONE;
     check_ch = -1;
@@ -508,6 +513,18 @@ void Box::add_energy_(int c) {
   }
 }
 
+void Box::notice_sensors_(int c) {
+  if (!present(c)) {
+    return;
+  }
+  if (!cset[c][C_HAS_V] && in.rd[c].dv >= SEEN_DV) {
+    cset[c][C_HAS_V] = dirty = true;
+  }
+  if (!cset[c][C_HAS_A] && contactor_on(c) && in.rd[c].ma > SEEN_MA) {
+    cset[c][C_HAS_A] = dirty = true;
+  }
+}
+
 void Box::check_reading_(int c) {
   fault(F_METER, c, in.scanned && stage_ == S_RUN && !present(c));
   bool over = present(c) && in.rd[c].ma > cset[c][C_BREAKER] * 800;
@@ -612,19 +629,20 @@ void Box::check_wiring_(bool run, bool acc) {
 void Box::judge_(int c) {
   const int n = circuits();
   int32_t want = cset[c][C_VOLTS] * 10, dv = in.rd[c].dv;
-  check_amps = in.rd[c].ma - base_ma_[c] > 300;
+  check_volts = dv >= SEEN_DV;
+  check_amps = in.rd[c].ma - base_ma_[c] > SEEN_MA;
   if (!contactor_on(c)) {
     fail_check_("Contactor stayed off");
   } else if (!in.rd[c].out_on) {
     fail_check_("Output has no 24 V");
   } else if (flicker_) {
     fail_check_("Feedback flickers");
-  } else if (dv < want * 85 / 100 || dv > want * 115 / 100) {
+  } else if (check_volts && (dv < want * 85 / 100 || dv > want * 115 / 100)) {
     fail_check_("Voltage is wrong");
   } else {
     bool other = false;
     for (int i = 0; i < n; i++) {
-      other |= i != c && in.rd[i].ma - base_ma_[i] > 300;
+      other |= i != c && in.rd[i].ma - base_ma_[i] > SEEN_MA;
     }
     if (other && !check_amps) {
       fail_check_("Amps on wrong meter");
@@ -683,6 +701,7 @@ void Box::tick(uint32_t ms) {
   for (int c = 0; c < circuits(); c++) {
     compare_(c);
     add_energy_(c);
+    notice_sensors_(c);
     check_reading_(c);
   }
   if (locked) {
@@ -780,21 +799,25 @@ void Box::report() {
     slot_ = (slot_ + 1) & 7;
     if (c < circuits()) {
       uint8_t d[8] = {};
-      bool ok = present(c);
+      const bool w = watts_ok(c), v = volts_ok(c), a = amps_ok(c);
       if (!e) {
-        if (ok) {
+        if (v) {
           put16(d, in.rd[c].dv);
+        }
+        if (a) {
           put16(d + 2, in.rd[c].ma / 10);
+        }
+        if (w) {
           put32(d + 4, in.rd[c].dw / 10);
         }
-        d[7] = ok;
+        d[7] = (uint8_t) (w | v << 1 | a << 2);
         send(ID_POWER + 16 * number + c, d);
       } else {
         int32_t s = (int32_t) (sent[c] / 360000000u);
         put32(d, (int32_t) (used[c] / 360000000u));
         put16(d + 4, s);
         d[6] = (uint8_t) (s >> 16);
-        d[7] = (uint8_t) (ok ? in.rd[c].pf / 10 : 0);
+        d[7] = (uint8_t) (w ? in.rd[c].pf / 10 : 0);
         send(ID_ENERGY + 16 * number + c, d);
       }
     }
@@ -815,7 +838,7 @@ void Box::report() {
 
 namespace ls {
 // Raise it when the list below changes. An older layout reads as lost settings
-static constexpr uint8_t LAYOUT = 2;
+static constexpr uint8_t LAYOUT = 3;
 
 int Box::save(uint8_t *d) const {
   int n = 0;

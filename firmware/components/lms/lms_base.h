@@ -11,7 +11,8 @@ struct Unit {
   bool known = false, accepted = false;
   char name[CH + 1][NAME + 1];
   bool follow[CH] = {true, true, true, true};
-  uint8_t order[CH] = {0};
+  uint8_t priority[CH] = {0};  // 0 comes first
+  uint8_t size[CH] = {0};      // in 100 W, entered by a person. 0 = not entered
   bool online = false;
   uint32_t at = 0;
   uint8_t cmd = 0, on = 0, modes = 0, status = 0, circuits = 0, faults = 0;
@@ -23,7 +24,7 @@ struct Unit {
   struct Meter {
     int32_t dv = 0, ca = 0, w = 0, pf = 0;
     uint32_t used = 0, sent = 0, at = 0;
-    bool ok = false;
+    bool ok = false, has_v = false, has_a = false;
   } m[CH];
 };
 
@@ -43,7 +44,8 @@ enum BaseEvent : uint8_t {
   EV_START,
   EV_SWITCH,
   EV_MODE,
-  EV_TEST
+  EV_TEST,
+  EV_ROOM
 };
 
 // The event in words, without the names of box and circuit
@@ -57,6 +59,7 @@ class Base {
   // saved
   Unit box[BOXES];
   int32_t wait_s = 60, stagger_s = 5, test_hour = 10;
+  int32_t limit = 0;  // in 100 W: what our circuits may use together in an outage. 0 = they all stay off
   bool dirty = false;
   // live
   // Contact: closed = circuits may be on. Hour and day come from a clock, or from the time since the start
@@ -87,6 +90,8 @@ class Base {
                                            : (int) (((uint32_t) wait_s * 1000 - a + 999) / 1000);
   }
 
+  // The sizes of the circuits that are on, in 100 W
+  int32_t counted() const;
   int save(uint8_t *d) const;
   bool load(const uint8_t *d, int n);
 
@@ -104,6 +109,8 @@ class Base {
   // The steps of tick(), in order
   void read_signal_();
   void drop_silent_();
+  uint16_t fits_() const;
+  void make_room_();
   void return_one_();
   void repeat_name_();
   void test_monthly_();
@@ -117,6 +124,7 @@ class Base {
 
   bool started_ = false, closed_ = false, raw_ = false, ready_ = false,
        change_ = false;  // change_: the permits must go out now
+  uint16_t room_ = 0;  // in an outage: the circuits that fit under the limit
   uint8_t count_ = 0;
   uint32_t closed_at_ = 0, raw_at_ = 0, sent_at_ = 0, step_at_ = 0, name_at_ = 0, waiting_at_ = 0, test_at_ = 0;
   int name_i_ = 0;

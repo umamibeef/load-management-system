@@ -134,6 +134,7 @@ class Ui {
   void record_();
   // Watts of all circuits, and what their breakers allow
   int32_t total_() const;
+  bool whole_() const;
   int32_t limit_() const;
   int active(int i, int &f, int &c) const;
   bool list_page() const;

@@ -27,9 +27,9 @@ What each part does when the grid fails and when it returns:
 | CAN network | Carries permits, states and readings |
 | Remote unit, LMS-R4 | A box that switches one to four circuits, placed where their cables run |
 | Controller, LMS-C | Runs one remote unit |
-| Metering module, LMS-M | Switches and meters one circuit |
+| Metering module, LMS-M | Switches one circuit, and meters it when sensors are plugged in |
 | Display board, LMS-D | Behind the display, on the front of the box. Shows the state and lets a person force a circuit on or off |
-| Line-voltage parts | Contactors, interface relays, fuses, override switches and sensors |
+| Line-voltage parts | Contactors, interface relays, fuses, override switches and, where metering is wanted, sensors |
 
 **How one shed must work**
 
@@ -38,7 +38,7 @@ What each part does when the grid fails and when it returns:
 3. The controller turns off each circuit's command.
 4. The metering module turns off its 24 V output, and the interface relay opens.
 5. The relay cuts the contactor's coil, and the contactor opens the circuit.
-6. The contactor's feedback contact and the metered amps confirm it, and the remote unit reports it to the base unit.
+6. The contactor's feedback contact confirms it, as do the metered amps where there are sensors, and the remote unit reports it to the base unit.
 
 **What must happen when something stops**
 
@@ -64,7 +64,7 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Base unit | The one box that takes the shed signal and powers the remote units | LMS-B |
 | Remote unit 1, 2, 3... | A box with four channels, so it can switch up to four circuits. The base unit gives it its number, and a person can give it a name. | LMS-R4 |
 | Controller | The main board, one in each remote unit | LMS-C |
-| Metering module | The plug-in board that switches and meters one circuit, one to four in each remote unit | LMS-M |
+| Metering module | The plug-in board that switches one circuit and can meter it, one to four in each remote unit | LMS-M |
 | Display board | The small board behind the display | LMS-D |
 | Rail bus | The connection in the DIN rail that joins the controller to the metering modules |  |
 | Trunk cable | The cable that carries 24 V and CAN from the base unit to one remote unit. Each remote unit has its own. |  |
@@ -74,8 +74,11 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Contactor | The part that opens and closes the circuit's own wires |  |
 | Interface relay | The small relay between a metering module and a contactor's coil |  |
 | Override switch | The switch inside the box that turns a contactor on without the controller |  |
-| Current sensor | The ring around a circuit's wire, one or two for each circuit |  |
-| Voltage sensor | The sealed transformer that gives the metering module a small copy of the circuit's voltage |  |
+| Current sensor | The ring around a circuit's wire, one or two for each circuit. Optional |  |
+| Voltage sensor | The sealed transformer that gives the metering module a small copy of the circuit's voltage. Optional |  |
+| Priority | A circuit's place in the order in which circuits may be on. 1 comes first |  |
+| Size | How many watts a circuit counts for in an outage. A person enters it, for example from the nameplate |  |
+| Outage limit | How much the LMS circuits may use together in an outage. A person sets it for the house |  |
 
 - “Box” means only the enclosure.
 - Order codes and files use the short code and the revision, for example `LMS-C rev A`. Serial numbers add three digits: `LMS-C-A-001`.
@@ -136,14 +139,14 @@ Each case must work for each circuit on its own.
 
 ## Shed signal requirements
 
-The base unit does not decide when to shed. Other equipment decides, and tells it with one contact.
+The base unit does not decide when to shed. Other equipment decides, and tells it with one contact. The base unit does decide which circuits may come back during an outage, by the [priority requirements](#priority-requirements).
 
 | ID | Requirement | Why |
 | --- | --- | --- |
 | G1 | The base unit must take its shed signal from a dry contact. Closed means that the circuits may be on, and open means shed | Any equipment with a relay can drive it. A broken wire then sheds, and so does a relay that lets go when it loses power |
 | G2 | The base unit must feed the contact from its own 24 V, with at least 10 mA, through an isolated input | Relay contacts need some current to stay clean. A wiring fault must not reach the processor |
 | G3 | When the contact opens, every circuit that follows the signal must be told to open within 0.2 seconds | The inverter carries those loads until they are off |
-| G4 | The contact must have been closed for 60 seconds without a break before any circuit is turned back on. The same wait applies after the base unit starts | Power can come and go when an outage begins or ends. The equipment that drives the contact may also need time to start |
+| G4 | The contact must have been closed for 60 seconds without a break before the circuits return to normal. The same wait applies after the base unit starts | Power can come and go when an outage begins or ends. The equipment that drives the contact may also need time to start |
 | G5 | The state of the signal, and every change of it, must be shown and recorded | It tells a shed apart from a fault |
 | G6 | The wires to the contact must have line-rated insulation wherever they share an enclosure with line voltage | The source is powered from the line |
 
@@ -163,9 +166,9 @@ SolarEdge does not say how quickly the contact opens after the grid fails, what 
 | --- | --- | --- |
 | B1 | Turn the shed signal into a permit for each circuit, and send the permits once a second and at every change | Remote units open after 3 seconds without one |
 | B2 | Build each permit in the same loop that reads the shed signal, with a counter that goes up by one each time | A crashed program whose CAN hardware keeps repeating the last message must not look alive |
-| B3 | Let a person choose which circuits follow the shed signal, and in what order they come back on. By default every circuit follows it | A circuit may be in a box for metering or control only |
-| B4 | Turn circuits back on one at a time, 5 seconds apart | Several large loads starting together could overload the source again |
-| B5 | Start with every permit off after a restart, until G4 is met | The safe state is off |
+| B3 | Let a person choose which circuits follow the shed signal, and give each circuit a priority. By default every circuit follows it | A circuit may be in a box for metering or control only |
+| B4 | Turn circuits back on one at a time, by priority, 5 seconds apart | Several large loads starting together could overload the source again |
+| B5 | Start with every permit off after a restart, until G4 is met, or until the wait in O2 is over | The safe state is off |
 | B6 | Have a socket for each of four remote units, with 24 V, GND, CAN high, CAN low and shield | Each remote unit has its own cable |
 | B7 | Fuse the 24 V of each socket separately | A damaged cable must take down one remote unit, not all |
 | B8 | Meet the CAN network requirements, with the bus resistors where the cables meet | |
@@ -174,6 +177,25 @@ SolarEdge does not say how quickly the contact opens after the grid fails, what 
 | B11 | Let a person name each remote unit and circuit, and keep the names | The names appear on the displays and in every report |
 | B12 | Ask each remote unit for a master switch test once a month, one at a time, at an hour the household picks | A master switch that has failed on shows in no other way |
 | B13 | Show and keep every fault, mode change, switching and energy reading for at least a year | Faults have to reach a person |
+
+## Priority requirements
+
+In an outage the inverter may have room for some of the large loads, but not for all of them at once. Priorities decide which ones run. They must work without any sensors.
+
+| ID | Requirement | Why |
+| --- | --- | --- |
+| O1 | A person must be able to give each circuit a priority and a size, and set one outage limit for all LMS circuits together | The size of a load and the room to leave for the rest of the house differ from house to house |
+| O2 | When the shed signal opens, every circuit that follows it must still go off at once. After 60 seconds, circuits may come back one at a time, by priority, as long as their sizes add up to no more than the outage limit | The inverter gets time to settle first |
+| O3 | With no outage limit set, every circuit must stay off until the shed signal ends. A circuit without a size must stay off too | Nothing may be assumed to fit |
+| O4 | When a person forces a circuit on during an outage, circuits with the lowest priority must go off within 0.2 seconds until the rest fits. If the forced circuit has no size, all the others must go off | Turning on the range to cook can then pause the heat pump |
+| O5 | When the person ends it, the other circuits must come back by the same rules, after their rest time | |
+| O6 | A circuit that a person has forced off must take up no room | Its place can go to another |
+| O7 | A circuit that does not follow the shed signal must stay on, and its size must count | It uses the same inverter |
+| O8 | Every circuit turned off to make room must be recorded | It tells this apart from a fault |
+
+- **The limit depends on the sizes being right.** It counts what a person entered, not what is measured.
+- **The LMS does not see the rest of the house.** The limit must leave room for the lights, the fridge and everything else that is not on an LMS circuit.
+- **Forcing on more than the limit is possible.** The person at the box has the last word, as in the safety principles.
 
 ## 24 V supply requirements
 
@@ -310,11 +332,12 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | M2 | Take its channel number, 0 to 3, from its place on the rail, with nothing to set and no program to load |
 | M3 | Drive one interface relay from its own command, through a current limit, with the 24 V under the controller's master switch |
 | M4 | Read the contactor's feedback contact through an isolated input |
-| M5 | Measure volts, amps, watts and energy of its circuit, with power counted separately in each direction, for 120 V and 240 V, through sensors that keep it isolated from line voltage |
+| M5 | Measure volts, amps, watts and energy of its circuit when both sensors are plugged in, with power counted separately in each direction, for 120 V and 240 V, through sensors that keep it isolated from line voltage |
 | M6 | Keep switching when its metering fails. No metering fault may turn an output on or hold one on |
 | M7 | Survive 24 V on any sensor terminal and any order of its four contactor wires |
 | M8 | Show power, output, feedback and its channel number on its front, visible with the case closed |
 | M9 | Be repairable by the same rules as R21 |
+| M10 | Switch its circuit in full with either sensor or both left out, with nothing to set and no fault reported |
 
 A box must have no slot for more modules than it has circuits, and never more than four.
 
@@ -333,6 +356,7 @@ A box must have no slot for more modules than it has circuits, and never more th
 | D9 | Draw the last hour of power as a graph, for each circuit and for all of them |
 | D10 | Use the whole home screen in a box with one or two circuits, because most boxes will have no more. One circuit must fill it, with its power in large digits. Two must share it, with their total in large digits |
 | D11 | Offer to take turns between the circuits, the total in large digits, and the graph. A fault or a press must bring the circuits back, and that press must not switch anything |
+| D12 | Show nothing in place of a reading on a circuit without sensors. `--` is for a reading that is missing. A total must only show when every circuit in the box has both sensors |
 
 ## Firmware requirements
 
@@ -359,11 +383,12 @@ The display must show one line per circuit, beside its button, and redraw within
 | Symbol | What the circuit is doing: on, shed, forced, resting, no permit, not set up, or at fault |
 | Name | The first 8 letters. A longer name must scroll, unless that is turned off |
 | Status | A bar of the load while it is on in automatic, or a word from the list below |
-| Reading | Watts, amps, volts, or watts and amps in turn, as set. `--` when it is missing |
+| Reading | Watts, amps, volts, or watts and amps in turn, as set. `--` when it is missing, and nothing when the circuit has no sensors |
 
 | Status | Means |
 | --- | --- |
 | Bar | On, in automatic. Full means the rating of the breaker |
+| `ON` | On, in automatic, on a circuit without a current sensor |
 | `ON` | The same, when there is no reading to draw |
 | `F-ON`, `F-OFF` | Forced on, forced off |
 | `SHED` | Off because of the shed signal, or waiting for its turn to come back |
@@ -445,7 +470,9 @@ Every setting must be changeable at the remote unit and from the base unit, and 
 | Time between circuits | 5 to 60 s | 5 s |
 | Hour of the monthly test | 0 to 23 | 10 |
 | For each circuit: follows the shed signal | yes, no | yes |
-| For each circuit: place in the return order | 0 to 15 | In order of number |
+| For each circuit: priority | 1 to 16, 1 is first | In order of number |
+| For each circuit: size | none, or up to 25 kW | none |
+| Outage limit | none, or up to 50 kW | none: every circuit stays off |
 
 ### Faults
 
@@ -484,7 +511,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 | L3 | An interface relay with at least 4 kV between coil and contact must separate the 24 V from the contactor's coil |
 | L4 | Each contactor must have a separate, normally closed feedback contact |
 | L5 | Each circuit must have an override switch that turns the contactor on by hand if the electronics fail. Its use must show as a fault |
-| L6 | Voltage and current sensors must give an isolated low-voltage signal. The voltage sensor must read while the circuit is shed |
+| L6 | Voltage and current sensors are optional for each circuit. Where fitted, they must give an isolated low-voltage signal. The voltage sensor must read while the circuit is shed |
 | L7 | No wire may branch along its length. Wires may meet only at terminals |
 | L8 | Neutrals of different circuits must never be joined |
 
@@ -515,10 +542,12 @@ Every rule above must have an automatic test that runs the firmware against a si
 5. **Buttons:** a tap must switch between automatic and forced off, and holding for 3 seconds must force the circuit on. Forced on overrides a shed, but never a missing permit or a fault, and must end at a restart. Forced off must survive a restart.
 6. **New boxes:** a new box must announce its serial number until the base unit gives it a number. A person must confirm it once before it may switch anything. A replacement must take over the old number and names after a person confirms the swap.
 7. **Number of circuits:** a person must confirm how many circuits a box has. If any module is missing, or one too many answers, every output must stay off and the box must say why.
-8. **Wiring check:** a person must be able to start a check of one circuit at a time. It must prove that the command, feedback, voltage and current of that circuit belong together, and must ask the person to confirm that the right load went off. A circuit that fails must not be used.
+8. **Wiring check:** a person must be able to start a check of one circuit at a time. It must prove that the command and feedback of that circuit belong together, and the voltage and current where there are sensors. It must ask the person to confirm that the right load went off, and say which sensors it found. A circuit that fails must not be used.
 9. **Master switch test:** with all circuits off, the firmware must stop its proof of life and see the master switch open within 100 ms. If it does not, every output must stay off and the fault must be reported. After 35 days without a passed test, the box must report it.
 10. **Shorted output:** an output shorted for 1 second must be switched off and reported, and tried again once a minute.
 11. **Lost metering or display:** switching must carry on, and the loss must be reported. Missing readings must show as missing, never as zero.
+    - **Sensors left out:** a sensor counts as plugged in once it has read at least 20 V, or 0.3 A with the contactor closed. The box remembers this, and each wiring check starts it over. If a voltage sensor that was there reads nothing while the contactor is closed, the reading is missing.
+    - **What it cannot tell:** a sensor that never worked looks the same as one left out. The person at the wiring check has to notice.
 12. **Status light:** purple while starting or restarting, flashing red for a fault, blue for no permit, yellow for a forced circuit, and white when all is well, so that its three colours wear evenly. Blue, yellow and white must breathe slowly. The breathing must stop when the firmware does, so a colour that stands still, purple that lasts, or no light means a stopped box. A restart must not show an old fault, on the light or on the display.
 13. **Temperature:** the box must warn when its estimated temperature leaves -25 to +55 C.
 14. **Restarts:** the reason for every restart must be reported.
@@ -538,4 +567,5 @@ Decisions that change the requirements:
 2. **Base unit:** its controller is chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO, with a web page. Still open: the four trunk sockets with their fuses, the box, and whether it also needs a screen.
 3. **One CAN bus or one port for each remote unit?** Separate ports keep a damaged cable from stopping every box.
 4. **Province:** it decides who may install this and how the box is approved.
-5. **Values to confirm:** the 60 second wait (G4), the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2's 200 mA, and the CAN message list.
+5. **Turning loads off by what is measured?** With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.
+6. **Values to confirm:** the 60 second wait (G4), the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2's 200 mA, and the CAN message list.

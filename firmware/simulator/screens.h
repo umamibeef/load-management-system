@@ -142,6 +142,7 @@ inline void set_up(House &h, bool in_use) {
   for (int i = 0; i < CH; i++) {
     h.box.cset[i][C_CHECKED] = 1;
     h.box.cset[i][C_BREAKER] = i == 3 ? 60 : 40;
+    h.base.box[0].size[i] = (uint8_t) (W[i] / 100);
   }
   h.run(6000);
   for (int i = 0; i < CH; i++) {
@@ -359,7 +360,7 @@ struct Screens {
     return true;
   }
 
-  static constexpr int HOMES = 29, CHECKS = 7;
+  static constexpr int HOMES = 31, CHECKS = 7;
 
   void mistake(int i) {  // one wiring mistake each, found by the wiring check
     Circuit &c = h.c[1];
@@ -534,6 +535,17 @@ struct Screens {
         h.box.restart = true;
         h.run(400);
         add(Txt2("Restarting"), G_HOME, -1);
+        break;
+      case 29:
+      case 30:
+        h.box.set[K_CIRCUITS] = h.fitted = i - 28;
+        for (int c = 0; c < CH; c++) {
+          h.c[c].no_volts = h.c[c].no_amps = true;
+          h.box.cset[c][C_HAS_V] = h.box.cset[c][C_HAS_A] = 0;
+        }
+        h.reboot();
+        h.run(120000);
+        add(Txt2(i == 29 ? "One circuit, no sensors" : "Two circuits, no sensors"), G_HOME, -1);
         break;
       case 13:
         h.box.set[K_CODE] = 1234;
