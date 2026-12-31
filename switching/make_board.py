@@ -1,12 +1,12 @@
-"""Builds the metering module: parts, printing, tracks and copper areas. Run with KiCad's own Python:
+"""Builds the switching module: parts, printing, tracks and copper areas. Run with KiCad's own Python:
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 make_board.py
-Overwrites LMS-M.kicad_pcb. The tracks are in tracks.json; if parts move, route again (add the word bare to leave the tracks out)."""
+Overwrites LMS-S.kicad_pcb. The tracks are in tracks.json; if parts move, route again (add the word bare to leave the tracks out)."""
 import json, math, os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"); OUT = "LMS-M.kicad_pcb"
+CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"); OUT = "LMS-S.kicad_pcb"
 W, H = 84.3, 51                          # board size
-net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LMS-M.kicad_sch"], check=True, capture_output=True)
+net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LMS-S.kicad_sch"], check=True, capture_output=True)
 head, nets = open(net).read().split("(nets", 1); head = head.split("(libparts")[0]; bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; V = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y)); F = {}
 for b in re.split(r'\(comp\s+\(ref ', head)[1:]:
     r = re.match(r'"([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(footprint "LMS-parts:([^"]*)"', b); path = re.search(r'\(sheetpath.*?\(tstamps "([^"]*)"', b, re.S)[1] + re.findall(r'\(tstamps "([^"]*)"\)', b)[-1]
@@ -58,7 +58,7 @@ def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
 FX, FY, FW, FH = 37.7, 1.4, 15.8, 9      # the label is on the back, where there are no parts
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.B_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
 bw = lambda t, x, y, z: word(t, FX+FW-x, y, z, left=True, layer=pcbnew.B_SilkS)
-bw("LMS-M", 1, FY+1.8, 1); bw("METERING MODULE", 1, FY+3.7, 1); bw("REV A  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.5, FW-2, 1.6, pcbnew.B_SilkS)
+bw("LMS-S", 1, FY+1.45, 1); bw("SWITCHING MODULE", 1, FY+2.95, .9); bw("WITH METERING", 1, FY+4.35, .9); bw("REV A  CLASS 2", 1, FY+5.75, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.75, FW-2, 1.35, pcbnew.B_SilkS)
 # ---- tracks and the GND areas, which fill both sides
 NET = lambda n: next(k for k in (str(q) for q in bd.GetNetsByName()) if k.split("/")[-1] == n)
 # drawn by hand: the output transistor's cooling area on both sides, the two 24 V feeds, and the feedback wire

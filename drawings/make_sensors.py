@@ -17,11 +17,11 @@ for x, a, up in ((130, "Sensor 2", False), (310, "Sensor 1", True)):
 for x, s, f in ((640, "+", "#fff"), (780, "−", "#111")): rect(x, 470, 110, 70, "#fb8c00", "#e65100"); t(x+55, 520, s, 40, "middle", "bold", "#fff")
 line("#fff", 5, (372, 370), (695, 370), (695, 470)); line("#111", 5, (372, 400), (835, 400), (835, 470))
 line("#fff", 5, (192, 440), (205, 440), (205, 560), (600, 560), (600, 440), (665, 440), (665, 470)); line("#111", 5, (192, 415), (222, 415), (222, 585), (930, 585), (930, 440), (865, 440), (865, 470))
-rect(660, 640, 210, 70, "#25e20"); t(765, 668, "metering module", 18, "middle", "bold", "#fff"); t(765, 694, "CURRENT  +   −", 18, "middle", "bold", "#fff")
+rect(660, 640, 210, 70, "#25e20"); t(765, 668, "switching module", 18, "middle", "bold", "#fff"); t(765, 694, "CURRENT  +   −", 18, "middle", "bold", "#fff")
 line("#fff", 5, (725, 540), (725, 612), (757, 612), (757, 640)); line("#111", 5, (805, 540), (805, 612), (787, 612), (787, 640))
 t(500, 360, "white leads", 17); t(500, 425, "black leads", 17); t(950, 512, "two lever connectors", 18); o.append('<path d="M892 505h52" stroke="#333" stroke-width="2"/>')
 y = 752
 for s in ("L1 and L2 always flow in opposite directions: when one flows toward the load, the other flows back. Turning sensor 2 around makes both sensors read the same way.",
-          "White joins white and black joins black, so the metering module gets the average of the two currents. Average current x 240 V = total power.",
+          "White joins white and black joins black, so the switching module gets the average of the two currents. Average current x 240 V = total power.",
           "Two sensors are needed because the neutral also carries current (lights, controls, dryer motor), so L1 and L2 are not equal.", "With no neutral, L1 and L2 are equal and one sensor is enough."): t(40, y, s, 18); y += 30
 o = "\n".join(o); open("two-current-sensors.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 870" width="1400" height="870" font-family="Helvetica, Arial, sans-serif"><rect width="1400" height="870" fill="#fff"/>{o}</svg>\n')

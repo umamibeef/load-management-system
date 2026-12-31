@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Writes the KiCad schematic, project library and footprints for the metering module, LMS-M.
+"""Writes the KiCad schematic, project library and footprints for the switching module, LMS-S.
 Uses the same helper as the controller, ../controller/kisch.py. Stop running it once the schematic is edited by hand: it overwrites."""
 import os, re, shutil, subprocess, sys, tempfile
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, "../controller")
 from kisch import *
 
-pr = Project("LMS-M"); pr.unfitted = set(); FPD = {}
+pr = Project("LMS-S"); pr.unfitted = set(); FPD = {}
 def add(new, body, fp=None, mpn=None, value=None):
     if fp: l, n = fp.split(":"); FPD[n] = f"{FPS}{l}.pretty/{n}.kicad_mod"; body = setprop(body, "Footprint", "LMS-parts:" + n)
     body = setprop(body, "Value", value or new)
@@ -101,10 +101,10 @@ s.label("VREF", 96, 86, 180); s.wire((96, 86), (100, 86)); s.V("C10", "C_0805", 
 
 # ---------------------------------------------------------------- the first page
 def cover(c):
-    c.text("LMS-M, the metering module of one circuit", 3, 1.5, 4, True, INK)
-    for i, l in enumerate(wrap("One for each household circuit. It clips onto the DIN rail below the controller, switches the circuit's contactor through an interface relay, and measures volts, amps, watts and energy.", 150, 1.8)): c.text(l, 3, 5+1.2*i, 1.8, False, SOFT)
+    c.text("LMS-S, the switching module of one circuit", 3, 1.5, 4, True, INK)
+    for i, l in enumerate(wrap("One for each household circuit. It clips onto the DIN rail below the controller, switches the circuit's contactor through an interface relay. With sensors plugged in, it also measures volts, amps, watts and energy.", 150, 1.8)): c.text(l, 3, 5+1.2*i, 1.8, False, SOFT)
     at = {"link": (56, 16, 44, 14), "output": (18, 48, 44, 14), "meter": (94, 48, 44, 14)}
-    say = {"link": ["Plug to the controller through the DIN rail.", "Works out which channel this module is.", "Picks this channel's command and feedback wires."], "output": ["24 V for the interface relay, with a current limit.", "Reads back whether the contactor switched."], "meter": ["Inputs for the voltage and current sensors.", "Metering chip."]}
+    say = {"link": ["Plug to the controller through the DIN rail.", "Works out which channel this module is.", "Picks this channel's command and feedback wires."], "output": ["24 V for the interface relay, with a current limit.", "Reads back whether the contactor switched."], "meter": ["Inputs for the voltage and current sensors, both optional.", "Metering chip."]}
     for n, (x, y, w, h) in at.items(): c.para(say[n], x+1.5, y+1.6, w-3, 1.7)
     N = lambda t, x, y: c.note(t, x, y, z=1.7)
     c.arrow((56, 21), (34, 21), (34, 45.5)); N("Command, 24 V", 35.2, 30); c.arrow((46, 45.5), (46, 26), (56, 26)); N("Feedback", 47.2, 36)
@@ -126,7 +126,7 @@ for n, b in pr.lib.items():
     if not q: continue
     pads = set(re.findall(r'\(pad "([^"]+)"', open(f"LMS-parts.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
     if ps ^ pads: print("PIN AND PAD MISMATCH", n, ps ^ pads)
-write(pr, "LMS-M metering module", cover)
-if not os.path.exists("LMS-M.kicad_pro"): open("LMS-M.kicad_pro", "w").write('{"meta": {"filename": "LMS-M.kicad_pro", "version": 1}}\n')
+write(pr, "LMS-S switching module", cover)
+if not os.path.exists("LMS-S.kicad_pro"): open("LMS-S.kicad_pro", "w").write('{"meta": {"filename": "LMS-S.kicad_pro", "version": 1}}\n')
 
 sys.exit(verify(pr, os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")))

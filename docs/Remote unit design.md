@@ -1,12 +1,12 @@
 # LMS remote unit: design
 
-How the remote unit is built, what has been checked and what is still open. What it must do is in the [PRD](LMS%20PRD.md). The metering module has its own [design document](Metering%20module%20design.md).
+How the remote unit is built, what has been checked and what is still open. What it must do is in the [PRD](LMS%20PRD.md). The switching module has its own [design document](Switching%20module%20design.md).
 
 ## Status
 
 | Element | State |
 | --- | --- |
-| Controller and metering module | Boards laid out, rule checks pass, not built |
+| Controller and switching module | Boards laid out, rule checks pass, not built |
 | Boxes | Drawn in 3D in nine versions, no parts collide. Heat not calculated |
 | CAN and power cabling | Simulated and calculated, not measured |
 | Display board | Not designed |
@@ -18,22 +18,22 @@ Next steps: order prototype boards, bring them up against the PRD's requirements
 
 ## The controller
 
-The Load Management System (LMS) turns off large loads in a power outage so they do not overload the inverter that powers the house. The controller is a small 24 V board that runs one remote unit. It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
+The Load Management System (LMS) turns off large loads in a power outage so they do not overload the inverter that powers the house. The controller is a small 24 V board that runs one remote unit. It listens to the base unit on CAN and switches up to four household circuits through switching modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
 
-![The controller in its case on the upright rail, with four metering modules below it and every plug fitted](images/rail-loaded.jpg)
+![The controller in its case on the upright rail, with four switching modules below it and every plug fitted](images/rail-loaded.jpg)
 
-| On the controller | On each metering module | Elsewhere in the box |
+| On the controller | On each switching module | Elsewhere in the box |
 | --- | --- | --- |
 | ESP32-S3 processor, CAN, 3.3 V supply | 24 V output for one interface relay, with a current limit | ABB contactors and their coil circuits |
 | Watchdog and master switch, which cut the 24 V to every output | Isolated input for one contactor's feedback contact | Phoenix PLC-RSC-24DC/21 interface relays |
 | Inputs for four buttons, port for the display | Meter for volts, amps, watts and energy | Voltage and current sensors |
 | USB-C for programming | Lights for power, output and feedback | Fuses, override switches, the display and buttons |
 
-The same controller serves every remote unit. Fit one metering module for each circuit, one to four. The modules take their channel numbers from their order on the rail, so there is nothing to set. They have their own document: [metering module design](Metering%20module%20design.md).
+The same controller serves every remote unit. Fit one switching module for each circuit, one to four. The modules take their channel numbers from their order on the rail, so there is nothing to set. They have their own document: [switching module design](Switching%20module%20design.md).
 
 ## Circuits it switches
 
-The box switches ordinary household branch circuits: single-phase, 120 V or 240 V, from a 15 A breaker up to a 60 A breaker. The circuit current flows only through the contactor. Our boards never carry it; a metering module drives the contactor’s coil through the interface relay, so the same boards serve the whole range.
+The box switches ordinary household branch circuits: single-phase, 120 V or 240 V, from a 15 A breaker up to a 60 A breaker. The circuit current flows only through the contactor. Our boards never carry it; a switching module drives the contactor’s coil through the interface relay, so the same boards serve the whole range.
 
 | Circuit | Typical breaker | Contactor | Coil voltage |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ The box switches ordinary household branch circuits: single-phase, 120 V or 240 
 | 240 V, both hots switched | 50 or 60 A | ABB DP60C3P-2, 60 A | 230 to 240 V |
 | 240 V range or dryer, both hots switched, neutral passes through | 30 to 60 A | DP40C3P-2 up to 40 A, DP60C3P-2 above | 230 to 240 V |
 
-One controller handles up to four of these circuits in one box, in any mix. Each circuit has its own metering module, contactor, interface relay, coil fuse and override switch.
+One controller handles up to four of these circuits in one box, in any mix. Each circuit has its own switching module, contactor, interface relay, coil fuse and override switch.
 
 - The contactor’s coil is fed from the circuit it switches, so the coil voltage follows the circuit voltage.
 - These are definite-purpose contactors. The currents are ABB’s full-load motor ratings. For heating-type loads they are rated 40, 50 and 75 A.
@@ -66,7 +66,7 @@ flowchart LR
   CPU -- 4 command wires --> BUS
   BUS -- 4 feedback wires --> CPU
   CPU <-- I2C --> BUS
-  BUS <--> M[Metering modules, channels 0 to 3]
+  BUS <--> M[Switching modules, channels 0 to 3]
   CPU <-- I2C --> J4[J4 display]
   J3[J3 buttons] --> ISO[4 optocouplers] --> CPU
 ```
@@ -124,11 +124,11 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | 3.3 V supply | The only regulator on the board. A switching converter makes 3.3 V straight from the trunk or from USB. 33 uH coil (SMNR5040-330MT), 2.2 uF 100 V input and two 22 uF output capacitors, 31.6 k and 10 k 1 percent feedback resistors. | [TI LMR51606XFDBVR](https://www.ti.com/lit/ds/symlink/lmr51606.pdf), SOT-23-6 | 4 to 65 V in, 70 V absolute maximum, 0.6 A, junction -40 to 150 C |
 | 3.3 V over-voltage clamp | An SMF5.0A across the 3.3 V rail. If the converter fails shorted, it holds the rail down until the trunk fuse blows. Without it, 24 V would reach the processor and watchdog. | SMF5.0A, SOD-123FL | Starts to conduct at 6.4 V, so the processor would probably be damaged. The watchdog has its own clamp, so it survives and turns the outputs off. Test this fault on a spare board. |
 | Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | Littelfuse 0154001.DRT 1 A slow fuse and holder, SMBJ28CA, SS110 | SMBJ28CA: 28 V standoff, 45.4 V clamp at 13.3 A, works in both directions. SS110: 100 V, 1 A. Both are surface-mount with two large end pads. |
-| Master switch | One PNP transistor that feeds the outputs of all the metering modules, turned on only by the watchdog chip through an MMBT5551. Its 3.3 k base resistor dissipates about 0.22 W at 28 V, so it is a 0.5 W 1210 part. | BCX53-16 | 80 V, 1 A, -55 to 150 C, SOT-89 |
+| Master switch | One PNP transistor that feeds the outputs of all the switching modules, turned on only by the watchdog chip through an MMBT5551. Its 3.3 k base resistor dissipates about 0.22 W at 28 V, so it is a 0.5 W 1210 part. | BCX53-16 | 80 V, 1 A, -55 to 150 C, SOT-89 |
 | Watchdog (heartbeat detector) | A retriggerable timer. Every heartbeat pulse restarts its countdown. If the pulses stop, its output goes off and stays off until they return. It responds to edges, so a pin stuck high or low both count as stopped. The chip holds two timers: both watch the heartbeat, and the first also holds the second in reset, so either one timing out turns the outputs off. A 10 k resistor holds the heartbeat pin low while the processor is in reset. | Nexperia 74HC123D in SOIC-16. Each timer has a 110 k 1 percent resistor and a 1 uF X7R capacitor, both 1206. No discharge diode is fitted: its leakage when hot would shorten the timing, and the 3.3 V rail should fall slowly enough not to need one. Check this on the first board. A 220 ohm resistor and a 5.1 V zener clamp the chip’s own supply, and a 1 k resistor feeds its heartbeat input. | Worst case from `sim/watchdog.py`: outputs off about 25 to 92 ms after the last pulse, including the switch. No single timing part can keep the outputs on. A failed chip could hold the master switch on, but the channel switches still turn off, and the master switch test finds it. |
 | Button inputs | One optocoupler per button, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a 0.5 W part in 1210. Filter on the collector, pull-up to 3.3 V. The input’s light is on this side too, because in series with the contact it would cut the current below 5 mA. | Lite-On LTV-354T-A, SOP-4 with 2.54 mm pitch | -55 to 110 C, AC input, 3.75 kV, per LCSC’s listing |
 | Feedback inputs | The optocouplers are on the modules. On the controller, each wire has a 10 k pull-up to 3.3 V, then 10 k and 1 uF, which filters for about 10 to 20 ms. | | |
-| Display port | 3.3 V I2C, shared with the metering modules, so a bad cable there stops only the display and metering. Pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
+| Display port | 3.3 V I2C, shared with the switching modules, so a bad cable there stops only the display and metering. Pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
 | Display board | Not designed yet. Small board on the display’s pins: a PCF8574 drives the display in 4-bit mode, wired like the common LCD adapter (P0 RS, P1 RW, P2 E, P3 backlight, P4 to P7 data), so ESPHome's own driver runs it. An AO3400A switches the backlight, because the chip's pin gives too little current for an ordinary transistor. A trimmer sets the contrast. Four loose wires with crimped plugs run to J4. | TI PCF8574DW, set to I2C address 0x27 | Its address must stay clear of the modules, 0x74 to 0x77 |
 | USB | Upright surface-mount USB-C receptacle in the right-hand strip of the case, behind the filler plug, 5.1 k resistors on both CC pins. A protection array sits right behind the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s GND. | G-Switch GT-USB-7051A, USBLC6-2SC6 | -40 to 85 C per the seller's page. The footprint is KiCad’s own for this part. USB data is on GPIO19 and GPIO20 of the module. |
 | Status LED | Surface-mount 5 x 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. | GL5050RGB01-A | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
@@ -297,7 +297,7 @@ How the firmware meets the PRD's required behaviours with this hardware.
    - **Which box is where:** The boxes share one CAN bus, so the base unit cannot tell where a box is. A person confirms each new box once, by plugging boxes in one at a time or by pressing a button on the box. Outputs stay off until then.
    - **Name:** The base unit keeps the names and sends them to the box, which stores a copy for its display.
    - **Replacement:** The base unit reports one box missing and one new. A person confirms the swap, and the new board takes over the number and the names.
-   - **Channels:** Each metering module answers on I2C at an address that comes from its number: 0x74, 0x75, 0x77 and 0x76 for channels 0 to 3. When the box is confirmed, a person confirms how many circuits it has, and that is stored. At every start, exactly the modules 0 to n-1 must answer. If not, every output stays off, and the display and the base unit say which are missing. If a module stops answering while running, that is reported and its readings are marked missing, but its circuit keeps following commands, because those have their own wire. The wiring check below has to pass before a channel is accepted.
+   - **Channels:** Each switching module answers on I2C at an address that comes from its number: 0x74, 0x75, 0x77 and 0x76 for channels 0 to 3. When the box is confirmed, a person confirms how many circuits it has, and that is stored. At every start, exactly the modules 0 to n-1 must answer. If not, every output stays off, and the display and the base unit say which are missing. If a module stops answering while running, that is reported and its readings are marked missing, but its circuit keeps following commands, because those have their own wire. The wiring check below has to pass before a channel is accepted.
 7. **Temperature:** The box temperature is estimated from the processor’s built-in sensor and reported on CAN, with warning thresholds at or inside the box’s design limits of -25 and +55 C. The chip runs warmer than the air, so the difference is measured once on the bench and subtracted. This is a warning only, not a precise reading.
 8. **Display:** A blank, missing or faulty display, or a stuck display bus, never delays or changes the switching of a circuit. The display recovers by itself when it warms up.
 9. **RGB status LED:** Steady purple is starting or restarting, for about 3 seconds. After that, flashing red is a fault, blue is no permit from the base unit, yellow is a circuit forced on or off, and white is all circuits in automatic with no fault. White is the normal state because it lights all three colours alike, so they wear evenly. The first that applies wins. Blue, yellow and white breathe once every 5 seconds, 2 in and 3 out, along a bell curve. The shape and pace follow [Avital Pekker's measurements of a MacBook's light](https://avital.ca/notes/a-closer-look-at-apples-breathing-light). The chip's dimmer (LEDC) makes the brightness in 4,096 steps, and the control loop works out each one. Any other colour that stands still, purple that lasts, or no light means the firmware is not running. The control loop drives it, so it also shows that the loop is alive.
@@ -568,7 +568,7 @@ This is the allocation for the ESP32-S3-WROOM-1-N8, arranged so that signals lea
 | Master rail sense | GPIO10 | Analog in | Divider from the switched 24 V, through its own 10 k protection resistor |
 | Heartbeat | GPIO11 | Out | Feeds the watchdog chip; toggled by the control loop |
 | CAN transmit, receive | GPIO12, GPIO13 | Out, in | The CAN controller can be routed to any pin |
-| I2C data, clock | GPIO5, GPIO6 | Both, out | Display and metering modules |
+| I2C data, clock | GPIO5, GPIO6 | Both, out | Display and switching modules |
 | RGB status light | GPIO14, 21, 47 | Out | Red, green, blue. The CAN light is driven by hardware. |
 | USB | GPIO19, GPIO20 |  | D- and D+ |
 | BOOT button | GPIO0 | In | Strapping pin, pull-up |
@@ -617,7 +617,7 @@ None of these is our own design. They sit on the line-voltage side of the partit
 ## Mechanical
 
 - **Case:** Phoenix Contact BC 71,6. It is 71.6 mm along the rail, 89.7 mm across it and 62.2 mm deep. The base is black, the upper part is light grey with vents, and a clear lid over the middle hinges open. The STATUS light shows through the lid. The PWR and CAN lights are under the grey part, so take that off to see them.
-- **Rail:** upright, with the controller at the top and the metering modules below it, touching each other. An end bracket at each end stops them sliding. **Fit only as many module slots as the box has circuits, up to four, and cut the rail to length:** 97 mm plus 17.8 mm for each module. That leaves no slot, and no room beside the end bracket, for a fifth module.
+- **Rail:** upright, with the controller at the top and the switching modules below it, touching each other. An end bracket at each end stops them sliding. **Fit only as many module slots as the box has circuits, up to four, and cut the rail to length:** 97 mm plus 17.8 mm for each module. That leaves no slot, and no room beside the end bracket, for a fifth module.
 - **Board:** 86.4 x 67.7 mm, 1.6 mm thick, two layers, black solder mask with white printing. The notches at the sides are for the case and its filler plugs. No screws.
 - **Plugs:** the case has an open strip at each end, 11 mm wide. TRUNK is in the lower half of the left strip. BUTTONS and DISPLAY are in the lower half of the right one. Snap-in filler plugs close the upper halves. USB and the test header are behind the right-hand filler plug.
 - **Antenna:** the radio is off, and nothing depends on it. The processor's antenna is at the top edge, so wireless can be used later. The case is plastic, but its range inside this box, beside a steel plate, has not been checked.
@@ -673,12 +673,12 @@ ABB calls its own contactor drawings approximate, and some depths were scaled of
 - **Wiring duct:** every low-voltage wire drops into one duct, 17 mm wide and about 25 mm deep, that passes through the partition. Mains wires cross over its lid and never go inside. It is a channel bent from 1.5 mm steel with a screw-on steel lid, screwed to the plate so it is grounded. Line the wire openings with edge trim. Ready-made plastic duct was ruled out for now: the thickest wall found is 1.52 mm, and the older rule text asks for 1.6 mm.
 - **Wires sharing the duct:** the relay, feedback and sensor wires are all isolated from mains and each keeps its own insulation, so they can run together. Keep each sensor pair twisted. Relay and feedback wires need 600 V insulation, because they start beside mains.
 - **Current sensor:** around L1, on the pole next to the partition.
-- **Rails:** three pieces: one for the ground terminal, fuses and override switch, one for the relay, and an upright one for the controller and the metering module.
+- **Rails:** three pieces: one for the ground terminal, fuses and override switch, one for the relay, and an upright one for the controller and the switching module.
 - **Rail parts:** Edison EHCC2DU fuse holder (EHCC1DU for 120 V), ABB E211-16-10 override switch, Konnect-It KN-G4 ground terminal and KN-EB3 end brackets. The KN-G4 takes one 12 to 4 AWG wire on each side: supply on top, load below.
 - **Contactor tabs:** the full-size wire enters its lug between two push-on tabs, with under 1 mm to spare on each side for a 6 AWG wire. Try the insulated push-on connectors on a real contactor before ordering a quantity.
 - **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, flat on the plate, held by two #8-32 screws from behind into its own threaded holes.
-- **Controller and metering module:** one below the other on the upright rail, joined through the rail. The sensor wires go into the module's left end, and the relay and feedback wires into its right end. The trunk cable runs from the M12 socket in the bottom wall to the TRUNK plug. The button and display cables go to the door, on the hinge side, with a loop so that it can open.
-- **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal is a Konnect-It KN-T4, 12 to 4 AWG, one wire on each side. The two sensors' leads join in two 3-way lever connectors on the back plate, one for + and one for -, and a single pair goes on to the metering module. They are WAGO 221-413, 18.8 x 18.6 mm. The metering module design explains how the two sensors work together.
+- **Controller and switching module:** one below the other on the upright rail, joined through the rail. The sensor wires go into the module's left end, and the relay and feedback wires into its right end. The trunk cable runs from the M12 socket in the bottom wall to the TRUNK plug. The button and display cables go to the door, on the hinge side, with a loop so that it can open.
+- **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal is a Konnect-It KN-T4, 12 to 4 AWG, one wire on each side. The two sensors' leads join in two 3-way lever connectors on the back plate, one for + and one for -, and a single pair goes on to the switching module. They are WAGO 221-413, 18.8 x 18.6 mm. The switching module design explains how the two sensors work together.
 - **120 V circuit:** the same box, with the DP30C3P-1 (60 x 92 mm), one fuse instead of two, and a neutral terminal beside the ground terminal. Only the pole next to the partition is used. The neutral is cut with the rest of the cable, joined again at its terminal, and never switched. That terminal also feeds the coil and the voltage sensor, so it is a four-wire block, Konnect-It KN-P4-2-2, 28 to 10 AWG and 30 A. Its wires push in from the front.
 - **Not confirmed:** the shapes of the CADP40-11 feedback contact and the relay are approximate. The Konnect-It terminals are UL Recognized, with no CSA file listed, so the evaluator has to accept them. Follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
 
@@ -701,7 +701,7 @@ One 240 V circuit and one 120 V circuit:
 ![Inside the box with a 240 V and a 120 V circuit](images/box-two-mixed.png)
 
 - **Box:** Bud NBF-32428, 450 x 350 x 163 mm outside and about 419 x 319 x 145 mm inside. Same outdoor type and ratings as the single-circuit box. Bud lists its steel back plate, NBX-32928, as 420 x 307 mm, about 1 mm longer than the inside of the box in Bud's own drawing. That is within the drawing's tolerance, so ask Bud or measure before ordering.
-- **Boards:** one controller and two metering modules below it on the upright rail, channels 0 and 1.
+- **Boards:** one controller and two switching modules below it on the upright rail, channels 0 and 1.
 - **Each circuit has its own** contactor, feedback contact, relay, fuses, override switch, voltage sensor and current sensors, chosen as in the single-circuit box.
 - **Cables:** each is cut once and runs straight through, in at the top and out at the bottom. About 319 mm of cable crosses the box. The tightest wire is L2 of the second 240 V circuit, which needs 312 mm. In the other two versions it is ground or L2 of the first circuit, at 291 and 303 mm.
 - **Neutrals:** each circuit has its own neutral terminal. Never join them, because each neutral must return on its own cable. The grounds are joined to each other and to the plate through the rail.
@@ -724,7 +724,7 @@ Four circuits use every channel. `drawings/make_box4.py` draws four 240 V, four 
 - **Layout:** every circuit is the same column, 118 mm wide: contactor, current sensors, voltage sensor, then a rail with its fuses, override switch, relay, neutral and ground terminals. An installer learns one column and repeats it. A 120 V column has a smaller contactor, one fuse and one current sensor.
 - **Cables:** each is cut once and runs straight through. About 493 mm of cable crosses the box. The longest wire needs 462 mm.
 - **Wiring duct:** all low-voltage wires run in a 26 mm wide, 25 mm deep steel channel with a lid, made like the one in the single-circuit box, straight through the partition. Mains wires cross over the lid and never share the duct.
-- **Boards:** one controller and four metering modules below it on the upright rail, channels 0 to 3.
+- **Boards:** one controller and four switching modules below it on the upright rail, channels 0 to 3.
 - **Neutrals:** four separate terminals, never joined.
 - **Heat:** not calculated. This is the hottest version, with four contactors and four loads.
 - **Three circuits:** use this box, leave the last column empty and fit three modules, with no gap between them.
@@ -784,15 +784,15 @@ Who may do the work also depends on the province. Ontario and BC let many homeow
 - **Surface-mount** except for the connectors, the bulk capacitor and C32.
 - The layout borrows from two Adafruit open designs, the [Metro ESP32-S3](https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB) and the [RP2040 CAN Bus Feather](https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB): protection sits right behind its connector, power parts follow the order the current flows, and each regulator has its capacitors against it.
 
-## Metering modules
+## Switching modules
 
-![The same controller with one, two and four metering modules](images/rail-modules.jpg)
+![The same controller with one, two and four switching modules](images/rail-modules.jpg)
 
-One module switches and meters one circuit. To add a circuit, clip another module onto the rail below the last one, up to four. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [metering module design](Metering%20module%20design.md).
+One module switches one circuit, and meters it when sensors are plugged in. To add a circuit, clip another module onto the rail below the last one, up to four. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [switching module design](Switching%20module%20design.md).
 
 ## Schematic
 
-The schematic is a KiCad 10 project in `controller/`: open `LMS-C.kicad_pro`. [`controller/LMS-C.pdf`](../controller/LMS-C.pdf) is a printout. The first page is a block diagram. The others are power, processor and USB, CAN, watchdog and master switch, rail bus and display, and buttons. Each box on a page holds one circuit and says what it does. The metering module's schematic is [`metering/LMS-M.pdf`](../metering/LMS-M.pdf), drawn the same way.
+The schematic is a KiCad 10 project in `controller/`: open `LMS-C.kicad_pro`. [`controller/LMS-C.pdf`](../controller/LMS-C.pdf) is a printout. The first page is a block diagram. The others are power, processor and USB, CAN, watchdog and master switch, rail bus and display, and buttons. Each box on a page holds one circuit and says what it does. The switching module's schematic is [`switching/LMS-S.pdf`](../switching/LMS-S.pdf), drawn the same way.
 
 - Every part comes from the project's own library, `LMS-parts`, which holds its symbol, footprint and maker's part number.
 - `controller/make_schematic.py` wrote the files and `controller/make_board.py` builds the board. Both overwrite edits made by hand, so stop running them once you edit in KiCad.

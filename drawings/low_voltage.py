@@ -1,4 +1,4 @@
-"""The low-voltage side that all three box drawings share. One DIN rail runs top to bottom: the controller on top, then one metering module for each channel.
+"""The low-voltage side that all three box drawings share. One DIN rail runs top to bottom: the controller on top, then one switching module for each channel.
 They connect through the bus in the rail. Sensor wires go to the left end of each module, contactor wires to the right end. Positions are in mm."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); BOARD = json.load(open(HERE+"/../controller/connectors.json")); BW, BH = BOARD["size"]
@@ -63,7 +63,7 @@ class Side:
             w("#333333", (u, q[-1][1]), (u, y+33-3*k), k=5)
         t(x+CASE+4, y+27, "14", 2.6*S); o.append(f'<text transform="translate({X(x+CASE+4.2):.1f} {Y(y+13.5):.1f}) rotate(-90)" font-size="{2*S:.1f}" text-anchor="middle" dominant-baseline="central" fill="#222">to the door</text>')
         for i, (x, y) in enumerate(s.met):
-            r(x, y, CASE, MOD_H, "#4a5358"); r(x+27, y+1.3, CASE-54, MOD_H-2.6, "#eef3f5"); t(x+CASE/2, y+7.8, f"CHANNEL {i}", 2.9*S); t(x+CASE/2, y+13.2, "metering module", 2.3*S, w="normal")
+            r(x, y, CASE, MOD_H, "#4a5358"); r(x+27, y+1.3, CASE-54, MOD_H-2.6, "#eef3f5"); t(x+CASE/2, y+7.8, f"CHANNEL {i}", 2.9*S); t(x+CASE/2, y+13.2, "switching module", 2.3*S, w="normal")
             for a, w_ in ((.8, 10), (11.8, 13.5)):
                 for u in (a, CASE-a-w_): r(x+u, y+1.2, w_, MOD_H-2.4, GREEN)
             for u, a in ((5.8, "CURRENT"), (CASE-5.8, "FEEDBACK")): t(x+u, y+9.8, a, 1.55*S, "#fff")

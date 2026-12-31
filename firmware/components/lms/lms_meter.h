@@ -1,5 +1,5 @@
 #pragma once
-// Talks to the MCP39F521 on a metering module. Frames and registers follow Microchip data sheet DS20005442A.
+// Talks to the MCP39F521 on a switching module. Frames and registers follow Microchip data sheet DS20005442A.
 #include "lms_box.h"
 
 namespace ls {

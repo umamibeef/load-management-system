@@ -15,8 +15,8 @@
 <text x="784" y="178" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="start">Contactor closed</text>
 <path d="M880 236V188" fill="none" stroke="#0b6a8f" stroke-width="3" marker-end="url(#a)"/>
 <text x="784" y="258" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">Controller and</text>
-<text x="784" y="278" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">metering modules</text>
-<text x="784" y="300" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">read volts and amps</text>
+<text x="784" y="278" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">switching modules</text>
+<text x="784" y="300" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">hold it closed</text>
 <rect x="30" y="110" width="120" height="76" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <text x="44" y="136" font-size="16" font-weight="bold" fill="#1f2933" text-anchor="start">Grid</text>
 <text x="44" y="158" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">On</text>
@@ -62,7 +62,7 @@
 <text x="784" y="178" font-size="14" font-weight="bold" fill="#1f2933" text-anchor="start">Contactor open</text>
 <path d="M880 236V188" fill="none" stroke="#0b6a8f" stroke-width="3" marker-end="url(#a)"/>
 <text x="784" y="258" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">Controller and</text>
-<text x="784" y="278" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">metering modules</text>
+<text x="784" y="278" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">switching modules</text>
 <text x="784" y="300" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="start">check that it opened</text>
 <rect x="30" y="110" width="120" height="76" fill="#fff" stroke="#66737c" stroke-width="2" stroke-dasharray="6 5"/>
 <text x="44" y="136" font-size="16" font-weight="bold" fill="#66737c" text-anchor="start">Grid</text>

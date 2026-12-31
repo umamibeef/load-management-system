@@ -56,7 +56,7 @@ def load(version, dx=0):
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(32)); o.select_set(False)
         if lift and n.startswith(last(d)): o.location.y -= lift*S
 lift = 0
-last = lambda d: max(o[0][:26] for o in d if o[0].startswith("Metering module, channel"))
+last = lambda d: max(o[0][:26] for o in d if o[0].startswith("Switching module, channel"))
 def area(at, to, size, watts, tint=(1, 1, 1)):
     l = bpy.data.lights.new("light", "AREA"); l.shape = "RECTANGLE"; l.size, l.size_y = size; l.energy = watts; l.color = tint; o = bpy.data.objects.new("light", l); o.location = at; o.rotation_euler = (Vector(to)-Vector(at)).to_track_quat("-Z", "Y").to_euler(); scene.collection.objects.link(o)
 def stage(width=0):
@@ -78,10 +78,10 @@ if want("rail-loaded", "controller-case"):
     stage(); load("four")
     if want("rail-loaded"): shoot("rail-loaded", (0, -35, -74), (-.42, -1, .26), 540, 85, (1400, 1050))
     if want("controller-case"): shoot("controller-case", (4, -40, -42), (-.30, -1, .20), 430, 85, (1400, 1050))
-if want("rail-add", "metering-case"):
+if want("rail-add", "switching-case"):
     lift = 80; stage(); load("four"); lift = 0
     if want("rail-add"): shoot("rail-add", (14, -62, -84), (-.62, -1, .30), 610, 85, (1400, 1050))
-    if want("metering-case"): shoot("metering-case", (6, -105, -130), (-.62, -1, .62), 400, 85, (1400, 1050))
+    if want("switching-case"): shoot("switching-case", (6, -105, -130), (-.62, -1, .62), 400, 85, (1400, 1050))
 if want("rail-modules"):
     stage(2)
     for i, v in enumerate(("neutral", "two240", "four")): load(v, (i-1)*150)

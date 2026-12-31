@@ -2,7 +2,7 @@
 
 Dec 30, 2026 · @Michel Kakulphimp
 
-This document says what the Load Management System (LMS) must do and why. How it is built is in the [remote unit design](Remote%20unit%20design.md) and the [metering module design](Metering%20module%20design.md).
+This document says what the Load Management System (LMS) must do and why. How it is built is in the [remote unit design](Remote%20unit%20design.md) and the [switching module design](Switching%20module%20design.md).
 
 ## Purpose
 
@@ -27,7 +27,7 @@ What each part does when the grid fails and when it returns:
 | CAN network | Carries permits, states and readings |
 | Remote unit, LMS-R4 | A box that switches one to four circuits, placed where their cables run |
 | Controller, LMS-C | Runs one remote unit |
-| Metering module, LMS-M | Switches one circuit, and meters it when sensors are plugged in |
+| Switching module, LMS-S | Switches one circuit, and meters it when sensors are plugged in |
 | Display board, LMS-D | Behind the display, on the front of the box. Shows the state and lets a person force a circuit on or off |
 | Line-voltage parts | Contactors, interface relays, fuses, override switches and, where metering is wanted, sensors |
 
@@ -36,7 +36,7 @@ What each part does when the grid fails and when it returns:
 1. The shed signal's contact opens.
 2. The base unit clears the permits and sends them on CAN at once.
 3. The controller turns off each circuit's command.
-4. The metering module turns off its 24 V output, and the interface relay opens.
+4. The switching module turns off its 24 V output, and the interface relay opens.
 5. The relay cuts the contactor's coil, and the contactor opens the circuit.
 6. The contactor's feedback contact confirms it, as do the metered amps where there are sensors, and the remote unit reports it to the base unit.
 
@@ -50,7 +50,7 @@ What each part does when the grid fails and when it returns:
 | One trunk cable, broken or unplugged | That remote unit opens its circuits. The others carry on |
 | CAN, shorted anywhere | Every remote unit opens its circuits after 3 seconds |
 | A controller, hung | Its outputs drop within 100 ms, by hardware |
-| One part of a metering module | It cannot hold its circuit on when both the command and the master switch are off |
+| One part of a switching module | It cannot hold its circuit on when both the command and the master switch are off |
 | Display, buttons or metering | Switching carries on |
 
 ## Names
@@ -64,18 +64,18 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Base unit | The one box that takes the shed signal and powers the remote units | LMS-B |
 | Remote unit 1, 2, 3... | A box with four channels, so it can switch up to four circuits. The base unit gives it its number, and a person can give it a name. | LMS-R4 |
 | Controller | The main board, one in each remote unit | LMS-C |
-| Metering module | The plug-in board that switches one circuit and can meter it, one to four in each remote unit | LMS-M |
+| Switching module | The plug-in board that switches one circuit and can also meter it, one to four in each remote unit | LMS-S |
 | Display board | The small board behind the display | LMS-D |
-| Rail bus | The connection in the DIN rail that joins the controller to the metering modules |  |
+| Rail bus | The connection in the DIN rail that joins the controller to the switching modules |  |
 | Trunk cable | The cable that carries 24 V and CAN from the base unit to one remote unit. Each remote unit has its own. |  |
-| Channel 0 to 3 | Everything that belongs to one circuit: its metering module and its button. The module next to the controller is channel 0. |  |
+| Channel 0 to 3 | Everything that belongs to one circuit: its switching module and its button. The module next to the controller is channel 0. |  |
 | Circuit 0 to 3 | The household circuit that the channel with the same number switches |  |
 | Button | The button beside the display that forces one circuit on or off through the controller |  |
 | Contactor | The part that opens and closes the circuit's own wires |  |
-| Interface relay | The small relay between a metering module and a contactor's coil |  |
+| Interface relay | The small relay between a switching module and a contactor's coil |  |
 | Override switch | The switch inside the box that turns a contactor on without the controller |  |
 | Current sensor | The ring around a circuit's wire, one or two for each circuit. Optional |  |
-| Voltage sensor | The sealed transformer that gives the metering module a small copy of the circuit's voltage. Optional |  |
+| Voltage sensor | The sealed transformer that gives the switching module a small copy of the circuit's voltage. Optional |  |
 | Priority | A circuit's place in the order in which circuits may be on. 1 comes first |  |
 | Size | How many watts a circuit counts for in an outage. A person enters it, for example from the nameplate |  |
 | Outage limit | How much the LMS circuits may use together in an outage. A person sets it for the house |  |
@@ -324,9 +324,9 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | R21 | Be repairable: every joint visible except under the metering chip, no part smaller than 0805 or SOT-23, no chip sockets, no ribbon cables, connectors through-hole, terminals and trunk fuse replaceable without soldering. Pins at least 0.95 mm apart, except on the USB socket and on chips made only finer, down to 0.5 mm. Only the metering chip may need hot air to replace | Must | The processor, one chip and one transistor replaced on a test board without damage |
 | R22 | Show the names given at the base unit, up to 20 characters, on the display and in every report | Must | A name changed at the base unit appears on the display, and passes to a replacement board |
 
-## Metering module requirements
+## Switching module requirements
 
-| ID | The metering module must |
+| ID | The switching module must |
 | --- | --- |
 | M1 | Serve one circuit, clip onto the rail below the controller, and connect to it through the rail |
 | M2 | Take its channel number, 0 to 3, from its place on the rail, with nothing to set and no program to load |

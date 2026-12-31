@@ -1,7 +1,7 @@
 """Writes what the placer needs: parts, pads, fixed places, nets and their weights.  place_input.py <output.txt>
 Run with KiCad's own Python after "make_board.py bare". Then build ../controller/place.cpp and: place <output.txt> <seed> <seconds> > placement.json"""
 import sys, pcbnew
-bd = pcbnew.LoadBoard("LMS-M.kicad_pcb"); F = {f.GetReference(): f for f in bd.GetFootprints()}; mm = lambda v: v/1e6
+bd = pcbnew.LoadBoard("LMS-S.kicad_pcb"); F = {f.GetReference(): f for f in bd.GetFootprints()}; mm = lambda v: v/1e6
 FIXED = {"J1", "J2", "J3", "J4", "J5", "LED1", "LED2", "LED3", "Q1", "U2", "R23"}
 EXTRA = {"U1": .55, "U3": .2}       # room for tracks around the chips; the rest get 0.05
 V33 = next(p.GetNumber() for p in F["J5"].Pads() if p.GetNetname().endswith("+3V3"))

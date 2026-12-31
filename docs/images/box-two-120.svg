@@ -187,7 +187,7 @@
 <rect x="1670.0" y="640.5" width="448.5" height="89.0" rx="2" fill="#4a5358" stroke="#333" stroke-width="1.4"/>
 <rect x="1805.0" y="647.0" width="178.5" height="76.0" rx="2" fill="#eef3f5" stroke="#333" stroke-width="1.4"/>
 <text x="1894.2" y="679.5" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#222">CHANNEL 0</text>
-<text x="1894.2" y="706.5" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222">metering module</text>
+<text x="1894.2" y="706.5" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222">switching module</text>
 <rect x="1674.0" y="646.5" width="50.0" height="77.0" rx="2" fill="#2e7d32" stroke="#333" stroke-width="1.4"/>
 <rect x="2064.5" y="646.5" width="50.0" height="77.0" rx="2" fill="#2e7d32" stroke="#333" stroke-width="1.4"/>
 <rect x="1729.0" y="646.5" width="67.5" height="77.0" rx="2" fill="#2e7d32" stroke="#333" stroke-width="1.4"/>
@@ -199,7 +199,7 @@
 <rect x="1670.0" y="729.5" width="448.5" height="89.0" rx="2" fill="#4a5358" stroke="#333" stroke-width="1.4"/>
 <rect x="1805.0" y="736.0" width="178.5" height="76.0" rx="2" fill="#eef3f5" stroke="#333" stroke-width="1.4"/>
 <text x="1894.2" y="768.5" font-size="14.5" text-anchor="middle" font-weight="bold" fill="#222">CHANNEL 1</text>
-<text x="1894.2" y="795.5" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222">metering module</text>
+<text x="1894.2" y="795.5" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222">switching module</text>
 <rect x="1674.0" y="735.5" width="50.0" height="77.0" rx="2" fill="#2e7d32" stroke="#333" stroke-width="1.4"/>
 <rect x="2064.5" y="735.5" width="50.0" height="77.0" rx="2" fill="#2e7d32" stroke="#333" stroke-width="1.4"/>
 <rect x="1729.0" y="735.5" width="67.5" height="77.0" rx="2" fill="#2e7d32" stroke="#333" stroke-width="1.4"/>

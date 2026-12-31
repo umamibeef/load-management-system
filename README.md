@@ -10,15 +10,15 @@ A base unit reads the shed signal. Up to four remote units, each with its own ca
 
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 
-![The same controller with one, two and four metering modules clipped onto its rail](docs/images/rail-modules.jpg)
+![The same controller with one, two and four switching modules clipped onto its rail](docs/images/rail-modules.jpg)
 
-Each box has one controller and one metering module for each circuit. The modules clip onto the same rail and number themselves.
+Each box has one controller and one switching module for each circuit. The modules clip onto the same rail and number themselves. Each one also has inputs for a voltage and a current sensor, to meter its circuit.
 
 ## Start here
 
 - [LMS PRD](docs/LMS%20PRD.md): what the system must do
 - [Remote unit design](docs/Remote%20unit%20design.md): controller board, firmware, box and wiring
-- [Metering module design](docs/Metering%20module%20design.md): the board that switches and meters one circuit
+- [Switching module design](docs/Switching%20module%20design.md): the board that switches one circuit and can also meter it
 
 GitHub shows these pages as they are. The website adds the parts that move. Go to the [website](https://umamibeef.github.io/load-management-system/), or open `index.html` in a browser:
 
@@ -36,7 +36,7 @@ The repository is the website: GitHub Pages serves its files as they are, with n
 | --- | --- |
 | `docs/` | The three documents, their pictures, and the parts list for the whole system |
 | `controller/` | The remote unit's main board. Open `LMS-C.kicad_pro` in KiCad 10 |
-| `metering/` | The metering module. Open `LMS-M.kicad_pro` |
+| `switching/` | The switching module, which can also meter its circuit. Open `LMS-S.kicad_pro` |
 | `firmware/` | The programs for the remote unit and the base unit, their tests and the simulator |
 | `drawings/` | Scripts that draw the boxes, wiring, covers and labels, and the 3D view |
 | `sim/` | Circuit simulations and their results |

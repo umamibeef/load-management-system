@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SPICE check of every transistor circuit on the board, using Diodes Inc's own models (needs ngspice).
 
-Circuit: the controller's master switch (controller/safety.kicad_sch), four metering modules (metering/output.kicad_sch) and the CAN light.
+Circuit: the controller's master switch (controller/safety.kicad_sch), four switching modules (switching/output.kicad_sch) and the CAN light.
 Each module's command arrives through its 74HC4052 selector, taken as 200 ohm.
 Relay: 2.7 k (9 mA at 24 V) with a freewheel diode. This is an estimate, not a Phoenix model.
 Run:  python3 sim/transistors.py

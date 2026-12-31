@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
     <p>Everything we build runs on 24 V DC, Class 2, and never touches line voltage.</p>
     <div class="go"><a href="docs/LMS%20PRD.html">Read the PRD</a><a href="firmware/simulator.html">Try the display</a></div>
   </div>
-  <a href="drawings/box-3d.html" title="Open the box in 3D"><img src="docs/images/front-box.jpg" width="1370" height="1370" alt="A two-circuit box with its door open: contactors, fuses and sensors on the left, the controller and metering modules on the right"></a>
+  <a href="drawings/box-3d.html" title="Open the box in 3D"><img src="docs/images/front-box.jpg" width="1370" height="1370" alt="A two-circuit box with its door open: contactors, fuses and sensors on the left, the controller and switching modules on the right"></a>
 </div></section>
 
 <section>
@@ -55,10 +55,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 </section>
 
 <section>
-  <h2>One metering module for each circuit</h2>
-  <p>Every box starts with one controller. Each circuit adds one metering module, up to four, on the same rail. A connector in the rail brings the module its power and data, and the module takes its number from its position. There is no address to set and nothing to program.</p>
+  <h2>One switching module for each circuit</h2>
+  <p>Every box starts with one controller. Each circuit adds one switching module, up to four, on the same rail. The module switches the circuit and can also meter it. A connector in the rail brings the module its power and data, and the module takes its number from its position. There is no address to set and nothing to program.</p>
   <p>Each circuit also has its own contactor, so the box is sized for the number of circuits. The voltage and current sensors are optional. Leave them unplugged and the circuit still switches, without readings.</p>
-  <a class="wide" href="drawings/box-3d.html#v=four&amp;only=rail&amp;hide=1&amp;lift=75" title="Turn it around in 3D"><img src="docs/images/rail-modules.jpg" width="1920" height="900" alt="The same controller on a DIN rail three times: with one, two and four metering modules clipped on below it"></a>
+  <a class="wide" href="drawings/box-3d.html#v=four&amp;only=rail&amp;hide=1&amp;lift=75" title="Turn it around in 3D"><img src="docs/images/rail-modules.jpg" width="1920" height="900" alt="The same controller on a DIN rail three times: with one, two and four switching modules clipped on below it"></a>
 </section>
 
 <section class="front"><div class="two">
@@ -74,8 +74,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   <h2>The two boards</h2>
   <p>Both boards sit in Phoenix Contact cases that clip onto a DIN rail and open without tools. Both are at revision A.</p>
   <div class="boards">
-    <div><img loading="lazy" src="docs/images/controller-case.jpg" width="1400" height="1050" alt="The controller in its case on the DIN rail, with its cable plug fitted and metering modules below it"><h3>Controller</h3><p>One in each box. It has the processor, the master switch, CAN, and the display and buttons. <a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LMS-C.pdf">Schematic</a></p></div>
-    <div><img loading="lazy" src="docs/images/metering-case.jpg" width="1400" height="1050" alt="A metering module in its case, pulled off the rail below three others"><h3>Metering module</h3><p>One for each circuit. It drives the contactor's relay and measures volts, amps and energy. <a href="docs/Metering%20module%20design.html">Design</a> · <a href="metering/LMS-M.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/controller-case.jpg" width="1400" height="1050" alt="The controller in its case on the DIN rail, with its cable plug fitted and switching modules below it"><h3>Controller</h3><p>One in each box. It has the processor, the master switch, CAN, and the display and buttons. <a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LMS-C.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/switching-case.jpg" width="1400" height="1050" alt="A switching module in its case, pulled off the rail below three others"><h3>Switching module</h3><p>One for each circuit. It drives the contactor's relay. With sensors plugged in, it also measures volts, amps and energy. <a href="docs/Switching%20module%20design.html">Design</a> · <a href="switching/LMS-S.pdf">Schematic</a></p></div>
   </div>
 </section>
 
@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   <ul>
     <li><a href="docs/LMS%20PRD.html"><b>PRD</b><span>What the system must do, and how each requirement will be checked</span></a></li>
     <li><a href="docs/Remote%20unit%20design.html"><b>Remote unit design</b><span>Controller, firmware and its state machines, box, wiring and electrical code</span></a></li>
-    <li><a href="docs/Metering%20module%20design.html"><b>Metering module design</b><span>How one circuit is measured and switched, and how modules number themselves</span></a></li>
+    <li><a href="docs/Switching%20module%20design.html"><b>Switching module design</b><span>How one circuit is measured and switched, and how modules number themselves</span></a></li>
     <li><a href="drawings/box-3d.html"><b>The box in 3D</b><span>Nine versions, with every wire. Click one to pick it out. 7 MB</span></a></li>
     <li><a href="sim/report.html"><b>Circuit simulations</b><span>Every simulation of the switching, watchdog and sensor circuits, faults included</span></a></li>
   </ul>

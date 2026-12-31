@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simulates the voltage and current inputs of a metering module in ngspice. Run: python3 metering_input.py
+"""Simulates the voltage and current inputs of a switching module in ngspice. Run: python3 metering_input.py
 MCP39F521 data sheet: up to 600 mV peak between a pair of inputs and 1 V on each pin to read correctly; 2 V on any sensor pin is the absolute limit.
 Each pin has a BAV199 to GND, one diode each way. ASSUMED from its data sheet: at most 0.9 V at 1 mA and 1.0 V at 10 mA at 25 C ("stiff"), and a leakier part for the reading error.
 Voltage transformer: Magnelab SPT-0375-300, 230 V in, 0.333 V out. ASSUMED: 10 ohm at its output and 100 pF between its two sides. Measure a real one."""

@@ -270,7 +270,7 @@ void RemoteUnit::loop() {
   }
 }
 
-// ---- metering modules. One question, then its answer at least 20 ms later, so the loop never waits
+// ---- switching modules. One question, then its answer at least 20 ms later, so the loop never waits
 bool RemoteUnit::reg_read_(int ch, uint8_t reg, uint8_t *d, int n) {
   uint8_t f[40];
   if (!ask_(ls::METER_ADDRESS[ch], f, ls::frame_read(f, reg, n))) {

@@ -1,14 +1,14 @@
-# LMS metering module: design
+# LMS switching module: design
 
-How the metering module is built. What it must do is in the [PRD](LMS%20PRD.md).
+How the switching module, with its built-in metering, is built. What it must do is in the [PRD](LMS%20PRD.md).
 
-![A metering module in its case, pulled off the rail below three others](images/rail-add.jpg)
+![A switching module in its case, pulled off the rail below three others](images/rail-add.jpg)
 
-A metering module (LMS-M) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy if its sensors are plugged in. They are optional: an empty sensor terminal reads about zero, because 4.7 k resistors hold the inputs at GND. Fit one module for each circuit, one to four.
+A switching module (LMS-S) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy if its sensors are plugged in. They are optional: an empty sensor terminal reads about zero, because 4.7 k resistors hold the inputs at GND. Fit one module for each circuit, one to four.
 
 Each module sits in its own 17.8 mm case and clips onto the DIN rail below the controller. The connector in the rail gives it power, its command and its data. The only wires you connect are the eight for its own circuit. There is no address to set and no program to load.
 
-![The board from above](images/metering-top.png)
+![The board from above](images/switching-top.png)
 
 ## How it meets its requirements
 
@@ -230,9 +230,9 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 ## Files
 
-All in `metering/`, except where a path is given.
+All in `switching/`, except where a path is given.
 
-- `LMS-M.kicad_pro`: the KiCad project. [`LMS-M.pdf`](../metering/LMS-M.pdf) is the schematic printout: a block diagram, then a page each for the rail bus and channel number, the output and feedback, and the metering.
+- `LMS-S.kicad_pro`: the KiCad project. [`LMS-S.pdf`](../switching/LMS-S.pdf) is the schematic printout: a block diagram, then a page each for the rail bus and channel number, the output and feedback, and the metering.
 - `make_schematic.py` and `make_board.py` write the schematic and the board, and overwrite any edits made by hand.
 - `place_input.py` and `controller/place.cpp` find the places of the parts: the shortest connections with the fewest crossings, inside the board's outline. The result is in `placement.json`.
 - `parts.csv`: the parts on the board, written by `make_parts.py`.

@@ -42,7 +42,7 @@ class RemoteUnit : public Component, public i2c::I2CDevice {
   void read_inputs_();
   void write_outputs_();
   void hand_over_();
-  // The metering modules, from the main loop
+  // The switching modules, from the main loop
   bool reg_read_(int ch, uint8_t reg, uint8_t *d, int n);
   bool reg_write_(int ch, uint8_t reg, const uint8_t *d, int n);
   bool prepare_(int ch);

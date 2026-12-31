@@ -1,4 +1,4 @@
-"""Joins separate pieces of the GND areas with short tracks and vias. Used by make_board.py here and in ../metering after the areas are filled.
+"""Joins separate pieces of the GND areas with short tracks and vias. Used by make_board.py here and in ../switching after the areas are filled.
 join(board, keepouts) adds the copper and returns how many pieces it could not reach. Fill the areas again afterwards."""
 import heapq, math, numpy as np, pcbnew
 STEP = .1

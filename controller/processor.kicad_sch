@@ -3315,7 +3315,7 @@
 (text "-" (exclude_from_sim no) (at 17.78 139.7 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "b242dfbb-907c-547b-befd-c5faf478965d"))
 (text "HEARTBEAT must keep changing, or the watchdog turns every output off." (exclude_from_sim no) (at 20.828 143.764 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "faebcf12-3a6e-52e7-ac0e-27ff89c41430"))
 (text "-" (exclude_from_sim no) (at 17.78 143.764 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "0b686176-73b9-583e-b1c8-302d3bbdd8fb"))
-(text "CMD0 to CMD3 go to the metering modules through the rail bus. High turns a circuit's relay on." (exclude_from_sim no) (at 20.828 147.828 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "b9493ce3-42d2-5d23-892c-a5e07d5115e2"))
+(text "CMD0 to CMD3 go to the switching modules through the rail bus. High turns a circuit's relay on." (exclude_from_sim no) (at 20.828 147.828 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "48c04c81-fa8a-5389-a2de-0285ccff5d2d"))
 (text "-" (exclude_from_sim no) (at 17.78 147.828 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "94b0d5f6-1155-5e8b-871d-ba0bc720a8af"))
 (rectangle (start 12.7 182.88) (end 99.06 248.92) (stroke (width 0.25) (type solid) (color 120 130 145 1)) (fill (type none)) (uuid "e187a18a-9a0d-5b0d-b601-6e6f9ee20cac"))
 (text "SUPPLY FILTER" (exclude_from_sim no) (at 15.24 185.166 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "3b4ef1d5-3aa7-563b-9e41-6c58918af742"))

@@ -15,4 +15,4 @@ P
 P=""; for n in 1 2 4; do s=s; [ $n = 1 ] && s=; P="$P<p><span>$n circuit$s</span></p>"; done
 echo "<body style='margin:0;position:relative'><img src=rail-modules.png style='display:block'><div>$P</div><style>div{position:absolute;inset:auto 0 26px;display:flex}p{flex:1;margin:0;text-align:center;font:600 32px Helvetica,Arial;color:#1b2124}span{background:#fff;padding:8px 18px}</style>" > "$D/t.html"
 "$C" --headless --hide-scrollbars --allow-file-access-from-files --user-data-dir="$D/ct" --window-size=1920,900 --screenshot="$D/labelled.png" "file://$D/t.html" >/dev/null 2>&1; mv "$D/labelled.png" "$D/rail-modules.png"
-for n in rail-loaded rail-add controller-case metering-case rail-modules; do sips -s format jpeg -s formatOptions 88 "$D/$n.png" --out "$O/$n.jpg" >/dev/null; done; rm -r "$D"
+for n in rail-loaded rail-add controller-case switching-case rail-modules; do sips -s format jpeg -s formatOptions 88 "$D/$n.png" --out "$O/$n.jpg" >/dev/null; done; rm -r "$D"

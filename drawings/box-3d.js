@@ -67,15 +67,15 @@ function build(ver) {
   // connectors that join the two sensors' leads, wiring duct, and grommets where wires go through the partition
   for (const [x, y, w, h, s] of d.joins || []) { const n = `Lever connector: joins the two sensors' ${s} leads`; model('wago', parts, x + w / 2, y + h / 2, PLATE, n + ' (WAGO 221-413)'); }
   if (d.duct) { const [x, y, w, h] = d.duct, m = glass('#8d9aa1', 0.5), n = 'Wiring duct with lid: low-voltage wires only'; block(parts, x, y, w, h, PLATE, PLATE + 1.5, m, n, 0); for (const b of [0, h - 1.5]) block(parts, x, y + b, w, 1.5, PLATE + 1.5, PLATE + 25, m, n, 0); block(parts, x, y, w, h, PLATE + 25, PLATE + 27, m, n, 0); }
-  // the upright rail: bus connector inside it, end brackets, the controller, then one metering module per channel
+  // the upright rail: bus connector inside it, end brackets, the controller, then one switching module per channel
   { const [x, y0, y1] = d.vrail, n = 'DIN rail, 35 x 7.5 mm, upright'; block(parts, x - 12.5, y0, 25, y1 - y0, PLATE, PLATE + 1, STEEL, n, 0); for (const s of [-1, 1]) { block(parts, x + s * 13 - 0.5, y0, 1, y1 - y0, PLATE, RAIL, STEEL, n, 0); block(parts, x + s * 15 - 2.5, y0, 5, y1 - y0, RAIL - 1, RAIL, STEEL, n, 0); }
     for (const y of [y0 + 5, y1 - 5]) head(parts, x, y, PLATE + 1);
     block(parts, x - 11.8, d.ccase[1] + 1, 23.6, d.end - d.ccase[1] - 2, PLATE + 1.2, RAIL + 1.5, mat('#23282b'), 'Bus connector in the rail (Phoenix HBUS): carries power and data to every module', 0.5);
     for (const y of d.brackets) model('bracket', parts, x, y + 4, RAIL, 'End bracket: stops the rail parts sliding', Math.PI / 2); }
   const cases = box.userData.cases = [], caseMat = m => { if (m.opacity < 1 || !['c6cbca', '23282b'].includes(m.color.getHexString())) return m; const c = m.clone(); cases.push(c); return c; };
   model('bc716', parts, d.vrail[0], d.ccase[1] + 35.8, RAIL, 'Controller case: Phoenix Contact BC 71,6. The lid over the middle is clear and opens', 0, caseMat); pcb('control', parts, ...d.ctrl, CTRL, 'Controller');
-  d.met.forEach(([x, y], i) => { const [cw, ch] = d.case, n = `Metering module, channel ${i}`; model('bc178', parts, x + cw / 2, y + ch / 2, RAIL, n + ': Phoenix Contact BC 17,8', 0, caseMat);
-    const g = new THREE.Group(); parts.add(g); pcb('metering', g, W / 2, H / 2, 0, n + ', its board'); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0))); g.position.copy(V(x + cw / 2 - 42.15, y + 5.4, RAIL + 60)); }); // the board stands on edge, its lights toward the door
+  d.met.forEach(([x, y], i) => { const [cw, ch] = d.case, n = `Switching module, channel ${i}`; model('bc178', parts, x + cw / 2, y + ch / 2, RAIL, n + ': Phoenix Contact BC 17,8', 0, caseMat);
+    const g = new THREE.Group(); parts.add(g); pcb('switching', g, W / 2, H / 2, 0, n + ', its board'); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0))); g.position.copy(V(x + cw / 2 - 42.15, y + 5.4, RAIL + 60)); }); // the board stands on edge, its lights toward the door
   for (const [key, x, y, n] of d.plugs) model(key, parts, x, y, CTRL + 1.6, n, Math.PI / 2);
   { const tube = (pts, r, c, n, k) => { const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 60, r, 10), o = new THREE.Mesh(g, mat(c, { roughness: 0.45 })); o.castShadow = o.receiveShadow = true; o.userData = { name: n, n: k }; layers.low.add(o); };
     // the trunk cable's five wires: out of the jacket, over the front of the plug, and straight down into its clamps
@@ -131,7 +131,7 @@ let last = 0; renderer.setAnimationLoop(t => { now += (want - now) * 0.12; layer
 
 // #only=rail shows just the upright rail and what clips onto it, on a longer piece of rail. lift: how far the last module is pulled off, in mm.
 // look: the point the camera looks at, on the drawing. eye: the camera, from that point
-if (Q.get('only') === 'rail') { const d = D.versions[version], x = d.vrail[0], keep = /upright$|^Bus connector|^Controller|^Metering module| plug: /, last = `Metering module, channel ${d.met.length - 1}`, nums = (k, v) => (Q.get(k) || v.join()).split(',').map(Number);
+if (Q.get('only') === 'rail') { const d = D.versions[version], x = d.vrail[0], keep = /upright$|^Bus connector|^Controller|^Switching module| plug: /, last = `Switching module, channel ${d.met.length - 1}`, nums = (k, v) => (Q.get(k) || v.join()).split(',').map(Number);
   for (const k in layers) if (k !== 'parts') layers[k].visible = false;
   for (const o of [...layers.parts.children]) { let n = o.userData.name; o.traverse(c => { n ??= c.userData.name; }); n ??= ''; o.visible = keep.test(n) || n.startsWith('End bracket') && Math.abs(o.position.x + W / 2 - x) < 20; if (n.startsWith(last)) o.position.z += +(Q.get('lift') || 0); }
   for (const [y0, y1] of [[-90, d.vrail[1]], [d.vrail[2], 330]]) { block(layers.parts, x - 12.5, y0, 25, y1 - y0, PLATE, PLATE + 1, STEEL, null, 0); for (const s of [-1, 1]) { block(layers.parts, x + s * 13 - 0.5, y0, 1, y1 - y0, PLATE, RAIL, STEEL, null, 0); block(layers.parts, x + s * 15 - 2.5, y0, 5, y1 - y0, RAIL - 1, RAIL, STEEL, null, 0); } }

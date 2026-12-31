@@ -21,7 +21,7 @@ def panel(y, out):
     tip = "M846 148L894 120" if out else "M846 148H902"
     o.append(f'<path d="{tip}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/><circle cx="846" cy="148" r="6" fill="{INK}"/><circle cx="902" cy="148" r="6" fill="{INK}"/>')
     text(784, 178, t("Contactor closed", "Contactor open"), 14, "bold")
-    signal("M880 236V188"); text(784, 258, "Controller and", 14); text(784, 278, "metering modules", 14); text(784, 300, t("read volts and amps", "check that it opened"), 14)
+    signal("M880 236V188"); text(784, 258, "Controller and", 14); text(784, 278, "switching modules", 14); text(784, 300, t("hold it closed", "check that it opened"), 14)
     box(30, 110, 120, 76, "Grid", t("On", "Down"), ink=OFF if out else INK, dash=out)
     if out: o.append(f'<path d="M168 136l24 24m0 -24l-24 24" stroke="{INK}" stroke-width="4"/>')
     box(210, 110, 190, 76, "Inverter", t("Battery on standby", "Runs on the battery"))

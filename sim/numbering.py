@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How the metering modules get their numbers, and what happens when one is missing or a contact fails. Run: python3 numbering.py
+"""How the switching modules get their numbers, and what happens when one is missing or a contact fails. Run: python3 numbering.py
 Each module reads two wires, N0 and N1, from the one before it and sends the next pair on: next N0 = not N1, next N1 = N0. The controller sends 0, 0 to the first.
 With nothing connected, a module's own resistors make both wires 0. (Pulling N1 up instead would let a loose contact renumber all four modules unnoticed.)
 The firmware's rule: with n circuits set up, exactly the modules 0 to n-1 must answer. Otherwise every output stays off and the fault is reported."""

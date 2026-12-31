@@ -264,7 +264,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "LMS-M.kicad_pro",
+    "filename": "LMS-S.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -360,8 +360,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "LMS-M.kicad_sch",
-        "name": "LMS-M",
+        "filename": "LMS-S.kicad_sch",
+        "name": "LMS-S",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]

@@ -90,7 +90,7 @@ s.label("VBUS", 85, 19, 180); s.wire((85, 19), (99, 19)); s.V("D8", "SMF5.0A", 9
 s.H("F2", "PTC_0A5", 99, 19, "VBUS", "VBUS_F"); s.note("Resets itself", 98, 21.6); s.wire((102, 19), (132, 19)); s.label("VBUS_F", 104, 19)
 s.V("C3", "C_10u", 112, 19, "VBUS_F", "GND", "10u 50V"); s.V("R4", "R_0805", 123, 19, "VBUS_F", "GND", "1k"); s.note("Drains what leaks back|through D4", 120, 25.3)
 s.H("D4", "SS16", 132, 19, "VBUS_F", "VIN", first="2"); s.note("Keeps 24 V out|of the laptop", 131, 21.6); s.wire((135, 19), (143, 19)); s.label("VIN", 143, 19, 180); s.note("To the 3.3 V|converter", 144.5, 18.2)
-s.section(2, 39, 154, 38, "3.3 V CONVERTER", "Runs from the trunk or from USB, whichever is higher: D3 and D4 share the VIN wire. U2 steps VIN down to 3.3 V for the processor, the CAN chip, the display and the metering modules.")
+s.section(2, 39, 154, 38, "3.3 V CONVERTER", "Runs from the trunk or from USB, whichever is higher: D3 and D4 share the VIN wire. U2 steps VIN down to 3.3 V for the processor, the CAN chip, the display and the switching modules.")
 s.off = (0, -7); s.pw("+24V", 7, 60); s.wire((7, 60), (11, 60)); s.H("D3", "SS110", 11, 60, "+24V", "VIN", first="2"); s.wire((14, 60), (52, 60)); s.label("VIN", 17, 60)
 s.V("C2", "C_2u2_100V", 26, 60, "VIN", "GND"); s.V("C9", "C_0805", 38, 60, "VIN", "GND", "100n 100V"); s.note("Input capacitors, close to U2", 25, 66.3)
 s.place("U2", "LMR51606XFDBVR", 56, 62, {"5": "VIN", "4": "VIN", "2": "GND", "1": "CB", "6": "SW", "3": "FB"}, tpos=((-3, -5.6), (-3, -4.7))); s.wire((50, 60), (50, 62), (52, 62)); s.note("Pin 4 at VIN:|always on", 45, 64.5)
@@ -119,7 +119,7 @@ N = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN", "13": "USB_DN
 s.place("U1", "ESP32-S3-WROOM-1-N8", 38, 27, N, tpos=((2, -12.4), (2, -11.6)), notes={"3": "reset", "27": "start-up mode", "4": "turn on circuit 3", "11": "turn on circuit 0", "12": "turn on circuit 1", "17": "turn on circuit 2", "5": "display and meters", "6": "display and meters",
     "7": "contactor 0 is closed", "8": "contactor 1 is closed", "9": "contactor 2 is closed", "10": "contactor 3 closed", "18": "master switch on?", "19": "to the watchdog", "20": "send", "21": "receive", "22": "status light, red", "23": "status light, green", "24": "status light, blue",
     "28": "button 3", "29": "button 2", "30": "button 1", "31": "button 0", "13": "programming", "14": "programming", "36": "test header", "37": "test header"})
-s.para(["Lines that end in _IN come through a filter on another page.", "HEARTBEAT must keep changing, or the watchdog turns every output off.", "CMD0 to CMD3 go to the metering modules through the rail bus. High turns a circuit's relay on."], 4, 51, 68)
+s.para(["Lines that end in _IN come through a filter on another page.", "HEARTBEAT must keep changing, or the watchdog turns every output off.", "CMD0 to CMD3 go to the switching modules through the rail bus. High turns a circuit's relay on."], 4, 51, 68)
 s.section(2, 68, 34, 26, "SUPPLY FILTER", "Close to the module's 3.3 V pin.")
 s.off = (-74, 64); s.pw("+3V3", 84, 15); s.wire((84, 15), (97, 15)); s.V("C11", "C_10u", 84, 15, "+3V3", "GND", "10u"); s.V("C12", "C_0805", 97, 15, "+3V3", "GND", "100n")
 s.off = (0, 0); s.section(76, 2, 80, 28, "RESET AND BOOT BUTTONS", "Hold BOOT, then press RESET, to load firmware by hand. USB normally does it by itself.")
@@ -177,7 +177,7 @@ def timer(unit, x, ps, C, R, a, b, clr, q, sec, title, text):
 timer(1, 84, ("1", "2", "3", "4", "13", "14", "15"), "C5", "R53", "WD_C1", "WD_RC1", "WD_3V3", "WD_FIRST", (52, 2, 50, 46), "FIRST TIMER", "Each heartbeat starts it again. If the heartbeat stops, WD_FIRST goes low after 25 to 87 ms.")
 timer(2, 137, ("9", "10", "11", "12", "5", "6", "7"), "C6", "R54", "WD_C2", "WD_RC2", "WD_FIRST", "WD_OK", (104, 2, 52, 46), "SECOND TIMER", "Works the same way, and the first one also holds it off. One bad timing part cannot keep the outputs on.")
 s.wire((84, 34), (84, 37), (90, 37)); s.label("WD_3V3", 90, 37, 180); s.wire((89, 27), (99, 27), (99, 42), (137, 42), (137, 34)); s.label("WD_FIRST", 90, 27); s.wire((142, 27), (147, 27)); s.label("WD_OK", 147, 27, 180); s.note("To the master|switch", 143, 28.5)
-s.section(2, 50, 62, 44, "MASTER SWITCH", "Feeds 24 V to the outputs of all the metering modules, and only while WD_OK is high. With it off, no contactor can be held on by this board or by a module.")
+s.section(2, 50, 62, 44, "MASTER SWITCH", "Feeds 24 V to the outputs of all the switching modules, and only while WD_OK is high. With it off, no contactor can be held on by this board or by a module.")
 s.pw("+24V", 34, 60); s.wire((34, 60), (43, 60), (43, 64)); s.V("R15", "R_0805", 34, 60, "+24V", "MASTER_B", "10k"); s.wire((34, 63), (34, 67)); s.wire((34, 66), (40, 66)); s.place("Q1", "BCX53-16", 42, 66, {"3": "+24V", "1": "MASTER_B", "2": "MASTER"}, mir="x")
 s.V("R16", "R_3k3_1210", 34, 67, "MASTER_B", "MASTER_D"); s.wire((34, 70), (34, 76)); s.place("Q7", "MMBT5551", 33, 78, {"1": "MASTER_DB", "3": "MASTER_D", "2": "GND"})
 s.wire((8, 78), (13, 78)); s.label("WD_OK", 8, 78); s.H("R17", "R_0805", 13, 78, "WD_OK", "MASTER_DB", "4.7k"); s.wire((16, 78), (31, 78)); s.V("R18", "R_0805", 22, 78, "MASTER_DB", "GND", "47k"); s.note("Keeps Q7 off when nothing drives it", 10, 85)
@@ -185,22 +185,22 @@ s.wire((43, 68), (43, 72), (52, 72)); s.label("MASTER", 52, 72); s.note("Switche
 s.section(66, 50, 50, 44, "MASTER CHECK", "Lets the processor see whether the master switch is on: 24 V reads as 2.2 V. R93 protects the processor if R19 shorts.")
 s.label("MASTER", 78, 63, 180); s.wire((78, 63), (83, 63)); s.V("R19", "R_0805", 83, 63, "MASTER", "MASTER_DIV", "100k"); s.wire((83, 66), (83, 70)); s.V("R20", "R_0805", 83, 70, "MASTER_DIV", "GND", "10k"); s.wire((83, 68), (90, 68)); s.H("R93", "R_0805", 90, 68, "MASTER_DIV", "MASTER_SENSE", "10k"); s.wire((93, 68), (104, 68)); s.V("C16", "C_0805", 98, 68, "MASTER_SENSE", "GND", "100n"); s.label("MASTER_SENSE", 104, 68)
 s.section(118, 50, 38, 44, "WHAT TURNS THE OUTPUTS OFF", "", True)
-s.para(["The processor stops or restarts: the heartbeat stops.", "Either timer runs out.", "The 3.3 V supply is lost.", "The trunk cable is cut or its fuse opens.", "The processor drops a CMD line. That turns off one circuit only, on its metering module."], 120, 54, 34)
+s.para(["The processor stops or restarts: the heartbeat stops.", "Either timer runs out.", "The 3.3 V supply is lost.", "The trunk cable is cut or its fuse opens.", "The processor drops a CMD line. That turns off one circuit only, on its switching module."], 120, 54, 34)
 
 # ================================================================ the rail bus and the display
 s = Sheet(pr, "bus", "Rail bus and display")
-s.section(2, 2, 78, 50, "RAIL BUS", "J2 plugs into the connector in the DIN rail, and so does each metering module. Contacts 1 to 14 reach every module. 15 and 16 number the modules, starting at 0 next to this board.")
-# contact numbers of the rail connector, from the BC data sheet, figure 11. Seen from the front with the rail lying down, the left contact of each pair comes first. ../metering uses the same table
+s.section(2, 2, 78, 50, "RAIL BUS", "J2 plugs into the connector in the DIN rail, and so does each switching module. Contacts 1 to 14 reach every module. 15 and 16 number the modules, starting at 0 next to this board.")
+# contact numbers of the rail connector, from the BC data sheet, figure 11. Seen from the front with the rail lying down, the left contact of each pair comes first. ../switching uses the same table
 CONTACTS = (("2", "1"), ("4", "3"), ("5", "6"), ("7", "8"), ("10", "9"), ("12", "11"), ("14", "13"), ("15a", "15b"), ("16a", "16b"))
 BUS = {"1": "MASTER", "2": "IN_COM", "3": "GND", "4": "CMD3", "5": "LID_3V3", "6": "SDA", "7": "SCL", "8": "FB0", "9": "FB1", "10": "FB2", "11": "FB3", "12": "CMD0", "13": "CMD1", "14": "CMD2", "15a": "", "15b": "GND", "16a": "", "16b": "GND"}
 SAY = {"1": "switched 24 V for the outputs", "2": "24 V for the contacts", "3": "ground", "4": "turn on circuit 3", "5": "3.3 V for the modules", "6": "I2C data", "7": "I2C clock", "8": "contactor 0 feedback", "9": "contactor 1 feedback", "10": "contactor 2 feedback", "11": "contactor 3 feedback", "12": "turn on circuit 0", "13": "turn on circuit 1", "14": "turn on circuit 2", "15b": "number wire 0: starts at 0", "16b": "number wire 1: starts at 0"}
 pin = {str(2*k+1+b): CONTACTS[k][1-b] for k in range(9) for b in (0, 1)}
 s.place("J2", "Rail_Pins", 40, 26, {p: BUS[c] for p, c in pin.items()}, val="Rail bus", tpos=((-1, -6.2), (-1, -5.4)), plain=True, notes={p: f"{SAY[c]} ({c})" for p, c in pin.items() if BUS[c]})
 s.note("The number in brackets is the contact in the rail. The numbers at J2 are the pins on this board. J2 is fitted on the back.", 4, 36, 72)
-s.section(82, 2, 74, 50, "FEEDBACK FILTERS", "Low means the contactor's own contact is closed. The isolators are on the metering modules. Each filter takes about 10 ms.")
+s.section(82, 2, 74, 50, "FEEDBACK FILTERS", "Low means the contactor's own contact is closed. The isolators are on the switching modules. Each filter takes about 10 ms.")
 for k in range(4):
     y = 14+10*k; s.label(f"FB{k}", 93, y, 180); s.wire((93, y), (110, y)); s.V(f"R{21+k}", "R_0805", 99, y-3, "+3V3", f"FB{k}", "10k"); s.H(f"R{25+k}", "R_0805", 110, y, f"FB{k}", f"FB{k}_IN", "10k"); s.wire((113, y), (132, y)); s.V(f"C{17+k}", "C_0805", 122, y, f"FB{k}_IN", "GND", "1u"); s.label(f"FB{k}_IN", 132, y)
-s.section(2, 54, 100, 40, "DISPLAY AND I2C", "The display and the metering modules share two data wires and one protected supply. F4 opens if a cable to the display is pinched, and resets itself. D10 absorbs static from the display cable.")
+s.section(2, 54, 100, 40, "DISPLAY AND I2C", "The display and the switching modules share two data wires and one protected supply. F4 opens if a cable to the display is pinched, and resets itself. D10 absorbs static from the display cable.")
 s.pw("+3V3", 7, 68); s.wire((7, 68), (9, 68)); s.H("F4", "PTC_0A2", 9, 68, "+3V3", "LID_3V3"); s.wire((12, 68), (24, 68)); s.V("C31", "C_0805", 19, 68, "LID_3V3", "GND", "100n"); s.label("LID_3V3", 24, 68)
 s.label("SDA", 38, 78, 180)
 s.wire((38, 78), (58, 78)); s.wire((41, 79), (58, 79)); s.wire((41, 79), (41, 82), (38, 82)); s.label("SCL", 38, 82, 180)
@@ -225,10 +225,10 @@ for k in range(4):
 # ================================================================ the first page
 def cover(c):
     c.text("LMS-C, the controller of a remote unit", 3, 1.5, 4, True, INK)
-    for i, l in enumerate(wrap("One in each remote unit. It listens to the base unit over CAN and switches up to four household circuits through the metering modules on the rail below it.", 150, 1.8)): c.text(l, 3, 5+1.2*i, 1.8, False, SOFT)
+    for i, l in enumerate(wrap("One in each remote unit. It listens to the base unit over CAN and switches up to four household circuits through the switching modules on the rail below it.", 150, 1.8)): c.text(l, 3, 5+1.2*i, 1.8, False, SOFT)
     at = {"power": (4, 14, 44, 13), "can": (4, 40, 44, 13), "inputs": (4, 66, 44, 13), "processor": (62, 40, 34, 13), "safety": (110, 14, 44, 13), "bus": (110, 40, 44, 13)}
     say = {"power": ["24 V from the trunk cable, or 5 V from USB.", "Fuse, surge clamp and polarity diode.", "3.3 V converter for everything on the board."], "can": ["Talks to the base unit.", "Echo absorber and surge clamps for a cable of its own."], "inputs": ["Four buttons, one for each circuit.", "Isolated, filtered, each with a light."],
-           "processor": ["Runs the firmware.", "USB, reset, boot, status light and test header."], "safety": ["Cuts the 24 V to every output when the processor stops.", "Works without any firmware."], "bus": ["Plug for up to four metering modules on the DIN rail.", "Feedback filters, and the display."]}
+           "processor": ["Runs the firmware.", "USB, reset, boot, status light and test header."], "safety": ["Cuts the 24 V to every output when the processor stops.", "Works without any firmware."], "bus": ["Plug for up to four switching modules on the DIN rail.", "Feedback filters, and the display."]}
     for n, (x, y, w, h) in at.items(): c.para(say[n], x+1.5, y+1.6, w-3, 1.7)
     N = lambda t, x, y: c.note(t, x, y, z=1.7)
     c.arrow((48, 45), (62, 45)); c.arrow((62, 48), (48, 48)); N("CAN", 53.3, 43)
@@ -236,7 +236,7 @@ def cover(c):
     c.arrow((96, 45), (110, 45)); N("Commands", 98.5, 43); c.arrow((110, 48), (96, 48)); N("Feedback", 98.5, 48.8)
     c.arrow((79, 37.5), (79, 23), (110, 23)); N("Heartbeat", 90, 21); c.arrow((132, 29), (132, 37.5)); N("Switched 24 V", 133.2, 32)
     c.arrow((48, 17), (110, 17)); N("24 V", 77, 15); c.arrow((26, 29), (26, 37.5)); N("3.3 V, to every page", 27.2, 32)
-    c.arrow((132, 55), (132, 64)); N("To the metering modules|and the display", 119, 65.5)
+    c.arrow((132, 55), (132, 64)); N("To the switching modules|and the display", 119, 65.5)
     c.rect(4, 86, 92, 16, True); c.text("HOW TO READ THESE PAGES", 5.5, 87.2, 2, True, INK); c.para(["Each box holds one circuit and says what it does. Blue words say what a part is for.", "Dashed boxes hold notes, parts that are not fitted, or parts that share one job.", "A name in a flag is picked up somewhere else, on the same page or another. A plain name stays on its page."], 5.5, 90, 88, 1.7)
     return at
 

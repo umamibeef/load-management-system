@@ -30,7 +30,7 @@
 <polyline points="192,440 205,440 205,560 600,560 600,440 665,440 665,470" fill="none" stroke="#333" stroke-width="7"/><polyline points="192,440 205,440 205,560 600,560 600,440 665,440 665,470" fill="none" stroke="#fff" stroke-width="5"/>
 <polyline points="192,415 222,415 222,585 930,585 930,440 865,440 865,470" fill="none" stroke="#fff" stroke-width="10"/><polyline points="192,415 222,415 222,585 930,585 930,440 865,440 865,470" fill="none" stroke="#111" stroke-width="5"/>
 <rect x="660" y="640" width="210" height="70" rx="6" fill="#25e20" stroke="#333" stroke-width="2"/>
-<text x="765" y="668" font-size="18" text-anchor="middle" font-weight="bold" fill="#fff">metering module</text>
+<text x="765" y="668" font-size="18" text-anchor="middle" font-weight="bold" fill="#fff">switching module</text>
 <text x="765" y="694" font-size="18" text-anchor="middle" font-weight="bold" fill="#fff">CURRENT  +   −</text>
 <polyline points="725,540 725,612 757,612 757,640" fill="none" stroke="#333" stroke-width="7"/><polyline points="725,540 725,612 757,612 757,640" fill="none" stroke="#fff" stroke-width="5"/>
 <polyline points="805,540 805,612 787,612 787,640" fill="none" stroke="#fff" stroke-width="10"/><polyline points="805,540 805,612 787,612 787,640" fill="none" stroke="#111" stroke-width="5"/>
@@ -39,6 +39,6 @@
 <text x="950" y="512" font-size="18" text-anchor="start" font-weight="normal" fill="#222">two lever connectors</text>
 <path d="M892 505h52" stroke="#333" stroke-width="2"/>
 <text x="40" y="752" font-size="18" text-anchor="start" font-weight="normal" fill="#222">L1 and L2 always flow in opposite directions: when one flows toward the load, the other flows back. Turning sensor 2 around makes both sensors read the same way.</text>
-<text x="40" y="782" font-size="18" text-anchor="start" font-weight="normal" fill="#222">White joins white and black joins black, so the metering module gets the average of the two currents. Average current x 240 V = total power.</text>
+<text x="40" y="782" font-size="18" text-anchor="start" font-weight="normal" fill="#222">White joins white and black joins black, so the switching module gets the average of the two currents. Average current x 240 V = total power.</text>
 <text x="40" y="812" font-size="18" text-anchor="start" font-weight="normal" fill="#222">Two sensors are needed because the neutral also carries current (lights, controls, dryer motor), so L1 and L2 are not equal.</text>
 <text x="40" y="842" font-size="18" text-anchor="start" font-weight="normal" fill="#222">With no neutral, L1 and L2 are equal and one sensor is enough.</text></svg>

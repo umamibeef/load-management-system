@@ -4,9 +4,9 @@ nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;
 main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px;line-height:1.2}h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:24px}h3{margin-top:30px;font-size:19px}h1,h2,h3,h4{scroll-margin-top:12px}
 .t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
-@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Metering%20module%20design.html">Open Metering module design</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#shed-signal-requirements">Shed signal requirements</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#priority-requirements">Priority requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#metering-module-requirements">Metering module requirements</a><a class="h2" href="#display-and-button-requirements">Display and button requirements</a><a class="h2" href="#firmware-requirements">Firmware requirements</a><a class="h3" href="#structure">Structure</a><a class="h3" href="#home-screen">Home screen</a><a class="h3" href="#buttons">Buttons</a><a class="h3" href="#menus">Menus</a><a class="h3" href="#settings">Settings</a><a class="h3" href="#faults">Faults</a><a class="h3" href="#verification">Verification</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-management-system-lms-prd">Load Management System (LMS): PRD</h1>
+@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#shed-signal-requirements">Shed signal requirements</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#priority-requirements">Priority requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#switching-module-requirements">Switching module requirements</a><a class="h2" href="#display-and-button-requirements">Display and button requirements</a><a class="h2" href="#firmware-requirements">Firmware requirements</a><a class="h3" href="#structure">Structure</a><a class="h3" href="#home-screen">Home screen</a><a class="h3" href="#buttons">Buttons</a><a class="h3" href="#menus">Menus</a><a class="h3" href="#settings">Settings</a><a class="h3" href="#faults">Faults</a><a class="h3" href="#verification">Verification</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-management-system-lms-prd">Load Management System (LMS): PRD</h1>
 <p>Dec 30, 2026 · @Michel Kakulphimp</p>
-<p>This document says what the Load Management System (LMS) must do and why. How it is built is in the <a href="Remote%20unit%20design.html">remote unit design</a> and the <a href="Metering%20module%20design.html">metering module design</a>.</p>
+<p>This document says what the Load Management System (LMS) must do and why. How it is built is in the <a href="Remote%20unit%20design.html">remote unit design</a> and the <a href="Switching%20module%20design.html">switching module design</a>.</p>
 <h2 id="purpose">Purpose</h2>
 <p>When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with solar panels, a battery and an inverter. In an outage the inverter powers the whole house, and it can only supply so much. A heat pump, a hot water tank, EV chargers and an induction range running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.</p>
 <p><img src="images/why.jpg" loading="lazy" alt="Five cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Cooking in an outage: the range is on, and the other large loads stay off. Grid back: the LMS turns the large loads on again one at a time"></p>
@@ -50,7 +50,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Runs one remote unit</td>
 </tr>
 <tr>
-<td>Metering module, LMS-M</td>
+<td>Switching module, LMS-S</td>
 <td>Switches one circuit, and meters it when sensors are plugged in</td>
 </tr>
 <tr>
@@ -67,7 +67,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li>The shed signal&#39;s contact opens.</li>
 <li>The base unit clears the permits and sends them on CAN at once.</li>
 <li>The controller turns off each circuit&#39;s command.</li>
-<li>The metering module turns off its 24 V output, and the interface relay opens.</li>
+<li>The switching module turns off its 24 V output, and the interface relay opens.</li>
 <li>The relay cuts the contactor&#39;s coil, and the contactor opens the circuit.</li>
 <li>The contactor&#39;s feedback contact confirms it, as do the metered amps where there are sensors, and the remote unit reports it to the base unit.</li>
 </ol>
@@ -104,7 +104,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Its outputs drop within 100 ms, by hardware</td>
 </tr>
 <tr>
-<td>One part of a metering module</td>
+<td>One part of a switching module</td>
 <td>It cannot hold its circuit on when both the command and the master switch are off</td>
 </tr>
 <tr>
@@ -148,9 +148,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>LMS-C</td>
 </tr>
 <tr>
-<td>Metering module</td>
-<td>The plug-in board that switches one circuit and can meter it, one to four in each remote unit</td>
-<td>LMS-M</td>
+<td>Switching module</td>
+<td>The plug-in board that switches one circuit and can also meter it, one to four in each remote unit</td>
+<td>LMS-S</td>
 </tr>
 <tr>
 <td>Display board</td>
@@ -159,7 +159,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Rail bus</td>
-<td>The connection in the DIN rail that joins the controller to the metering modules</td>
+<td>The connection in the DIN rail that joins the controller to the switching modules</td>
 <td></td>
 </tr>
 <tr>
@@ -169,7 +169,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Channel 0 to 3</td>
-<td>Everything that belongs to one circuit: its metering module and its button. The module next to the controller is channel 0.</td>
+<td>Everything that belongs to one circuit: its switching module and its button. The module next to the controller is channel 0.</td>
 <td></td>
 </tr>
 <tr>
@@ -189,7 +189,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Interface relay</td>
-<td>The small relay between a metering module and a contactor&#39;s coil</td>
+<td>The small relay between a switching module and a contactor&#39;s coil</td>
 <td></td>
 </tr>
 <tr>
@@ -204,7 +204,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Voltage sensor</td>
-<td>The sealed transformer that gives the metering module a small copy of the circuit&#39;s voltage. Optional</td>
+<td>The sealed transformer that gives the switching module a small copy of the circuit&#39;s voltage. Optional</td>
 <td></td>
 </tr>
 <tr>
@@ -950,12 +950,12 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>A name changed at the base unit appears on the display, and passes to a replacement board</td>
 </tr>
 </tbody></table></div>
-<h2 id="metering-module-requirements">Metering module requirements</h2>
+<h2 id="switching-module-requirements">Switching module requirements</h2>
 <div class="t"><table>
 <thead>
 <tr>
 <th>ID</th>
-<th>The metering module must</th>
+<th>The switching module must</th>
 </tr>
 </thead>
 <tbody><tr>
