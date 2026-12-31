@@ -150,7 +150,7 @@ Each case must work for each circuit on its own.
 
 | ID | Each cable must | Why |
 | --- | --- | --- |
-| T1 | Run from the base unit to one remote unit | The boxes sit where the appliance cables run |
+| T1 | Run from the base unit to one remote unit | There is no route for a cable from one box to the next |
 | T2 | Be up to 95 m long on 22 AWG, or up to 100 m on 20 AWG or thicker | At least 20 V must reach the box. Worst case: 22.8 V at the supply, 4.8 W at the box, copper at 50 C |
 | T3 | Have two twisted pairs, one for power and one for CAN, and a shield. The CAN pair must be 120 ohm | The wrong pair picks up noise and echoes |
 | T4 | Be rated for where it runs: outdoors, or in the ground | |
@@ -169,16 +169,16 @@ CAN lets every unit share one pair of wires. Each message has a priority and is 
 
 ### Topology
 
-Each remote unit must connect to the base unit by its own cable, a star, because the boxes sit where the appliance cables run. The bus must also work if a cable splits on the way.
+Each remote unit must connect to the base unit by its own cable, a star. Each box is cut into the cable of the appliance it switches, so the appliances decide where the boxes go. There is no route for a cable from one box to the next, only from the base unit to each box. The bus must also work if a cable splits on the way.
 
-A signal runs down a cable at about 5 ns per metre and bounces off any end that is not absorbed. CAN normally avoids this with one line and a 120 ohm resistor at each end. Boxes that cannot sit along one line need another way. The table compares layouts for four boxes. A layout is usable if every unit reads every bit correctly in time, and if the signal is strong enough (1.5 V).
+A signal runs down a cable at about 5 ns per metre and bounces off any end that is not absorbed. CAN normally avoids this with one line and a 120 ohm resistor at each end. A star has more than two ends, so it needs another way to absorb the echoes. The table compares layouts for four boxes. A layout is usable if every unit reads every bit correctly in time, and if the signal is strong enough (1.5 V).
 
 ![Five ways to wire CAN to four boxes](images/can-topologies.svg)
 
 | Layout | Echoes gone after | Signal | 50 kbit/s | 125 kbit/s | For this project |
 | --- | --- | --- | --- | --- | --- |
-| Line from box to box, 50 m each | 1.2 µs | 1.64 V | Works | Works | The textbook way. Does not fit where the boxes are |
-| Line with 2 m branches | 1.5 µs | 1.64 V | Works | Works | The same problem: the line would have to pass near every box |
+| Line from box to box, 50 m each | 1.2 µs | 1.64 V | Works | Works | Rejected: it needs a cable from each box to the next, and there is no route between them |
+| Line with 2 m branches | 1.5 µs | 1.64 V | Works | Works | Rejected: one cable would have to pass within 2 m of every box |
 | Line with 30 m branches | 25.7 µs | 1.59 V | **Fails** | **Fails** | Long branches echo |
 | Star, resistors at the base unit only, 100 m each | More than 39 µs | 1.64 V | **Fails** | **Fails** | Every cable end echoes |
 | Star, 120 ohm in every box | 3.0 µs | 1.09 V | **Fails** | **Fails** | No echoes, but five or six resistors load the signal down |
