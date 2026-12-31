@@ -175,6 +175,10 @@ TEST(t45, "the base unit's history pages: newest first, older, newer, and from a
     p.energy = true; p.open(log, places, UINT32_MAX); go(); for (int i = 0; i < p.n; i++) CHECK(num(i) % 5 == 4); p.energy = false; if (total == 95) { p.open(log, places, 10); go(); CHECK(num(0) == 43); }
   }
 }
+TEST(t47, "one circuit without word from the base says so, and never asks to be accepted") {
+  NEW; h.box.set[K_CIRCUITS] = 1; h.fitted = 1; for (auto &c : h.box.cset) c[C_CHECKED] = 1; h.run(6000); h.base.accept(1); h.run(120000); CHECK(on(h) == 1);
+  h.cable = false; h.run(4000); CHECK(soon(h, "No word from base")); CHECK(!soon(h, "Accept box")); CHECK(on(h) == 0);
+}
 TEST(t46, "home takes turns with the big total and the graph, and a press never switches unseen") {
   for (int n = 1; n <= 4; n++) for (int k = 0; k < 4; k++) {
     NEW; h.box.set[K_CIRCUITS] = n; h.fitted = n; for (auto &c : h.box.cset) c[C_CHECKED] = 1; h.box.set[K_CYCLE] = k; h.box.set[K_CYCLE_S] = 5; h.run(6000); h.base.accept(1); h.run(120000); CHECK(on(h) == n);

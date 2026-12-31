@@ -12,7 +12,7 @@ How the remote unit is built, what has been checked and what is still open. What
 | Display board | Not designed |
 | Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Sockets, fuses and box not designed |
 | 24 V supply, trunk cable, door buttons | Exact parts not picked |
-| Firmware | Written, and compiles for both units. 46 tests pass on a computer. Not run on a board |
+| Firmware | Written, and compiles for both units. 47 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -226,7 +226,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 46 tests against the pretend house in about 10 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 47 tests against the pretend house in about 10 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
