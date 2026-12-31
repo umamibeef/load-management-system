@@ -2,23 +2,23 @@
 
 Run with KiCad's own Python:
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 make_board.py
-Overwrites LS-RU-CTRL.kicad_pcb, so stop running it once the board is being laid out by hand.
+Overwrites LMS-C.kicad_pcb, so stop running it once the board is being laid out by hand.
 """
 import os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"); OUT = "LS-RU-CTRL.kicad_pcb"
+CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"); OUT = "LMS-C.kicad_pcb"
 import route_board as rb
 W, H = rb.W, rb.H
-net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LS-RU-CTRL.kicad_sch"], check=True, capture_output=True)
-t = open(net).read(); head, nets = t.split("(nets", 1)
+net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LMS-C.kicad_sch"], check=True, capture_output=True)
+t = open(net).read(); head, nets = t.split("(nets", 1); head = head.split("(libparts")[0]
 C = {}
 for b in re.split(r'\(comp\s+\(ref ', head)[1:]:
-    r = re.match(r'"([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(footprint "LS-parts:([^"]*)"', b); path = re.search(r'\(sheetpath.*?\(tstamps "([^"]*)"', b, re.S)[1]
-    C[r[1]] = (r[2], r[3], path + re.findall(r'\(tstamps "([^"]*)"\)', b)[-1])
+    r = re.match(r'"([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(footprint "LMS-parts:([^"]*)"', b); path = re.search(r'\(sheetpath.*?\(tstamps "([^"]*)"', b, re.S)[1]
+    C[r[1]] = (r[2], r[3], path + re.findall(r'\(tstamps "([^"]*)"\)', b)[-1], {k: v for k, v in re.findall(r'\(field\s+\(name "(MPN|LCSC)"\)\s+"([^"]*)"', b)})
 bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; F = {}
-for ref, (val, fp, path) in C.items():
-    f = pcbnew.FootprintLoad("LS-parts.pretty", fp); f.SetFPID(pcbnew.LIB_ID("LS-parts", fp)); f.SetReference(ref); f.SetValue(val); f.SetPath(pcbnew.KIID_PATH(path)); bd.Add(f); F[ref] = f
+for ref, (val, fp, path, info) in C.items():
+    f = pcbnew.FootprintLoad("LMS-parts.pretty", fp); f.SetFPID(pcbnew.LIB_ID("LMS-parts", fp)); f.SetReference(ref); f.SetValue(val); f.SetPath(pcbnew.KIID_PATH(path)); [(f.SetField(k, v), f.GetField(k).SetVisible(False)) for k, v in info.items()]; bd.Add(f); F[ref] = f
 for b in re.split(r'\(net\s+\(code ', nets)[1:]:
     n = pcbnew.NETINFO_ITEM(bd, re.search(r'\(name "([^"]*)"', b)[1]); bd.Add(n)
     for r, p in re.findall(r'\(ref "([^"]+)"\)\s+\(pin "([^"]+)"', b):
@@ -136,7 +136,7 @@ for x, y, w, h in ((FX-.3, FY-.3, FW+.6, .6), (FX-.3, FY+FH-.3, FW+.6, .6), (FX-
     bar = rectangle(x, y, w, h, pcbnew.F_Cu, 0, True); bar.SetHasSolderMask(True); bar.SetNet(bd.FindNet("GND"))
 # the label stands on its side, so it reads along the rail
 def side(txt, row, size): word(txt, FX+row, FY+FH-1.1, size, 90, left=True)
-side("LOAD SHEDDER REMOTE UNIT", 1.25, 1.1); side("CONTROLLER  4 CHANNELS", 2.85, .95); side("REV A  24 V DC CLASS 2  1 A MAX", 4.3, .9)
+side("LOAD MANAGEMENT SYSTEM", 1.25, 1.1); side("LMS-C  CONTROLLER  4 CHANNELS", 2.85, .95); side("REV A  24 V DC CLASS 2  1 A MAX", 4.3, .9)
 rectangle(FX+5.2, FY+1, 1.5, FH-2, pcbnew.F_SilkS, .1, True)
 UP, DN, LF, RT, LV, RV = (0, -1, 0), (0, 1, 0), (-1, 0, 0), (1, 0, 0), (-1, 0, 90), (1, 0, 90)
 SIDE = {}   # which side of the part its name goes, the same for every part in a group

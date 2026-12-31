@@ -1,6 +1,6 @@
-# Load Shedder remote unit: design
+# LMS remote unit: design
 
-How the remote unit is built, what has been checked and what is still open. What it must do is in the [PRD](Load%20Shedder%20PRD.md). The metering module has its own [design document](Metering%20module%20design.md).
+How the remote unit is built, what has been checked and what is still open. What it must do is in the [PRD](LMS%20PRD.md). The metering module has its own [design document](Metering%20module%20design.md).
 
 ## Status
 
@@ -18,7 +18,7 @@ Next steps: order prototype boards, bring them up against the PRD's requirements
 
 ## The controller
 
-The controller is a small 24 V board that runs one remote unit of the Load Shedder. It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the door buttons and drives the display on the door. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
+The controller is a small 24 V board that runs one remote unit of the Load Management System (LMS). It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the door buttons and drives the display on the door. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
 
 ![The controller in its case, with one metering module below it](images/controller-3d.png)
 
@@ -165,15 +165,15 @@ Both are built from one source folder, so the CAN messages, the settings and the
 | File in `firmware/` | What it is |
 | --- | --- |
 | `base-box.yaml`, `base-circuit.yaml`, `base-tools.yaml` | Parts of the base unit's page: one box, one circuit, and the settings and history. `common.yaml` is what both programs share |
-| `components/load_shedder/ls_box` | Remote unit: permits, outputs, faults, wiring check, master switch test, energy |
-| `.../ls_ui.cpp` | The menus, and what each button does on each page |
-| `.../ls_ui_draw.cpp` | What each page shows |
-| `.../ls_glyph.h` | The symbols and the pieces of bars, graphs and big digits, as dots |
-| `.../ls_lcd.h` | When to start, check and redraw the display |
-| `.../ls_base` | Base unit: shed signal, permits, numbers, names, return order, monthly test |
-| `.../ls_can.h`, `ls_settings.h` | Every CAN message, and every setting with its limits |
-| `.../ls_meter.h`, `ls_store.h` | The metering chip's messages, and saving in flash |
-| `.../remote_unit`, `base_unit`, `ls_port.h` | The only files that touch the ESP32: pins, CAN controller, analog input, tasks |
+| `components/lms/lms_box` | Remote unit: permits, outputs, faults, wiring check, master switch test, energy |
+| `.../lms_ui.cpp` | The menus, and what each button does on each page |
+| `.../lms_ui_draw.cpp` | What each page shows |
+| `.../lms_glyph.h` | The symbols and the pieces of bars, graphs and big digits, as dots |
+| `.../lms_lcd.h` | When to start, check and redraw the display |
+| `.../lms_base` | Base unit: shed signal, permits, numbers, names, return order, monthly test |
+| `.../lms_can.h`, `lms_settings.h` | Every CAN message, and every setting with its limits |
+| `.../lms_meter.h`, `lms_store.h` | The metering chip's messages, and saving in flash |
+| `.../remote_unit`, `base_unit`, `lms_port.h` | The only files that touch the ESP32: pins, CAN controller, analog input, tasks |
 | `test/` | The pretend house and the tests. Run `test/test.sh`. `test/lcd_esphome.sh` compares the simulated display driver with ESPHome's |
 | `simulator/` | Source of the page, the simulated display chip and the search for every screen. Run `simulator/build.py` |
 | `.clang-format` | The code style, which is ESPHome's |
@@ -584,7 +584,7 @@ The CAN chip's standby and shutdown pins are tied low.
 | Part | Choice | Status |
 | --- | --- | --- |
 | Display | Newhaven NHD-0420AZ-FSW-GBW-33V3, 20 x 4 characters, 3.3 V, -20 to +70 C | Chosen |
-| Display board, LS-RU-DISP | A small board on the display's own pins: PCF8574 I2C chip at address 0x27, a transistor for the backlight, a contrast trimmer | Not designed |
+| Display board, LMS-D | A small board on the display's own pins: PCF8574 I2C chip at address 0x27, a transistor for the backlight, a contrast trimmer | Not designed |
 | Buttons | APEM IR series, 16 mm, IP67, momentary | Exact part not picked |
 | Cables | Four wires from J4 to the display, five from J3 to the buttons, up to 0.5 m, with a loop at the hinge | Plugs and crimps not picked |
 
@@ -786,9 +786,9 @@ One module switches and meters one circuit. It has the output for the interface 
 
 ## Schematic
 
-The schematic is a KiCad 10 project in `controller/`: open `LS-RU-CTRL.kicad_pro`. `controller/LS-RU-CTRL.pdf` is a printout. There is one sheet each for power, processor and USB, CAN, master switch, rail bus, watchdog, buttons and display.
+The schematic is a KiCad 10 project in `controller/`: open `LMS-C.kicad_pro`. [`controller/LMS-C.pdf`](../controller/LMS-C.pdf) is a printout. The first page is a block diagram. The others are power, processor and USB, CAN, watchdog and master switch, rail bus and display, and door buttons. Each box on a page holds one circuit and says what it does. The metering module's schematic is [`metering/LMS-M.pdf`](../metering/LMS-M.pdf), drawn the same way.
 
-- Every part comes from the project's own library, `LS-parts`, which holds its symbol, footprint and maker's part number.
+- Every part comes from the project's own library, `LMS-parts`, which holds its symbol, footprint and maker's part number.
 - `controller/make_schematic.py` wrote the files and `controller/make_board.py` builds the board. Both overwrite edits made by hand, so stop running them once you edit in KiCad.
 - `controller/route_board.py` draws the power copper. The other tracks are in `controller/tracks.json`. They came from our own router, `controller/route.cpp`. If a part moves, route again: the steps are at the top of `controller/route_board.py`.
 - KiCad's electrical rule check passes with no errors or warnings. The design rule check passes with no errors and nothing left unconnected. Its remaining warnings are three notes about footprints.

@@ -5,7 +5,7 @@ Every part: x to the right, y up, z away from the back wall. Origin: middle of t
 import array, base64, json, math, os
 import FreeCAD, Part, MeshPart
 from FreeCAD import Vector as V
-HERE = os.environ.get("LS_IMAGES") or os.getcwd(); M = {}
+HERE = os.environ.get("LMS_IMAGES") or os.getcwd(); M = {}
 def B(x, y, z, w, h, d): return Part.makeBox(w, h, d, V(x, y, z))  # from its lowest corner
 def C(x, y, z, r, l, ax="z"): return Part.makeCylinder(r, l, V(x, y, z), {"x": V(1, 0, 0), "y": V(0, 1, 0), "z": V(0, 0, 1)}[ax])
 def fuse(*s): return s[0] if len(s) == 1 else s[0].fuse(list(s[1:]))

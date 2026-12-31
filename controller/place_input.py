@@ -1,7 +1,7 @@
 """Writes what the placer needs for the controller: parts, pads, fixed places, nets and their weights.  place_input.py <output.txt>
 Run with KiCad's own Python after "make_board.py bare". Then build place.cpp and: place <output.txt> <seed> <seconds> > placement.json"""
 import sys, pcbnew, route_board as rb
-bd = pcbnew.LoadBoard("LS-RU-CTRL.kicad_pcb"); F = {f.GetReference(): f for f in bd.GetFootprints()}; mm = lambda v: v/1e6; W, H = rb.W, rb.H
+bd = pcbnew.LoadBoard("LMS-C.kicad_pcb"); F = {f.GetReference(): f for f in bd.GetFootprints()}; mm = lambda v: v/1e6; W, H = rb.W, rb.H
 # plugs, processor, what a person presses or looks at, and the parts under the hand-drawn copper: USB, trunk power and the 3.3 V converter
 FIXED = set("J1 J2 J3 J4 J5 J7 U1 S1 S2 LED1 LED2 LED3 D6 D8 R8 R9 F1 F2 D1 D2 D3 D4 D7 C1 C2 C3 C4 C7 C8 C9 C10 L1 U2 R2 R3 R4".split())
 ROW = {"ROWS": [r for i in range(4) for r in (f"R{72+4*i}", f"U{11+i}", f"R{73+4*i}", f"R{75+4*i}", f"C{26+i}", f"R{74+4*i}", f"LED{4+i}")]}      # the four button inputs move as one block, so they stay alike and evenly spaced

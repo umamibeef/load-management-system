@@ -1,7 +1,7 @@
 #pragma once
 // A pretend house: contactors, feedback contacts, meters, relays, buttons and cable. The real firmware runs against it.
-#include "../components/load_shedder/ls_base.h"
-#include "../components/load_shedder/ls_ui.h"
+#include "../components/lms/lms_base.h"
+#include "../components/lms/lms_ui.h"
 #include "../simulator/lcd_chip.h"
 
 namespace ls {

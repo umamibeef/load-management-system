@@ -33,7 +33,7 @@
 <text x="900.0" y="600.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">Test for voltage before touching. / Vérifiez l'absence de tension.</text>
 <text x="870.0" y="676.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Nameplate: outside of the box</text>
 <rect x="870.0" y="690.0" width="760.0" height="340.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
-<text x="900.0" y="742.0" font-size="32" text-anchor="start" font-weight="bold" fill="#212121">LOAD SHEDDER REMOTE UNIT</text>
+<text x="900.0" y="742.0" font-size="32" text-anchor="start" font-weight="bold" fill="#212121">LMS-R4 REMOTE UNIT</text>
 <text x="900.0" y="788.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Maker</text>
 <text x="1140.0" y="788.0" font-size="21" text-anchor="start" font-weight="normal" fill="#212121">______________________________</text>
 <text x="900.0" y="822.0" font-size="21" text-anchor="start" font-weight="bold" fill="#212121">Model / serial</text>

@@ -1,10 +1,10 @@
-# Load Shedder metering module: design
+# LMS metering module: design
 
-How the metering module is built. What it must do is in the [PRD](Load%20Shedder%20PRD.md).
+How the metering module is built. What it must do is in the [PRD](LMS%20PRD.md).
 
 ![A metering module in 3D](images/metering-3d.png)
 
-A metering module (LS-RU-METER) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy. Fit one module for each circuit, one to four.
+A metering module (LMS-M) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy. Fit one module for each circuit, one to four.
 
 Each module sits in its own 17.8 mm case and clips onto the DIN rail below the controller. The connector in the rail gives it power, its command and its data. The only wires you connect are the eight for its own circuit. There is no address to set and no program to load.
 
@@ -84,7 +84,7 @@ Contacts 15 and 16 of the rail connector do not run straight through. Each slot'
 - **Current sensors:** 0.333 V types only. They read correctly up to 1.5 times their rating. Above that, the clamps at the chip start to add an error when hot, about 3 % at 2.5 times. Do not use current sensors with a current output, because there is no load resistor for them.
 - **Clamps at the chip:** the chip's sensor pins survive 2 V at most. A BAV199 on each, one diode each way to GND, holds them to about 1 V.
 - **Surge clamps:** one SMF4L43CA on each of the four sensor wires. They stay off at 24 V, so with the 10 k resistors the module survives trunk power on any sensor terminal.
-- **3.3 V clamp:** D5, an SMF5.0A. The 3.3 V comes from the controller through its resettable fuse F4. LED1, ON, shows that it is there.
+- **3.3 V clamp:** D5, an SMF5.0A, with its striped end on 3.3 V. The 3.3 V comes from the controller through its resettable fuse F4. LED1, ON, shows that it is there.
 - **Supply:** about 15 mA per module from the 3.3 V, including its lights.
 
 ### Differences from the reference circuit
@@ -231,7 +231,7 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 All in `metering/`, except where a path is given.
 
-- `LS-RU-METER.kicad_pro`: the KiCad project. `LS-RU-METER.pdf` is the schematic printout.
+- `LMS-M.kicad_pro`: the KiCad project. [`LMS-M.pdf`](../metering/LMS-M.pdf) is the schematic printout: a block diagram, then a page each for the rail bus and channel number, the output and feedback, and the metering.
 - `make_schematic.py` and `make_board.py` write the schematic and the board, and overwrite any edits made by hand.
 - `place_input.py` and `controller/place.cpp` find the places of the parts: the shortest connections with the fewest crossings, inside the board's outline. The result is in `placement.json`.
 - `parts.csv`: the parts on the board, written by `make_parts.py`.

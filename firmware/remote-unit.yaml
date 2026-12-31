@@ -3,8 +3,8 @@
 packages:
   common: !include common.yaml
 esphome:
-  name: ls-remote-unit
-  project: { name: load_shedder.remote_unit, version: "0.1.0" }
+  name: lms-remote-unit
+  project: { name: lms.remote_unit, version: "0.1.0" }
 i2c:
   sda: GPIO5
   scl: GPIO6
@@ -18,7 +18,7 @@ display:
     dimensions: 20x4
     update_interval: never   # the component redraws when something changed
     lambda: id(unit).draw(it);
-load_shedder:
+lms:
   role: remote_unit
   id: unit
   display_id: door

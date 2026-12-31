@@ -29,9 +29,9 @@ packages:
 esp32:
   flash_size: 16MB
 esphome:
-  name: ls-base-unit
-  project: { name: load_shedder.base_unit, version: "0.1.0" }
-load_shedder:
+  name: lms-base-unit
+  project: { name: lms.base_unit, version: "0.1.0" }
+lms:
   role: base_unit
   id: base
   tx_pin: GPIO2

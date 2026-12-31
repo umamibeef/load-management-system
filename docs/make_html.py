@@ -3,8 +3,8 @@
 To get pages with their pictures inside, one file each to send to someone: python3 make_html.py <folder>
 The .md files are the originals. The front page is ../index.html. Needs Node (it downloads the marked and mermaid packages the first time), Chrome and macOS's sips."""
 import base64, hashlib, html, os, re, struct, subprocess, sys, tempfile, urllib.parse
-ROOT = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.expanduser("~/.cache/load-shedder-prd"); CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-DOCS = ("Load Shedder PRD.md", "Remote unit design.md", "Metering module design.md")
+ROOT = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.expanduser("~/.cache/lms-docs"); CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+DOCS = ("LMS PRD.md", "Remote unit design.md", "Metering module design.md")
 CSS = """:root{--ink:#1f2933;--soft:#5b6770;--line:#d9e0e4;--bg:#fff;--tint:#f4f7f8;--link:#0b6a8f}@media(prefers-color-scheme:dark){:root{--ink:#e3e8eb;--soft:#a3b0b8;--line:#37434b;--bg:#161c20;--tint:#1f272c;--link:#6cc3e6}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link)}
 nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;background:var(--tint);border-right:1px solid var(--line);font-size:14px;line-height:1.35}nav a{display:block;padding:4px 6px;color:var(--ink);text-decoration:none;border-radius:4px}nav a:hover{background:var(--line)}nav .h3{padding-left:20px;color:var(--soft)}nav .doc{color:var(--link)}nav .h2:first-of-type,nav .doc+.h2{margin-top:14px}
@@ -17,7 +17,7 @@ if not os.path.exists(LIB+"/node_modules/mermaid"):
 
 ICON = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E">"""
 INLINE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else None
-SITE = (("../index.html", "Load Shedder"), ("../firmware/simulator.html", "Try the display"), ("../drawings/box-3d.html", "The box in 3D"), ("../sim/report.html", "Circuit simulations"))
+SITE = (("../index.html", "LMS"), ("../firmware/simulator.html", "Try the display"), ("../drawings/box-3d.html", "The box in 3D"), ("../sim/report.html", "Circuit simulations"))
 
 def diagram(src):  # kept in the cache, because each one takes seconds to draw
     kept = f"{LIB}/{hashlib.sha256(src.encode()).hexdigest()[:20]}.svg"

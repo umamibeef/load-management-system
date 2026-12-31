@@ -9,7 +9,7 @@
 #include <set>
 #include <fstream>
 #include "../simulator/screens.h"
-#include "../components/load_shedder/ls_meter.h"
+#include "../components/lms/lms_meter.h"
 using namespace ls;
 static int bad = 0, good = 0;
 static const char *name_ = "";
@@ -1373,7 +1373,7 @@ TEST(t49, "restarting and loading are purple and never show the last fault") {
   }
   CHECK(dark < 5);
   CHECK(!strcmp(h.box.reset_reason, "restart"));
-  CHECK(glass("LOAD SHEDDER"));
+  CHECK(glass("LMS REMOTE UNIT"));
   h.run(2000);
   CHECK(h.box.out.r && h.box.out.r == h.box.out.g && h.box.out.g == h.box.out.b);
   h.run(120000);

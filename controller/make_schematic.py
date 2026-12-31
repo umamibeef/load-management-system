@@ -7,14 +7,14 @@ import os, re, shutil, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ".")
 from kisch import *
 
-pr = Project("LS-RU-CTRL")
+pr = Project("LMS-C"); pr.flags = {"EN", "BOOT", "UART_TX", "UART_RX", "USB_DP", "USB_DN", "RGB_R", "RGB_G", "RGB_B"}
 FPD = {}
 def add(new, body, fp=None, mpn=None, lcsc=None, value=None):
     """fp: 'Library:Name' copied into the project, or a name made below."""
     if fp:
         if ":" in fp: l, n = fp.split(":"); FPD[n] = f"{FPS}{l}.pretty/{n}.kicad_mod"
         else: n = fp
-        body = setprop(body, "Footprint", "LS-parts:" + n)
+        body = setprop(body, "Footprint", "LMS-parts:" + n)
     body = setprop(body, "Value", value or new)
     if mpn: body = setprop(body, "MPN", mpn)
     if lcsc: body = setprop(body, "LCSC", lcsc)
@@ -71,169 +71,178 @@ def fp(name, descr, pads, body, court, kind):
     for i, (n, x, y, w, h, *d) in enumerate(pads):
         if d: t += f'(pad "{n}" thru_hole {"oval" if len(d)>1 else "circle"} (at {x} {y}) (size {w} {h}) (drill {"oval "+str(d[0])+" "+str(d[1]) if len(d)>1 else d[0]}) (layers "*.Cu" "*.Mask") (uuid "{q(i)}"))\n'
         else: t += f'(pad "{n}" smd rect (at {x} {y}) (size {w} {h}) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "{q(i)}"))\n'
-    open(f"LS-parts.pretty/{name}.kicad_mod", "w").write(t + ")\n")
+    open(f"LMS-parts.pretty/{name}.kicad_mod", "w").write(t + ")\n")
 fp("LED_RGB_Guiguang_GL5050RGB01-A", "5050 RGB LED. Pins 1 3 5 left, 2 4 6 right, from the data sheet page 2. Pads 0.4 mm longer outward for hand soldering, LCSC C51933351",
    [(n, x, y, 1.7, h) for n, x, y, h in (("1",-2.4,-1.6,1.4),("3",-2.4,0,1.3),("5",-2.4,1.6,1.4),("2",2.4,-1.6,1.4),("4",2.4,0,1.3),("6",2.4,1.6,1.4))], (2.7, 2.5), (3.5, 2.8), "smd")
 
-# ---------------------------------------------------------------- shorthand
-n_ref = {}
-def nx(k): n_ref[k] = n_ref.get(k, 0)+1; return f"{k}{n_ref[k]}"
-def two(s, sym, x, y, a, b, val=None, ref=None, rot=0, q=(), pre=None):
-    ref = ref or nx(pre or sym[0]); s.place(ref, sym, x, y, {"1": a, "2": b}, rot=rot, val=val, quiet=q); return ref
-n_ref.update(R=1, C=7, LED=1)
-def flag(s, net, x, y): pr.pwr += 1; s.place(f"#FLG{pr.pwr:03d}", "PWR_FLAG", x, y, {"1": net}, quiet="1", hide=True, tpos=((-2, -2.6), (-2, -2.6)))
-
 # ================================================================ power
-s = Sheet(pr, "power", "Power", "A4")
-s.text("TRUNK POWER: fuse, surge clamp, polarity diode", 4, 4)
-s.place("J1", "Phoenix_5", 8, 13, {"1": "", "2": "TRUNK_24V", "3": "GND", "4": "CANH", "5": "CANL"}, mir="y", quiet="23", val="Trunk", tpos=((-2, -4.2), (-2, -3.4)))
-two(s, "Fuse_1A", 15, 12, "TRUNK_24V", "FUSED", ref="F1", rot=90, q="12"); s.wire((10, 12), (13.5, 12)); s.wire((10, 13), (15, 13), (15, 16)); s.pw("GND", 15, 16); s.label("TRUNK_24V", 12, 12, 90); flag(s, "TRUNK_24V", 11, 12)
-two(s, "SMBJ28CA", 19, 14, "FUSED", "GND", ref="D2", rot=270, q="1"); s.wire((16.5, 12), (22, 12)); s.wire((19, 12), (19, 12.5)); s.label("FUSED", 17.5, 12, 90)
-s.place("D1", "SS110", 23.5, 12, {"2": "FUSED", "1": "+24V"}, rot=180, quiet="12")
-s.wire((25, 12), (39.5, 12)); s.pw("+24V", 27, 12); flag(s, "+24V", 38, 12)
-two(s, "C_100u_63V", 28.5, 14, "+24V", "GND", ref="C1", q="1"); s.wire((28.5, 12), (28.5, 12.5))
-two(s, "C_0805", 34.5, 14, "+24V", "GND", "100n 50V", q="1"); s.wire((34.5, 12), (34.5, 12.5))
-s.text("3.3 V CONVERTER: runs from the trunk or USB, whichever is higher", 40, 4)
-s.place("D3", "SS110", 41, 12, {"2": "+24V", "1": "VIN"}, rot=180, quiet="12")
-s.wire((42.5, 12), (59, 12)); s.label("VIN", 44, 12, 90); flag(s, "VIN", 56, 12)
-two(s, "C_2u2_100V", 46.5, 14, "VIN", "GND", ref="C2", q="1"); s.wire((46.5, 12), (46.5, 12.5))
-two(s, "C_0805", 53, 14, "VIN", "GND", "100n 100V", q="1"); s.wire((53, 12), (53, 12.5))
-s.place("U2", "LMR51606XFDBVR", 63, 14, {"5": "VIN", "4": "VIN", "2": "GND", "1": "CB", "6": "SW", "3": "FB"}, quiet="451" + "63", tpos=((-3, -5.6), (-3, -4.7)))
-s.wire((58, 12), (58, 14), (59, 14))
-two(s, "C_0805", 70, 12.5, "CB", "SW", "100n 50V", q="12"); s.wire((67, 11), (70, 11)); s.wire((67, 14), (74.5, 14))
-two(s, "L_33u", 76, 14, "SW", "+3V3", ref="L1", rot=90, q="12"); s.wire((77.5, 14), (102, 14))
-two(s, "R_0805", 80, 15.5, "+3V3", "FB", "31.6k 1%", q="12"); two(s, "R_0805", 80, 18.5, "FB", "GND", "10k 1%", q="1"); s.wire((67, 17), (80, 17)); s.label("FB", 72, 17, 90)
-two(s, "C_22u_25V", 86, 15.5, "+3V3", "GND", ref="C4", q="1"); two(s, "C_22u_25V", 91.5, 15.5, "+3V3", "GND", ref="C7", q="1")
-two(s, "SMF5.0A", 97, 15.5, "+3V3", "GND", ref="D7", rot=270, q="1"); s.pw("+3V3", 102, 14); flag(s, "+3V3", 100, 14)
-s.text("D7 holds 3.3 V down if U2 fails shorted", 84, 21, 1.5, False)
-s.text("USB POWER: feeds the converter only, never the 24 V side.", 4, 28)
-two(s, "SMF5.0A", 16, 36, "VBUS", "GND", ref="D8", rot=270, q="1"); s.wire((10, 34), (20.5, 34)); s.wire((16, 34), (16, 34.5)); s.label("VBUS", 10, 34, 180)
-two(s, "PTC_0A5", 22, 34, "VBUS", "VBUS_F", ref="F2", rot=90, q="12"); s.wire((23.5, 34), (40.5, 34)); s.label("VBUS_F", 25, 34, 90)
-two(s, "C_10u", 27, 36, "VBUS_F", "GND", "10u 50V", ref="C3", q="1"); s.wire((27, 34), (27, 34.5)); two(s, "R_0805", 34, 36, "VBUS_F", "GND", "1k", q="1"); s.wire((34, 34), (34, 34.5))
-s.place("D4", "SS16", 42, 34, {"2": "VBUS_F", "1": "VIN"}, rot=180, quiet="12"); s.wire((43.5, 34), (45, 34)); s.label("VIN", 45, 34, 0)
-s.text("Drains D4 leakage", 32, 40, 1.5, False)
-s.text("POWER LIGHT AND TEST PADS", 58, 28)
-two(s, "R_0805", 62, 34, "+3V3", "LED_PWR", "1k", q="2"); s.place("LED2", "LED_YG", 62, 37, {"2": "LED_PWR", "1": "GND"}, rot=90, quiet="2", val="PWR"); n_ref["LED"] = 2
-flag(s, "GND", 100, 34); s.wire((100, 34), (100, 35)); s.pw("GND", 100, 35)
+s = Sheet(pr, "power", "Power")
+s.section(2, 2, 74, 35, "24 V IN FROM THE TRUNK CABLE", "The base unit sends 24 V and CAN on one plug. F1 opens on a short circuit, D2 clips surges, and D1 blocks the supply if its two wires are swapped.")
+s.place("J1", "Phoenix_5", 9, 20, {"1": "", "2": "TRUNK_24V", "3": "GND", "4": "CANH", "5": "CANL"}, mir="y", val="Trunk", tpos=((-1, -4.2), (-1, -3.4)))
+s.note("1 shield|2 24 V|3 GND|4 CANH|5 CANL", 4, 25); s.note("The shield is grounded at the base unit only", 4, 30.5)
+s.wire((11, 20), (21, 20), (21, 23)); s.pw("GND", 21, 23)
+s.wire((11, 19), (24, 19)); s.label("TRUNK_24V", 12, 19); s.H("F1", "Fuse_1A", 24, 19, "TRUNK_24V", "FUSED"); s.note("1 A slow,|in a holder", 23.5, 21.6)
+s.wire((27, 19), (42, 19)); s.label("FUSED", 29, 19); s.V("D2", "SMBJ28CA", 36, 19, "FUSED", "GND"); s.note("Surge|clamp", 30.5, 20)
+s.H("D1", "SS110", 42, 19, "FUSED", "+24V", first="2"); s.note("Wrong polarity|goes no further", 41, 21.6)
+s.wire((45, 19), (70, 19)); s.pw("+24V", 70, 19); s.V("C1", "C_100u_63V", 54, 19, "+24V", "GND"); s.V("C8", "C_0805", 63, 19, "+24V", "GND", "100n 50V"); s.note("Store charge for the|converter and the outputs", 53, 25.3)
+s.section(78, 2, 78, 35, "5 V IN FROM USB", "Lets the processor run from a laptop. USB feeds the 3.3 V converter only, so it can never power the outputs.")
+s.label("VBUS", 85, 19, 180); s.wire((85, 19), (99, 19)); s.V("D8", "SMF5.0A", 91, 19, "VBUS", "GND"); s.note("Surge|clamp", 85.5, 20.5)
+s.H("F2", "PTC_0A5", 99, 19, "VBUS", "VBUS_F"); s.note("Resets itself", 98, 21.6); s.wire((102, 19), (132, 19)); s.label("VBUS_F", 104, 19)
+s.V("C3", "C_10u", 112, 19, "VBUS_F", "GND", "10u 50V"); s.V("R4", "R_0805", 123, 19, "VBUS_F", "GND", "1k"); s.note("Drains what leaks back|through D4", 120, 25.3)
+s.H("D4", "SS16", 132, 19, "VBUS_F", "VIN", first="2"); s.note("Keeps 24 V out|of the laptop", 131, 21.6); s.wire((135, 19), (143, 19)); s.label("VIN", 143, 19, 180); s.note("To the 3.3 V|converter", 144.5, 18.2)
+s.section(2, 39, 154, 38, "3.3 V CONVERTER", "Runs from the trunk or from USB, whichever is higher: D3 and D4 share the VIN wire. U2 steps VIN down to 3.3 V for the processor, the CAN chip, the display and the metering modules.")
+s.off = (0, -7); s.pw("+24V", 7, 60); s.wire((7, 60), (11, 60)); s.H("D3", "SS110", 11, 60, "+24V", "VIN", first="2"); s.wire((14, 60), (52, 60)); s.label("VIN", 17, 60)
+s.V("C2", "C_2u2_100V", 26, 60, "VIN", "GND"); s.V("C9", "C_0805", 38, 60, "VIN", "GND", "100n 100V"); s.note("Input capacitors, close to U2", 25, 66.3)
+s.place("U2", "LMR51606XFDBVR", 56, 62, {"5": "VIN", "4": "VIN", "2": "GND", "1": "CB", "6": "SW", "3": "FB"}, tpos=((-3, -5.6), (-3, -4.7))); s.wire((50, 60), (50, 62), (52, 62)); s.note("Pin 4 at VIN:|always on", 45, 64.5)
+s.wire((60, 59), (68, 59)); s.V("C10", "C_0805", 68, 59, "CB", "SW", "100n 50V"); s.wire((60, 62), (78, 62)); s.label("SW", 61, 62); s.note("Lifts the gate of the|switch inside U2", 69, 56)
+s.H("L1", "L_33u", 78, 62, "SW", "+3V3"); s.wire((81, 62), (145, 62)); s.wire((60, 65), (90, 65)); s.label("FB", 61.5, 65)
+s.V("R2", "R_0805", 90, 62, "+3V3", "FB", "31.6k 1%"); s.V("R3", "R_0805", 90, 66, "FB", "GND", "10k 1%"); s.wire((90, 65), (90, 66)); s.note("Set the voltage:|0.8 V x (1 + 31.6 / 10) = 3.33 V", 85, 72.5)
+s.V("C4", "C_22u_25V", 108, 62, "+3V3", "GND"); s.V("C7", "C_22u_25V", 119, 62, "+3V3", "GND"); s.note("Smooth the output", 110, 68.3)
+s.V("D7", "SMF5.0A", 131, 62, "+3V3", "GND"); s.note("Holds 3.3 V down if|U2 fails shorted", 130, 68.3); s.pw("+3V3", 145, 62)
+s.off = (0, 0); s.section(2, 79, 40, 25, "POWER LIGHT", "Lit whenever the 3.3 V is there.")
+s.off = (0, -6); s.V("R5", "R_0805", 12, 94, "+3V3", "LED_PWR", "1k"); s.V("LED2", "LED_YG", 12, 98, "LED_PWR", "GND", "PWR", first="2", tpos=None); s.wire((12, 97), (12, 98))
+s.off = (0, 0); s.section(44, 79, 68, 25, "FOR THE SOFTWARE CHECK", "These flags tell KiCad which nets are supplied. They are not parts.", True)
+s.off = (0, -7)
+for k, n in enumerate(("TRUNK_24V", "VIN", "+24V", "+3V3", "GND")):
+    x = 49+12*k; s.flag(n, x, 98); s.wire((x, 98), (x+(4 if n in POWER else 6), 98))
+    if n in POWER: s.pw(n, x+4, 98)
+    else: s.label(n, x+6, 98, 180)
 
 # ================================================================ processor
-s = Sheet(pr, "processor", "Processor and USB", "A4")
-s.text("PROCESSOR", 4, 4)
+s = Sheet(pr, "processor", "Processor and USB")
+s.section(2, 2, 72, 64, "PROCESSOR", "ESP32-S3 module with 8 MB of flash. The firmware leaves its radio off. The words beside each pin say what it is for. IO3, IO45 and IO46 set how the chip starts, so they must stay open.")
 # the antenna points up and the rail pins are on the module's left, so pins 4 to 12 carry the bus, 15 to 26 the watchdog, CAN and light, 27 to 40 the buttons and test header
 # MASTER_SENSE must stay on GPIO1 to 10
 N = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN", "13": "USB_DN", "14": "USB_DP", "27": "BOOT", "36": "UART_RX", "37": "UART_TX",
      "4": "CMD3", "5": "SDA", "6": "SCL", "7": "FB0_IN", "8": "FB1_IN", "9": "FB2_IN", "10": "FB3_IN", "11": "CMD0", "12": "CMD1", "17": "CMD2", "18": "MASTER_SENSE", "19": "HEARTBEAT", "20": "CAN_TX", "21": "CAN_RX",
      "22": "RGB_R", "23": "RGB_G", "24": "RGB_B", "28": "BTN3", "29": "BTN2", "30": "BTN1", "31": "BTN0", **{k: "" for k in ("15", "16", "25", "26", "32", "33", "34", "35", "38", "39")}}
-s.place("U1", "ESP32-S3-WROOM-1-N8", 34, 26, N, tpos=((2, -11.6), (2, -10.7)))
-s.text("Pins IO3, IO45 and IO46 set the start-up mode. Leave them open.", 22, 42, 1.5, False)
-two(s, "C_10u", 50, 12, "+3V3", "GND", "10u"); two(s, "C_0805", 57, 12, "+3V3", "GND", "100n")
-s.text("RESET AND BOOT", 64, 4)
-two(s, "R_0805", 68, 12, "+3V3", "EN", "10k", q="2"); two(s, "C_0805", 68, 16, "EN", "GND", "1u", q="1"); s.wire((68, 13.5), (68, 14.5)); s.wire((68, 14), (74, 14)); s.label("EN", 71, 14, 90)
-s.place("S2", "SW_Button", 76, 14, {"1": "EN", "2": "GND"}, quiet="1", val="RESET")
-two(s, "R_0805", 86, 12, "+3V3", "BOOT", "10k", q="2"); s.wire((86, 13.5), (86, 14), (92, 14)); s.label("BOOT", 89, 14, 90); s.place("S1", "SW_Button", 94, 14, {"1": "BOOT", "2": "GND"}, quiet="1", val="BOOT")
-s.text("USB: programming and logs", 64, 24)
+s.place("U1", "ESP32-S3-WROOM-1-N8", 38, 27, N, tpos=((2, -12.4), (2, -11.6)), notes={"3": "reset", "27": "start-up mode", "4": "turn on circuit 3", "11": "turn on circuit 0", "12": "turn on circuit 1", "17": "turn on circuit 2", "5": "display and meters", "6": "display and meters",
+    "7": "contactor 0 is closed", "8": "contactor 1 is closed", "9": "contactor 2 is closed", "10": "contactor 3 closed", "18": "master switch on?", "19": "to the watchdog", "20": "send", "21": "receive", "22": "status light, red", "23": "status light, green", "24": "status light, blue",
+    "28": "door button 3", "29": "door button 2", "30": "door button 1", "31": "door button 0", "13": "programming", "14": "programming", "36": "test header", "37": "test header"})
+s.para(["Lines that end in _IN come through a filter on another page.", "HEARTBEAT must keep changing, or the watchdog turns every output off.", "CMD0 to CMD3 go to the metering modules through the rail bus. High turns a circuit's relay on."], 4, 51, 68)
+s.section(2, 68, 34, 26, "SUPPLY FILTER", "Close to the module's 3.3 V pin.")
+s.off = (-74, 64); s.pw("+3V3", 84, 15); s.wire((84, 15), (97, 15)); s.V("C11", "C_10u", 84, 15, "+3V3", "GND", "10u"); s.V("C12", "C_0805", 97, 15, "+3V3", "GND", "100n")
+s.off = (0, 0); s.section(76, 2, 80, 28, "RESET AND BOOT BUTTONS", "Hold BOOT, then press RESET, to load firmware by hand. USB normally does it by itself.")
+s.off = (-26, -2); s.V("R6", "R_0805", 118, 13, "+3V3", "EN", "10k"); s.wire((118, 16), (118, 18)); s.V("C13", "C_0805", 118, 18, "EN", "GND", "1u"); s.wire((118, 17), (126, 17)); s.wire((114, 17), (118, 17)); s.label("EN", 114, 17, 180)
+s.place("S2", "SW_Button", 128, 17, {"1": "EN", "2": "GND"}, val="RESET", tpos=((-1, -2.1), (-1, 1.1))); s.wire((130, 17), (132, 17), (132, 19)); s.pw("GND", 132, 19); s.note("Holds reset until|3.3 V is steady", 121, 22.5)
+s.off = (-14, -2); s.V("R7", "R_0805", 138, 13, "+3V3", "BOOT", "10k"); s.wire((138, 16), (138, 17), (146, 17)); s.wire((134, 17), (138, 17)); s.label("BOOT", 134, 17, 180); s.place("S1", "SW_Button", 148, 17, {"1": "BOOT", "2": "GND"}, val="BOOT", tpos=((-1, -2.1), (-1, 1.1))); s.wire((150, 17), (152, 17), (152, 19)); s.pw("GND", 152, 19)
+s.off = (0, 0); s.section(76, 32, 80, 34, "USB SOCKET", "For programming and logs. D6 takes static on the data wires. R8 and R9 tell the laptop to supply 5 V.")
 J = {k: "GND" for k in ("A1", "A12", "B1", "B12", "SH")}; J.update({k: "VBUS" for k in ("A4", "A9", "B4", "B9")}); J.update(A5="CC1", B5="CC2", A6="USBC_DP", B6="USBC_DP", A7="USBC_DN", B7="USBC_DN", A8="", B8="")
-s.place("J5", "USB_C", 70, 38, J, tpos=((-4, -8.8), (-4, -8)))
-two(s, "R_0805", 84, 34, "CC1", "GND", "5.1k"); two(s, "R_0805", 91, 34, "CC2", "GND", "5.1k")
-s.place("D6", "USBLC6-2SC6", 90, 44, {"1": "USBC_DP", "6": "USB_DP", "3": "USBC_DN", "4": "USB_DN", "2": "GND", "5": "VBUS"}, tpos=((3, -3), (3, -2.1)))
-s.text("STATUS LIGHT", 4, 48)
-s.place("LED1", "GL5050RGB01-A", 26, 56, {"4": "RGB_RA", "6": "RGB_GA", "2": "RGB_BA", "3": "GND", "5": "GND", "1": "GND"}, quiet="462135", tpos=((-2, -3.8), (-2, -2.9)))
-for (net, a, v), y in zip((("RGB_R", "RGB_RA", "470"), ("RGB_G", "RGB_GA", "150"), ("RGB_B", "RGB_BA", "150")), (52, 56, 60)):
-    two(s, "R_0805", 13, y, net, a, v, rot=90, q="2")
-s.wire((14.5, 52), (18, 52), (18, 55), (23, 55)); s.wire((14.5, 56), (23, 56)); s.wire((14.5, 60), (18, 60), (18, 57), (23, 57))
-s.wire((29, 55), (31, 55), (31, 58)); s.wire((29, 56), (31, 56)); s.wire((29, 57), (31, 57)); s.pw("GND", 31, 58)
-s.text("Green and blue have little headroom at 3.3 V: check brightness", 6, 64, 1.5, False)
-s.text("TEST HEADER: fit one if you need it", 52, 48)
-s.place("J7", "Header_Test", 62, 56, dict(zip("123456", ("+3V3", "UART_TX", "UART_RX", "HEARTBEAT", "GND", "MASTER"))), tpos=((2, -.5), (2, .4)))
+s.off = (2, -2); s.place("J5", "USB_C", 84, 52, J, val="USB-C", tpos=((-4, -9), (-4, -8.1)))
+s.wire((90, 46), (92, 46), (92, 42), (138, 42)); s.label("VBUS", 138, 42)
+s.wire((90, 48), (96, 48), (96, 45), (102, 45)); s.label("CC1", 97.5, 45); s.H("R8", "R_0805", 102, 45, "CC1", "GND", "5.1k"); s.wire((90, 49), (102, 49)); s.label("CC2", 97.5, 49); s.H("R9", "R_0805", 102, 49, "CC2", "GND", "5.1k"); s.wire((105, 45), (109, 45), (109, 50)); s.wire((105, 49), (109, 49)); s.pw("GND", 109, 50)
+s.wire((90, 51), (92, 51), (92, 52), (90, 52)); s.wire((90, 53), (92, 53), (92, 54), (90, 54))
+s.wire((92, 52), (119, 52), (119, 56), (123, 56)); s.label("USBC_DN", 94, 52); s.wire((92, 54), (117, 54), (117, 55), (123, 55)); s.label("USBC_DP", 94, 54)
+s.place("D6", "USBLC6-2SC6", 125, 55, {"1": "USBC_DP", "6": "USB_DP", "3": "USBC_DN", "4": "USB_DN", "2": "GND", "5": "VBUS"}, tpos=((1.6, -2.6), (1.6, -1.8))); s.wire((125, 53), (125, 42))
+s.wire((127, 55), (138, 55)); s.wire((127, 56), (136, 56), (136, 57), (138, 57)); s.label("USB_DP", 138, 55); s.label("USB_DN", 138, 57); s.note("To the processor", 138, 58.8)
+s.off = (0, 0); s.section(76, 68, 80, 26, "STATUS LIGHT", "One red, green and blue light. Each colour has its own resistor.")
+s.off = (8, -1)
+for (net, a, v, r), y in zip((("RGB_R", "RGB_RA", "470", "R10"), ("RGB_G", "RGB_GA", "150", "R11"), ("RGB_B", "RGB_BA", "150", "R12")), (78, 83, 88)): s.H(r, "R_0805", 87, y, net, a, v)
+s.wire((90, 78), (95, 78), (95, 82), (101, 82)); s.wire((90, 83), (101, 83)); s.wire((90, 88), (95, 88), (95, 84), (101, 84))
+s.place("LED1", "GL5050RGB01-A", 104, 83, {"4": "RGB_RA", "6": "RGB_GA", "2": "RGB_BA", "3": "GND", "5": "GND", "1": "GND"}, tpos=((-2, -3.8), (-2, -2.9)))
+s.wire((107, 82), (110, 82), (110, 86)); s.wire((107, 83), (110, 83)); s.wire((107, 84), (110, 84)); s.pw("GND", 110, 86); s.note("Green and blue have little|headroom at 3.3 V", 98, 90.2)
+s.off = (0, 0); s.section(38, 68, 36, 26, "TEST HEADER, NOT FITTED", "Solder one on to probe the board.", True)
+s.off = (-84, -1); s.place("J7", "Header_Test", 138, 82, dict(zip("123456", ("+3V3", "UART_TX", "UART_RX", "HEARTBEAT", "GND", "MASTER"))), tpos=((-.5, -4.2), (-.5, -3.4)), val="Test", plain=True); s.note("1 supply|2 log out|3 log in|4 heartbeat|5 ground|6 output supply", 141, 79.4)
 
 # ================================================================ CAN
-s = Sheet(pr, "can", "CAN", "A4")
-s.text("CAN TRUNK: surge clamps at the connector. R1 and C32 absorb echoes, so each box can have its own cable from the base unit. Run at 50 kbit/s.", 4, 4)
-s.place("U4", "TCAN3414DR", 28, 22, {"1": "CAN_TX", "4": "CAN_RX", "8": "GND", "5": "GND", "3": "+3V3", "2": "GND", "7": "CANH", "6": "CANL"}, quiet=("7", "6", "8", "5"), tpos=((2.5, -5.6), (2.5, -4.7)))
-s.wire((24, 23), (22, 23), (22, 26)); s.wire((24, 24), (22, 24)); s.pw("GND", 22, 26)
-s.wire((32, 21), (62, 21)); s.wire((32, 23), (62, 23)); s.label("CANH", 62, 21, 0); s.label("CANL", 62, 23, 0)
-two(s, "C_4n7_TH", 40, 16, "CANH", "TERM", ref="C32", rot=90, q="12"); s.wire((38.5, 16), (37, 16), (37, 21))
-two(s, "R_1206", 46, 18.5, "TERM", "CANL", "120 0.25W", ref="R1", q="12"); s.wire((41.5, 16), (46, 16), (46, 17)); s.wire((46, 20), (46, 23))
-two(s, "SMBJ33CA", 51, 26, "CANH", "GND", ref="D5", rot=270, q="1"); s.wire((51, 21), (51, 24.5)); two(s, "SMBJ33CA", 57, 26, "CANL", "GND", ref="D9", rot=270, q="1"); s.wire((57, 23), (57, 24.5))
-two(s, "C_10u", 10, 14, "+3V3", "GND", "10u"); two(s, "C_0805", 17, 14, "+3V3", "GND", "100n")
-s.text("CAN LIGHT: on while anyone is talking", 4, 38)
-s.place("Q6", "MMBT5401", 18, 48, {"1": "CANLED_B", "2": "+3V3", "3": "CANLED_C"}, mir="x", quiet="13"); two(s, "R_0805", 12.5, 48, "CAN_RX", "CANLED_B", "10k", rot=90, q="2"); s.wire((14, 48), (16, 48))
-two(s, "R_0805", 19, 52.5, "CANLED_C", "CANLED_A", "1k", q="12"); s.wire((19, 50), (19, 51)); s.place(nx("LED"), "LED_YG", 19, 56, {"2": "CANLED_A", "1": "GND"}, rot=90, quiet="2", val="CAN"); s.wire((19, 54), (19, 54.5))
-n_ref["Q"] = 6
+s = Sheet(pr, "can", "CAN")
+s.section(2, 2, 50, 44, "CAN CHIP", "U4 turns the processor's send and receive signals into the two CAN wires, and back.")
+s.pw("+3V3", 27, 13); s.wire((27, 13), (45, 13)); s.wire((27, 13), (27, 21)); s.V("C14", "C_10u", 36, 13, "+3V3", "GND", "10u"); s.V("C15", "C_0805", 45, 13, "+3V3", "GND", "100n")
+s.place("U4", "TCAN3414DR", 27, 25, {"1": "CAN_TX", "4": "CAN_RX", "8": "GND", "5": "GND", "3": "+3V3", "2": "GND", "7": "CANH", "6": "CANL"}, tpos=((-11, -4.4), (-11, -3.6)))
+s.wire((23, 26), (20, 26), (20, 29)); s.wire((23, 27), (20, 27)); s.pw("GND", 20, 29); s.note("Pins 5 and 8 low:|always awake", 6, 27.5)
+s.wire((31, 24), (36, 24), (36, 20), (141, 20)); s.wire((31, 26), (36, 26), (36, 32), (141, 32))
+s.section(54, 2, 36, 44, "ECHO ABSORBER", "Every box has its own cable from the base unit, so signals echo from the far ends. C32 and R1 soak up the echoes without loading the bus at rest.", True)
+s.V("C32", "C_4n7_TH", 70, 20, "CANH", "TERM"); s.wire((70, 23), (70, 29)); s.V("R1", "R_1206", 70, 29, "TERM", "CANL", "120 0.25W")
+s.section(92, 2, 34, 44, "SURGE CLAMPS", "One from each wire to GND, next to the connector.")
+s.V("D5", "SMBJ33CA", 101, 20, "CANH", "GND"); s.V("D9", "SMBJ33CA", 112, 32, "CANL", "GND")
+s.section(128, 2, 28, 44, "TRUNK CABLE", "CANH and CANL go to plug J1 on the Power page.")
+s.label("CANH", 141, 20); s.label("CANL", 141, 32); s.note("One twisted pair,|50 kbit/s", 131, 25)
+s.section(2, 48, 74, 46, "CAN LIGHT", "Lit while anyone is talking. CAN_RX goes low for each 0 on the bus, which turns Q6 on.")
+s.label("CAN_RX", 18, 66, 180); s.H("R13", "R_0805", 18, 66, "CAN_RX", "CANLED_B", "10k"); s.wire((21, 66), (29, 66)); s.place("Q6", "MMBT5401", 31, 66, {"1": "CANLED_B", "2": "+3V3", "3": "CANLED_C"}, mir="x"); s.wire((32, 64), (32, 60)); s.pw("+3V3", 32, 60)
+s.wire((32, 68), (32, 72)); s.V("R14", "R_0805", 32, 72, "CANLED_C", "CANLED_A", "1k"); s.wire((32, 75), (32, 78)); s.V("LED3", "LED_YG", 32, 78, "CANLED_A", "GND", "CAN", first="2"); s.note("Dark means a quiet bus:|check the cable and the base unit", 42, 65)
+s.section(78, 48, 78, 46, "HOW THE CAN NETWORK IS WIRED", "", True)
+s.para(["Star: each remote unit has its own cable to the base unit. Nothing is chained from box to box.", "CAN is normally one line with a 120 ohm resistor at each end. A star has more ends than that, so it needs a slow speed and an echo absorber in every box.", "50 kbit/s gives echoes time to die out before each bit is read.", "The numbers and the longest cable are in the remote unit design document, and sim/can_star.py simulates them."], 80, 52, 74)
 
-# ================================================================ outputs
-s = Sheet(pr, "outputs", "Outputs", "A3")
-s.text("MASTER SWITCH: on only while the watchdog sees the heartbeat. Feeds the outputs of all the metering modules.", 4, 4)
-ox, oy = 14, 12
-s.pw("+24V", ox, oy-1); s.wire((ox, oy-1), (ox, oy+1.5)); s.wire((ox, oy), (ox+6, oy), (ox+6, oy+.5))
-s.place("Q1", "BCX53-16", ox+1, oy+3.5, {"3": "+24V", "1": "MASTER_B", "2": "MASTER"}, rot=180, quiet="312", tpos=((-7, -.6), (-7, .4)))
-two(s, "R_0805", ox+6, oy+2, "+24V", "MASTER_B", "10k", q="12"); s.wire((ox+3, oy+3.5), (ox+6, oy+3.5), (ox+6, oy+4.5))
-two(s, "R_3k3_1210", ox+6, oy+6, "MASTER_B", "MASTER_D", q="12"); s.wire((ox+6, oy+7.5), (ox+6, oy+9))
-s.place(nx("Q"), "MMBT5551", ox+5, oy+11, {"1": "MASTER_DB", "3": "MASTER_D", "2": "GND"}, quiet="13")
-two(s, "R_0805", ox-1.5, oy+11, "WD_OK", "MASTER_DB", "4.7k", rot=90, q="2"); s.wire((ox, oy+11), (ox+3, oy+11)); two(s, "R_0805", ox+1.5, oy+13.5, "MASTER_DB", "GND", "47k", q="1"); s.wire((ox+1.5, oy+11), (ox+1.5, oy+12))
-s.wire((ox, oy+5.5), (ox, oy+7.5), (ox-3, oy+7.5)); s.label("MASTER", ox-3, oy+7.5, 180)
-two(s, "R_0805", ox+16, oy+2, "MASTER", "MASTER_DIV", "100k", q="2"); two(s, "R_0805", ox+16, oy+6, "MASTER_DIV", "GND", "10k", q="1"); s.wire((ox+16, oy+3.5), (ox+16, oy+4.5)); s.wire((ox+16, oy+4), (ox+18.5, oy+4)); two(s, "R_0805", ox+20, oy+4, "MASTER_DIV", "MASTER_SENSE", "10k", ref="R93", rot=90, q="12"); s.wire((ox+21.5, oy+4), (ox+26, oy+4)); s.label("MASTER_SENSE", ox+26, oy+4, 0)
-two(s, "C_0805", ox+24, oy+6, "MASTER_SENSE", "GND", "100n", q="1"); s.wire((ox+24, oy+4), (ox+24, oy+4.5))
-s.text("R93 protects the processor if a 100k resistor shorts", ox+3, oy+19)
+# ================================================================ watchdog and master switch
+s = Sheet(pr, "safety", "Watchdog and master switch")
+s.section(2, 2, 48, 46, "PROTECTED SUPPLY AND HEARTBEAT", "R92, D11 and R98 keep U5 alive if the 3.3 V fails high, so it still turns the outputs off when the processor dies.")
+s.pw("+3V3", 6, 15); s.H("R92", "R_0805", 8, 15, "+3V3", "WD_3V3", "220"); s.wire((6, 15), (8, 15)); s.wire((11, 15), (41, 15)); s.label("WD_3V3", 12, 15); s.V("D11", "BZT52C5V1", 19, 15, "WD_3V3", "GND"); s.V("C21", "C_0805", 28, 15, "WD_3V3", "GND", "100n"); s.flag("WD_3V3", 35, 15)
+s.place("U5", "74HC123D", 41, 23, {"16": "WD_3V3", "8": "GND"}, unit=3, tpos=((3.5, 0), (3.5, 1)), hideval=True); s.wire((41, 15), (41, 18)); s.note("U5's supply pins", 38, 31.5)
+s.label("HEARTBEAT", 13, 36, 180); s.H("R98", "R_0805", 13, 36, "HEARTBEAT", "HEARTBEAT_WD", "1k"); s.wire((16, 36), (32, 36)); s.label("HEARTBEAT_WD", 32, 36, 180); s.V("R55", "R_0805", 20, 36, "HEARTBEAT_WD", "GND", "10k"); s.note("Holds the line low while|the processor restarts", 25, 38)
+def timer(unit, x, ps, C, R, a, b, clr, q, sec, title, text):
+    A, B, CLR, QN, Q, CX, RC = ps; y = 29; s.section(*sec, title, text)
+    s.place("U5", "74HC123D", x, y, {A: "GND", B: "HEARTBEAT_WD", CLR: clr, QN: "", Q: q, CX: a, RC: b}, unit=unit, tpos=((-3, -4.8), (-3, -4)))
+    s.V(R, "R_0805", x-16, 14, "WD_3V3", b, "110k 1%"); s.wire((x-16, 17), (x-16, 21)); s.V(C, "C_1u_50V", x-16, 21, b, a); s.wire((x-16, 19), (x-8, 19), (x-8, y-2), (x-5, y-2)); s.wire((x-16, 24), (x-16, y-1), (x-5, y-1))
+    s.wire((x-5, y+1), (x-18, y+1), (x-18, y+3)); s.pw("GND", x-18, y+3); s.wire((x-5, y+2), (x-14, y+2)); s.label("HEARTBEAT_WD", x-14, y+2); s.note("Set the time", x-14.5, 25.2)
+timer(1, 84, ("1", "2", "3", "4", "13", "14", "15"), "C5", "R53", "WD_C1", "WD_RC1", "WD_3V3", "WD_FIRST", (52, 2, 50, 46), "FIRST TIMER", "Each heartbeat starts it again. If the heartbeat stops, WD_FIRST goes low after 25 to 87 ms.")
+timer(2, 137, ("9", "10", "11", "12", "5", "6", "7"), "C6", "R54", "WD_C2", "WD_RC2", "WD_FIRST", "WD_OK", (104, 2, 52, 46), "SECOND TIMER", "Works the same way, and the first one also holds it off. One bad timing part cannot keep the outputs on.")
+s.wire((84, 34), (84, 37), (90, 37)); s.label("WD_3V3", 90, 37, 180); s.wire((89, 27), (99, 27), (99, 42), (137, 42), (137, 34)); s.label("WD_FIRST", 90, 27); s.wire((142, 27), (147, 27)); s.label("WD_OK", 147, 27, 180); s.note("To the master|switch", 143, 28.5)
+s.section(2, 50, 62, 44, "MASTER SWITCH", "Feeds 24 V to the outputs of all the metering modules, and only while WD_OK is high. With it off, no contactor can be held on by this board or by a module.")
+s.pw("+24V", 34, 60); s.wire((34, 60), (43, 60), (43, 64)); s.V("R15", "R_0805", 34, 60, "+24V", "MASTER_B", "10k"); s.wire((34, 63), (34, 67)); s.wire((34, 66), (40, 66)); s.place("Q1", "BCX53-16", 42, 66, {"3": "+24V", "1": "MASTER_B", "2": "MASTER"}, mir="x")
+s.V("R16", "R_3k3_1210", 34, 67, "MASTER_B", "MASTER_D"); s.wire((34, 70), (34, 76)); s.place("Q7", "MMBT5551", 33, 78, {"1": "MASTER_DB", "3": "MASTER_D", "2": "GND"})
+s.wire((8, 78), (13, 78)); s.label("WD_OK", 8, 78); s.H("R17", "R_0805", 13, 78, "WD_OK", "MASTER_DB", "4.7k"); s.wire((16, 78), (31, 78)); s.V("R18", "R_0805", 22, 78, "MASTER_DB", "GND", "47k"); s.note("Keeps Q7 off when nothing drives it", 10, 85)
+s.wire((43, 68), (43, 72), (52, 72)); s.label("MASTER", 52, 72); s.note("Switched 24 V, to|the rail bus", 46, 74)
+s.section(66, 50, 50, 44, "MASTER CHECK", "Lets the processor see whether the master switch is really on: 24 V reads as 2.2 V. R93 protects the processor if R19 shorts.")
+s.label("MASTER", 78, 63, 180); s.wire((78, 63), (83, 63)); s.V("R19", "R_0805", 83, 63, "MASTER", "MASTER_DIV", "100k"); s.wire((83, 66), (83, 70)); s.V("R20", "R_0805", 83, 70, "MASTER_DIV", "GND", "10k"); s.wire((83, 68), (90, 68)); s.H("R93", "R_0805", 90, 68, "MASTER_DIV", "MASTER_SENSE", "10k"); s.wire((93, 68), (104, 68)); s.V("C16", "C_0805", 98, 68, "MASTER_SENSE", "GND", "100n"); s.label("MASTER_SENSE", 104, 68)
+s.section(118, 50, 38, 44, "WHAT TURNS THE OUTPUTS OFF", "", True)
+s.para(["The processor stops or restarts: the heartbeat stops.", "Either timer runs out.", "The 3.3 V supply is lost.", "The trunk cable is cut or its fuse opens.", "The processor drops a CMD line. That turns off one circuit only, on its metering module."], 120, 54, 34)
 
-# ================================================================ the rail bus
-s = Sheet(pr, "bus", "Rail bus", "A4")
-s.text("RAIL BUS: one plug-in module per circuit. Contacts 1 to 14 reach every module. 15 and 16 number the modules, starting at 0 next to this board.", 4, 4)
+# ================================================================ the rail bus and the display
+s = Sheet(pr, "bus", "Rail bus and display")
+s.section(2, 2, 78, 50, "RAIL BUS", "J2 plugs into the connector in the DIN rail, and so does each metering module. Contacts 1 to 14 reach every module. 15 and 16 number the modules, starting at 0 next to this board.")
 # contact numbers of the rail connector, from the BC data sheet, figure 11. Seen from the front with the rail lying down, the left contact of each pair comes first. ../metering uses the same table
 CONTACTS = (("2", "1"), ("4", "3"), ("5", "6"), ("7", "8"), ("10", "9"), ("12", "11"), ("14", "13"), ("15a", "15b"), ("16a", "16b"))
 BUS = {"1": "MASTER", "2": "IN_COM", "3": "GND", "4": "CMD3", "5": "LID_3V3", "6": "SDA", "7": "SCL", "8": "FB0", "9": "FB1", "10": "FB2", "11": "FB3", "12": "CMD0", "13": "CMD1", "14": "CMD2", "15a": "", "15b": "GND", "16a": "", "16b": "GND"}
-s.place("J2", "Rail_Pins", 22, 16, {str(2*k+1+b): BUS[CONTACTS[k][1-b]] for k in range(9) for b in (0, 1)}, tpos=((-1, -6.4), (-1, -5.5)))
-s.text("FEEDBACK: low means the contactor's contact is closed. About 10 ms of filtering. The isolators are on the modules.", 4, 30)
+SAY = {"1": "switched 24 V for the outputs", "2": "24 V for the contacts", "3": "ground", "4": "turn on circuit 3", "5": "3.3 V for the modules", "6": "I2C data", "7": "I2C clock", "8": "contactor 0 feedback", "9": "contactor 1 feedback", "10": "contactor 2 feedback", "11": "contactor 3 feedback", "12": "turn on circuit 0", "13": "turn on circuit 1", "14": "turn on circuit 2", "15b": "number wire 0: starts at 0", "16b": "number wire 1: starts at 0"}
+pin = {str(2*k+1+b): CONTACTS[k][1-b] for k in range(9) for b in (0, 1)}
+s.place("J2", "Rail_Pins", 40, 26, {p: BUS[c] for p, c in pin.items()}, val="Rail bus", tpos=((-1, -6.2), (-1, -5.4)), plain=True, notes={p: f"{SAY[c]} ({c})" for p, c in pin.items() if BUS[c]})
+s.note("The number in brackets is the contact in the rail. The numbers at J2 are the pins on this board. J2 is fitted on the back.", 4, 36, 72)
+s.section(82, 2, 74, 50, "FEEDBACK FILTERS", "Low means the contactor's own contact is closed. The isolators are on the metering modules. Each filter takes about 10 ms.")
 for k in range(4):
-    x = 10+26*k; two(s, "R_0805", x, 40, "+3V3", f"FB{k}", "10k", ref=f"R{21+k}"); two(s, "R_0805", x+7, 40, f"FB{k}", f"FB{k}_IN", "10k", ref=f"R{25+k}"); two(s, "C_0805", x+14, 40, f"FB{k}_IN", "GND", "1u", ref=f"C{17+k}")
-n_ref.update(R=52, C=20, LED=3)
+    y = 14+10*k; s.label(f"FB{k}", 93, y, 180); s.wire((93, y), (110, y)); s.V(f"R{21+k}", "R_0805", 99, y-3, "+3V3", f"FB{k}", "10k"); s.H(f"R{25+k}", "R_0805", 110, y, f"FB{k}", f"FB{k}_IN", "10k"); s.wire((113, y), (132, y)); s.V(f"C{17+k}", "C_0805", 122, y, f"FB{k}_IN", "GND", "1u"); s.label(f"FB{k}_IN", 132, y)
+s.section(2, 54, 100, 40, "DISPLAY AND I2C", "The door display and the metering modules share two data wires and one protected supply. F4 opens if a door cable is pinched, and resets itself. D10 takes static from the door.")
+s.pw("+3V3", 7, 68); s.wire((7, 68), (9, 68)); s.H("F4", "PTC_0A2", 9, 68, "+3V3", "LID_3V3"); s.wire((12, 68), (24, 68)); s.V("C31", "C_0805", 19, 68, "LID_3V3", "GND", "100n"); s.label("LID_3V3", 24, 68)
+s.label("SDA", 38, 78, 180)
+s.wire((38, 78), (58, 78)); s.wire((41, 79), (58, 79)); s.wire((41, 79), (41, 82), (38, 82)); s.label("SCL", 38, 82, 180)
+s.V("R90", "R_0805", 45, 73, "+3V3", "SDA", "4.7k"); s.wire((45, 76), (45, 78)); s.V("R91", "R_0805", 53, 73, "+3V3", "SCL", "4.7k"); s.wire((53, 76), (53, 79)); s.note("Pull both lines up", 44, 81)
+s.place("D10", "USBLC6-2SC6", 60, 78, {"1": "SDA", "6": "SDA", "3": "SCL", "4": "SCL", "2": "GND", "5": "+3V3"}, tpos=((1.6, -2.6), (1.6, -1.8))); s.wire((58, 78), (84, 78)); s.wire((58, 79), (84, 79))
+s.place("J4", "KK_4", 86, 77, {"1": "LID_3V3", "2": "GND", "3": "SDA", "4": "SCL"}, val="Display", tpos=((-.5, -3.2), (-.5, -2.4)), plain=True); s.note("1 supply|2 ground|3 data|4 clock", 88, 76)
+s.section(104, 54, 52, 40, "HOW THE MODULES GET THEIR NUMBERS", "", True)
+s.para(["This board ties both number wires to GND, which reads as 0.", "Each module reads the two wires, then passes the next number to the module after it.", "Nothing has to be set by hand, and a module keeps its number as long as it keeps its place.", "The firmware checks that the numbers run on without a gap or a repeat."], 106, 58, 48)
 
-# ================================================================ watchdog
-s = Sheet(pr, "watchdog", "Watchdog", "A4")
-s.text("WATCHDOG: WD_OK stays high only while HEARTBEAT keeps changing. Times out in 25 to 87 ms.", 4, 4)
-s.text("Either half timing out turns the outputs off, so one bad timing part cannot hold them on.", 4, 7, 1.5, False)
-def half(ref, unit, x, y, ps, clr, q, C, a, b):
-    A, B, CLR, QN, Q, CX, RC = ps
-    s.place(ref, "74HC123D", x, y, {A: "GND", B: "HEARTBEAT_WD", CLR: clr, QN: "", Q: q, CX: a, RC: b}, unit=unit, quiet=(CX, RC, A, B) + ((CLR,) if clr == "WD_3V3" else ()), tpos=((-3, -4.7), (-3, -3.8)))
-    s.wire((x-5, y-1), (x-14, y-1)); s.wire((x-5, y-2), (x-7, y-2), (x-7, y-4), (x-14, y-4))
-    two(s, "C_1u_50V", x-14, y-2.5, b, a, ref=C, q="12"); two(s, "R_0805", x-14, y-6.5, "WD_3V3", b, "110k 1%", q="2"); s.wire((x-14, y-5), (x-14, y-4))
-    s.wire((x-5, y+1), (x-14, y+1), (x-14, y+3)); s.pw("GND", x-14, y+3); s.wire((x-5, y+2), (x-7, y+2)); s.label("HEARTBEAT_WD", x-7, y+2, 180)
-    if clr == "WD_3V3": s.wire((x, y+5), (x, y+6), (x+4, y+6)); s.label("WD_3V3", x+4, y+6, 0)
-half("U5", 1, 26, 24, ("1", "2", "3", "4", "13", "14", "15"), "WD_3V3", "WD_FIRST", "C5", "WD_C1", "WD_RC1")
-half("U5", 2, 66, 24, ("9", "10", "11", "12", "5", "6", "7"), "WD_FIRST", "WD_OK", "C6", "WD_C2", "WD_RC2")
-s.place("U5", "74HC123D", 24, 48, {"16": "WD_3V3", "8": "GND"}, unit=3, tpos=((2.5, -.5), (2.5, .5))); two(s, "C_0805", 36, 48, "WD_3V3", "GND", "100n")
-two(s, "R_0805", 46, 48, "HEARTBEAT_WD", "GND", "10k"); s.text("Holds the heartbeat low during reset", 34, 55, 1.5, False)
-two(s, "R_0805", 60, 48, "+3V3", "WD_3V3", "220", ref="R92"); two(s, "BZT52C5V1", 70, 48, "WD_3V3", "GND", ref="D11", rot=270); flag(s, "WD_3V3", 24, 43); two(s, "R_0805", 84, 48, "HEARTBEAT", "HEARTBEAT_WD", "1k", ref="R98")
-s.text("R92, D11 and R98 keep this chip alive if the 3.3 V supply fails high,", 56, 58, 1.5, False); s.text("so it still turns the outputs off when the processor dies.", 56, 60, 1.5, False)
+# ================================================================ buttons
+s = Sheet(pr, "inputs", "Door buttons")
+s.section(2, 2, 44, 92, "BUTTON PLUG", "Each door button joins COM, which carries 24 V, to its own wire. F3 opens if a wire touches metal, and resets itself.")
+s.V("F3", "PTC_0A2", 25, 24, "+24V", "IN_COM"); s.wire((25, 27), (25, 46), (22, 46)); s.wire((25, 36), (18, 36)); s.label("IN_COM", 18, 36, 180); s.note("Also feeds the|contactor contacts", 5, 38)
+s.place("J3", "KK_5", 20, 48, {"1": "IN_COM", **{str(k+2): f"BTN{k}_WIRE" for k in range(4)}}, val="Buttons", mir="y", tpos=((-.5, 3.4), (-.5, 4.2))); s.note("1 COM|2 button 0|3 button 1|4 button 2|5 button 3", 11, 45.6)
+for k, (px, y) in enumerate(((36, 15), (40, 38), (40, 61), (36, 84))): s.wire((22, 47+k), (px, 47+k), (px, y), (55, y))
+for k in range(4):
+    y = 15+23*k; r = 72+4*k; I = f"BTN{k}"; X = I+"_RAW"; s.section(48, y-13, 108, 22 if k < 3 else 23, f"BUTTON {k}", "The light comes on and " + I + " goes low while the button is pressed. U" + str(11+k) + " keeps 24 V away from the processor.")
+    s.label(I+"_WIRE", 49, y); s.H(f"R{r}", "R_3k3_1210", 55, y, I+"_WIRE", I+"_A"); s.wire((58, y), (68, y)); s.place(f"U{11+k}", "LTV-354T-A", 71, y+1, {"1": I+"_A", "2": "GND", "3": "GND", "4": X}, tpos=((-2, -3.4), (-2, -2.5))); s.note("7 mA", 60, y+.4)
+    s.wire((74, y), (116, y)); s.V(f"R{r+1}", "R_0805", 86, y-6, "+3V3", X, "10k"); s.wire((86, y-3), (86, y)); s.V(f"R{r+2}", "R_0805", 99, y-7, "+3V3", I+"_L", "2.2k"); s.V(f"LED{4+k}", "LED_YG", 99, y-3.5, I+"_L", X, f"B{k}", first="2"); s.wire((99, y-4), (99, y-3.5)); s.wire((99, y-.5), (99, y))
+    s.H(f"R{r+3}", "R_0805", 116, y, X, I, "10k"); s.wire((119, y), (140, y)); s.V(f"C{26+k}", "C_0805", 129, y, I, "GND", "1u"); s.label(I, 140, y); s.note("10 ms filter", 131, y+3.6)
 
-# ================================================================ inputs
-s = Sheet(pr, "inputs", "Buttons", "A4")
-s.text("BUTTONS: each lid button connects COM to its input. Button 0 is for channel 0, and so on.", 4, 4)
-s.place("J3", "KK_5", 24, 18, {"1": "IN_COM", **{str(k+2): f"BTN{k}_WIRE" for k in range(4)}}, val="Buttons", mir="y", tpos=((-2, -4.2), (-2, -3.4)))
-two(s, "PTC_0A2", 42, 15, "+24V", "IN_COM", ref="F3")
-s.text("Low at the processor means the button is pressed. About 10 ms of filtering.", 4, 28, 1.5, False)
-n_ref.update(R=71, C=25)
-def inp(i, x, y):
-    I = f"BTN{i}"; X = I+"_RAW"; s.text(f"BUTTON {i}", x-6, y-11, 1.8)
-    two(s, "R_3k3_1210", x+2, y, I+"_WIRE", I+"_A", rot=90, q="2"); s.wire((x+3.5, y), (x+6, y))
-    s.place(f"U{i+11}", "LTV-354T-A", x+9, y+1, {"1": I+"_A", "2": "GND", "3": "GND", "4": X}, quiet="14", tpos=((-2, -4), (-2, -3.1)))
-    s.wire((x+12, y), (x+25.5, y)); two(s, "R_0805", x+15, y-2.5, "+3V3", X, "10k", q="2"); s.wire((x+15, y-1), (x+15, y))
-    two(s, "R_0805", x+21, y-6, "+3V3", I+"_L", "2.2k", q="2"); s.place(nx("LED"), "LED_YG", x+21, y-2.5, {"2": I+"_L", "1": X}, rot=90, quiet="12", val=f"B{i}"); s.wire((x+21, y-4.5), (x+21, y-4)); s.wire((x+21, y-1), (x+21, y))
-    two(s, "R_0805", x+27, y, X, I, "10k", rot=90, q="12"); s.wire((x+28.5, y), (x+33, y)); s.label(I, x+33, y, 0); two(s, "C_0805", x+31, y+2.5, I, "GND", "1u", q="1"); s.wire((x+31, y), (x+31, y+1))
-for k in range(4): inp(k, 12 + 50*(k % 2), 44 + 20*(k//2))
+# ================================================================ the first page
+def cover(c):
+    c.text("LMS-C, the controller of a remote unit", 3, 1.5, 4, True, INK)
+    for i, l in enumerate(wrap("One in each remote unit. It listens to the base unit over CAN and switches up to four household circuits through the metering modules on the rail below it.", 150, 1.8)): c.text(l, 3, 5+1.2*i, 1.8, False, SOFT)
+    at = {"power": (4, 14, 44, 13), "can": (4, 40, 44, 13), "inputs": (4, 66, 44, 13), "processor": (62, 40, 34, 13), "safety": (110, 14, 44, 13), "bus": (110, 40, 44, 13)}
+    say = {"power": ["24 V from the trunk cable, or 5 V from USB.", "Fuse, surge clamp and polarity diode.", "3.3 V converter for everything on the board."], "can": ["Talks to the base unit.", "Echo absorber and surge clamps for a cable of its own."], "inputs": ["Four buttons on the door, one for each circuit.", "Isolated, filtered, each with a light."],
+           "processor": ["Runs the firmware.", "USB, reset, boot, status light and test header."], "safety": ["Cuts the 24 V to every output when the processor stops.", "Works without any firmware."], "bus": ["Plug for up to four metering modules on the DIN rail.", "Feedback filters, and the door display."]}
+    for n, (x, y, w, h) in at.items(): c.para(say[n], x+1.5, y+1.6, w-3, 1.7)
+    N = lambda t, x, y: c.note(t, x, y, z=1.7)
+    c.arrow((48, 45), (62, 45)); c.arrow((62, 48), (48, 48)); N("CAN", 53.3, 43)
+    c.arrow((48, 72), (79, 72), (79, 55)); N("Buttons 0 to 3", 57, 70)
+    c.arrow((96, 45), (110, 45)); N("Commands", 98.5, 43); c.arrow((110, 48), (96, 48)); N("Feedback", 98.5, 48.8)
+    c.arrow((79, 37.5), (79, 23), (110, 23)); N("Heartbeat", 90, 21); c.arrow((132, 29), (132, 37.5)); N("Switched 24 V", 133.2, 32)
+    c.arrow((48, 17), (110, 17)); N("24 V", 77, 15); c.arrow((26, 29), (26, 37.5)); N("3.3 V, to every page", 27.2, 32)
+    c.arrow((132, 55), (132, 64)); N("To the metering modules|and the door display", 119, 65.5)
+    c.rect(4, 86, 92, 16, True); c.text("HOW TO READ THESE PAGES", 5.5, 87.2, 2, True, INK); c.para(["Each box holds one circuit and says what it does. Blue words say what a part is for.", "Dashed boxes hold notes, parts that are not fitted, or parts that share one job.", "A name in a flag is picked up somewhere else, on the same page or another. A plain name stays on its page."], 5.5, 90, 88, 1.7)
+    return at
 
-# ================================================================ address, display, metering
-s = Sheet(pr, "lid", "Display", "A4")
-n_ref.update(C=30, R=89)   # numbers of parts that moved to the metering modules are not used again
-s.text("DISPLAY AND METERING MODULES: share one protected supply and one pair of wires.", 4, 34)
-two(s, "PTC_0A2", 10, 44, "+3V3", "LID_3V3", ref="F4"); two(s, "C_0805", 18, 44, "LID_3V3", "GND", "100n"); two(s, "R_0805", 26, 44, "+3V3", "SDA", "4.7k"); two(s, "R_0805", 34, 44, "+3V3", "SCL", "4.7k")
-s.place("D10", "USBLC6-2SC6", 48, 44, {"1": "SDA", "6": "SDA", "3": "SCL", "4": "SCL", "2": "GND", "5": "+3V3"}, tpos=((3, -3), (3, -2.1)))
-s.place("J4", "KK_4", 68, 44, {"1": "LID_3V3", "2": "GND", "3": "SDA", "4": "SCL"}, val="Display", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((66, 44), (60, 44), (60, 48)); s.pw("GND", 60, 48)
-
-
-for n, src in FPD.items(): shutil.copy(src, f"LS-parts.pretty/{n}.kicad_mod")
+for n, src in FPD.items(): shutil.copy(src, f"LMS-parts.pretty/{n}.kicad_mod")
 # no solder paste under the ESP32's hidden pad, so the module can be replaced with an iron
-f = "LS-parts.pretty/ESP32-S3-WROOM-1.kicad_mod"; t = open(f).read(); i = 0
+f = "LMS-parts.pretty/ESP32-S3-WROOM-1.kicad_mod"; t = open(f).read(); i = 0
 while (m := re.compile(r'\(pad "(41|)" smd').search(t, i)):
     b = block(t, m.start()); c = b.replace('"F.Paste"', "") if m[1] == "41" or '"F.Cu"' not in b else b
     if '"F.Cu"' not in c and '"F.Paste"' not in c and '"B.Cu"' not in c: c = ""
@@ -246,33 +255,12 @@ t = t.rstrip()[:-1] + '\t(fp_rect (start -9.8 -12.9) (end 9.8 13.7) (stroke (wid
 open(f, "w").write(t)
 # every symbol pin needs a pad with the same number
 for n, b in pr.lib.items():
-    q = re.search(r'"Footprint" "LS-parts:([^"]*)"', b)
+    q = re.search(r'"Footprint" "LMS-parts:([^"]*)"', b)
     if not q: continue
-    pads = set(re.findall(r'\(pad "([^"]+)"', open(f"LS-parts.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
+    pads = set(re.findall(r'\(pad "([^"]+)"', open(f"LMS-parts.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
     if ps - pads or (pads - ps): print("PIN AND PAD MISMATCH", n, "no pad:", sorted(ps-pads), "no pin:", sorted(pads-ps))
 import make_3d; make_3d.apply()
-write(pr, "Load Shedder remote unit: controller")
-if not os.path.exists("LS-RU-CTRL.kicad_pro"): open("LS-RU-CTRL.kicad_pro", "w").write('{"meta": {"filename": "LS-RU-CTRL.kicad_pro", "version": 1}}\n')
+write(pr, "LMS-C controller", cover)
+if not os.path.exists("LMS-C.kicad_pro"): open("LMS-C.kicad_pro", "w").write('{"meta": {"filename": "LMS-C.kicad_pro", "version": 1}}\n')
 
-# ---------------------------------------------------------------- check KiCad reads the same circuit that was intended
-import subprocess, tempfile
-CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
-with tempfile.TemporaryDirectory() as d:
-    r = subprocess.run([CLI, "sch", "export", "netlist", "-o", d+"/n.net", "LS-RU-CTRL.kicad_sch"], capture_output=True, text=True)
-    if r.returncode: sys.exit(r.stdout + r.stderr)
-    t = open(d+"/n.net").read()
-got = {}
-for m in re.finditer(r'\(net\s+\(code "?\d+"?\)\s+\(name "([^"]*)"\)', t):
-    for a, b in re.findall(r'\(node\s+\(ref "([^"]+)"\)\s+\(pin "([^"]+)"\)', block(t, m.start())): got[(a, b)] = m[1]
-want = {k: v for k, v in pr.truth.items() if k[0][0] != "#"}
-def groups(d):
-    g = {}
-    for k, v in d.items(): g.setdefault(v, set()).add(k)
-    return g
-W, G = groups({k: v for k, v in want.items() if v}), groups({k: v for k, v in got.items() if not v.startswith("unconnected")})
-bad = [(n, sorted(p)) for n, p in W.items() if p not in G.values()] + [(n, sorted(p)) for n, p in G.items() if p not in W.values()]
-bad += [(n, m) for n, p in W.items() for m, q in G.items() if p == q and n != m and not m.startswith("Net-")]
-print(f"{len({k[0] for k in want})} parts, {len(want)} pins, {len(set(filter(None, want.values())))} nets, {len(bad)} connections differ from what was intended")
-for b in bad[:20]: print("  ", b)
-one = [n for n in set(filter(None, want.values())) if sum(v == n for v in want.values()) < 2]; print("nets with only one pin:", one)
-sys.exit(bool(bad or one))
+sys.exit(verify(pr, os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")))

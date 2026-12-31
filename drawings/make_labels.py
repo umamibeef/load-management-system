@@ -27,6 +27,6 @@ def warn(X, Y, rows):
     y = Y+212+46*n; t(X+30, y+8, "The contactors are not a disconnect. They can turn on by themselves.", 21, w="bold"); t(X+30, y+38, "Les contacteurs ne sont pas un sectionneur. Ils peuvent se fermer seuls.", 20); t(X+30, y+74, "Test for voltage before touching. / Vérifiez l'absence de tension.", 20)
 t(50, 56, "Labels for the box", 32, w="bold"); t(50, 88, "Warning label: outside of the door, one version per box size. Print on outdoor label stock. The blanks are filled in at installation.", 19)
 warn(50, 130, [0]); warn(50, 550, [0]*2); warn(870, 130, [0]*4)
-X, Y = 870, 690; t(X, Y-14, "Nameplate: outside of the box", 21, w="bold"); box(X, Y, 760, 340, "#fff", "#212121", 3, 'rx="14"'); t(X+30, Y+52, "LOAD SHEDDER REMOTE UNIT", 32, w="bold")
+X, Y = 870, 690; t(X, Y-14, "Nameplate: outside of the box", 21, w="bold"); box(X, Y, 760, 340, "#fff", "#212121", 3, 'rx="14"'); t(X+30, Y+52, "LMS-R4 REMOTE UNIT", 32, w="bold")
 for i, (a, b) in enumerate((("Maker", "______________________________"), ("Model / serial", "______________________________"), ("Supply", "____ circuits, 120 V / 240 V AC, 60 Hz"), ("Largest breaker", "____ A for each circuit"), ("Short-circuit rating", "______ kA, set by the evaluator"), ("Control supply", "24 V DC, Class 2"), ("Approval", "evaluator's mark goes here"))): t(X+30, Y+98+34*i, a, 21, w="bold"); t(X+270, Y+98+34*i, b, 21)
 save("labels.svg", 1680, 1060)

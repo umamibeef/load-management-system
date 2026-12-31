@@ -1,7 +1,7 @@
 """Writes the starting board for a router: placement, the hand-drawn copper (locked), the copper areas, and the no-go areas.  prepare_route.py <output.kicad_pcb> [net ...]
 With nets named, it keeps the finished tracks of all the others, so only those are routed again."""
 import shutil, sys, pcbnew, route_board as rb
-bd = pcbnew.LoadBoard("LS-RU-CTRL.kicad_pcb"); F, B = rb.F, rb.B; BOTH = (F, B)
+bd = pcbnew.LoadBoard("LMS-C.kicad_pcb"); F, B = rb.F, rb.B; BOTH = (F, B)
 for t in list(bd.GetTracks()): bd.Delete(t)
 for z in list(bd.Zones()): bd.Delete(z)
 redo = sys.argv[2:]; rb.apply(bd, auto=bool(redo))
@@ -17,7 +17,7 @@ def keep(name, layers, a, b, c, d):
     bd.Add(z)
 keep("converter", (B,), 27.5, 44, 46.5, 66.5)      # an unbroken GND area under the converter
 for net, layer, pts, pri in rb.POURS:      # no foreign tracks through the power areas that nothing else has to leave
-    if net in ("FUSED", "VIN", "Net-(U2-SW)"):
+    if net in ("FUSED", "VIN", "SW"):
         z = pcbnew.ZONE(bd); z.SetIsRuleArea(True); z.SetZoneName("power"); z.SetLayer(layer); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False); z.SetDoNotAllowZoneFills(False); o = z.Outline(); o.NewOutline(); [o.Append(rb.mm(x), rb.mm(y)) for x, y in pts]; bd.Add(z)
 keep("antenna", BOTH, 54.6, 0, 74.6, 7.3); keep("label", (F,), .4, .9, 9.3, 30.9)
 for d in bd.GetDrawings():      # no via holes in the printed words
@@ -27,4 +27,4 @@ for f in bd.GetFootprints():      # no via holes inside solder pads
     for p in f.Pads():
         if not p.GetDrillSize().x and f.GetReference() != "U1": b = p.GetBoundingBox(); keep("pad", BOTH, *(v/1e6 for v in (b.GetLeft(), b.GetTop(), b.GetRight(), b.GetBottom()))); list(bd.Zones())[-1].SetDoNotAllowTracks(False)
 pcbnew.ZONE_FILLER(bd).Fill(bd.Zones()); out = sys.argv[1]; bd.Save(out)
-for e in ("kicad_pro", "kicad_dru"): shutil.copy("LS-RU-CTRL."+e, out[:-9]+e)
+for e in ("kicad_pro", "kicad_dru"): shutil.copy("LMS-C."+e, out[:-9]+e)

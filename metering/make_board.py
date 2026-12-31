@@ -1,16 +1,16 @@
 """Builds the metering module: parts, printing, tracks and copper areas. Run with KiCad's own Python:
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 make_board.py
-Overwrites LS-RU-METER.kicad_pcb. The tracks are in tracks.json; if parts move, route again (add the word bare to leave the tracks out)."""
+Overwrites LMS-M.kicad_pcb. The tracks are in tracks.json; if parts move, route again (add the word bare to leave the tracks out)."""
 import json, math, os, re, subprocess, sys, tempfile
 import pcbnew
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"); OUT = "LS-RU-METER.kicad_pcb"
+CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"); OUT = "LMS-M.kicad_pcb"
 W, H = 84.3, 51                          # board size
-net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LS-RU-METER.kicad_sch"], check=True, capture_output=True)
-head, nets = open(net).read().split("(nets", 1); bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; V = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y)); F = {}
+net = os.path.join(tempfile.mkdtemp(), "n.net"); subprocess.run([CLI, "sch", "export", "netlist", "-o", net, "LMS-M.kicad_sch"], check=True, capture_output=True)
+head, nets = open(net).read().split("(nets", 1); head = head.split("(libparts")[0]; bd = pcbnew.NewBoard(OUT); mm = pcbnew.FromMM; V = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y)); F = {}
 for b in re.split(r'\(comp\s+\(ref ', head)[1:]:
-    r = re.match(r'"([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(footprint "LS-parts:([^"]*)"', b); path = re.search(r'\(sheetpath.*?\(tstamps "([^"]*)"', b, re.S)[1] + re.findall(r'\(tstamps "([^"]*)"\)', b)[-1]
-    f = pcbnew.FootprintLoad("LS-parts.pretty", r[3]); f.SetFPID(pcbnew.LIB_ID("LS-parts", r[3])); f.SetReference(r[1]); f.SetValue(r[2]); f.SetPath(pcbnew.KIID_PATH(path)); m = re.search(r'\(field\s+\(name "MPN"\)\s+"([^"]*)"', b); m and (f.SetField("MPN", m[1]), f.GetField("MPN").SetVisible(False)); bd.Add(f); F[r[1]] = f; f.Reference().SetVisible(False)
+    r = re.match(r'"([^"]+)"\)\s+\(value "([^"]*)"\)\s+\(footprint "LMS-parts:([^"]*)"', b); path = re.search(r'\(sheetpath.*?\(tstamps "([^"]*)"', b, re.S)[1] + re.findall(r'\(tstamps "([^"]*)"\)', b)[-1]
+    f = pcbnew.FootprintLoad("LMS-parts.pretty", r[3]); f.SetFPID(pcbnew.LIB_ID("LMS-parts", r[3])); f.SetReference(r[1]); f.SetValue(r[2]); f.SetPath(pcbnew.KIID_PATH(path)); m = re.search(r'\(field\s+\(name "MPN"\)\s+"([^"]*)"', b); m and (f.SetField("MPN", m[1]), f.GetField("MPN").SetVisible(False)); bd.Add(f); F[r[1]] = f; f.Reference().SetVisible(False)
 for b in re.split(r'\(net\s+\(code ', nets)[1:]:
     n = pcbnew.NETINFO_ITEM(bd, re.search(r'\(name "([^"]*)"', b)[1]); bd.Add(n)
     for r, p in re.findall(r'\(ref "([^"]+)"\)\s+\(pin "([^"]+)"', b):
@@ -58,7 +58,7 @@ def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
 FX, FY, FW, FH = 37.7, 1.4, 15.8, 9      # the label is on the back, where there are no parts
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.B_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
 bw = lambda t, x, y, z: word(t, FX+FW-x, y, z, left=True, layer=pcbnew.B_SilkS)
-bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("METERING MODULE", 1, FY+3.7, 1); bw("REV A  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.5, FW-2, 1.6, pcbnew.B_SilkS)
+bw("LMS-M", 1, FY+1.8, 1); bw("METERING MODULE", 1, FY+3.7, 1); bw("REV A  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.5, FW-2, 1.6, pcbnew.B_SilkS)
 # ---- tracks and the GND areas, which fill both sides
 NET = lambda n: next(k for k in (str(q) for q in bd.GetNetsByName()) if k.split("/")[-1] == n)
 # drawn by hand: the output transistor's cooling area on both sides, the two 24 V feeds, and the feedback wire
@@ -74,7 +74,7 @@ for l in (pcbnew.F_Cu, pcbnew.B_Cu):
 via(NET("OUT"), (55.4, 1.5), (55.4, 3), (55.4, 4.5), (59.9, 1.5), (59.9, 3), (59.9, 4.5))
 track(NET("OUT"), .8, pcbnew.B_Cu, (59.9, 4.5), (58.7, 5.7), (58.7, 18.15), (60.9, 20.35))
 a, b = pin("J5", 2), pin("J4", 1); track(NET("V24_COM"), .6, pcbnew.B_Cu, a, (a[0]+2.3, a[1]), (a[0]+2.3+a[1]-36.4, 36.4), (b[0]-1.45, 36.4), b)
-a, b = pin("R23", 1), pin("J4", 3); track(NET("FB_WIRE"), .5, pcbnew.F_Cu, a, (a[0]+.7, b[1]), b); a, b = pin("R23", 2), pin("U2", 1); track(NET("FB_A"), .5, pcbnew.F_Cu, a, (b[0], a[1]-(b[0]-a[0]) if b[0] > a[0] else a[1]), b)
+a, b = pin("R23", 1), pin("J4", 3); track(NET("FB_WIRE"), .5, pcbnew.F_Cu, a, (a[0]+.7, b[1]), b); a, b = pin("R23", 2), pin("U2", 1); track(NET("Net-(R23-Pad2)"), .5, pcbnew.F_Cu, a, (b[0], a[1]-(b[0]-a[0]) if b[0] > a[0] else a[1]), b)
 track("GND", .5, pcbnew.F_Cu, pin("U2", 2), pin("U2", 3))
 # the metering chip's ground pins go straight to the pad under it, and that to the back
 EP = pin("U1", 29)
@@ -147,5 +147,5 @@ isl(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones());
 frame = {d.GetNetname() for d in pcbnew.LoadBoard(OUT).GetDrawings() if d.IsOnCopperLayer()}
 if frame != {"GND"}: raise SystemExit(f"the label frame touches {frame-{'GND'}}")
 # black solder mask, white printing: the same layer stack as the controller, but 1.2 mm thick: the BC 17,8 case takes boards up to 1.5 mm
-s = open("../controller/LS-RU-CTRL.kicad_pcb").read(); a = s.index("\t\t(stackup\n"); stack = s[a:s.index("\n\t\t)\n", a)+5].replace("(thickness 1.51)", "(thickness 1.11)")
+s = open("../controller/LMS-C.kicad_pcb").read(); a = s.index("\t\t(stackup\n"); stack = s[a:s.index("\n\t\t)\n", a)+5].replace("(thickness 1.51)", "(thickness 1.11)")
 t = open(OUT).read(); open(OUT, "w").write(t.replace("\n\t(setup\n", "\n\t(setup\n" + stack, 1).replace("(thickness 1.6)", "(thickness 1.2)", 1) if "(stackup" not in t else t)

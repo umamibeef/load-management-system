@@ -1,4 +1,4 @@
-# Load Shedder
+# Load Management System (LMS)
 
 ![A two-circuit box with its door open](docs/images/front-box.jpg)
 
@@ -8,7 +8,7 @@ Nothing has been built yet. Both boards are at REV A, and the firmware has only 
 
 ## Start here
 
-- [Load Shedder PRD](docs/Load%20Shedder%20PRD.md): what the system must do
+- [LMS PRD](docs/LMS%20PRD.md): what the system must do
 - [Remote unit design](docs/Remote%20unit%20design.md): controller board, firmware, box and wiring
 - [Metering module design](docs/Metering%20module%20design.md): the board that switches and meters one circuit
 
@@ -29,8 +29,8 @@ A Pages site is open to anyone, even when the repository is private.
 | Folder | What is in it |
 | --- | --- |
 | `docs/` | The three documents, their pictures, and the parts list for the whole system |
-| `controller/` | The remote unit's main board. Open `LS-RU-CTRL.kicad_pro` in KiCad 10 |
-| `metering/` | The metering module. Open `LS-RU-METER.kicad_pro` |
+| `controller/` | The remote unit's main board. Open `LMS-C.kicad_pro` in KiCad 10 |
+| `metering/` | The metering module. Open `LMS-M.kicad_pro` |
 | `firmware/` | The programs for the remote unit and the base unit, their tests and the simulator |
 | `drawings/` | Scripts that draw the boxes, wiring, covers and labels, and the 3D view |
 | `sim/` | Circuit simulations and their results |

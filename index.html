@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Load Shedder</title>
+<title>Load Management System</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E">
 <meta name="description" content="Switches off large electric loads when the house needs the power for something else, and meters each one.">
 <style>
@@ -25,10 +25,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 
 <section class="sun hero"><div class="two">
   <div>
-    <h1>Load Shedder</h1>
+    <h1>Load Management System</h1>
     <p>Switches off large electric loads when the house needs the power for something else, and meters each one.</p>
     <p>Everything we build runs on 24 V DC, Class 2, and never touches line voltage.</p>
-    <div class="go"><a href="docs/Load%20Shedder%20PRD.html">Read the PRD</a><a href="firmware/simulator.html">Try the display</a></div>
+    <div class="go"><a href="docs/LMS%20PRD.html">Read the PRD</a><a href="firmware/simulator.html">Try the display</a></div>
   </div>
   <a href="drawings/box-3d.html" title="Open the box in 3D"><img src="docs/images/front-box.jpg" width="1370" height="1370" alt="A two-circuit box with its door open: contactors, fuses and sensors on the left, the controller and metering modules on the right"></a>
 </div></section>
@@ -52,15 +52,15 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   <h2>Two boards</h2>
   <p>They clip into one DIN rail case system and connect through the rail. Both are at revision A.</p>
   <div class="boards">
-    <div><img loading="lazy" src="docs/images/board-3d.png" width="1544" height="1152" alt="The controller board"><h3>Controller</h3><p>One in each box. It has the processor, the master switch, CAN, and the door display and buttons. <a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LS-RU-CTRL.pdf">Schematic</a></p></div>
-    <div><img loading="lazy" src="docs/images/metering-3d.png" width="1544" height="1152" alt="The metering module"><h3>Metering module</h3><p>One for each circuit. It drives the contactor's relay and measures volts, amps and energy. <a href="docs/Metering%20module%20design.html">Design</a> · <a href="metering/LS-RU-METER.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/board-3d.png" width="1544" height="1152" alt="The controller board"><h3>Controller</h3><p>One in each box. It has the processor, the master switch, CAN, and the door display and buttons. <a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LMS-C.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/metering-3d.png" width="1544" height="1152" alt="The metering module"><h3>Metering module</h3><p>One for each circuit. It drives the contactor's relay and measures volts, amps and energy. <a href="docs/Metering%20module%20design.html">Design</a> · <a href="metering/LMS-M.pdf">Schematic</a></p></div>
   </div>
 </section>
 
 <section>
   <h2>Everything else</h2>
   <ul>
-    <li><a href="docs/Load%20Shedder%20PRD.html"><b>PRD</b><span>What the system must do, and how each requirement will be checked</span></a></li>
+    <li><a href="docs/LMS%20PRD.html"><b>PRD</b><span>What the system must do, and how each requirement will be checked</span></a></li>
     <li><a href="docs/Remote%20unit%20design.html"><b>Remote unit design</b><span>Controller, firmware and its state machines, box, wiring and electrical code</span></a></li>
     <li><a href="docs/Metering%20module%20design.html"><b>Metering module design</b><span>How one circuit is measured and switched, and how modules number themselves</span></a></li>
     <li><a href="drawings/box-3d.html"><b>The box in 3D</b><span>Nine versions, with every wire. Click one to pick it out. 7 MB</span></a></li>
