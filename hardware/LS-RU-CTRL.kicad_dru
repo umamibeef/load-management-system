@@ -11,3 +11,7 @@
 (rule "connector GND pins"
   (constraint min_resolved_spokes 1)
   (condition "A.Reference == 'J1' || A.Reference == 'J4' || A.Reference == 'J5' || A.Reference == 'J6'"))
+# Printing stays clear of the board's edge and of every notch in it
+(rule "printing to edge"
+  (constraint silk_clearance (min 0.2mm))
+  (condition "A.Layer == 'Edge.Cuts' || B.Layer == 'Edge.Cuts'"))

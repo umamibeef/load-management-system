@@ -11,3 +11,7 @@
 (rule "input wires to copper areas"
   (constraint clearance (min 5mm))
   (condition "A.hasNetclass('INPUT_WIRE') && B.Type == 'Zone'"))
+# Printing stays clear of the board's edge and of every notch in it
+(rule "printing to edge"
+  (constraint silk_clearance (min 0.2mm))
+  (condition "A.Layer == 'Edge.Cuts' || B.Layer == 'Edge.Cuts'"))

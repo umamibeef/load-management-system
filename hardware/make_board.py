@@ -49,7 +49,7 @@ f.SetPosition(pcbnew.VECTOR2I(mm(W/2+10.16)-P["1"].x, mm(.75+3.88+2.54)-P["1"].y
 [f.Delete(d) for d in list(f.GraphicalItems()) if d.GetLayer() == pcbnew.B_SilkS]
 # left end: the trunk plug. Right end: test header, USB, buttons and display. All of them open to the front, outside the case's lid
 pins_at("J1", 3.1, 41.2, 270)
-centre("J7", 84, 11.2, 0); F["J7"].SetDNP(True); centre("J5", 80.95, 26.6, 90); centre("J3", 81.6, 43.6, 270); centre("J4", 81.6, 58.6, 270)
+centre("J7", 83.3, 11.2, 0); F["J7"].SetDNP(True); centre("J5", 80.95, 26.6, 90); centre("J3", 81.6, 43.6, 270); centre("J4", 81.6, 58.6, 270)
 # trunk power and CAN: one block, turned a quarter so that the plug is on its left
 def turned(ref, x, y, rot=0): put(ref, 0, 0, rot); _, _, w, h = taken[ref]; put(ref, rb.TX-y-h, rb.TY+x, rot+270)
 for ref, *a in (("F1", 8.1, 84.8, 90), ("D2", 8.1, 74.4, 90), ("D1", 14.4, 74.4, 90), ("C1", 18.1, 75.2), ("D3", 26.9, 74.4, 270), ("C8", 30.9, 75.4), ("F2", 8.1, 62.2), ("D4", 8.1, 66.5, 180), ("C3", 8.1, 70.5), ("R4", 15.2, 70.3, 90),
@@ -125,7 +125,7 @@ def mid(ref): x, y, w, h = taken[ref]; return x+w/2, y+h/2
 # every plug has its name above it and the names of the wires people connect beside its pins
 for ref, title, names, dx in (("J1", "TRUNK", "SHLD 24V GND CANH CANL", 5.3), ("J3", "BUTTONS", "COM B0 B1 B2 B3", 0), ("J4", "DISPLAY", "3V3 GND SDA SCL", 0), ("J7", "TEST", "3V3 TX RX BEAT GND MSTR", 0), ("J5", "USB", "", 0)):
     x, y, w, h = taken[ref]; word(title, x+w/2-(.3 if ref == "J3" else 0) if ref != "J1" else 4.7, y-(.72 if ref == "J3" else 1), .9)   # BUTTONS sits close to its plug, clear of the notch above it
-    for k, n in enumerate(names.split()): word(n, 9 if ref == "J1" else 82.4 if ref == "J7" else 77.3, pin(ref, k+1)[1], .8, left=ref == "J1", right=ref != "J1")
+    for k, n in enumerate(names.split()): word(n, 9 if ref == "J1" else 81.7 if ref == "J7" else 77.3, pin(ref, k+1)[1], .8, left=ref == "J1", right=ref != "J1")
 word("PWR", 17.8, mid("LED2")[1], .9); word("CAN", 17.8, mid("LED3")[1], .9); [word(n, mid(q)[0], 33.4 if q != "LED1" else 35.3, .9) for q, n in (("LED1", "STATUS"), ("S1", "BOOT"), ("S2", "RESET"))]
 [word(f"B{i}", FOUND["ROWS"][0]-1.1, mid(f"LED{4+i}")[1], .9) for i in range(4)]; word("F1  1 A SLOW 125 V", mid("F1")[0], taken["F1"][1]-.8, .85)
 # the board's own label: a bare copper frame joined to GND, the words lined up on the left inside it, and a white strip to write the box and serial number on
@@ -172,6 +172,8 @@ if "bare" not in sys.argv:
     import join_ground; join_ground.join(bd, [pcbnew.BOX2I(rb.V((55, -1)), pcbnew.VECTOR2I(pcbnew.FromMM(19), pcbnew.FromMM(8.2)))])
 isl(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones())
 import octo; bent = octo.fix(bd); wrong = octo.check(bd)
+close = octo.near_edge(bd, rb.outline(), skip=("J1", "U1"))      # the trunk plug and the antenna belong at the edge
+if close: print("TOO NEAR THE EDGE:", *close)
 if bent or wrong[0] or wrong[1]: print("NOT AT 45 DEGREES:", bent, *wrong)
 pcbnew.ZONE_FILLER(bd).Fill(bd.Zones()); pcbnew.SaveBoard(OUT, bd)   # tracks and copper areas
 # black solder mask, white printing

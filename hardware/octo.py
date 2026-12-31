@@ -38,3 +38,13 @@ def square(s):
             q[k] = (bx, ay) if abs(py-ay) < TOL else (ax, by); del q[(k+1) % len(q)]
         k += 1
     n = pcbnew.SHAPE_POLY_SET(); n.NewOutline(); [n.Append(int(x), int(y)) for x, y in q]; return n
+def near_edge(bd, outline, least=.25, skip=()):
+    """Parts whose own outline (courtyard) comes closer to the board's edge or a notch than `least`, or crosses it. KiCad has no check for this. skip: parts that belong at the edge."""
+    P = pcbnew.SHAPE_LINE_CHAIN(); [P.Append(pcbnew.FromMM(float(x)), pcbnew.FromMM(float(y))) for x, y in outline]; P.SetClosed(True); out = []
+    for f in bd.GetFootprints():
+        g = [d.GetBoundingBox() for d in f.GraphicalItems() if d.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd)]
+        if not g or f.GetReference() in skip: continue
+        b = g[0]; [b.Merge(q) for q in g[1:]]; xs = [*range(b.GetLeft(), b.GetRight(), 200000), b.GetRight()]; ys = [*range(b.GetTop(), b.GetBottom(), 200000), b.GetBottom()]
+        d = min(P.Distance(p, True)*(1 if P.PointInside(p) else -1) for p in [pcbnew.VECTOR2I(x, y) for x in xs for y in (ys[0], ys[-1])]+[pcbnew.VECTOR2I(x, y) for y in ys for x in (xs[0], xs[-1])])/1e6
+        if d < least: out.append((f.GetReference(), round(d, 2)))
+    return out

@@ -139,6 +139,8 @@ print(f"{len(taken)} of {len(F)} parts placed")
 pcbnew.SaveBoard(OUT, bd); bd = pcbnew.LoadBoard(OUT); isl = lambda m: [z.SetIslandRemovalMode(m) for z in bd.Zones() if not z.GetIsRuleArea()]; isl(pcbnew.ISLAND_REMOVAL_MODE_NEVER); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones())
 if "bare" not in sys.argv: sys.path.insert(0, "../hardware"); import join_ground; join_ground.join(bd, [pcbnew.BOX2I(V(FX-.3, FY-.3), V(FW+.6, FH+.6))])
 sys.path.insert(0, "../hardware"); import octo; bent = octo.fix(bd); wrong = octo.check(bd)
+close = octo.near_edge(bd, P[:-1], skip=("J5",))      # the rail plug reaches into the rail
+if close: print("TOO NEAR THE EDGE:", *close)
 if bent or wrong[0] or wrong[1]: print("NOT AT 45 DEGREES:", bent, *wrong)
 isl(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones()); pcbnew.SaveBoard(OUT, bd)
 # KiCad gives bare copper shapes the net of whatever they touch, so its rule check cannot see a label frame that sits on a signal. This does

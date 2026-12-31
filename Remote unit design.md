@@ -436,7 +436,7 @@ Who may do the work also depends on the province. Ontario and BC let many homeow
 
 ![The controller board from above](images/board-top.png)
 
-`hardware/make_board.py` places and builds it, and also checks for overlaps and for any track or copper area that is not level, upright or at 45 degrees. The connectors, the processor, the buttons and the power section have chosen places. `hardware/place.cpp` searched for the places of all other parts, for short connections with few crossings. All 121 parts fit. `images/board-3d.png` shows it in 3D.
+`hardware/make_board.py` places and builds it, and also checks for overlaps, for parts or printing too near the edge, and for any track or copper area that is not level, upright or at 45 degrees. The connectors, the processor, the buttons and the power section have chosen places. `hardware/place.cpp` searched for the places of all other parts, for short connections with few crossings. All 121 parts fit. `images/board-3d.png` shows it in 3D.
 
 - **Lower left:** trunk power. It goes from J1 to the fuse, then through the surge clamp, the polarity diode and the bulk capacitor to the 3.3 V converter. The CAN clamps and the echo absorber sit beside the CAN pins, and the CAN chip is just above the fuse row.
 - **Upper left:** the label, the power and CAN lights, the watchdog with its timing parts, and the master switch it controls.
