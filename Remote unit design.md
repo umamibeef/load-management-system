@@ -12,7 +12,7 @@ How the remote unit is built, what has been checked and what is still open. What
 | Display board | Not designed |
 | Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Sockets, fuses and box not designed |
 | 24 V supply, trunk cable, door buttons | Exact parts not picked |
-| Firmware | Written, and compiles for both units. 49 tests pass on a computer. Not run on a board |
+| Firmware | Written, and compiles for both units. 50 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -226,7 +226,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 49 tests against the pretend house in about 10 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 50 tests against the pretend house in about 10 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -296,6 +296,195 @@ How the firmware meets the PRD's required behaviours with this hardware.
     - Command on: the feedback input must go off, the check pin must read high, and neither may flicker.
     - Turning on channel N must raise the amps on module N and on no other module, with positive watts. This finds a current sensor on the wrong circuit and reversed sensors. It needs a load that is drawing current, so without one the display says that this part was not tested.
     - The person confirms that the right load came on and went off. Nothing else can find two circuits that are swapped completely.
+
+## State machines
+
+The firmware's states, drawn from the code. The tests read the first, second, fourth and sixth diagram out of this file and run random situations against them. A step that a diagram lacks, or an arrow that never happens, fails the test.
+
+### The box
+
+```mermaid
+stateDiagram-v2
+  state "Prove off: heartbeat stopped" as ProveOff
+  state "Prove on: heartbeat starts" as ProveOn
+  state "Running" as Running
+  state "Master switch test: all off" as Testing
+  state "Locked out: all off, no heartbeat" as LockedOut
+  state "Restarting: all off" as Restarting
+  [*] --> ProveOff
+  ProveOff --> ProveOn: 24 V is off after 0.2 s
+  ProveOff --> LockedOut: 24 V is still on
+  ProveOn --> Running: after 0.2 s
+  Running --> Testing: monthly, by hand, or daily when all is off
+  Testing --> Running: 24 V dropped within 0.1 s
+  Testing --> LockedOut: 24 V stayed on
+  Running --> LockedOut: an output is on when told to be off
+  Running --> Restarting: menu or base unit
+  LockedOut --> Restarting: menu or base unit
+  Restarting --> ProveOff: after 0.8 s
+```
+
+- Circuits can only be on in **Running**, and only when exactly the right modules have answered.
+- **Locked out** ends only with a restart, from the menu, the base unit, RESET or the power.
+- A restart asked for during a test or a start also goes to **Restarting**. A crash or RESET goes straight to the beginning.
+
+### One circuit
+
+```mermaid
+stateDiagram-v2
+  state "Off: not allowed" as Off
+  state "Waiting: allowed, but not yet" as Waiting
+  state "On" as On
+  state "Relay wire shorted: off for 60 s" as Shorted
+  [*] --> Off
+  Off --> On: allowed, rested
+  Off --> Waiting: allowed, not rested
+  Waiting --> On: rested
+  Waiting --> Off: not allowed
+  On --> Off: not allowed
+  On --> Waiting: for a test
+  On --> Shorted: no 24 V at its relay for 1 s
+  Shorted --> Waiting: 60 s over, allowed
+  Shorted --> Off: 60 s over, not allowed
+  Shorted --> On: its wiring check
+```
+
+A circuit is **allowed** when all of these are true:
+
+- the box is running, and exactly the right modules have answered
+- the base unit has accepted the box, and its last permit is no more than 3 seconds old
+- the circuit has passed its wiring check, or is in one now
+- it is forced on, or it is automatic and its permit says yes
+
+**Rested** means off for at least 30 seconds, or the rest time that is set.
+
+A contactor that does not follow its command is reported, but does not change the state.
+
+### What the button does
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  state "Automatic" as Auto
+  state "Forced off" as ForcedOff
+  state "Forced on" as ForcedOn
+  [*] --> Auto
+  Auto --> ForcedOff: tap
+  ForcedOff --> Auto: tap
+  Auto --> ForcedOn: hold 3 s
+  ForcedOff --> ForcedOn: hold 3 s
+  ForcedOn --> Auto: tap, time limit or restart
+```
+
+Forced off is saved and survives a restart. The base unit can also set any of the three. A passed wiring check puts the circuit back to automatic. Holding does nothing when "May force on" is set to no.
+
+### Wiring check of one circuit
+
+```mermaid
+stateDiagram-v2
+  state "No check" as Idle
+  state "Everything off" as MustBeOff
+  state "This circuit on, measuring" as TurnedOn
+  state "Asks: is it running?" as AskOn
+  state "Turning off" as TurningOff
+  state "Asks: did it stop?" as AskOff
+  state "Shows the result" as Result
+  [*] --> Idle
+  Idle --> MustBeOff: a person starts it
+  MustBeOff --> TurnedOn: off and quiet, 30 s rest over
+  TurnedOn --> AskOn: 5 s, volts and amps are right
+  AskOn --> TurningOff: yes
+  TurningOff --> AskOff: opened within 2 s
+  AskOff --> Result: yes means passed, no means failed
+  MustBeOff --> Result: failed
+  TurnedOn --> Result: failed
+  AskOn --> Result: no, or 2 min without an answer
+  TurningOff --> Result: failed, still on
+  Result --> Idle: Back
+```
+
+A lost permit or a press on Stop also ends the check as failed. A circuit that fails stays off until it passes.
+
+### A new box
+
+```mermaid
+stateDiagram-v2
+  state "No number: sends its serial number" as NoNumber
+  state "Waits for a choice at the base unit" as Choice
+  state "Has a number, all off" as Numbered
+  state "Accepted" as Accepted
+  [*] --> NoNumber
+  NoNumber --> Numbered: gets a free number
+  NoNumber --> Choice: not clear
+  Choice --> Numbered: an extra box
+  Choice --> Accepted: replaces a box
+  Choice --> NoNumber: silent for 15 s
+  Numbered --> Accepted: a person accepts it
+  Numbered --> NoNumber: forgotten
+  Accepted --> NoNumber: forgotten
+```
+
+It is not clear when a known box is missing, because the new one may replace it, or when all four numbers are taken. A person then chooses, and also accepts the box, on the base unit's page. Both ends save the number. A box that the base unit already knows gets its old number back at once.
+
+### Base unit: the shed signal
+
+```mermaid
+stateDiagram-v2
+  state "Shedding: no permits" as Shedding
+  state "Waiting: contact closed, no permits yet" as Waiting
+  state "Allowing: one more circuit every 5 s" as Allowing
+  [*] --> Shedding
+  Shedding --> Waiting: contact closed for 20 ms
+  Waiting --> Allowing: closed for 60 s without a break
+  Waiting --> Shedding: contact open for 20 ms
+  Allowing --> Shedding: contact open for 20 ms
+```
+
+- Circuits that do not follow the shed signal keep their permits in all three states.
+- A box that is silent for 5 seconds loses its permits. When it is back, its circuits return one at a time.
+
+### The display's pages
+
+```mermaid
+stateDiagram-v2
+  state "Start-up page" as Splash
+  state "Home: the circuits" as Home
+  state "Home: total or graph" as Turns
+  state "Asks for the menu code" as Code
+  state "Menu" as Menu
+  state "Restarting" as Bye
+  [*] --> Splash
+  Splash --> Home: 2.5 s, or a press
+  Home --> Turns: its turn
+  Turns --> Home: turn over, press or fault
+  Home --> Menu: top and bottom held for 2 s
+  Home --> Code: same, with a code set
+  Code --> Menu: right code
+  Code --> Home: wrong code
+  Menu --> Home: Back, or 60 s without a press
+  Menu --> Bye: Restart or Factory reset
+```
+
+Total and graph only take turns when "Also show" is on and nothing is wrong. The light goes off after 5 minutes without a press. The first press then only turns it on. The wiring check page stays until the check is over.
+
+### The display's cable
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  state "Missing" as Missing
+  state "Found: wait 0.1 s" as Found
+  state "Working" as Working
+  [*] --> Missing
+  Missing --> Found: it answers
+  Found --> Working: still answers, set up again
+  Found --> Missing: no answer
+  Working --> Found: it lost power
+  Working --> Missing: no answer
+  Working --> Working: set up again every 10 min
+```
+
+Checked every 2 seconds and before each redraw. None of this touches the switching.
 
 ## Failure review
 

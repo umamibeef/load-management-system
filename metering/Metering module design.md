@@ -124,6 +124,24 @@ The controller runs all of this. A module has no program.
 - Take part in the controller's wiring check: when channel N turns on, amps must rise on module N and on no other.
 - If a module stops answering while running, report it and mark its readings as missing. Its circuit keeps following commands, because those have their own wire.
 
+### States of a module, as the controller sees it
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  state "Setting up" as SetUp
+  state "Answering" as Answering
+  state "Silent: readings missing" as Silent
+  [*] --> SetUp
+  SetUp --> Answering: gain and ranges are right
+  Answering --> Answering: good answer
+  Answering --> Silent: 3 failed tries
+  SetUp --> Silent: 3 failed tries
+  Silent --> SetUp: next turn
+```
+
+The modules take turns, about four times a second each. The three failed tries must be in a row. A silent module only loses its readings. Its circuit keeps switching.
+
 ## Mechanical
 
 - **Case:** Phoenix Contact BC 17,8, a stepped rail housing. It takes 17.8 mm of rail, is 89.7 mm across the rail and 62.2 mm deep. Modules sit directly below the controller, touching each other, and an end bracket below the last one stops them sliding.

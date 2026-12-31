@@ -5,6 +5,9 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <random>
+#include <set>
+#include <fstream>
 #include "../simulator/screens.h"
 #include "../components/load_shedder/ls_meter.h"
 using namespace ls;
@@ -212,6 +215,45 @@ TEST(t46, "home takes turns with the big total and the graph, and a press never 
 }
 TEST(t40, "names the display cannot draw are made plain") {
   char t[21]; clean_name(t, "R\xc3\xa9" "chaud \xc3\x89t\xc3\xa9", 20); CHECK(!strcmp(t, "Rechaud Ete")); clean_name(t, "L\xe2\x80\x99" "\xc5\x93uf \\ ~", 20); CHECK(!strcmp(t, "L'oeuf / -")); clean_name(t, "\xf0\x9f\x94\xa5 Hot", 20); CHECK(!strcmp(t, "? Hot")); clean_name(t, "\xc3", 20); CHECK(strlen(t) == 1);
+}
+// ---- the state diagrams in the design document against the firmware
+struct Peek : Box { static int stage(const Box &b) { return b.*(&Peek::stage_); } static bool on(const Box &b, int c) { return (b.*(&Peek::on_))[c]; } static bool shorted(const Box &b, int c) { return (b.*(&Peek::retry_))[c]; } };
+using Arrows = std::set<std::string>;
+static std::vector<Arrows> diagrams() {
+  std::ifstream f("../../Remote unit design.md"); std::string l; std::vector<Arrows> d; bool in = false;
+  while (std::getline(f, l)) {
+    if (l == "stateDiagram-v2") in = true, d.push_back({}); else if (l == "```") in = false;
+    size_t a = l.find(" --> "); if (in && a != std::string::npos && l.find("[*]") == std::string::npos) { size_t s = l.find_first_not_of(' '), e = l.find(':'); d.back().insert(l.substr(s, a - s) + ">" + l.substr(a + 5, e == std::string::npos ? e : e - a - 5)); }
+  }
+  return d;
+}
+TEST(t50, "the state diagrams in the design document are what the firmware does") {
+  const auto doc = diagrams(); CHECK(doc.size() == 8); if (doc.size() != 8) return; Arrows box, circ, wire, base;
+  for (unsigned seed = 1; seed <= 6; seed++) {
+    NEW; ready(h, 2); std::mt19937 r(seed); auto any = [&](int n) { return (int) (r() % (unsigned) n); };
+    std::string b0, w0, s0, c0[2]; auto step = [](Arrows &a, std::string &was, const char *is) { if (!was.empty() && was != is) a.insert(was + ">" + is); was = is; };
+    auto look = [&] {
+      static const char *const ST[] = {"ProveOff", "ProveOff", "ProveOn", "Running"}, *const CK[] = {"Idle", "MustBeOff", "TurnedOn", "AskOn", "TurningOff", "AskOff", "Result"};
+      const Box &b = h.box; if (Peek::stage(b) == 0) w0 = c0[0] = c0[1] = "";      // a restart begins every diagram again
+      step(box, b0, b.restart ? "Restarting" : b.locked ? "LockedOut" : b.testing ? "Testing" : ST[Peek::stage(b)]); step(wire, w0, CK[b.check]); step(base, s0, h.base.shed ? "Shedding" : h.base.wait_left() ? "Waiting" : "Allowing");
+      for (int c = 0; c < 2; c++) step(circ, c0[c], Peek::on(b, c) ? "On" : Peek::shorted(b, c) ? "Shorted" : b.why(c) == W_REST ? "Waiting" : "Off");
+    };
+    auto run = [&](int ms) { while (ms--) h.run(1), look(); };
+    for (int e = 0; e < 220; e++) {
+      const int c = any(2);
+      switch (any(16)) {
+        case 0: h.box.tap(c); break; case 1: h.box.force_on(c); break; case 2: h.base.contact = !h.base.contact; break; case 3: h.base.contact = true; break;
+        case 4: h.c[c].relay_short = true; break; case 5: h.box.start_test(); break; case 6: case 7: h.box.start_check(c); break; case 8: case 9: case 10: h.box.answer_check(any(4)); break;
+        case 11: if (!any(4)) h.box.restart = true; break; case 12: h.cable = any(3); break; case 13: if (!any(3)) h.c[c].output_stuck = true; break;
+        case 14: if (!any(3)) h.watchdog_stuck = true; break; case 15: (any(2) ? h.c[c].welded : h.c[c].coil_open) = true; break;
+      }
+      run(200 + any(9000)); if (any(3) == 0) { for (auto &k : h.c) k.relay_short = k.output_stuck = k.welded = k.coil_open = false; h.watchdog_stuck = false; h.cable = true; if (any(2)) h.box.answer_check(true); if (h.box.locked) { h.watchdog_stuck = any(2); h.box.restart = true; run(3000); if (h.box.locked) h.watchdog_stuck = false, h.box.restart = true; } run(any(40000)); }
+      if (!h.box.accepted() && h.box.number) h.base.accept(1);
+    }
+  }
+  for (const char *x : {"Testing>Restarting", "ProveOff>Restarting", "ProveOn>Restarting"}) box.erase(x);      // said in words below the diagram
+  auto same_ = [&](const char *n, const Arrows &d, const Arrows &f) { for (auto &a : f) if (!d.count(a)) printf("  %s: the firmware does %s, the diagram does not have it\n", n, a.c_str()); for (auto &a : d) if (!f.count(a)) printf("  %s: the diagram has %s, the firmware never did it\n", n, a.c_str()); return d == f; };
+  CHECK(same_("box", doc[0], box)); CHECK(same_("circuit", doc[1], circ)); CHECK(same_("wiring check", doc[3], wire)); CHECK(same_("base unit", doc[5], base));
 }
 int main(int argc, char **argv) {
   for (auto &t : all) { name_ = t.n; int b = bad; t.f(); printf("%s  %s\n", bad == b ? "pass" : "FAIL", t.n); }

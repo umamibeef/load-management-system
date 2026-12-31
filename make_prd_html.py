@@ -16,7 +16,7 @@ if not os.path.exists(LIB+"/node_modules/mermaid"):
 
 def diagram(src):
     with tempfile.TemporaryDirectory() as d:
-        open(d+"/m.html", "w").write(f'<meta charset="utf-8"><pre class="mermaid">{html.escape(src)}</pre><script src="file://{LIB}/node_modules/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({{startOnLoad:true,theme:"neutral"}})</script>')
+        open(d+"/m.html", "w").write(f'<meta charset="utf-8"><pre class="mermaid">{html.escape(src)}</pre><script src="file://{LIB}/node_modules/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({{startOnLoad:true,state:{{nodeSpacing:90,rankSpacing:60}},theme:"neutral"}})</script>')
         t = subprocess.run([CHROME, "--headless", "--disable-gpu", "--allow-file-access-from-files", f"--user-data-dir={d}/c", "--virtual-time-budget=8000", "--dump-dom", f"file://{d}/m.html"], capture_output=True, text=True).stdout
     return re.search(r"<svg.*?</svg>", t, re.S)[0]
 
