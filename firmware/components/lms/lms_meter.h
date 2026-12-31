@@ -3,7 +3,8 @@
 #include "lms_box.h"
 
 namespace ls {
-constexpr uint8_t METER_ADDRESS[CH] = {0x74, 0x75, 0x77, 0x76}, DISPLAY_ADDRESS = 0x27;
+// Every module's chip has the same address. The chain connects one of them to the bus at a time
+constexpr uint8_t METER_ADDRESS = 0x74, DISPLAY_ADDRESS = 0x27;
 
 enum Reg : uint8_t { REG_DATA = 0x02, REG_GAINS = 0x60, REG_PHASE = 0x76, REG_CONFIG = 0x7A, REG_RANGE = 0x82 };
 
@@ -57,11 +58,10 @@ inline bool frame_good(const uint8_t *a, int n) {
   return a[0] == 0x06 && a[1] == n + 3 && a[n + 2] == frame_sum(a, n + 2);
 }
 
-// 28 bytes from 0x02: status, version, volts, hertz, analog input, power factor, amps, watts, var, VA
+// 28 bytes from 0x02: status, version, volts, hertz, unused input, power factor, amps, watts, var, VA
 inline void decode(const uint8_t *d, int32_t rating, Reading &r) {
   r.dv = (uint16_t) get16(d + 4);
   r.mhz = (uint16_t) get16(d + 6);
-  r.out_on = (get16(d + 8) & 0x3ff) * 3300 / 1023 > 1500;
   r.pf = get16(d + 10) * 1000 / 32768;
   r.ma = (int32_t) ((uint32_t) get32(d + 12) * (uint64_t) rating / 1000);
   // Bit 4: 1 = power used

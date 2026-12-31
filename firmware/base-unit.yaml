@@ -10,6 +10,8 @@ packages:
   box2: !include { file: base-box.yaml, vars: { b: "2" } }
   box3: !include { file: base-box.yaml, vars: { b: "3" } }
   box4: !include { file: base-box.yaml, vars: { b: "4" } }
+  # One line for each circuit to show on the page, c: 0 to 15. The settings part and Home Assistant's action reach all
+  # of them, listed here or not
   b1c0: !include { file: base-circuit.yaml, vars: { b: "1", c: "0" } }
   b1c1: !include { file: base-circuit.yaml, vars: { b: "1", c: "1" } }
   b1c2: !include { file: base-circuit.yaml, vars: { b: "1", c: "2" } }
@@ -45,7 +47,7 @@ api:
   encryption: { key: !secret api_key }
   reboot_timeout: 0s
   actions:
-    # Any setting of any box. Circuit 4 is the box itself. The numbers are in the design document
+    # Any setting of any box. Circuit 16 is the box itself. The numbers are in the design document
     - action: change_setting
       variables: { box: int, circuit: int, setting: int, value: int }
       then: [{ lambda: "id(base).set_setting(box, circuit, setting, value);" }]

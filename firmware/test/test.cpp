@@ -10,6 +10,7 @@
 #include <fstream>
 #include "../simulator/screens.h"
 #include "../components/lms/lms_meter.h"
+#include "../components/lms/lms_chain.h"
 using namespace ls;
 static int bad = 0, good = 0;
 static const char *name_ = "";
@@ -176,7 +177,7 @@ TEST(t3, "shed opens every circuit within 0.2 s, and they wait 60 s") {
 TEST(t4, "a circuit that ignores the shed signal stays on") {
   NEW;
   ready(h);
-  h.base.box[0].follow[2] = false;
+  h.base.box[0].follow &= ~(1 << 2);
   h.base.contact = false;
   h.run(500);
   CHECK(on(h) == 1 && h.c[2].closed);
@@ -207,11 +208,11 @@ TEST(t6, "a permit with a counter that stands still does not count") {
   ready(h);
   h.cable = false;
   Frame f;
-  f.id = ID_PERMIT;
+  f.id = ID_PERMIT + 1;
   f.n = 5;
   f.d[0] = 7;
-  f.d[1] = 255;
-  f.d[3] = FL_ACCEPT;
+  f.d[1] = FL_ACCEPT;
+  f.d[3] = f.d[4] = 255;
   for (int i = 0; i < 50; i++) {
     h.box.receive(f);
     h.run(100);
@@ -606,9 +607,9 @@ TEST(t24, "names change at the box and at the base unit") {
   h.base.rename(1, 0, "Basement clothes dry");
   h.run(300);
   CHECK(!strcmp(h.box.name[0], "Basement clothes dry"));
-  h.base.rename(1, 4, "Garage");
+  h.base.rename(1, CH, "Garage");
   h.run(300);
-  CHECK(!strcmp(h.box.name[4], "Garage"));
+  CHECK(!strcmp(h.box.name[CH], "Garage"));
 }
 
 TEST(t25, "menu code, and the menu closes by itself") {
@@ -753,7 +754,7 @@ TEST(t31, "metering chip frames match the data sheet") {
   put32(d + 16, 600250);
   Reading r;
   decode(d, 50, r);
-  CHECK(r.dv == 2401 && r.ma == 12500 && r.dw == 30012 && r.out_on && r.pf == 999);
+  CHECK(r.dv == 2401 && r.ma == 12500 && r.dw == 30012 && r.pf == 999);
   put16(d, 0);
   decode(d, 50, r);
   CHECK(r.dw == -30012);
@@ -1690,7 +1691,7 @@ TEST(t52, "a sensor plugged in later is noticed and remembered, and one that is 
 static void sized(House &h, int32_t limit, int a, int b, int c, int d) {
   ready(h);
   const int s[] = {a, b, c, d};
-  for (int i = 0; i < CH; i++) {
+  for (int i = 0; i < 4; i++) {
     h.base.box[0].size[i] = (uint8_t) s[i];
   }
   h.base.limit = limit;
@@ -1698,8 +1699,8 @@ static void sized(House &h, int32_t limit, int a, int b, int c, int d) {
 
 static std::string who(House &h) {
   std::string s;
-  for (auto &c : h.c) {
-    s += c.closed ? '1' : '0';
+  for (int i = 0; i < h.fitted; i++) {
+    s += h.c[i].closed ? '1' : '0';
   }
   return s;
 }
@@ -1767,7 +1768,7 @@ TEST(t55, "no limit, no size, or a forced circuit of unknown size: nothing is as
   h.run(500);
   CHECK(who(h) == "0001");
   h.press(3);
-  h.base.box[0].follow[1] = false;  // not our business in an outage, but its size counts
+  h.base.box[0].follow &= ~(1 << 1);  // not our business in an outage, but its size counts
   h.base.box[0].size[1] = 85;
   h.run(100000);
   CHECK(who(h) == "0100");
@@ -1801,22 +1802,397 @@ TEST(t56, "the outage limit holds whatever is pressed, and the new settings are 
     }
   }
   CHECK(long_ < 100);
-  uint8_t d[500];
+  static uint8_t d[Base::SAVE_MAX];
   const int n = h.base.save(d);
   Base b;
-  CHECK(n <= 500 && b.load(d, n) && b.limit == 90 && b.box[0].size[3] == 60);
+  CHECK(n == Base::SAVE_MAX && b.load(d, n) && b.limit == 90 && b.box[0].size[3] == 60);
   CHECK(b.box[0].priority[2] == h.base.box[0].priority[2]);
 }
 
+// The shift registers of a row of switching modules, bit by bit: a 74HC595 and a 74HC165 on each
+struct Row {
+  struct M {
+    uint8_t sr = 0x5A, q = 0xFF, up = 0;
+    bool closed = false, stuck = false;
+  } m[20];
+  // cut: the wire down to this module is loose. deaf: this module ignores ALL OFF
+  int n = 4, cut = -1, stuck_bit = -1, stuck_at = 0, deaf = -1;
+  bool all_off = true, loose_all_off = false;
+  uint8_t noise = 0;
+  bool ran_on = false;  // some output was on
+
+  // With ALL OFF the 595 lets its outputs go, and resistors pull them to: off, meter not chosen
+  uint8_t pins(int i) const { return all_off && i != deaf ? (uint8_t) CB_ON_B : m[i].q; }
+
+  bool drive(int i) const { return (pins(i) & CB_ON_A) && !(pins(i) & CB_ON_B); }
+
+  void frame(Chain &c) {
+    for (int i = 0; i < n; i++) {  // LATCH low, then high
+      const uint8_t q = pins(i);
+      const bool on = drive(i);
+      uint8_t s = (uint8_t) (SB_MARK | (q & CB_ON_A ? SB_ON_A : 0) | (q & CB_ON_B ? SB_ON_B : 0) | (on ? SB_OUT : 0) |
+                             (m[i].closed ? SB_CLOSED : 0) | (q & CB_METER ? SB_METER : 0));
+      if (stuck_bit >= 0 && i == n - 1) {
+        s = (uint8_t) (stuck_at ? s | 1 << stuck_bit : s & ~(1 << stuck_bit));
+      }
+      m[i].up = s;
+      m[i].q = m[i].sr;
+    }
+    for (int b = 0; b < Chain::BYTES * 8; b++) {
+      bool in = c.tx[b / 8] >> (7 - b % 8) & 1;
+      c.rx[b / 8] = (uint8_t) (c.rx[b / 8] << 1 | (n ? m[0].up >> 7 : 0));
+      for (int i = 0; i < n; i++) {
+        const bool out = m[i].sr >> 7;
+        m[i].sr = (uint8_t) (m[i].sr << 1 | (i == cut ? 0 : in));
+        m[i].up = (uint8_t) (m[i].up << 1 | (i + 1 < n ? m[i + 1].up >> 7 : 0));
+        in = out;
+      }
+    }
+    c.rx[0] ^= noise;
+    for (int i = 0; i < n; i++) {
+      ran_on |= drive(i);
+    }
+  }
+};
+
+static void step(Chain &c, Row &w, int circuits, const bool *on, int meter, int times, bool allow = true) {
+  for (int i = 0; i < times; i++) {
+    c.prepare(circuits, on, meter < 0 ? -1 : (meter + i) % (w.n ? w.n : 1), allow);
+    w.all_off = !c.allow && !w.loose_all_off;
+    w.frame(c);
+    c.judge();
+  }
+}
+
+// A box that has counted its modules, tried ALL OFF and may switch
+static void start(Chain &c, Row &w, int circuits, const bool *on) {
+  step(c, w, circuits, on, 0, 20, false);
+  step(c, w, circuits, on, 0, 6);
+}
+
+TEST(chain_counts_and_switches, "the chain counts 0 to 16 modules and switches each one") {
+  std::mt19937 r(5);
+  for (int n = 0; n <= CH; n++) {
+    Chain c;
+    Row w;
+    w.n = n;
+    bool on[CH] = {};
+    step(c, w, n, on, 0, 20, false);
+    CHECK(c.found == n && !c.broken && c.settled());
+    for (int k = 0; k < 40; k++) {
+      for (int i = 0; i < CH; i++) {
+        on[i] = r() & 1;
+        w.m[i].closed = r() & 1;
+      }
+      step(c, w, n, on, 0, 4);
+      CHECK(!c.broken);
+      for (int i = 0; i < n; i++) {
+        CHECK(w.drive(i) == on[i] && c.out_on[i] == on[i] && c.open_contact[i] != w.m[i].closed);
+      }
+    }
+  }
+}
+
+TEST(chain_wrong_count, "nothing turns on with a module too few or too many, and putting it right needs no restart") {
+  bool on[CH];
+  for (bool &b : on) {
+    b = true;
+  }
+  for (int want = 0; want <= CH; want++) {
+    for (int have = 0; have <= CH + 1; have++) {
+      Chain c;
+      Row w;
+      w.n = have;
+      step(c, w, want, on, 0, 20, false);
+      step(c, w, want, on, 0, 200);
+      const int most = have < want ? have : want;
+      CHECK(w.ran_on == (want == have && most > 0));
+      CHECK(!c.broken && (have > CH ? c.found == -1 : c.found == have));
+      if (want != have && want) {
+        w.n = want;
+        step(c, w, want, on, 0, 10);
+        CHECK(!c.broken && c.found == want && w.drive(want - 1));
+      }
+    }
+  }
+}
+
+TEST(chain_loses_a_module, "a module that goes missing stops them all until a restart") {
+  bool on[CH] = {true, true, true, true, true};
+  Chain c;
+  Row w;
+  w.n = 5;
+  start(c, w, 5, on);
+  CHECK(!c.broken && w.drive(4));
+  w.n = 3;
+  step(c, w, 5, on, 0, 6);
+  CHECK(c.broken && !w.drive(0) && !w.drive(1) && !w.drive(2));
+  w.n = 5;
+  step(c, w, 5, on, 0, 100);
+  CHECK(c.broken && !w.drive(0));
+}
+
+TEST(chain_all_off, "ALL OFF is tried at the start, and a module that ignores it stops the box") {
+  bool on[CH] = {};
+  for (int bad = -1; bad < 4; bad++) {
+    Chain c;
+    Row w;
+    w.deaf = bad;
+    step(c, w, 4, on, 0, 20, false);
+    CHECK(c.broken == (bad >= 0));
+  }
+  // The wire stays low: nothing lets the outputs go
+  Chain c;
+  Row w;
+  w.loose_all_off = true;
+  step(c, w, 4, on, 0, 20, false);
+  CHECK(c.broken);
+}
+
+TEST(chain_watchdog, "the watchdog may let the outputs go for a moment, not for long") {
+  bool on[CH] = {true, true};
+  Chain c;
+  Row w;
+  start(c, w, 4, on);
+  auto dropped = [&](int times) {
+    for (int i = 0; i < times; i++) {
+      c.prepare(4, on, -1, true);
+      w.all_off = true;
+      w.frame(c);
+      c.judge();
+    }
+  };
+  dropped(80);
+  CHECK(!c.broken && !c.out_on[0]);
+  step(c, w, 4, on, -1, 10);
+  CHECK(!c.broken && c.out_on[0]);
+  dropped(120);
+  CHECK(c.broken);
+}
+
+TEST(chain_faults, "the chain finds stuck bits and loose wires") {
+  bool on[CH] = {true, false, true, true};
+  for (int bit = 0; bit < 8; bit++) {
+    for (int v = 0; v < 2; v++) {
+      Chain c;
+      Row w;
+      start(c, w, 4, on);
+      CHECK(!c.broken);
+      w.stuck_bit = bit;
+      w.stuck_at = v;
+      step(c, w, 4, on, 0, 16);  // the chosen meter moves on each frame, so each module gets four
+      // Output and contact are judged by the box, not here. ON_A stuck at 1 shows once the circuit goes off
+      const bool own = bit == 3 || bit == 2,
+                 same = (bit == 7 || bit == 0 || bit == 5) ? v == 1 : bit == 6 || bit == 4 ? v == 0 : false;
+      CHECK(c.broken == (!own && !same));
+    }
+  }
+  for (int i = 0; i < 4; i++) {  // a loose wire down
+    Chain c;
+    Row w;
+    start(c, w, 4, on);
+    CHECK(!c.broken);
+    w.cut = i;
+    step(c, w, 4, on, 0, 6);
+    CHECK(c.broken);
+    for (int k = i; k < 4; k++) {
+      CHECK(!w.drive(k));
+    }
+  }
+}
+
+TEST(chain_forgives_one_bad_frame_not_three, "the chain forgives one bad frame, not three in 20") {
+  Chain c;
+  Row w;
+  bool on[CH] = {true};
+  start(c, w, 4, on);
+  for (int k = 0; k < 3; k++) {  // one in 21 frames is let go
+    w.noise = 0x10;
+    step(c, w, 4, on, 0, 1);
+    w.noise = 0;
+    step(c, w, 4, on, 0, 20);
+    CHECK(!c.broken && c.out_on[0]);
+  }
+  for (int k = 0; k < 3; k++) {
+    CHECK(!c.broken);
+    w.noise = 0x10;
+    step(c, w, 4, on, 0, 1);
+    w.noise = 0;
+    step(c, w, 4, on, 0, 4);
+  }
+  CHECK(c.broken);
+  step(c, w, 4, on, 0, 3);
+  CHECK(!w.drive(0));  // and every output is told to go off
+}
+
+// ---- up to 16 circuits
+static void big(House &h, int n) {
+  h.box.set[K_CIRCUITS] = h.fitted = n;
+  for (int i = 0; i < n; i++) {
+    h.box.cset[i][C_CHECKED] = 1;
+  }
+  h.reboot();
+  h.run(6000);
+  h.base.accept(1);
+  h.run(60000 + (uint32_t) n * 12000);
+}
+
+TEST(sixteen, "16 circuits come on, are shed together and report to the base unit") {
+  NEW;
+  big(h, 16);
+  CHECK(on(h) == 16 && h.box.fault_count() == 0);
+  const Unit &u = h.base.box[0];
+  CHECK(u.circuits == 16 && u.on == 0xFFFF && u.cmd == 0xFFFF);
+  for (int i = 0; i < 16; i++) {
+    CHECK(u.m[i].ok && u.m[i].w == 3000 && u.m[i].used > 0);
+  }
+  h.base.rename(1, 15, "Sauna");
+  h.base.request(1, RQ_MODE, 12, 0, M_OFF);
+  h.run(3000);
+  CHECK(!strcmp(h.box.name[15], "Sauna") && h.box.mode[12] == M_OFF && (u.modes >> 24 & 3) == M_OFF);
+  CHECK(on(h) == 15 && !(u.on >> 12 & 1));
+  h.base.contact = false;
+  h.run(500);
+  CHECK(on(h) == 0);
+}
+
+TEST(sixteen_priority, "priority works across 16 circuits in an outage") {
+  NEW;
+  big(h, 16);
+  h.base.limit = 60;
+  for (int i = 0; i < 16; i++) {
+    h.base.box[0].size[i] = 30;
+    h.base.box[0].priority[i] = (uint8_t) (15 - i);
+  }
+  h.base.contact = false;
+  h.run(500);
+  CHECK(on(h) == 0);
+  h.run(180000);
+  CHECK(on(h) == 2 && h.c[15].closed && h.c[14].closed);
+}
+
+TEST(pages, "with more than four circuits home has pages, and the bottom button turns them") {
+  NEW;
+  big(h, 8);
+  h.press(3);
+  h.run(3000);
+  h.press(3);
+  h.run(100);
+  const int a = Probe::page_of(h.ui);
+  h.press(3);
+  h.run(100);
+  CHECK(Probe::page_of(h.ui) == (a + 1) % 3 && on(h) == 8);
+  while (Probe::page_of(h.ui) != 2) {
+    h.press(3);
+  }
+  h.press(2);  // page 3 has circuits 6 and 7, and no third one
+  h.run(100);
+  CHECK(on(h) == 8);
+  h.press(1);
+  h.run(100);
+  CHECK(on(h) == 7 && h.box.mode[7] == M_OFF);
+}
+
+TEST(pages_turn, "pages turn by themselves, and the first press only stops them") {
+  NEW;
+  big(h, 16);
+  bool seen[6] = {};
+  for (int i = 0; i < 60; i++) {
+    h.run(1000);
+    seen[Probe::page_of(h.ui)] = true;
+  }
+  for (bool s : seen) {
+    CHECK(s);
+  }
+  for (int b = 0; b < BTNS; b++) {
+    h.run(17000);
+    const int p = Probe::page_of(h.ui);
+    h.press(b);
+    h.run(100);
+    CHECK(on(h) == 16 && Probe::page_of(h.ui) == p);
+  }
+  h.c[10].output_stuck = true;  // circuit 10 is on page 4
+  h.base.contact = false;
+  h.run(2000);
+  for (int i = 0; i < 20; i++) {
+    h.run(1500);
+    CHECK(i < 9 || Probe::page_of(h.ui) == 3);
+  }
+}
+
+TEST(module_lost, "a module pulled out while running turns all off until a restart") {
+  NEW;
+  ready(h);
+  h.c[2].module_out = true;
+  h.run(200);
+  CHECK(on(h) == 0 && h.box.locked && h.box.active[F_CHAIN][0]);
+  CHECK(!h.box.watts_ok(2));  // and its last reading is not shown any more
+  h.c[2].module_out = false;
+  h.run(60000);
+  CHECK(on(h) == 0 && h.box.locked);
+  h.reboot();
+  h.run(120000);
+  CHECK(on(h) == 4);
+}
+
+TEST(no_metering_parts, "a module without metering parts switches, and that is no fault") {
+  NEW;
+  h.c[1].no_meter = true;
+  ready(h);
+  CHECK(on(h) == 4 && h.box.fault_count() == 0);
+  h.run(60000);
+  CHECK(on(h) == 4 && h.box.fault_count() == 0 && h.box.no_sensors(1));
+}
+
+TEST(last_circuit_last_box, "box 4 circuit 15 gets the last permit bit and nobody else's") {
+  Box b;
+  b.number = 4;
+  Frame f;
+  f.n = 5;
+  f.id = ID_PERMIT + 3;
+  f.d[0] = 1;
+  f.d[1] = FL_ACCEPT;
+  f.d[4] = 0x80;
+  b.receive(f);
+  CHECK(!b.permit_seen && !b.permit_bits);
+  f.id = ID_PERMIT + 4;
+  b.receive(f);
+  f.d[0] = 2;
+  b.receive(f);
+  CHECK(b.permit_bits == 0x8000);
+}
+
+TEST(saved_size, "what a box saves grows with its circuits and loads again") {
+  static uint8_t d[Box::SAVE_MAX];
+  int last = 0;
+  for (int n = 0; n <= CH; n++) {
+    Box a, b;
+    a.set[K_CIRCUITS] = n;
+    for (int c = 0; c < n; c++) {
+      a.used[c] = 1000000007ull * (unsigned) (c + 1);
+      a.cset[c][C_BREAKER] = 15 + c;
+      copy(a.name[c], "Heat pump, upstairs", NAME);
+    }
+    const int k = a.save(d);
+    CHECK(k > last && k <= Box::SAVE_MAX && k <= 1000 && b.load(d, k));
+    CHECK(b.circuits() == n && !b.load(d, k - 1));
+    for (int c = 0; c < n; c++) {
+      CHECK(b.used[c] == a.used[c] && b.cset[c][C_BREAKER] == 15 + c && !strcmp(b.name[c], a.name[c]));
+    }
+    last = k;
+  }
+}
+
+// "2 8" runs every eighth test from the third on
 int main(int argc, char **argv) {
-  for (auto &t : all) {
+  const size_t first = argc > 2 ? strtoul(argv[1], nullptr, 10) : 0, parts = argc > 2 ? strtoul(argv[2], nullptr, 10) : 1;
+  for (size_t i = first; i < all.size(); i += parts) {
+    auto &t = all[i];
     name_ = t.n;
     int b = bad;
     t.f();
     printf("%s  %s\n", bad == b ? "pass" : "FAIL", t.n);
   }
-  printf("%zu tests, %d checks passed, %d failed\n", all.size(), good, bad);
-  (void) argc;
-  (void) argv;
+  printf("= %zu %d %d\n", (all.size() - first + parts - 1) / parts, good, bad);
   return bad != 0;
 }

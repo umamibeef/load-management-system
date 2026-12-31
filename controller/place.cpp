@@ -1,5 +1,6 @@
 // Places the parts of a board by simulated annealing: shortest weighted ratsnest, fewest crossings, no overlaps, parts in line.
-// Build: clang++ -O3 -std=c++17 place.cpp -o place      Run: place input.txt seed seconds > placement.json
+// Build: clang++ -O3 -std=c++17 place.cpp -o place      Run: place input.txt seed seconds [start] > placement.json
+// start: how hot the search begins. 60 forgets the places in the input; about 5 refines them
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -11,7 +12,7 @@
 #include <string>
 #include <vector>
 using namespace std; typedef double D; struct P{int net; D x,y;}; struct R{D a,b,c,d;}; struct Part{string n; bool fx; D x,y; int r; vector<R> box; vector<vector<P>> pad;}; struct S{D x1,y1,x2,y2;};
-int main(int c,char**v){ ifstream f(v[1]); mt19937_64 g(atoi(v[2])); D secs=atof(v[3]); auto U=[&]{return uniform_real_distribution<D>(0,1)(g);};
+int main(int c,char**v){ ifstream f(v[1]); mt19937_64 g(atoi(v[2])); D secs=atof(v[3]), hot=c>4?atof(v[4]):60; auto U=[&]{return uniform_real_distribution<D>(0,1)(g);};
  int N,M,K; f>>N; vector<string> nn(N); vector<D> w(N); for(int i=0;i<N;i++) f>>nn[i]>>w[i];
  f>>M; vector<Part> p(M); for(auto&q:p){int fx,k; f>>q.n>>fx>>q.x>>q.y>>q.r>>k; q.fx=fx; q.r/=90; int n=fx?1:4; if(fx) q.r=0; for(int a=0;a<n;a++){R b; f>>b.a>>b.b>>b.c>>b.d; q.box.push_back(b); vector<P> z(k); for(auto&t:z) f>>t.net>>t.x>>t.y; q.pad.push_back(z);} }
  struct Pr{int a,i,b,j; D w;}; f>>K; vector<Pr> pr(K); for(auto&q:pr) f>>q.a>>q.i>>q.b>>q.j>>q.w; f>>K; vector<pair<int,int>> tw(K); for(auto&q:tw) f>>q.first>>q.second;
@@ -39,10 +40,10 @@ int main(int c,char**v){ ifstream f(v[1]); mt19937_64 g(atoi(v[2])); D secs=atof
   D C=0; for(auto&r:fill) for(D q:r) if(q>.55) C+=(q-.55)*(q-.55); A+=25*C;   // crowding
   for(auto&q:tw){auto&a=p[q.first],&d=p[q.second]; A+=.35*min({fabs(a.x-d.x),fabs(a.y-d.y),4.})+((a.r-d.r)%2?1:0);}
   if(o) o[0]=L,o[1]=X,o[2]=O,o[3]=A; return L+3.2*X+2*A+pen*O; };
- vector<int> mv; for(int i=0;i<M;i++) if(!p[i].fx) mv.push_back(i); auto sn=[](D x){return round(x*2)/2;}; for(int i:mv) p[i].x=sn(p[i].x),p[i].y=sn(p[i].y); for(int n=0;n<N;n++) if(w[n]>0) tree(n);
+ vector<int> mv; for(int i=0;i<M;i++) if(!p[i].fx) mv.push_back(i); auto sn=[](D x){return round(x*4)/4;}; for(int i:mv) p[i].x=sn(p[i].x),p[i].y=sn(p[i].y); for(int n=0;n<N;n++) if(w[n]>0) tree(n);
  total(); if(secs==0){ D o[4],raw=0; cost(1,o); for(int n=0;n<N;n++) if(w[n]>.2) raw+=len[n]; fprintf(stderr,"as it is: signal length %.0f mm, %g crossings, weighted %.0f\n",raw,o[1],o[0]); return 0; }
- auto t0=chrono::steady_clock::now(); D T=60,pen=3,cur=cost(pen),bc=1e18; vector<array<D,3>> bs; long it=0;
- for(;;){ if(it++%256==0){ D e=chrono::duration<D>(chrono::steady_clock::now()-t0).count()/secs; if(e>1) break; T=60*pow(.12/60,min(1.,e/.95)); D np=3+120*e*e; if(np!=pen) pen=np,total(),cur=cost(pen); }
+ auto t0=chrono::steady_clock::now(); D T=hot,pen=hot<60?90:3,cur=cost(pen),bc=1e18; vector<array<D,3>> bs; long it=0;
+ for(;;){ if(it++%256==0){ D e=chrono::duration<D>(chrono::steady_clock::now()-t0).count()/secs; if(e>1) break; T=hot*pow(.12/hot,min(1.,e/.95)); D np=hot<60?90+300*e:3+120*e*e; if(np!=pen) pen=np,total(),cur=cost(pen); }
   D e=T/60; int a=mv[g()%mv.size()],b=-1; Part A=p[a],B; D u=U(); if(u<.5){ D s=max(.5,14*pow(e,.35)); p[a].x=sn(p[a].x+(2*U()-1)*s); p[a].y=sn(p[a].y+(2*U()-1)*s);} else if(u<.65) p[a].r=(p[a].r+1+g()%3)%4; else if(u<.8){ b=mv[g()%mv.size()]; if(b==a) continue; B=p[b]; swap(p[a].x,p[b].x); swap(p[a].y,p[b].y);} else if(u<.9){ int o=mv[g()%mv.size()]; if(o==a) continue; if(g()&1) p[a].x=p[o].x; else p[a].y=p[o].y;} else { int n=of[a].empty()?-1:of[a][g()%of[a].size()]; if(n<0||net[n].size()<2) continue; auto q=net[n][g()%net[n].size()]; if(q.first==a) continue; auto z=at(q.first,q.second); p[a].x=sn(z.first+(2*U()-1)*4); p[a].y=sn(z.second+(2*U()-1)*4); p[a].r=g()%4; }
   static vector<int> ch; ch=of[a]; if(b>=0) for(int n:of[b]) if(find(ch.begin(),ch.end(),n)==ch.end()) ch.push_back(n); D XS=XT,OS=OT; swap(A,p[a]); if(b>=0) swap(B,p[b]); XT-=crossOf(ch); OT-=overOf(a,b); swap(A,p[a]); if(b>=0) swap(B,p[b]); static vector<pair<D,vector<S>>> sv; sv.clear(); for(int n:ch) sv.push_back({len[n],seg[n]}),tree(n);
   XT+=crossOf(ch); OT+=overOf(a,b); D nc=cost(pen); if(nc<=cur||U()<exp((cur-nc)/T)){ cur=nc; if(e<.02){ D o[4]; cost(pen,o); D k=o[0]+3.2*o[1]+2*o[3]+1000*o[2]; if(k<bc){bc=k; bs.clear(); for(auto&q:p) bs.push_back({q.x,q.y,(D)q.r});} } }

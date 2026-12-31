@@ -5,7 +5,7 @@ main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px
 .t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
 @media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#shed-signal-requirements">Shed signal requirements</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#priority-requirements">Priority requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#switching-module-requirements">Switching module requirements</a><a class="h2" href="#display-and-button-requirements">Display and button requirements</a><a class="h2" href="#firmware-requirements">Firmware requirements</a><a class="h3" href="#structure">Structure</a><a class="h3" href="#home-screen">Home screen</a><a class="h3" href="#buttons">Buttons</a><a class="h3" href="#menus">Menus</a><a class="h3" href="#settings">Settings</a><a class="h3" href="#faults">Faults</a><a class="h3" href="#verification">Verification</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-management-system-lms-prd">Load Management System (LMS): PRD</h1>
-<p>Dec 30, 2026 · @Michel Kakulphimp</p>
+<p>Dec 31, 2026 · @Michel Kakulphimp</p>
 <p>This document says what the Load Management System (LMS) must do and why. How it is built is in the <a href="Remote%20unit%20design.html">remote unit design</a> and the <a href="Switching%20module%20design.html">switching module design</a>.</p>
 <h2 id="purpose">Purpose</h2>
 <p>When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with solar panels, a battery and an inverter. In an outage the inverter powers the whole house, and it can only supply so much. A heat pump, a hot water tank, EV chargers and an induction range running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.</p>
@@ -42,8 +42,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Carries permits, states and readings</td>
 </tr>
 <tr>
-<td>Remote unit, LMS-R4</td>
-<td>A box that switches one to four circuits, placed where their cables run</td>
+<td>Remote unit, LMS-R</td>
+<td>A box that switches 1 to 16 circuits, placed where their cables run</td>
 </tr>
 <tr>
 <td>Controller, LMS-C</td>
@@ -108,6 +108,10 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>It cannot hold its circuit on when both the command and the master switch are off</td>
 </tr>
 <tr>
+<td>The link between the controller and its modules, broken or shorted</td>
+<td>Every circuit of that remote unit opens and stays open until the box restarts</td>
+</tr>
+<tr>
 <td>Display, buttons or metering</td>
 <td>Switching carries on</td>
 </tr>
@@ -138,9 +142,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>LMS-B</td>
 </tr>
 <tr>
-<td>Remote unit 1, 2, 3...</td>
-<td>A box with four channels, so it can switch up to four circuits. The base unit gives it its number, and a person can give it a name.</td>
-<td>LMS-R4</td>
+<td>Remote unit 1 to 4</td>
+<td>A box with one switching module for each of its circuits, up to 16. The base unit gives it its number, and a person can give it a name.</td>
+<td>LMS-R</td>
 </tr>
 <tr>
 <td>Controller</td>
@@ -149,7 +153,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Switching module</td>
-<td>The plug-in board that switches one circuit and can also meter it, one to four in each remote unit</td>
+<td>The plug-in board that switches one circuit and can also meter it, 1 to 16 in each remote unit</td>
 <td>LMS-S</td>
 </tr>
 <tr>
@@ -168,18 +172,23 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td></td>
 </tr>
 <tr>
-<td>Channel 0 to 3</td>
-<td>Everything that belongs to one circuit: its switching module and its button. The module next to the controller is channel 0.</td>
+<td>Channel 0 to 15</td>
+<td>Everything that belongs to one circuit in a remote unit. The module next to the controller is channel 0, the one below it is channel 1, and so on.</td>
 <td></td>
 </tr>
 <tr>
-<td>Circuit 0 to 3</td>
+<td>ALL OFF</td>
+<td>The wire in the rail bus that turns every module off at once</td>
+<td></td>
+</tr>
+<tr>
+<td>Circuit 0 to 15</td>
 <td>The household circuit that the channel with the same number switches</td>
 <td></td>
 </tr>
 <tr>
 <td>Button</td>
-<td>The button beside the display that forces one circuit on or off through the controller</td>
+<td>One of the four buttons beside the display. Each works on the line next to it</td>
 <td></td>
 </tr>
 <tr>
@@ -269,8 +278,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <ul>
-<li>One remote unit must take one to four of these in any mix, each fully independent of the others.</li>
-<li>One system must take up to four remote units, so up to 16 circuits.</li>
+<li>One remote unit must take 1 to 16 of these in any mix, each fully independent of the others.</li>
+<li>One system must take up to four remote units, so up to 64 circuits.</li>
+<li>Most boxes will switch one or two circuits. A small box must not cost more, or be larger, because a large one is possible.</li>
 <li>Our boards must never carry the circuit&#39;s current.</li>
 <li>The installer must be able to cut the existing cable once, exactly where the box goes, with the supply side entering at the top and the load side leaving at the bottom, and no added cable.</li>
 </ul>
@@ -535,7 +545,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>P2</td>
 <td>Give at least 60 W and no more than Class 2 allows</td>
-<td>Four remote units on the longest cables take about 22 W. The rest is for the base unit and start-up</td>
+<td>Four remote units with 16 circuits each take about 34 W on the longest cables. The rest is for the base unit and start-up</td>
 </tr>
 <tr>
 <td>P3</td>
@@ -569,8 +579,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>T2</td>
-<td>Be up to 95 m long on 22 AWG, or up to 100 m on 20 AWG or thicker</td>
-<td>At least 20 V must reach the box. Worst case: 22.8 V at the supply, 4.8 W at the box, copper at 50 C</td>
+<td>Be no longer than the table below allows</td>
+<td>At least 20 V must reach the box, and CAN is simulated up to 100 m</td>
 </tr>
 <tr>
 <td>T3</td>
@@ -593,7 +603,47 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td></td>
 </tr>
 </tbody></table></div>
-<p>If a cable splits, the shared part carries both boxes, so allow half the length.</p>
+<p>Longest cable, by the number of circuits in the box:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Circuits</th>
+<th>Power at the box</th>
+<th>22 AWG</th>
+<th>20 AWG</th>
+<th>18 AWG or thicker</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Up to 4</td>
+<td>4.8 W</td>
+<td>95 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>5 to 8</td>
+<td>6.0 W</td>
+<td>75 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>9 to 12</td>
+<td>7.3 W</td>
+<td>60 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>13 to 16</td>
+<td>8.5 W</td>
+<td>50 m</td>
+<td>85 m</td>
+<td>100 m</td>
+</tr>
+</tbody></table></div>
+<p>Worst case: 22.8 V at the supply, every circuit on, copper at 50 C. If a cable splits, the shared part carries both boxes, so allow half the length.</p>
 <h2 id="can-network-requirements">CAN network requirements</h2>
 <h3 id="bus">Bus</h3>
 <p>The base unit and all remote units must share one CAN bus: classic CAN, 11-bit and 29-bit IDs, 50 kbit/s.</p>
@@ -682,7 +732,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </ul>
 <p><strong>Limit of a shared bus:</strong> a short in any one cable stops CAN for every box, and all circuits must open after 3 seconds. A separate CAN port for each socket in the base unit would keep the fault to one box, with the same remote units. See Open questions.</p>
 <h3 id="messages">Messages</h3>
-<p>A message carries up to 8 bytes. A lower ID wins when two units start together, so the permit always goes first. N is the remote unit&#39;s number, 1 to 4, and C the channel, 0 to 3.</p>
+<p>A message carries up to 8 bytes. A lower ID wins when two units start together, so the permit always goes first. N is the remote unit&#39;s number, 1 to 4, and C the channel, 0 to 15.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -693,9 +743,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </thead>
 <tbody><tr>
-<td>0x010</td>
+<td>0x010 + N</td>
 <td>Base unit</td>
-<td>Permit: counter, one bit for each circuit of every remote unit, state of the shed signal, which boxes are accepted</td>
+<td>Permit for one remote unit: counter, one bit for each of its circuits, state of the shed signal, whether the box is accepted</td>
 <td>Once a second, and at every change</td>
 </tr>
 <tr>
@@ -707,20 +757,26 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>0x200 + N</td>
 <td>Remote unit</td>
-<td>State: each circuit&#39;s command, feedback and mode, 24 V level, temperature, counter</td>
+<td>State of the box: 24 V level, temperature, faults, number of circuits, counter</td>
+<td>Once a second, and on a change</td>
+</tr>
+<tr>
+<td>0x280 + N</td>
+<td>Remote unit</td>
+<td>State of the circuits: the command, feedback and mode of each</td>
 <td>Once a second, and on a change</td>
 </tr>
 <tr>
 <td>0x300 + 16N + C</td>
 <td>Remote unit</td>
 <td>Volts, amps and watts of one circuit</td>
-<td>Once a second</td>
+<td>Once a second. Every 2 seconds in a box with more than 8 circuits</td>
 </tr>
 <tr>
 <td>0x400 + 16N + C</td>
 <td>Remote unit</td>
 <td>Energy of one circuit, and its power factor</td>
-<td>Once a second</td>
+<td>The same</td>
 </tr>
 <tr>
 <td>0x500 + N</td>
@@ -760,7 +816,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <ul>
-<li><strong>Load:</strong> one permit, four states, 32 readings and two parts of names a second make 39 messages. At up to 2.7 ms each that is about 11 percent of the bus. Below about 30 percent, waiting times stay short.</li>
+<li><strong>Load:</strong> four boxes with 16 circuits each send 64 readings a second. With 4 permits, 8 states and two parts of names that makes 78 messages. At up to 2.7 ms each they fill about 21 percent of the bus. Below about 30 percent, waiting times stay short.</li>
 <li><strong>How fast a shed is:</strong> the base unit sends an extra permit at once when something changes, so a circuit goes off a few milliseconds later, plus the relay and contactor. The once-a-second rhythm only covers a lost message.</li>
 <li><strong>Two units with the same number</strong> would send the same ID with different contents and cause errors. The serial number in the answer prevents it, and a unit that sees its own ID from another unit stops sending and reports a fault.</li>
 <li><strong>Software updates over CAN:</strong> out of scope. At this speed 1 MB takes at least six minutes with nothing else on the bus. Use USB.</li>
@@ -825,7 +881,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>R2</td>
-<td>Draw no more than 200 mA at 24 V with all four outputs on and the display lit</td>
+<td>Draw no more than 200 mA at 24 V with four outputs on and the display lit, and no more than 400 mA with 16</td>
 <td>Should</td>
 <td>Current measured</td>
 </tr>
@@ -837,7 +893,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>R4</td>
-<td>Drive four relays independently. A short on one output must be limited, must be reported, and must not disturb the others</td>
+<td>Drive the relay of each of its circuits independently, up to 16. A short on one output must be limited, must be reported, and must not disturb the others</td>
 <td>Must</td>
 <td>Each output shorted to GND in turn while the others stay on</td>
 </tr>
@@ -861,7 +917,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>R8</td>
-<td>Read each contactor&#39;s feedback contact and each button through isolated inputs that put at least 5 mA through the contact and ignore bounce of up to 10 ms</td>
+<td>Put at least 5 mA through each contactor&#39;s feedback contact and each button, and ignore bounce of up to 10 ms. The feedback contacts must be read through isolated inputs. The buttons need none, because their wires stay in the low-voltage side of the box</td>
 <td>Must</td>
 <td>Each contact opened and closed at 10 and 28 V. Current measured</td>
 </tr>
@@ -869,11 +925,11 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>R9</td>
 <td>Drive the display over a cable of up to 0.5 m</td>
 <td>Must</td>
-<td>24 hours with four modules and no wrong character or reading</td>
+<td>24 hours with 16 modules and no wrong character or reading</td>
 </tr>
 <tr>
 <td>R10</td>
-<td>Need no address setting. Boxes must be told apart by serial number, and modules by their place</td>
+<td>Need no address setting. Boxes must be told apart by serial number, and modules by their place on the rail</td>
 <td>Must</td>
 <td>Three new boxes plugged in together get different numbers and keep them after a power cut. A missing module keeps every output off</td>
 </tr>
@@ -885,7 +941,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>R12</td>
-<td>Show power, CAN activity, each button, and the box&#39;s overall state with lights</td>
+<td>Show power, CAN activity and the box&#39;s overall state with lights</td>
 <td>Should</td>
 <td>Each light and state forced in turn</td>
 </tr>
@@ -903,7 +959,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>R15</td>
-<td>Clip onto one upright DIN rail in cases that connect through the rail, using no more than 143 mm of it with four modules</td>
+<td>Clip onto one upright DIN rail in cases that connect through the rail, using no more than 125 mm of it with four modules and 340 mm with 16</td>
 <td>Must</td>
 <td>Fitted in the box</td>
 </tr>
@@ -935,7 +991,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>R20</td>
 <td>Work at 20 V at its trunk connector, and so at the end of the longest cable allowed</td>
 <td>Must</td>
-<td>One remote unit at full load through a resistance equal to 95 m of 22 AWG, from 22.8 V</td>
+<td>Remote units with 4 and 16 modules at full load, from 22.8 V, each through a resistance equal to its longest 22 AWG cable</td>
 </tr>
 <tr>
 <td>R21</td>
@@ -948,6 +1004,24 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Show the names given at the base unit, up to 20 characters, on the display and in every report</td>
 <td>Must</td>
 <td>A name changed at the base unit appears on the display, and passes to a replacement board</td>
+</tr>
+<tr>
+<td>R23</td>
+<td>Take 1 to 16 switching modules on one rail, and take more later without changing the controller</td>
+<td>Must</td>
+<td>Run with 1, 2, 4, 8 and 16 modules</td>
+</tr>
+<tr>
+<td>R24</td>
+<td>Check every command to its modules and every answer from them. A broken wire, a short or a wrong bit between them must not turn a circuit on, and must be reported</td>
+<td>Must</td>
+<td>Each rail contact opened and shorted in turn, at both ends of a row of 16 modules</td>
+</tr>
+<tr>
+<td>R25</td>
+<td>Be able to turn every module off with one wire of its own. A break in that wire must turn them off too</td>
+<td>Must</td>
+<td>The wire opened, then shorted to GND and to 3.3 V, with outputs on</td>
 </tr>
 </tbody></table></div>
 <h2 id="switching-module-requirements">Switching module requirements</h2>
@@ -964,7 +1038,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>M2</td>
-<td>Take its channel number, 0 to 3, from its place on the rail, with nothing to set and no program to load</td>
+<td>Take its channel number, 0 to 15, from its place on the rail, with nothing to set and no program to load</td>
 </tr>
 <tr>
 <td>M3</td>
@@ -988,7 +1062,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>M8</td>
-<td>Show power, output, feedback and its channel number on its front, visible with the case closed</td>
+<td>Show power, output and feedback on its front, visible with the case closed, with room for a label with its channel number</td>
 </tr>
 <tr>
 <td>M9</td>
@@ -996,10 +1070,14 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>M10</td>
-<td>Switch its circuit in full with either sensor or both left out, with nothing to set and no fault reported</td>
+<td>Switch its circuit in full with either sensor or both left out, with nothing to set and no fault reported. The same must hold for a module built without its metering parts</td>
+</tr>
+<tr>
+<td>M11</td>
+<td>Keep its output off when it starts, when ALL OFF says so, and when its command is not a valid one</td>
 </tr>
 </tbody></table></div>
-<p>A box must have no slot for more modules than it has circuits, and never more than four.</p>
+<p>A box must have no more modules than circuits, and never more than 16. If one is missing or one too many is there, every output must stay off.</p>
 <h2 id="display-and-button-requirements">Display and button requirements</h2>
 <div class="t"><table>
 <thead>
@@ -1018,7 +1096,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>D3</td>
-<td>Have one button for each circuit, beside its line: tap for automatic or forced off, hold 3 seconds for forced on</td>
+<td>Have four buttons, each beside its line. With up to four circuits, each button works on one of them: tap for automatic or forced off, hold 3 seconds for forced on</td>
 </tr>
 <tr>
 <td>D4</td>
@@ -1055,6 +1133,10 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>D12</td>
 <td>Show nothing in place of a reading on a circuit without sensors. <code>--</code> is for a reading that is missing. A total must only show when every circuit in the box has both sensors</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>With more than four circuits, show three on each page and use the bottom button to turn the page. When nobody touches the buttons, the pages must turn by themselves. While a circuit has a fault, only the pages with faults may take turns</td>
 </tr>
 </tbody></table></div>
 <h2 id="firmware-requirements">Firmware requirements</h2>
@@ -1097,7 +1179,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <h3 id="home-screen">Home screen</h3>
-<p>The display must show one line per circuit, beside its button, and redraw within half a second of a change.</p>
+<p>The display must show one line per circuit, beside its button, and redraw within half a second of a change. With more than four circuits it must show them in pages of three, with the page number and the word “More” on the bottom line. A press that stops the pages from turning must not switch anything.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -1138,10 +1220,6 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>On, in automatic, on a circuit without a current sensor</td>
 </tr>
 <tr>
-<td><code>ON</code></td>
-<td>The same, when there is no reading to draw</td>
-</tr>
-<tr>
 <td><code>F-ON</code>, <code>F-OFF</code></td>
 <td>Forced on, forced off</td>
 </tr>
@@ -1171,7 +1249,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <p>A fault of a circuit must alternate with its line. A fault of the whole box must take turns with the bottom line. For 5 seconds after a start, the display must show the box&#39;s name and number, first on a start screen and then on the bottom line.</p>
-<p><img src="images/lcd-screens.png" loading="lazy" width="1600" height="974" alt="The main screens, drawn by the firmware itself"></p>
+<p><img src="images/lcd-screens.png" loading="lazy" width="1600" height="1164" alt="The main screens, drawn by the firmware itself"></p>
 <h3 id="buttons">Buttons</h3>
 <div class="t"><table>
 <thead>
@@ -1183,7 +1261,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>Tap</td>
-<td>Automatic or forced off</td>
+<td>Automatic or forced off. Next page, on the bottom button of a box with more than four circuits</td>
 <td>Choose the words beside the button</td>
 </tr>
 <tr>
@@ -1251,7 +1329,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>Circuits</td>
-<td>0 to 4</td>
+<td>0 to 16</td>
 <td>0</td>
 <td>A change calls for a new wiring check of every circuit</td>
 </tr>
@@ -1361,7 +1439,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Report every</td>
 <td>1 to 5 s</td>
 <td>1 s</td>
-<td>Readings on CAN</td>
+<td>Readings on CAN. Never under 2 s with more than 8 circuits</td>
 </tr>
 </tbody></table></div>
 <div class="t"><table>
@@ -1382,7 +1460,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>Name</td>
 <td>up to 20 characters</td>
-<td>Circuit 0 to 3</td>
+<td>Circuit 0 to 15</td>
 <td>Kept by the base unit too</td>
 </tr>
 <tr>
@@ -1446,7 +1524,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>For each circuit: priority</td>
-<td>1 to 16, 1 is first</td>
+<td>1 to 64, 1 is first</td>
 <td>In order of number</td>
 </tr>
 <tr>
@@ -1472,6 +1550,11 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tbody><tr>
 <td>Master switch stuck</td>
 <td>The 24 V is there without proof of life, at start or in the test</td>
+<td>All stay off until a restart</td>
+</tr>
+<tr>
+<td>Module link failed</td>
+<td>A module stops answering, or an answer does not match its command</td>
 <td>All stay off until a restart</td>
 </tr>
 <tr>
@@ -1531,7 +1614,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Meter not answering</td>
-<td>No reading for 5 seconds</td>
+<td>No reading for 5 seconds from a module that meters</td>
 <td>No change</td>
 </tr>
 <tr>
@@ -1566,7 +1649,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <h3 id="verification">Verification</h3>
-<p>Every rule above must have an automatic test that runs the firmware against a simulated box: button presses, cut cables, welded contactors, dead meters, wrong wiring and power cuts. All must pass before a version is loaded onto a board. The bench tests of the other requirements then repeat the important ones on real parts.</p>
+<p>Every rule above must have an automatic test that runs the firmware against a simulated box: button presses, cut cables, welded contactors, dead meters, lost modules, wrong wiring and power cuts. All must pass before a version is loaded onto a board. The bench tests of the other requirements then repeat the important ones on real parts.</p>
 <h2 id="line-voltage-requirements">Line-voltage requirements</h2>
 <div class="t"><table>
 <thead>
@@ -1618,7 +1701,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>X1</td>
-<td>Be no larger than its circuits need, in versions for one, two and four circuits</td>
+<td>Be no larger than its circuits need, in versions for one, two and four circuits. Larger ones, for up to 16, must follow the same rules</td>
 </tr>
 <tr>
 <td>X2</td>
@@ -1650,7 +1733,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </ul>
 <h2 id="required-behaviours">Required behaviours</h2>
 <ol>
-<li><strong>Start:</strong> every output must stay off until the self-test has passed, the right number of modules has answered, and a valid permit has arrived.</li>
+<li><strong>Start:</strong> every output must stay off until the self-test has passed, the right number of modules has answered, the modules have been seen to obey ALL OFF, and a valid permit has arrived.</li>
 <li><strong>Permit:</strong> after 3 seconds without a permit whose counter has moved, every output must drop, forced-on circuits included. A circuit that has opened must wait at least 30 seconds before it closes.</li>
 <li><strong>Proof of life:</strong> the signal that keeps the outputs on must come from the main control loop, only while its own checks pass, and never from a timer that could outlive a crash.</li>
 <li><strong>Feedback:</strong> each circuit&#39;s feedback must be compared with its command. A circuit that is on when it should be off, or off when it should be on, must be reported on CAN and the display.</li>
@@ -1684,6 +1767,6 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li><strong>One CAN bus or one port for each remote unit?</strong> Separate ports keep a damaged cable from stopping every box.</li>
 <li><strong>Province:</strong> it decides who may install this and how the box is approved.</li>
 <li><strong>Turning loads off by what is measured?</strong> With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.</li>
-<li><strong>Values to confirm:</strong> the 60 second wait (G4), the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2&#39;s 200 mA, and the CAN message list.</li>
+<li><strong>Values to confirm:</strong> the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2&#39;s currents, and the CAN message list.</li>
 </ol>
 </main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>

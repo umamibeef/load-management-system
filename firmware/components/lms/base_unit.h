@@ -21,7 +21,7 @@ class BaseUnit : public Component {
   float get_setup_priority() const override { return setup_priority::DATA; }
 
   void control();
-  // For the YAML. Boxes are 1 to 4, circuits 0 to 3
+  // For the YAML. Boxes are 1 to 4, circuits 0 to 15
   float watts(int b, int c);
   float volts(int b, int c);
   float amps(int b, int c);
@@ -34,7 +34,7 @@ class BaseUnit : public Component {
   float temperature(int b);
   int faults(int b);
   int wait_left();
-  // Circuit 4 is the box itself
+  // Circuit 16 is the box itself
   std::string name(int b, int c);
   std::string mode(int b, int c);
   std::string state(int b);
@@ -65,7 +65,7 @@ class BaseUnit : public Component {
   int get_wait();
   int get_stagger();
   int get_test_hour();
-  // Circuit 4 = a setting of the box
+  // Circuit 16 = a setting of the box
   void set_setting(int b, int c, int key, int value);
   void get_setting(int b, int c, int key);
   // The page's settings part. The text the page shows and the text it sends
@@ -106,7 +106,9 @@ class BaseUnit : public Component {
     ~Lock() { xSemaphoreGive(s); }
   };
 
-  const ls::Unit::Meter &m_(int b, int c) { return base_.box[(b - 1) & 3].m[c & 3]; }
+  const ls::Unit::Meter &m_(int b, int c) { return base_.box[(b - 1) & 3].m[at_(c)]; }
+
+  static int at_(int c) { return ls::clampi(c, 0, ls::CH - 1); }
 
   std::string describe_(const ls::Event &e);
   std::string record_text_(const uint8_t *b);
@@ -120,7 +122,9 @@ class BaseUnit : public Component {
   std::string last_ = "Started";
   bool clock_ = false;
   Partition flash_, log_flash_;
-  ls::Store<512> store_;
+  using Saved = ls::Store<2048>;
+  static_assert(ls::Base::SAVE_MAX <= Saved::BODY);
+  Saved store_;
   ls::Store<64> log_;
   ls::Editor edit_;
   ls::Pages<ls::Store<64>> pages_;

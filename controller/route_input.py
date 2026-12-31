@@ -1,9 +1,10 @@
 """Writes what route.cpp needs: route_input.py <board from prepare_route.py> <output.txt>
 All on a 0.1 mm grid. For each cell, who already blocks a thin track, a wide track or a via there, and for each net the groups of copper it has to join."""
-import sys, collections, pcbnew, route_board as rb
-G = 100000; W, H = int(rb.W*10), int(rb.H*10); mm = lambda v: int(round(v*1e6)); LAY = (pcbnew.F_Cu, pcbnew.B_Cu)
-THIN, WIDE, VIA, CL = mm(.2), mm(.4), mm(.6), mm(.2); BIG = {"+3V3", "+24V", "IN_COM", "LID_3V3", "VBUS", "VBUS_F", "MASTER", "CANH", "CANL"}; short = lambda n: n.split("/")[-1]
-bd = pcbnew.LoadBoard(sys.argv[1]); nets = sorted({p.GetNetname() for p in bd.GetPads()} - {""}); ID = {n: i for i, n in enumerate(nets)}
+import sys, collections, pcbnew
+bd = pcbnew.LoadBoard(sys.argv[1]); EDGE = pcbnew.SHAPE_POLY_SET(); bd.GetBoardPolygonOutlines(EDGE, True); P = EDGE.Outline(0); G = 100000; W, H = round(P.BBox().GetRight()/G), round(P.BBox().GetBottom()/G); mm = lambda v: int(round(v*1e6)); LAY = (pcbnew.F_Cu, pcbnew.B_Cu)
+THIN, WIDE, VIA, CL = mm(.2), mm(.4), mm(.6), mm(.2); BIG = {"+3V3", "+24V", "IN_COM", "LID_3V3", "VBUS", "VBUS_F", "MASTER", "CANH", "CANL", "V24_OUT", "V24_COM", "MODULE_3V3"}; short = lambda n: n.split("/")[-1]
+if not any(f.GetReference() == "U1" and "ESP32" in f.GetFPIDAsString() for f in bd.GetFootprints()): BIG -= {"+3V3"}      # the switching module takes only 15 mA, and its metering chip has fine pins
+nets = sorted({p.GetNetname() for p in bd.GetPads()} - {""}); ID = {n: i for i, n in enumerate(nets)}
 M = [{} for _ in range(6)]      # thin front, thin back, wide front, wide back, via, and nothing
 def put(m, c, n):
     o = M[m].get(c); M[m][c] = n if o is None or o == n else -1
@@ -27,10 +28,8 @@ for z in bd.Zones():
     if not rule and z.GetAssignedPriority() == 0: continue
     for k, l in enumerate(LAY):
         if z.IsOnLayer(l): block(z.Outline(), z.GetBoundingBox(), k, n, 0 if rule else mm(.27), not rule or z.GetDoNotAllowTracks(), not rule or z.GetDoNotAllowVias())
-P = pcbnew.SHAPE_LINE_CHAIN(); [P.Append(mm(x), mm(y)) for x, y in rb.outline()]; P.SetClosed(True)
 for x in range(W+1):
     for y in range(H+1):
-        if 30 < x < W-30 and 30 < y < H-30 and not (x < 125 or x > W-125) : continue
         p = pcbnew.VECTOR2I(x*G, y*G); c = x*H+y; d = P.Distance(p, True) if P.PointInside(p) else 0
         if d < mm(.62): put(0, c, -1); put(1, c, -1)
         if d < mm(.72): put(2, c, -1); put(3, c, -1)

@@ -55,7 +55,9 @@ static char text[21];
 OUT void init(int set_up_) {
   new (mem) House();
   set_up(h, set_up_);
-  if (set_up_ && set_up_ < 4) {
+  if (set_up_ > 4) {
+    many_circuits(h, set_up_);
+  } else if (set_up_ && set_up_ < 4) {
     h.box.set[K_CIRCUITS] = h.fitted = set_up_;
     h.reboot();
     h.run(120000);

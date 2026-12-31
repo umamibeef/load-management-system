@@ -15,7 +15,7 @@ void BaseUnit::setup() {
   i.mode = GPIO_MODE_INPUT;
   i.pull_up_en = GPIO_PULLUP_ENABLE;
   gpio_config(&i);
-  static uint8_t d[500];
+  static uint8_t d[Saved::BODY];
   if (flash_.find("settings") && store_.begin(&flash_, flash_.size())) {
     int n = store_.load(d);
     if (n < 0 || !base_.load(d, n)) {
@@ -62,7 +62,7 @@ void BaseUnit::record_(uint8_t kind, const uint8_t *d, int n) {
 }
 
 void BaseUnit::loop() {
-  static uint8_t d[500];
+  static uint8_t d[ls::Base::SAVE_MAX];
   int n = 0;
   ls::Event e;
   bool any;
@@ -109,20 +109,26 @@ void BaseUnit::loop() {
   }
   pages_.step(log_, 100);
   const uint32_t now = now_ms();
-  // Energy, once an hour, 10 Wh steps
+  // Energy, once an hour, 10 Wh steps, eight circuits to a record. Those without a circuit in use are left out
   if (now - hour_ >= 3600000) {
     hour_ = now;
     uint8_t b[36];
-    for (int half = 0; half < 2; half++) {
-      b[0] = (uint8_t) half;
+    for (int part = 0; part < ls::BOXES * ls::CH / 8; part++) {
+      b[0] = (uint8_t) part;
+      int32_t any_used = 0;
       {
         Lock l(mutex_);
         for (int i = 0; i < 8; i++) {
-          const auto &m = base_.box[half * 2 + i / 4].m[i & 3];
-          ls::put32(b + 1 + 4 * i, (int32_t) (m.used - m.sent));
+          const int at = part * 8 + i;
+          const auto &m = base_.box[at / ls::CH].m[at % ls::CH];
+          const int32_t v = (int32_t) (m.used - m.sent);
+          any_used |= v;
+          ls::put32(b + 1 + 4 * i, v);
         }
       }
-      record_(2, b, 33);
+      if (any_used || !part) {
+        record_(2, b, 33);
+      }
     }
   }
 }
@@ -130,7 +136,7 @@ void BaseUnit::loop() {
 std::string BaseUnit::describe_(const ls::Event &e) {
   char t[48];
   ls::event_text(e, t, sizeof(t));
-  return !e.box ? t : name(e.box, 4) + (ls::event_has_circuit(e) ? ", " + name(e.box, e.ch) : "") + ": " + t;
+  return !e.box ? t : name(e.box, ls::CH) + (ls::event_has_circuit(e) ? ", " + name(e.box, e.ch) : "") + ": " + t;
 }
 
 void BaseUnit::print_history(int days) {
@@ -178,8 +184,8 @@ std::string BaseUnit::record_text_(const uint8_t *b) {
     if (v) {
       char k[24];
       snprintf(k, sizeof(k), " %.2f kWh", v / 100.0f);
-      const int box = b[5] * 2 + j / 4 + 1;
-      e += (e.empty() ? "" : "; ") + name(box, 4) + ", " + name(box, j & 3) + k;
+      const int at = b[5] * 8 + j, box = at / ls::CH + 1;
+      e += (e.empty() ? "" : "; ") + name(box, ls::CH) + ", " + name(box, at % ls::CH) + k;
     }
   }
   return e.empty() ? e : t + ("Energy so far: " + e);
@@ -206,7 +212,7 @@ std::string BaseUnit::edit_setting() {
 std::string BaseUnit::edit_value() {
   char t[120];
   edit_.text(t, sizeof(t));
-  return name(edit_.box, 4) + (edit_.of_box ? "" : ", " + name(edit_.box, edit_.circuit)) + ": " + t;
+  return name(edit_.box, ls::CH) + (edit_.of_box ? "" : ", " + name(edit_.box, edit_.circuit)) + ": " + t;
 }
 
 void BaseUnit::edit_box(const std::string &s) {
@@ -218,7 +224,7 @@ void BaseUnit::edit_box(const std::string &s) {
 
 void BaseUnit::edit_circuit(const std::string &s) {
   if (!s.empty()) {
-    edit_.circuit = ls::clampi(s.back() - '0', 0, ls::CH - 1);
+    edit_.circuit = at_(atoi(s.c_str() + (s.find_last_of(' ') + 1)));  // "Circuit 12"
   }
   edit_ask_();
 }
@@ -284,7 +290,7 @@ float BaseUnit::sent(int b, int c) {
 
 bool BaseUnit::is_on(int b, int c) {
   GUARD;
-  return BOX.online && BOX.on >> c & 1;
+  return BOX.online && BOX.on >> at_(c) & 1;
 }
 
 bool BaseUnit::online(int b) {
@@ -319,12 +325,12 @@ int BaseUnit::faults(int b) {
 
 std::string BaseUnit::name(int b, int c) {
   GUARD;
-  return BOX.name[c < 0 || c > 4 ? 4 : c];
+  return BOX.name[c < 0 || c > ls::CH ? ls::CH : c];
 }
 
 std::string BaseUnit::mode(int b, int c) {
   GUARD;
-  const int m = BOX.modes >> (2 * c) & 3;
+  const int m = BOX.modes >> (2 * at_(c)) & 3;
   return m == ls::M_AUTO ? "automatic" : m == ls::M_OFF ? "forced off" : "forced on";
 }
 
@@ -334,7 +340,7 @@ std::string BaseUnit::state(int b) {
   return !u.known                       ? (base_.has_waiting ? "a new box waits: add or replace" : "no box")
          : !u.accepted                  ? "new, not accepted"
          : !u.online                    ? "does not answer"
-         : u.status & ls::ST_LOCKED     ? "stopped: output or master switch"
+         : u.status & ls::ST_LOCKED     ? "stopped: output, modules or master switch"
          : u.status & ls::ST_CHECKING   ? "wiring check"
          : u.status & ls::ST_TESTING    ? "master switch test"
          : !(u.status & ls::ST_MODULES) ? "wrong number of modules"
@@ -361,35 +367,36 @@ void BaseUnit::set_mode(int b, int c, const std::string &m) {
 
 void BaseUnit::set_follow(int b, int c, bool f) {
   GUARD;
-  BOX.follow[c & 3] = f;
+  const uint16_t bit = (uint16_t) (1 << at_(c));
+  BOX.follow = (uint16_t) (f ? BOX.follow | bit : BOX.follow & ~bit);
   base_.dirty = true;
 }
 
 bool BaseUnit::follows(int b, int c) {
   GUARD;
-  return BOX.follow[c & 3];
+  return BOX.follow >> at_(c) & 1;
 }
 
 void BaseUnit::set_priority(int b, int c, int p) {
   GUARD;
-  BOX.priority[c & 3] = (uint8_t) (ls::clampi(p, 1, 16) - 1);
+  BOX.priority[at_(c)] = (uint8_t) (ls::clampi(p, 1, ls::BOXES * ls::CH) - 1);
   base_.dirty = true;
 }
 
 int BaseUnit::priority(int b, int c) {
   GUARD;
-  return BOX.priority[c & 3] + 1;
+  return BOX.priority[at_(c)] + 1;
 }
 
 void BaseUnit::set_size(int b, int c, int watts) {
   GUARD;
-  BOX.size[c & 3] = (uint8_t) ((ls::clampi(watts, 0, 25000) + 99) / 100);
+  BOX.size[at_(c)] = (uint8_t) ((ls::clampi(watts, 0, 25000) + 99) / 100);
   base_.dirty = true;
 }
 
 int BaseUnit::size(int b, int c) {
   GUARD;
-  return BOX.size[c & 3] * 100;
+  return BOX.size[at_(c)] * 100;
 }
 
 void BaseUnit::set_limit(int watts) {
@@ -483,12 +490,12 @@ int BaseUnit::get_test_hour() {
 
 void BaseUnit::set_setting(int b, int c, int key, int v) {
   GUARD;
-  base_.request(b, ls::RQ_SET, (uint8_t) key, (uint8_t) (c < 4 ? c : 255), v);
+  base_.request(b, ls::RQ_SET, (uint8_t) key, (uint8_t) (c < ls::CH ? c : 255), v);
 }
 
 void BaseUnit::get_setting(int b, int c, int key) {
   GUARD;
-  base_.request(b, ls::RQ_GET, (uint8_t) key, (uint8_t) (c < 4 ? c : 255));
+  base_.request(b, ls::RQ_GET, (uint8_t) key, (uint8_t) (c < ls::CH ? c : 255));
 }
 
 void BaseUnit::clock(int hour, uint32_t day) {

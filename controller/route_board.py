@@ -11,28 +11,31 @@ If parts move, tracks.json no longer fits. Then:
 import json, os, pcbnew
 mm = lambda v: int(round(v*1e6)); V = lambda p: pcbnew.VECTOR2I(mm(p[0]), mm(p[1]))
 F, B = pcbnew.F_Cu, pcbnew.B_Cu
-# Phoenix BC 71,6 case, main board (data sheet 102981, figure 17), drawn the way it hangs: rail vertical, rail pins at the top. x runs across the rail, y down it
-W, H = 86.4, 67.7
+# Phoenix BC 53,6 case, main board (data sheet 102981, figure 16), drawn the way it hangs: rail vertical, rail pins at the top. x runs across the rail, y down it
+W, H = 86.4, 49.7
 NX0, NX1 = 22.2, 64.2      # between these the board is 0.75 mm narrower on both long sides
 def outline(area=False):
-    m = H/2; end = [(0, m-2.15), (1.1, m-2.15), (2.05 if area else 1.9, m-1.2), (10.1, m-1.2), (10.7, m-.6), (10.7, m+.6), (10.1, m+1.2), (2.05 if area else 1.9, m+1.2), (1.1, m+2.15), (0, m+2.15)]      # the slot in the middle of each end, for the case's wall
-    hook = [(d, m-c+s*e) for c in (27.08, 9.07) for d, s, e in ((0, -1, 2.3), (.95, -1, 1.35), (.95, 1, 1.35), (0, 1, 2.3))]; end = hook + end      # where the filler plugs hook on, in the upper half of each end
+    """The notches for filler plugs are left out: plugs use both ends"""
     top = [(0, 0), (NX0-.75, 0), (NX0, .75), (NX1, .75), (NX1+.75, 0), (W, 0)]
-    return top + [(W-x, y) for x, y in end] + [(x, H-y) for x, y in top[::-1]] + end[::-1]
-TX, TY = 108.4, 30.3   # the power block is written in an older drawing's position and turned a quarter: (x, y) there becomes (TX - y, TY + x) here
+    return top + [(x, H-y) for x, y in top[::-1]]
+UP = 18      # the power block was drawn for a board 18 mm longer: its copper below is written in those positions and moves up by this much
+TX, TY = 108.4, 30.3-UP   # the power block is written in an older drawing's position and turned a quarter: (x, y) there becomes (TX - y, TY + x) here
 
+LX, LY, LW, LH = 54.6, 37.2, 19.4, 10.6      # the label, on the back: middle of its copper line
 POURS = []
 
 def apply(bd, auto=True, final=True):
     nets = {str(n).split("/")[-1]: v for n, v in bd.GetNetsByName().items()}
+    lift = [0]; move = lambda pts: [(x, y-lift[0]) for x, y in pts]
     def track(net, w, *pts, layer=F):
+        pts = move(pts)
         for a, b in zip(pts, pts[1:]):
             t = pcbnew.PCB_TRACK(bd); t.SetStart(V(a)); t.SetEnd(V(b)); t.SetWidth(mm(w)); t.SetLayer(layer); t.SetNet(nets[net]); t.SetLocked(True); bd.Add(t)
     def via(net, *pts, d=.8, h=.4):
-        for p in pts:
+        for p in move(pts):
             v = pcbnew.PCB_VIA(bd); v.SetPosition(V(p)); v.SetWidth(mm(d)); v.SetDrill(mm(h)); v.SetNet(nets[net]); v.SetLocked(True); bd.Add(v)
     def pour(net, layer, pts, pri, solid=False, gap=.25):
-        POURS.append((net, layer, pts, pri))
+        pts = move(pts); POURS.append((net, layer, pts, pri))
         if not final: return
         z = pcbnew.ZONE(bd); z.SetLayer(layer); z.SetNet(nets[net]); o = z.Outline(); o.NewOutline()
         for p in pts: o.Append(mm(p[0]), mm(p[1]))
@@ -42,6 +45,7 @@ def apply(bd, auto=True, final=True):
     # ---- the trunk's 24 V, from its plug past the shield pin to the fuse
     pad = lambda ref, n: next(p for p in bd.FindFootprintByReference(ref).Pads() if n in (p.GetNumber(), p.GetNetname().split("/")[-1])).GetPosition()
     a, b = pad("J1", "2"), pad("F1", "TRUNK_24V"); a, b = (a.x/1e6, a.y/1e6), (b.x/1e6, b.y/1e6); track("TRUNK_24V", 1.5, a, (a[0]+1.2, a[1]), (a[0]+1.2+a[1]-b[1], b[1]), b)
+    lift[0] = UP
     # Every edge below is level, upright or at 45 degrees. octo.py checks it at each build
     # ---- trunk power: fuse, clamp, first diode, storage capacitor, second diode
     pour("FUSED", F, [(18.8, 39.4), (19.1, 39.1), (28.6, 39.1), (28.9, 39.4), (28.9, 42.3), (29.6, 43), (33.4, 43), (33.9, 43.5), (33.9, 47.2), (33.5, 47.6), (30.5, 47.6), (30, 47.1), (30, 45.6), (28.7, 44.3), (19.2, 44.3), (18.8, 43.9)], 5, True)
@@ -61,6 +65,7 @@ def apply(bd, auto=True, final=True):
     for a, b in (((38.5, 60.62), (38.5, 61.8)), ((31.95, 40.7), (31.95, 39)), ((45.34, 53.95), (44.2, 53.95)), ((45.34, 57.65), (44.2, 57.65)), ((36.35, 54.8), (36.35, 56)), ((36.26, 42.49), (36.26, 43.6)),
                  ((35.41, 50.2), (36.6, 50.2)), ((39.04, 63.74), (37.9, 63.74)), ((45.26, 50.49), (45.26, 51.5)), ((37.2, 46.49), (38.3, 46.49)), ((31.97, 64.16), (31.97, 65.2))):
         track("GND", .3, a, b); via("GND", b, d=.7, h=.35)
+    lift[0] = 0
     # ---- the USB socket. Its pins are in two facing rows, the data pair crosses over between them, and every track passes above or below the socket's two metal pegs
     track("USBC_DN", .2, (80.19, 26.22), (80.56, 26.22), (81.35, 27.01), (81.71, 27.01)); track("USBC_DN", .2, (80.19, 26.22), (79.27, 26.22), (79.27, 25.75), (79.07, 25.55), (78.35, 25.55), (77.75, 26.15), (76.3, 26.15), (74.83, 27.62), (60.58, 27.62), (59, 29.2))
     track("USBC_DP", .2, (81.71, 26.22), (82.63, 26.22), (82.63, 25.75), (82.83, 25.55), (83.55, 25.55), (83.95, 25.95), (83.95, 26.3)); via("USBC_DP", (83.95, 26.3), (76.95, 27.6), d=.6, h=.3); track("USBC_DP", .25, (83.95, 26.3), (83.05, 27.2), (77.35, 27.2), (76.95, 27.6), layer=B)
@@ -84,7 +89,7 @@ def stitch(bd, step=2.5, grid=True):
     import math
     gnd = bd.FindNet("GND") or bd.FindNet("/GND"); LAY = (F, B); words = [d.GetBoundingBox() for d in bd.GetDrawings() if d.GetClass() == "PCB_TEXT" or d.GetLayer() == pcbnew.F_SilkS and d.GetClass() == "PCB_SHAPE" and d.GetShape() == pcbnew.SHAPE_T_RECT]; poly = pcbnew.SHAPE_LINE_CHAIN()
     for p in outline(): poly.Append(mm(p[0]), mm(p[1]))
-    poly.SetClosed(True); cut = pcbnew.BOX2I(V((55.3, -1)), pcbnew.VECTOR2I(mm(19), mm(8.2)))   # under the antenna
+    poly.SetClosed(True); cut = pcbnew.BOX2I(V((55.3, -1)), pcbnew.VECTOR2I(mm(19), mm(8.2))); label = pcbnew.BOX2I(V((LX-.6, LY-.6)), V((LW+1.2, LH+1.2)))   # under the antenna, and the label on the back
     rec = lambda i: [(i.GetNetname() == gnd.GetNetname(), i.GetClass() == "PAD", l, i.GetEffectiveShape(l), i.GetBoundingBox()) for l in LAY if i.IsOnLayer(l)]
     seen = [r for i in [*bd.GetTracks(), *bd.GetPads()] for r in rec(i)]; near = [t.GetPosition() for t in bd.GetTracks() if t.GetClass() == "PCB_VIA"]
     holes = [(p.GetPosition(), p.GetDrillSize().x/2) for p in bd.GetPads() if p.GetDrillSize().x]; other = [z for z in bd.Zones() if z.GetNetname() != gnd.GetNetname()]
@@ -99,7 +104,7 @@ def stitch(bd, step=2.5, grid=True):
         return True
     def hole(x, y):
         q = V((x, y))
-        if not poly.PointInside(q) or poly.Distance(q, True) < mm(1) or cut.Contains(q) or any(c.Contains(q) for c in words) or any((p-q).EuclideanNorm() < mm(.95) for p in near) or any((p-q).EuclideanNorm() < r+mm(.6) for p, r in holes): return None
+        if not poly.PointInside(q) or poly.Distance(q, True) < mm(1) or cut.Contains(q) or label.Contains(q) or any(c.Contains(q) for c in words) or any((p-q).EuclideanNorm() < mm(.95) for p in near) or any((p-q).EuclideanNorm() < r+mm(.6) for p, r in holes): return None
         v = pcbnew.PCB_VIA(bd); v.SetPosition(q); v.SetWidth(mm(.7)); v.SetDrill(mm(.35)); v.SetNet(gnd); return v if free(v, .21, True) else None
     def keep(i): bd.Add(i); seen.extend(rec(i)); i.GetClass() == "PCB_VIA" and near.append(i.GetPosition())
     none = []; ends = [q for t in bd.GetTracks() if t.GetNetname() == gnd.GetNetname() for q in ((t.GetPosition(),) if t.GetClass() == "PCB_VIA" else (t.GetStart(), t.GetEnd()))]

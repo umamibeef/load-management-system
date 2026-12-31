@@ -3,6 +3,7 @@
 namespace ls {
 const FaultText FAULT_TEXT[FAULTS] = {
     {"MASTER SW", "Master switch stuck", "Replace controller", true, false},
+    {"MODULE LINK", "Module link failed", "Reseat, then restart", true, false},
     {"OUTPUT BAD", "Output stuck on", "Replace the module", true, true},
     {"STUCK ON", "On, should be off", "Welded, or override", true, true},
     {"STAYS OFF", "Off, should be on", "Coil fuse? Breaker?", true, true},
@@ -43,15 +44,7 @@ void Box::defaults() {
 }
 
 bool Box::modules_ok() const {
-  if (!in.scanned || !circuits()) {
-    return false;
-  }
-  for (int c = 0; c < CH; c++) {
-    if (in.rd[c].answers != (c < circuits())) {
-      return false;
-    }
-  }
-  return true;
+  return in.scanned && circuits() && in.modules == circuits();
 }
 
 void Box::fault(Fault f, int ch, bool on) {
@@ -194,7 +187,7 @@ void Box::rename(int which, const char *s, bool tell_base) {
   dirty = true;
   if (tell_base && number) {
     for (int p = 0; p < 3; p++) {
-      uint8_t d[8] = {(uint8_t) ((which == CH ? 7 : which) << 4 | p)};
+      uint8_t d[8] = {name_code(which, p)};
       int l = len(s);
       for (int i = 0; i < 7; i++) {
         d[i + 1] = p * 7 + i < l ? (uint8_t) s[p * 7 + i] : 0;
@@ -204,11 +197,11 @@ void Box::rename(int which, const char *s, bool tell_base) {
   }
 }
 
-// The two that stop the heartbeat end only at a restart
+// Those that stop the heartbeat end only at a restart
 void Box::clear_faults() {
   for (int f = 0; f < FAULTS; f++) {
     for (int c = 0; c < CH; c++) {
-      if (FAULT_TEXT[f].latch && active[f][c] && f != F_MASTER && f != F_OUTPUT) {
+      if (FAULT_TEXT[f].latch && active[f][c] && f != F_MASTER && f != F_OUTPUT && f != F_CHAIN) {
         fault((Fault) f, c, false);
         wrong_[c] = 0;
       }
@@ -282,9 +275,9 @@ void Box::hear_permit_(const Frame &f) {
     permit_seen = true;
   }
   permit_count = f.d[0];
-  permit_flags = f.d[3];
-  permit_wait = f.d[4];
-  permit_bits = number ? (uint8_t) ((f.d[1] | f.d[2] << 8) >> (4 * (number - 1)) & 15) : 0;
+  permit_flags = f.d[1];
+  permit_wait = f.d[2];
+  permit_bits = number ? (uint16_t) (f.d[3] | f.d[4] << 8) : 0;
 }
 
 void Box::hear_number_(const Frame &f) {
@@ -306,8 +299,8 @@ void Box::hear_number_(const Frame &f) {
 
 // A name comes in three parts
 void Box::hear_name_(const Frame &f) {
-  int w = f.d[0] >> 4 == 7 ? CH : f.d[0] >> 4, p = f.d[0] & 15;
-  if (w > CH || p > 2) {
+  const int w = name_which(f.d[0]), p = f.d[0] & 7;
+  if (p > 2) {
     return;
   }
   for (int i = 0; i < 7; i++) {
@@ -371,7 +364,8 @@ void Box::receive(const Frame &f) {
   if (f.ext) {
     return;
   }
-  if (f.id == ID_PERMIT && f.n >= 5) {
+  // A box without a number listens to any permit, to know that a base unit is there
+  if (f.n >= 5 && (number ? f.id == ID_PERMIT + number : f.id > ID_PERMIT && f.id <= ID_PERMIT + BOXES)) {
     hear_permit_(f);
   } else if (f.id == ID_NUMBER && f.n >= 7) {
     hear_number_(f);
@@ -399,10 +393,26 @@ void Box::begin_() {
   }
 }
 
+// A contact counts after 15 ms without a change
+void Box::read_contacts_() {
+  for (int c = 0; c < CH; c++) {
+    if (in.open_contact[c] != closed_[c]) {
+      contact_at_[c] = now;
+    } else if (now - contact_at_[c] >= 15) {
+      closed_[c] = !closed_[c];
+      contact_at_[c] = now;
+    }
+  }
+}
+
 // The master switch must be off without a heartbeat, and on with one, before any output may turn on
 void Box::prove_master_() {
   const bool rail = rail_on();
-  if (stage_ == S_BOOT) {
+  if (in.chain_bad || (stage_ == S_BOOT && now - stage_at_ > 2000)) {
+    fault(F_CHAIN, 0, true);
+    locked = true;
+  }
+  if (stage_ == S_BOOT && (in.scanned || locked)) {
     beating_ = false;
     stage_ = S_PROVE_OFF;
     stage_at_ = now;
@@ -463,10 +473,10 @@ bool Box::switch_circuits_(bool run, bool acc) {
 void Box::compare_(int c) {
   const bool rail = rail_on();
   uint32_t age = now - changed_[c];
-  bool fresh = present(c) && in.rd[c].at - changed_[c] < 0x7fffffff && in.rd[c].at - changed_[c] > 400;
+  const bool fresh = age > 50, got = in.out_on[c];  // an output follows its command within 15 ms
   if (stage_ == S_RUN && check == CK_NONE) {
     // No 24 V to the relay: that is a short, not a contactor that stays off
-    const bool dead = fresh && on_[c] && rail && !in.rd[c].out_on;
+    const bool dead = fresh && on_[c] && rail && !got;
     bool wrong = !dead && age > (uint32_t) set[K_CONTACT] && contactor_on(c) != on_[c];
     if (!wrong) {
       wrong_[c] = 0;
@@ -474,11 +484,12 @@ void Box::compare_(int c) {
       fault(on_[c] ? F_STAYS_OFF : F_STUCK_ON, c, true);
     }
   }
-  if (fresh && !on_[c] && in.rd[c].out_on && !testing) {
+  stuck_[c] = (uint8_t) (fresh && !on_[c] && got ? stuck_[c] + (stuck_[c] < 200) : 0);
+  if (stuck_[c] > 10) {
     fault(F_OUTPUT, c, true);
     locked = true;
   }
-  if (fresh && on_[c] && rail && !in.rd[c].out_on) {
+  if (fresh && on_[c] && rail && !got) {
     if (!short_[c]) {
       short_[c] = mark(now);
     }
@@ -488,7 +499,7 @@ void Box::compare_(int c) {
       on_[c] = out.cmd[c] = false;
       changed_[c] = opened_[c] = now;
     }
-  } else if (fresh && on_[c] && in.rd[c].out_on) {
+  } else if (fresh && on_[c] && got) {
     short_[c] = 0;
     fault(F_SHORT, c, false);
   }
@@ -526,7 +537,9 @@ void Box::notice_sensors_(int c) {
 }
 
 void Box::check_reading_(int c) {
-  fault(F_METER, c, in.scanned && stage_ == S_RUN && !present(c));
+  // A module without metering parts is no fault. One that was there and falls silent is
+  const bool meter = in.rd[c].answers || cset[c][C_HAS_V] || cset[c][C_HAS_A];
+  fault(F_METER, c, meter && !locked && stage_ == S_RUN && now - stage_at_ > 5000 && !present(c));
   bool over = present(c) && in.rd[c].ma > cset[c][C_BREAKER] * 800;
   if (!over) {
     over_[c] = 0;
@@ -595,9 +608,9 @@ void Box::check_wiring_(bool run, bool acc) {
   } else if (check == CK_OFF && t > CHECK_OFF_MS && !rest_left(c)) {
     if (contactor_on(c)) {
       fail_check_("On before command");
-    } else if (!present(c)) {
+    } else if (in.rd[c].answers && !present(c)) {
       fail_check_("Meter silent");
-    } else if (in.rd[c].out_on) {
+    } else if (in.out_on[c]) {
       fail_check_("Output is on");
     } else {
       for (int i = 0; i < CH; i++) {
@@ -633,7 +646,7 @@ void Box::judge_(int c) {
   check_amps = in.rd[c].ma - base_ma_[c] > SEEN_MA;
   if (!contactor_on(c)) {
     fail_check_("Contactor stayed off");
-  } else if (!in.rd[c].out_on) {
+  } else if (!in.out_on[c]) {
     fail_check_("Output has no 24 V");
   } else if (flicker_) {
     fail_check_("Feedback flickers");
@@ -690,6 +703,7 @@ void Box::tick(uint32_t ms) {
     fault(F_SETTINGS, 0, true);
     settings_bad = false;
   }
+  read_contacts_();
   prove_master_();
   // A lost permit stays lost, also when the clock wraps after 49 days
   if (permit_seen && !permit_ok()) {
@@ -724,6 +738,7 @@ void Box::tick(uint32_t ms) {
     tick_ = test_level_;
   }
   out.beat = tick_;
+  out.allow = stage_ == S_RUN && beating_ && !locked && !testing;
   light();
   report();
 }
@@ -778,25 +793,36 @@ void Box::report() {
   }
   if (!sent_state_ || now - sent_state_ >= 1000) {
     sent_state_ = mark(now);
-    uint8_t d[8] = {};
-    for (int c = 0; c < CH; c++) {
-      d[0] |= (uint8_t) ((on_[c] ? 1 : 0) << c | (c < circuits() && contactor_on(c) ? 16 : 0) << c);
-      d[1] |= (uint8_t) (mode[c] << (2 * c));
+    uint32_t cmd = 0, closed = 0, modes = 0;
+    for (int c = 0; c < circuits(); c++) {
+      cmd |= (uint32_t) on_[c] << c;
+      closed |= (uint32_t) contactor_on(c) << c;
+      modes |= (uint32_t) mode[c] << (2 * c);
     }
-    put16(d + 2, in.rail_mv / 10);
-    d[4] = (uint8_t) (in.temp + set[K_TEMP_ADJ]);
-    d[5] = ++state_count_;
-    d[6] = (uint8_t) ((stage_ == S_RUN) | locked * ST_LOCKED | modules_ok() * ST_MODULES |
+    uint8_t s[8];
+    put16(s, (int32_t) cmd);
+    put16(s + 2, (int32_t) closed);
+    put32(s + 4, (int32_t) modes);
+    send(ID_SWITCH + number, s);
+    uint8_t d[8] = {};
+    put16(d, in.rail_mv / 10);
+    d[2] = (uint8_t) (in.temp + set[K_TEMP_ADJ]);
+    d[3] = ++state_count_;
+    d[4] = (uint8_t) ((stage_ == S_RUN) | locked * ST_LOCKED | modules_ok() * ST_MODULES |
                       (check != CK_NONE) * ST_CHECKING | testing * ST_TESTING);
-    d[7] = (uint8_t) (fault_count() | circuits() << 5);
+    d[5] = (uint8_t) clampi(fault_count(), 0, 255);
+    d[6] = (uint8_t) circuits();
     send(ID_STATE + number, d);
   }
-  uint32_t gap = (uint32_t) set[K_REPORT] * 1000 / 8;
+  const int places = circuits() > 4 ? circuits() : 4;
+  // A box with more than eight circuits takes twice as long for a round, to keep the bus free
+  uint32_t gap = (uint32_t) (set[K_REPORT] * (places > 8 ? 2000 : 1000) / (2 * places));
   if (now - report_at_ >= gap) {  // readings leave one at a time, spread over the second
     report_at_ = now;
-    int c = slot_ & 3;
-    bool e = slot_ >> 2 & 1;
-    slot_ = (slot_ + 1) & 7;
+    slot_ %= 2 * places;
+    const int c = slot_ % places;
+    const bool e = slot_ >= places;
+    slot_++;
     if (c < circuits()) {
       uint8_t d[8] = {};
       const bool w = watts_ok(c), v = volts_ok(c), a = amps_ok(c);
@@ -838,69 +864,80 @@ void Box::report() {
 
 namespace ls {
 // Raise it when the list below changes. An older layout reads as lost settings
-static constexpr uint8_t LAYOUT = 3;
+static constexpr uint8_t LAYOUT = 4;
 
+// Only the circuits this box has, so that a small box writes little
 int Box::save(uint8_t *d) const {
   int n = 0;
-  auto w = [&](int32_t v) {
-    put32(d + n, v);
-    n += 4;
+  auto w16 = [&](int32_t v) {
+    put16(d + n, v);
+    n += 2;
+  };
+  auto text = [&](const char *t) {
+    for (int i = 0; i < NAME; i++) {
+      d[n++] = (uint8_t) t[i];
+    }
+  };
+  auto w64 = [&](uint64_t v) {
+    put32(d + n, (int32_t) v);
+    put32(d + n + 4, (int32_t) (v >> 32));
+    n += 8;
   };
   d[n++] = LAYOUT;
   d[n++] = number;
   for (int32_t v : set) {
-    w(v);
+    w16(v);
   }
-  for (auto &c : cset) {
-    for (int32_t v : c) {
-      w(v);
+  text(name[CH]);
+  for (int c = 0; c < circuits(); c++) {
+    for (int32_t v : cset[c]) {
+      w16(v);
     }
-  }
-  for (auto &t : name) {
-    for (int i = 0; i < NAME; i++) {
-      d[n++] = (uint8_t) t[i];
-    }
-  }
-  for (int c = 0; c < CH; c++) {
-    w((int32_t) used[c]);
-    w((int32_t) (used[c] >> 32));
-    w((int32_t) sent[c]);
-    w((int32_t) (sent[c] >> 32));
+    text(name[c]);
+    w64(used[c]);
+    w64(sent[c]);
   }
   return n;
 }
 
 bool Box::load(const uint8_t *d, int n) {
-  if (n != 2 + 4 * (BOX_KEYS + CH * CIRC_KEYS) + (CH + 1) * NAME + CH * 16 || d[0] != LAYOUT || d[1] > BOXES) {
+  constexpr int HEAD = 2 + 2 * BOX_KEYS + NAME, EACH = 2 * CIRC_KEYS + NAME + 16;
+  if (n < HEAD || d[0] != LAYOUT || d[1] > BOXES) {
+    return false;
+  }
+  const int count = get16(d + 2 + 2 * K_CIRCUITS);
+  if (count < 0 || count > CH || n != HEAD + count * EACH) {
     return false;
   }
   int i = 2;
-  auto r = [&]() {
-    int32_t v = get32(d + i);
-    i += 4;
+  auto r16 = [&]() {
+    int32_t v = get16(d + i);
+    i += 2;
     return v;
   };
-  number = d[1];
-  for (int k = 0; k < BOX_KEYS; k++) {
-    set[k] = clampi(r(), BOX_DEF[k].lo, BOX_DEF[k].hi);
-  }
-  for (auto &c : cset) {
-    for (int k = 0; k < CIRC_KEYS; k++) {
-      c[k] = clampi(r(), CIRC_DEF[k].lo, CIRC_DEF[k].hi);
-    }
-  }
-  for (auto &t : name) {
+  auto text = [&](char *t) {
     for (int k = 0; k < NAME; k++) {
       t[k] = (char) d[i++];
     }
     t[NAME] = 0;
+  };
+  auto r64 = [&]() {
+    const uint64_t v = (uint64_t) (uint32_t) get32(d + i + 4) << 32 | (uint32_t) get32(d + i);
+    i += 8;
+    return v;
+  };
+  number = d[1];
+  for (int k = 0; k < BOX_KEYS; k++) {
+    set[k] = clampi(r16(), BOX_DEF[k].lo, BOX_DEF[k].hi);
   }
-  for (int c = 0; c < CH; c++) {
-    uint32_t a = (uint32_t) r(), b = (uint32_t) r();
-    used[c] = (uint64_t) b << 32 | a;
-    a = (uint32_t) r();
-    b = (uint32_t) r();
-    sent[c] = (uint64_t) b << 32 | a;
+  text(name[CH]);
+  for (int c = 0; c < count; c++) {
+    for (int k = 0; k < CIRC_KEYS; k++) {
+      cset[c][k] = clampi(r16(), CIRC_DEF[k].lo, CIRC_DEF[k].hi);
+    }
+    text(name[c]);
+    used[c] = r64();
+    sent[c] = r64();
   }
   return true;
 }

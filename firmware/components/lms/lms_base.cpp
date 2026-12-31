@@ -15,7 +15,7 @@ static void fresh(Unit &u, int n) {
   u = Unit();
   for (int c = 0; c < CH; c++) {
     copy(u.name[c], Txt().s("Circuit ").d(c).b, NAME);
-    u.priority[c] = (uint8_t) (n * 4 + c);
+    u.priority[c] = (uint8_t) (n * CH + c);
   }
   copy(u.name[CH], Txt().s("Box ").d(n + 1).b, NAME);
 }
@@ -27,23 +27,19 @@ Base::Base() {
 }
 
 void Base::permit_() {
-  uint8_t d[8] = {++count_, (uint8_t) permits, (uint8_t) (permits >> 8),
-                  (uint8_t) (shed          ? FL_SIGNAL
-                             : wait_left() ? FL_WAITING
-                                           : 0),
-                  (uint8_t) (wait_left() > 255 ? 255 : wait_left())};
+  ++count_;
+  const int left = wait_left();
   for (int n = 0; n < BOXES; n++) {
-    if (box[n].known && box[n].accepted) {
-      d[3] |= (uint8_t) (FL_ACCEPT << n);
-    }
+    const uint32_t p = (uint32_t) (permits >> (CH * n)) & 0xFFFF;
+    Frame f;
+    f.id = ID_PERMIT + n + 1;
+    f.n = 5;
+    f.d[0] = count_;
+    f.d[1] = (uint8_t) ((shed ? FL_SIGNAL : left ? FL_WAITING : 0) | (box[n].known && box[n].accepted ? FL_ACCEPT : 0));
+    f.d[2] = (uint8_t) clampi(left, 0, 255);
+    put16(f.d + 3, (int32_t) p);
+    tx.push(f);
   }
-  Frame f;
-  f.id = ID_PERMIT;
-  f.n = 5;
-  for (int i = 0; i < 5; i++) {
-    f.d[i] = d[i];
-  }
-  tx.push(f);
   sent_at_ = now;
 }
 
@@ -65,7 +61,7 @@ void Base::name_(int n, int w) {
     Frame f;
     f.id = ID_NAME + n + 1;
     f.n = 8;
-    f.d[0] = (uint8_t) ((w == CH ? 7 : w) << 4 | p);
+    f.d[0] = name_code(w, p);
     for (int i = 0; i < 7; i++) {
       f.d[i + 1] = p * 7 + i < l ? (uint8_t) s[p * 7 + i] : 0;
     }
@@ -103,7 +99,7 @@ void Base::forget(int n) {
   }
   request(n, RQ_FORGET);
   fresh(box[n - 1], n - 1);
-  permits &= (uint16_t) ~(15 << (4 * (n - 1)));
+  take_box_(n - 1);
   dirty = true;
   permit_();
 }
@@ -119,7 +115,7 @@ bool Base::replace(int n) {
   u.known = u.accepted = true;
   u.online = false;
   u.test_day = day;
-  permits &= (uint16_t) ~(15 << (4 * (n - 1)));
+  take_box_(n - 1);
   has_waiting = false;
   dirty = true;
   number_(n - 1);
@@ -228,39 +224,43 @@ void Base::hear_state_(int n, const Frame &f) {
   if (!u.online) {
     u.online = true;
     event_(n + 1, EV_ONLINE, 0, true);
-    for (int w = 0; w <= CH; w++) {
-      name_(n, w);
-    }
+    u.say = 0;
   }
-  for (int c = 0; c < CH; c++) {
-    if ((u.on ^ f.d[0] >> 4) >> c & 1) {
-      event_(n + 1, EV_SWITCH, c, f.d[0] >> (4 + c) & 1);
-    }
-    if ((u.modes ^ f.d[1]) >> (2 * c) & 3) {
-      event_(n + 1, EV_MODE, c, (f.d[1] >> (2 * c) & 3) != M_AUTO);
-    }
-  }
-  if (u.status & ST_TESTING && !(f.d[6] & ST_TESTING)) {
-    event_(n + 1, EV_TEST, 0, !(f.d[6] & ST_LOCKED));
-    if (!(f.d[6] & ST_LOCKED)) {
+  if (u.status & ST_TESTING && !(f.d[4] & ST_TESTING)) {
+    event_(n + 1, EV_TEST, 0, !(f.d[4] & ST_LOCKED));
+    if (!(f.d[4] & ST_LOCKED)) {
       u.test_day = day;
     }
   }
-  u.cmd = f.d[0] & 15;
-  u.on = f.d[0] >> 4;
-  u.modes = f.d[1];
-  u.volts10 = get16(f.d + 2);
-  u.temp = (int8_t) f.d[4];
-  u.status = f.d[6];
-  u.faults = f.d[7] & 31;
-  u.circuits = f.d[7] >> 5;
+  u.volts10 = (uint16_t) get16(f.d);
+  u.temp = (int8_t) f.d[2];
+  u.status = f.d[4];
+  u.faults = f.d[5];
+  u.circuits = (uint8_t) clampi(f.d[6], 0, CH);
+}
+
+void Base::hear_switch_(int n, const Frame &f) {
+  Unit &u = box[n];
+  const uint16_t on = (uint16_t) get16(f.d + 2);
+  const uint32_t modes = (uint32_t) get32(f.d + 4);
+  for (int c = 0; c < CH; c++) {
+    if ((u.on ^ on) >> c & 1) {
+      event_(n + 1, EV_SWITCH, c, on >> c & 1);
+    }
+    if ((u.modes ^ modes) >> (2 * c) & 3) {
+      event_(n + 1, EV_MODE, c, (modes >> (2 * c) & 3) != M_AUTO);
+    }
+  }
+  u.cmd = (uint16_t) get16(f.d);
+  u.on = on;
+  u.modes = modes;
 }
 
 // A name comes in three parts
 void Base::hear_name_(int n, const Frame &f) {
   Unit &u = box[n];
-  int w = f.d[0] >> 4 == 7 ? CH : f.d[0] >> 4, p = f.d[0] & 15;
-  if (w > CH || p > 2) {
+  const int w = name_which(f.d[0]), p = f.d[0] & 7;
+  if (p > 2) {
     return;
   }
   for (int i = 0; i < 7; i++) {
@@ -288,6 +288,8 @@ void Base::receive(const Frame &f) {
   }
   if (g == ID_STATE && f.n == 8) {
     hear_state_(n, f);
+  } else if (g == ID_SWITCH && f.n == 8) {
+    hear_switch_(n, f);
   } else if (g == ID_ALARM && f.n == 8) {
     event_(n + 1, f.d[0], f.d[1], f.d[2]);
   } else if (g == ID_ANSWER && f.n == 8) {
@@ -309,10 +311,8 @@ void Base::read_signal_() {
     change_ = true;
     event_(0, closed_ ? EV_CLEAR : EV_SHED, 0, closed_);
     // Everything goes off first. What fits under the limit comes back after the wait
-    for (int i = 0; i < BOXES * CH && !closed_; i++) {
-      if (box[i / CH].follow[i % CH]) {
-        permits &= (uint16_t) ~(1 << i);
-      }
+    for (int n = 0; n < BOXES && !closed_; n++) {
+      permits &= ~((uint64_t) box[n].follow << (CH * n));
     }
   }
   shed = !closed_;
@@ -329,11 +329,11 @@ int32_t Base::counted() const {
 
 // Which circuits may be on together in an outage: by priority, as long as their sizes fit under the limit. A smaller
 // one further down may still fit where a larger one does not
-uint16_t Base::fits_() const {
+uint64_t Base::fits_() const {
   if (!limit) {
     return 0;
   }
-  uint16_t todo = 0, yes = 0;
+  uint64_t todo = 0, yes = 0;
   int32_t left = limit;
   for (int i = 0; i < BOXES * CH; i++) {
     const Unit &u = box[i / CH];
@@ -344,10 +344,10 @@ uint16_t Base::fits_() const {
     if (m == M_ON && !u.size[c]) {
       return 0;  // forced on by a person, and nobody said how large it is: no room for others
     }
-    if (m == M_ON || !u.follow[c]) {
+    if (m == M_ON || !(u.follow >> c & 1)) {
       left -= u.size[c];  // on whatever happens
     } else if (u.size[c]) {
-      todo |= (uint16_t) (1 << i);
+      todo |= 1ull << i;
     }
   }
   while (todo) {
@@ -357,10 +357,10 @@ uint16_t Base::fits_() const {
         best = i;
       }
     }
-    todo &= (uint16_t) ~(1 << best);
+    todo &= ~(1ull << best);
     if (box[best / CH].size[best % CH] <= left) {
       left -= box[best / CH].size[best % CH];
-      yes |= (uint16_t) (1 << best);
+      yes |= 1ull << best;
     }
   }
   return yes;
@@ -374,8 +374,8 @@ void Base::make_room_() {
   room_ = fits_();
   for (int i = 0; i < BOXES * CH; i++) {
     const int n = i / CH, c = i % CH;
-    if (box[n].follow[c] && permits >> i & 1 && !(room_ >> i & 1)) {
-      permits &= (uint16_t) ~(1 << i);
+    if (box[n].follow >> c & 1 && permits >> i & 1 && !(room_ >> i & 1)) {
+      permits &= ~(1ull << i);
       change_ = true;
       if ((box[n].modes >> (2 * c) & 3) == M_AUTO) {
         event_(n + 1, EV_ROOM, c, false);
@@ -389,7 +389,7 @@ void Base::drop_silent_() {
   for (int n = 0; n < BOXES; n++) {
     if (box[n].online && now - box[n].at > 5000) {
       box[n].online = false;
-      permits &= (uint16_t) ~(15 << (4 * n));
+      take_box_(n);
       event_(n + 1, EV_OFFLINE, 0, false);
       change_ = true;
     }
@@ -407,8 +407,8 @@ void Base::return_one_() {
     for (int n = 0; n < BOXES; n++) {
       for (int c = 0; c < CH; c++) {
         const Unit &u = box[n];
-        int i = 4 * n + c;
-        if (permits >> i & 1 || !u.accepted || !u.online || c >= u.circuits || (u.follow[c] && outage && !(shed && settled && room_ >> i & 1))) {
+        const int i = CH * n + c;
+        if (permits >> i & 1 || !u.accepted || !u.online || c >= u.circuits || (u.follow >> c & 1 && outage && !(shed && settled && room_ >> i & 1))) {
           continue;
         }
         if (u.priority[c] < rank) {
@@ -418,21 +418,38 @@ void Base::return_one_() {
       }
     }
     if (best >= 0) {
-      permits |= (uint16_t) (1 << best);
+      permits |= 1ull << best;
       step_at_ = now;
       change_ = true;
-      event_(best / 4 + 1, EV_RESTORED, best & 3, true);
+      event_(best / CH + 1, EV_RESTORED, best % CH, true);
     }
   }
 }
 
 // One name every 2 s in turn, so a box that missed one gets it
 void Base::repeat_name_() {
+  // A box that has just come back hears all of its names, one every 50 ms
+  if (now - say_at_ >= 50) {
+    for (int n = 0; n < BOXES; n++) {
+      Unit &u = box[n];
+      if (u.online && u.say <= CH) {
+        if (u.say < CH && u.say >= u.circuits) {
+          u.say = CH;
+        }
+        name_(n, u.say++);
+        say_at_ = now;
+        break;
+      }
+    }
+  }
   if (now - name_at_ >= 2000) {
     name_at_ = now;
-    int n = name_i_ / 5, w = name_i_ % 5;
-    name_i_ = (name_i_ + 1) % (BOXES * 5);
-    if (box[n].online) {
+    int n = name_i_ / (CH + 1), w = name_i_ % (CH + 1);
+    // Straight past the circuits a box does not have, and past boxes that are not there
+    do {
+      name_i_ = (name_i_ + 1) % (BOXES * (CH + 1));
+    } while (name_i_ % (CH + 1) != CH && name_i_ % (CH + 1) >= box[name_i_ / (CH + 1)].circuits);
+    if (box[n].online && (w == CH || w < box[n].circuits)) {
       name_(n, w);
     }
   }
@@ -475,7 +492,7 @@ void Base::tick(uint32_t ms) {
 
 int Base::save(uint8_t *d) const {
   int n = 0;
-  d[n++] = 2;
+  d[n++] = 3;
   d[n++] = (uint8_t) test_hour;
   put16(d + n, wait_s);
   put16(d + n + 2, stagger_s);
@@ -486,14 +503,13 @@ int Base::save(uint8_t *d) const {
       d[n++] = s;
     }
     d[n++] = (uint8_t) (u.known | u.accepted << 1);
-    uint8_t f = 0;
+    put16(d + n, u.follow);
+    n += 2;
     for (int c = 0; c < CH; c++) {
-      f |= (uint8_t) (u.follow[c] << c);
-      d[n + 1 + c] = u.priority[c];
-      d[n + 1 + CH + c] = u.size[c];
+      d[n + c] = u.priority[c];
+      d[n + CH + c] = u.size[c];
     }
-    d[n] = f;
-    n += 9;
+    n += 2 * CH;
     put32(d + n, (int32_t) u.test_day);
     n += 4;
     for (auto &t : u.name) {
@@ -506,7 +522,7 @@ int Base::save(uint8_t *d) const {
 }
 
 bool Base::load(const uint8_t *d, int len_) {
-  if (len_ != 8 + BOXES * (20 + (CH + 1) * NAME) || d[0] != 2) {
+  if (len_ != SAVE_MAX || d[0] != 3) {
     return false;
   }
   int n = 8;
@@ -520,12 +536,13 @@ bool Base::load(const uint8_t *d, int len_) {
     }
     u.known = d[n] & 1;
     u.accepted = d[n++] >> 1 & 1;
+    u.follow = (uint16_t) get16(d + n);
+    n += 2;
     for (int c = 0; c < CH; c++) {
-      u.follow[c] = d[n] >> c & 1;
-      u.priority[c] = d[n + 1 + c];
-      u.size[c] = d[n + 1 + CH + c];
+      u.priority[c] = d[n + c];
+      u.size[c] = d[n + CH + c];
     }
-    n += 9;
+    n += 2 * CH;
     u.test_day = (uint32_t) get32(d + n);
     n += 4;
     for (auto &t : u.name) {

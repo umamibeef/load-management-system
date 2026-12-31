@@ -72,6 +72,8 @@ struct Probe {
 
   static int view(const Ui &u) { return u.view_(); }
 
+  static int page_of(const Ui &u) { return u.page_now_(); }
+
   static int pages() { return Ui::P_HELP + 1; }
 
   static bool asking(const Ui &u) {
@@ -132,34 +134,54 @@ struct Probe {
 inline void set_up(House &h, bool in_use) {
   static const char *const N[] = {"Range", "Dryer", "Water heater", "Car charger"};
   static const int W[] = {6200, 4800, 3800, 7200};
-  for (int i = 0; i < CH; i++) {
+  for (int i = 0; i < 4; i++) {
     h.c[i].load_w = W[i];
   }
   if (!in_use) {
     return;
   }
   h.box.set[K_CIRCUITS] = 4;
-  for (int i = 0; i < CH; i++) {
+  for (int i = 0; i < 4; i++) {
     h.box.cset[i][C_CHECKED] = 1;
     h.box.cset[i][C_BREAKER] = i == 3 ? 60 : 40;
     h.base.box[0].size[i] = (uint8_t) (W[i] / 100);
   }
   h.run(6000);
-  for (int i = 0; i < CH; i++) {
+  for (int i = 0; i < 4; i++) {
     h.base.rename(1, i, N[i]);
   }
-  h.base.rename(1, 4, "Garage");
+  h.base.rename(1, CH, "Garage");
   h.base.accept(1);
   h.run(90000);
 }
 
+inline void many_circuits(House &h, int n) {
+  static const char *const N[] = {"Heat pump", "Air handler", "Hot tub",   "Sauna",    "Pool pump",  "Oven",
+                                  "Freezer",   "Baseboard 1", "Baseboard 2", "Workshop", "Compressor", "Spare"};
+  h.box.set[K_CIRCUITS] = h.fitted = n;
+  for (int i = 4; i < n; i++) {
+    h.box.cset[i][C_CHECKED] = 1;
+    h.box.cset[i][C_BREAKER] = 30;
+    h.base.rename(1, i, N[i - 4]);
+    h.base.box[0].size[i] = (uint8_t) (10 + i);
+    h.c[i].load_w = 1000 + 100 * i;
+  }
+  h.reboot();
+  h.run(120000 + (uint32_t) n * 6000);
+  h.press(0);  // the first press only stops the pages from turning
+  while (Probe::page_of(h.ui)) {
+    h.press(3);
+  }
+  h.run(300);
+}
+
 inline void busy_hour(House &h) {  // loads that come and go, for the graphs
-  static const int W[CH][10] = {{0, 0, 1800, 6200, 6200, 2400, 2400, 900, 0, 6200},
+  static const int W[4][10] = {{0, 0, 1800, 6200, 6200, 2400, 2400, 900, 0, 6200},
                                 {4800, 4800, 4800, 600, 4800, 4800, 200, 0, 0, 4800},
                                 {0, 3800, 3800, 3800, 0, 0, 0, 3800, 3800, 3800},
                                 {7200, 7200, 7200, 7200, 7200, 5000, 3000, 1500, 7200, 7200}};
   for (int k = 0; k < 10; k++) {
-    for (int c = 0; c < CH; c++) {
+    for (int c = 0; c < 4; c++) {
       h.c[c].load_w = W[c][k];
     }
     h.run(360000);
@@ -360,7 +382,7 @@ struct Screens {
     return true;
   }
 
-  static constexpr int HOMES = 31, CHECKS = 7;
+  static constexpr int HOMES = 33, CHECKS = 7;
 
   void mistake(int i) {  // one wiring mistake each, found by the wiring check
     Circuit &c = h.c[1];
@@ -547,6 +569,25 @@ struct Screens {
         h.run(120000);
         add(Txt2(i == 29 ? "One circuit, no sensors" : "Two circuits, no sensors"), G_HOME, -1);
         break;
+      case 31:
+      case 32:
+        many_circuits(h, i == 31 ? 8 : 16);
+        if (i == 31) {
+          add(Txt2("Eight circuits, the first page"), G_HOME, -1);
+          h.press(3);
+          h.press(3);
+          h.run(100);
+          add(Txt2("Eight circuits, the last page"), G_HOME, -1);
+        } else {
+          h.press(3);
+          h.run(100);
+          add(Txt2("Sixteen circuits, the second page"), G_HOME, -1);
+          h.c[10].coil_open = true;
+          h.run(14000);
+          until("Coil", 100);
+          add(Txt2("Sixteen circuits, one with a fault"), G_HOME, -1);
+        }
+        break;
       case 13:
         h.box.set[K_CODE] = 1234;
         h.menu();
@@ -628,6 +669,10 @@ struct Screens {
       case F_SHORT:
         h.c[1].relay_short = true;
         h.run(3000);
+        break;
+      case F_CHAIN:
+        h.c[2].module_out = true;
+        h.run(500);
         break;
       case F_MODULES:
         h.fitted = 3;

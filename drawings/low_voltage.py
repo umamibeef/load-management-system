@@ -2,7 +2,7 @@
 They connect through the bus in the rail. Sensor wires go to the left end of each module, contactor wires to the right end. Positions are in mm."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); BOARD = json.load(open(HERE+"/../controller/connectors.json")); BW, BH = BOARD["size"]
-CASE, CTRL_H, MOD_H = 89.7, 71.6, 17.8   # Phoenix Contact BC 71,6 and BC 17,8: length across the rail, and how much rail each one takes
+CASE, CTRL_H, MOD_H = 89.7, 53.6, 17.8   # Phoenix Contact BC 53,6 and BC 17,8: length across the rail, and how much rail each one takes
 TOP, BRK = 21.5, 9.5      # top of the controller, and the rail an end bracket takes
 UPPER, LOWER = 53.5, 37.5   # how far from the back wall the wires go into a module's two steps
 # terminals of a module: from its left edge, from its top edge, distance from the back wall
@@ -45,12 +45,11 @@ class Side:
         for y in s.brackets: r(s.cx-20.1, y, 45.1, 8, "#d7d7d7"); t(s.cx+2.5, y+5.4, "End bracket", 13)
         # the controller in its case: black base, light grey top, a clear lid over the middle, and an open strip for the plugs at each end
         x, y = s.case; r(x, y, CASE, CTRL_H, "#23282b"); c = CASE/2; GREY = "#c6cbca"
-        o.append(f'<clipPath id="open"><rect x="{X(x+c-20.6):.1f}" y="{Y(y+1.5):.1f}" width="{41.2*S:.1f}" height="{(CTRL_H-3)*S:.1f}"/>'+"".join(f'<rect x="{X(x+u):.1f}" y="{Y(y+35.8):.1f}" width="{11*S:.1f}" height="{35.3*S:.1f}"/>' for u in (0, CASE-11))+'</clipPath>')
-        for u, w in ((11.05, c-20.6-11.05), (c+20.6, c-20.6-11.05), (.3, 10.6), (CASE-10.9, 10.6)): r(x+u, y+.2, w, 35.4 if w == 10.6 else CTRL_H-.4, GREY)
+        o.append(f'<clipPath id="open"><rect x="{X(x+c-20.6):.1f}" y="{Y(y+1.5):.1f}" width="{41.2*S:.1f}" height="{(CTRL_H-3)*S:.1f}"/>'+"".join(f'<rect x="{X(x+u):.1f}" y="{Y(y+1.5):.1f}" width="{11*S:.1f}" height="{(CTRL_H-3)*S:.1f}"/>' for u in (0, CASE-11))+'</clipPath>')
+        for u, w in ((11.05, c-20.6-11.05), (c+20.6, c-20.6-11.05)): r(x+u, y+.2, w, CTRL_H-.4, GREY)
         o.append(f'<image href="board-top.png" x="{X(s.ctrl[0]):.1f}" y="{Y(s.ctrl[1]):.1f}" width="{BW*S:.1f}" height="{BH*S:.1f}" preserveAspectRatio="none" clip-path="url(#open)"/>')
         o.append(f'<rect x="{X(x+c-22.5):.1f}" y="{Y(y+.4):.1f}" width="{45*S:.1f}" height="{(CTRL_H-.8)*S:.1f}" rx="4" fill="#cfe6f2" fill-opacity=".16" stroke="#5d6b72" stroke-width="2"/>')
-        for u, a, z, w in ((16.8, "CONTROLLER", 3.4, "bold"), (CASE-16.8, "Phoenix BC 71,6 case, clear lid", 2.3, "normal")): o.append(f'<text transform="translate({X(x+u):.1f} {Y(y+CTRL_H/2):.1f}) rotate(-90)" font-size="{z*S:.1f}" text-anchor="middle" dominant-baseline="central" font-weight="{w}" fill="#222">{a}</text>')
-        for u in (5.6, CASE-5.6): o.append(f'<text transform="translate({X(x+u):.1f} {Y(y+18):.1f}) rotate(-90)" font-size="{2*S:.1f}" text-anchor="middle" dominant-baseline="central" fill="#444">filler plug</text>')
+        for u, a, z, w in ((16.8, "CONTROLLER", 3.4, "bold"), (CASE-16.8, "Phoenix BC 53,6 case, clear lid", 2.3, "normal")): o.append(f'<text transform="translate({X(x+u):.1f} {Y(y+CTRL_H/2):.1f}) rotate(-90)" font-size="{z*S:.1f}" text-anchor="middle" dominant-baseline="central" font-weight="{w}" fill="#222">{a}</text>')
         # the plugs, pushed into their sockets, with their wires
         def w(c, *q, k=3):
             for col, e in (("#222" if c == "#ffffff" else "#fff", 1.6), (c, 0)): o.append(f'<polyline points="{" ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in q)}" fill="none" stroke="{col}" stroke-width="{k+e}" stroke-linejoin="round" stroke-linecap="round"/>')
@@ -58,10 +57,10 @@ class Side:
         for c, a, b, n in L: r(b[0]+1.6, b[1]-1.35, 2.7, 2.7, "#c3cbd0", "#4c565b"); o.append(f'<line x1="{X(b[0]+2.0):.1f}" x2="{X(b[0]+3.9):.1f}" y1="{Y(b[1]):.1f}" y2="{Y(b[1]):.1f}" stroke="#4c565b" stroke-width="2"/>'); r(b[0]-3.4, b[1]-1.3, 3.6, 2.6, "#16351b", "#16351b")
         for c, a, b, n in L: u = x-3.6+.75*L.index((c, a, b, n)); w(c, a, (a[0], a[1]-1), (u, a[1]-3-.6*L.index((c, a, b, n))), (u, b[1]), (b[0]-1.6, b[1]))
         for k, (n, q) in enumerate(s.lids()):
-            u = x+CASE+2.6+2.4*k; m = q[0][1]; r(q[0][0]-2.6, q[0][1]-1.27, 5.3, q[-1][1]-q[0][1]+2.54, "#eceae0", "#8b887a")
+            u = x+CASE+3; down = q[0][1] < y+CTRL_H/2; r(q[0][0]-2.6, q[0][1]-1.27, 5.3, q[-1][1]-q[0][1]+2.54, "#eceae0", "#8b887a")
             for a, b in q: r(a-.8, b-.8, 1.6, 1.6, "#3b3a34", "#3b3a34"); w("#5b646a", (a, b), (u, b), k=1.6)
-            w("#333333", (u, q[-1][1]), (u, y+33-3*k), k=5)
-        t(x+CASE+4, y+27, "14", 2.6*S); o.append(f'<text transform="translate({X(x+CASE+4.2):.1f} {Y(y+13.5):.1f}) rotate(-90)" font-size="{2*S:.1f}" text-anchor="middle" dominant-baseline="central" fill="#222">to the door</text>')
+            w("#333333", (u, q[0 if down else -1][1]), (u, y+(18.2 if down else 35.2)), k=5)
+        o.append(f'<text transform="translate({X(x+CASE+3):.1f} {Y(y+26.7):.1f}) rotate(-90)" font-size="{2*S:.1f}" text-anchor="middle" dominant-baseline="central" fill="#222"><tspan font-weight="bold">14</tspan> to the door</text>')
         for i, (x, y) in enumerate(s.met):
             r(x, y, CASE, MOD_H, "#4a5358"); r(x+27, y+1.3, CASE-54, MOD_H-2.6, "#eef3f5"); t(x+CASE/2, y+7.8, f"CHANNEL {i}", 2.9*S); t(x+CASE/2, y+13.2, "switching module", 2.3*S, w="normal")
             for a, w_ in ((.8, 10), (11.8, 13.5)):

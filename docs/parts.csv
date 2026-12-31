@@ -7,18 +7,16 @@ USB and display,2,ST USBLC6-2SC6,SOT-23-6 with 0.95 mm pitch,No,USB ESD protecti
 3.3 V supply,2,Samsung CL32B226KAJNNNE 22 uF 25 V X7R,1210,No,25 V,Any,About 113000 at LCSC
 Over-voltage clamps,2,SMF5.0A (3.3 V rail and USB supply),SOD-123FL,No,5 V standoff; 9.2 V clamp,SMBJ5.0A,In stock at LCSC
 Watchdog clamp,1,BZT52C5V1 5.1 V zener,SOD-123,No,5.4 V maximum at 5 mA,Any 5.1 V zener in SOD-123,Stock not checked
-USB,1,Littelfuse 1812L050/60GR resettable fuse,1812,No,60 V; 0.5 A hold; -40 to 85 C,,About 84000 at LCSC
+USB and buttons,2,Littelfuse 1812L050/60GR resettable fuse (F2 and F3),1812,No,60 V; 0.5 A hold; -40 to 85 C,,About 84000 at LCSC
 CAN,1,TI TCAN3414DR,SOIC-8,No,3.3 V; bus pins +/-58 V; -40 to 125 C,TI TCAN3413DR,About 10300 at LCSC
 Input protection,1,Littelfuse 0154001.DRT 1 A slow fuse with holder,SMD 9.7 x 5 mm,Fuse,125 V; -55 to 125 C,Newark and Mouser stock it,About 1300 at LCSC; one seller lists it as fast-acting so check the data sheet
 Input protection,2,SS110 Schottky diode (trunk input and supply selection),SMA; two large end pads,No,100 V; 1 A,Any,In stock at LCSC
 Input protection,1,SMBJ28CA suppressor,SMB; two large end pads,No,28 V standoff; 45.4 V clamp at 13.3 A,P6KE33CA through hole,In stock at LCSC
 Input protection,1,Panasonic EEUFC1J101LJ 100 uF 63 V,Radial 8 x 15 mm,No,-55 to 105 C,Nichicon UPW1J101MPD6TD,In stock at LCSC
 Master switch,1,BCX53-16,SOT-89,No,80 V; 1 A; -55 to 150 C,BCX53-16 from Nexperia or Diodes Inc,Over 300000 at LCSC across makers; needs a copper area
-Master switch,1,onsemi MMBT5551LT1G,SOT-23,No,160 V; -55 to 150 C,MMBT5551 from others,About 780000 at LCSC
-CAN light,1,MMBT5401,SOT-23,No,150 V; -55 to 150 C,Any,Millions at LCSC
+Master switch and ALL OFF,2,onsemi MMBT5551LT1G,SOT-23,No,160 V; -55 to 150 C,MMBT5551 from others,About 780000 at LCSC
 Watchdog,1,Nexperia 74HC123D,SOIC-16,No,-40 to 125 C,TI CD74HC123M96,About 15000 at LCSC
 Watchdog,2,Samsung CL31B105KBHNNNE 1 uF 50 V X7R 10 percent,1206,No,-55 to 125 C for X7R,Any,About 828000 at LCSC
-Button inputs,4,Lite-On LTV-354T-A,SOP-4 with 2.54 mm pitch,No,AC input; 3.75 kV; -55 to 110 C,Everlight EL354N,About 412000 at LCSC
 Button inputs and master switch,5,Yageo RC1210FR-073K3L 3.3 k 0.5 W,1210,No,-55 to 155 C,Any 0.5 W,About 1700 at LCSC
 Expander,1,TI PCF8574DW (on the display board),SOIC-16 wide,No,2.5 to 6 V; -40 to 85 C,NXP PCF8574T,Rating from search results; stock not checked
 Status LED,1,GL5050RGB01-A,5 x 5 mm RGB common cathode,No,-40 to 85 C,Any 5050 with separate pins,LCSC C51933351; pin numbering is not standard so it has its own footprint
@@ -27,13 +25,13 @@ USB,1,G-Switch GT-USB-7051A upright socket,USB-C surface mount with through-hole
 J1,1,Phoenix 1803455 vertical header with 1803604 plug,3.81 mm 5-way,Plugs,30 to 14 AWG; 8 A,Any 3.81 mm MCV type,Sold by several distributors; stock not checked
 J3,1,Molex 22-23-2051 5-way locking header (buttons),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
 Supply selection,1,SS16 (USB),SMA; two large end pads,No,60 V; 1 A,Any,In stock at LCSC
-Resettable fuses,2,Littelfuse 1812L020/60GR (COM and 3.3 V to the rail and display),1812,No,60 V; 0.2 A hold; -40 to 85 C,Bourns MF-MSMF020/60-2,About 26000 at LCSC
+Resettable fuses,1,Littelfuse 1206L020YR (F4: 3.3 V to the display),1206,No,24 V; 0.2 A hold,Any 1206 with the same ratings,Stock not checked
+Resettable fuses,1,Littelfuse 1206L050/15YR (F5: 3.3 V to the switching modules),1206,No,15 V; 0.5 A hold,Not the 6 V version 1206L050YR,Stock not checked
 Lid,1,AO3400A (backlight switch on the display board),SOT-23,No,30 V; logic level; -55 to 150 C,Any logic-level N MOSFET,Rating from memory; stock not checked
 J4,1,Molex 22-23-2041 4-way locking header (display),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
-Buttons,2,C&K PTS645SK43SMTR92LFS (BOOT and RESET),6 x 6 mm gull wing,No,-40 to 85 C,Any 6 mm,In stock at LCSC
+Buttons,2,C&K PTS810 SJM 250 SMTR LFS (BOOT and RESET),4.2 x 3.2 mm,No,-40 to 85 C,Any PTS810,Stock not checked
 CAN protection,2,SMBJ33CA suppressor,SMB; two large end pads,No,33 V standoff; 53.3 V clamp at 11.3 A,SMBJ33CA from others,Over 200000 at LCSC across makers
 Indicator LEDs,2,XL-2012SYGC yellow-green (power and CAN),0805,No,-40 to 85 C,SZYY0805YG,About 230000 at LCSC
-Indicator LEDs,4,XL-2012SYGC yellow-green (buttons),0805,No,-40 to 85 C,SZYY0805YG,About 230000 at LCSC
 Small parts,1,Set of 1 percent resistors 0.125 W and 100 nF and 10 uF 50 V X7R capacitors,0805 (10 uF is 1210),No,,Any,Values set in the schematic; hottest 0805 resistor is 72 mW
 Lid,1,Display board,Our own small board,Crimped plug,,,NOT DESIGNED YET; all its parts are chosen
 Lid,1,Bourns 3362P-1-103LF 10 k trimmer (contrast),Through hole,No,,Any 10 k,Stock not checked
@@ -42,12 +40,11 @@ Test header J7,0,PZ254V-11-06P 6-pin header (not fitted),2.54 mm,No,To confirm,A
 CAN echo absorber,1,120 ohm 1 percent 0.25 W resistor (R1),1206,No,-55 to 155 C,Any,Common part
 CAN echo absorber,1,KEMET C315C472K1R5TA 4.7 nF 100 V X7R (C32),Radial 2.5 mm pitch,No,100 V,Any 4.7 nF 100 V X7R or C0G with 2.5 mm pitch,Stock not checked
 J2,1,PZ254V-12-18P 2 x 9 pin header (rail bus),2.54 mm,Plugs into the rail,,Any 2 x 9 header with 0.64 mm pins,Fitted on the back; try it in a real case
-Controller case,1,Phoenix 2896267 BC 71.6 UT HBUS BK lower part,71.6 mm of rail,Clips on the rail,Temperature rating not found,,Smallest pack not checked
-Controller case,1,Phoenix 2896050 BC 71.6 OT U11 KMGY upper part,,Clips on,,,Smallest pack not checked
-Controller case,1,Phoenix 2896128 BC 71.6 DKL S TRANS clear lid,,Clips on,,,Smallest pack not checked
-Controller case,2,Phoenix 2896209 BC 35.6 BS U11 KMGY filler plug,,Clips on,,,Smallest pack not checked
-Rail bus,1,Phoenix 2896296 HBUS 71.6-16P-1S BK connector for the controller,In the rail,,3 A per contact,,Smallest pack not checked
-Rail bus,1 or 2,Phoenix 2896319 HBUS 35.6-16P-2S BK connector for modules,In the rail,,3 A per contact,2896322 HBUS 53.6-16P-3S for three,One for one or two circuits; two for four
+Controller case,1,Phoenix 2896403 BC 53.6 UT HBUS BK lower part,53.6 mm of rail,Clips on the rail,Temperature rating not found,,Smallest pack not checked
+Controller case,1,Phoenix 2896416 BC 53.6 OT U11 KMGY upper part,,Clips on,,,Smallest pack not checked
+Controller case,1,Phoenix 2896445 BC 53.6 DKL S TRANS clear lid,,Clips on,,,Smallest pack not checked
+Rail bus,1,Phoenix 2896458 HBUS 53.6-16P-1S BK connector for the controller,In the rail,,3 A per contact,,Smallest pack not checked
+Rail bus,1 to 6,Phoenix 2896319 HBUS 35.6-16P-2S BK (two modules) or 2896322 HBUS 53.6-16P-3S BK (three modules),In the rail,,3 A per contact,,Combine them to the number of circuits
 Rail bus,1,Phoenix 2278173 HBUS-B SET BK cover caps,In the rail,,,,Smallest pack not checked
-Switching module,1 to 4,LMS-S with its own case,See switching/parts.csv,Clips on the rail,,,One for each circuit
+Switching module,1 to 16,LMS-S with its own case,See switching/parts.csv,Clips on the rail,,,One for each circuit
 Base unit,1,Waveshare ESP32-S3-POE-ETH-8DI-8DO,DIN rail case 175 x 90 mm,Screw terminals,7 to 36 V; isolated CAN and 8 isolated inputs,,Chosen. Sockets and fuses not picked

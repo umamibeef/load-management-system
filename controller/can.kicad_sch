@@ -924,236 +924,6 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "LMS-parts:MMBT5401"
-		(pin_names
-			(offset 0)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "Q"
-			(at 5.08 1.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "MMBT5401"
-			(at 5.08 -1.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "LMS-parts:SOT-23_Handsoldering"
-			(at 5.08 2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "PNP transistor, base/emitter/collector"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Device" "PNP"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Pins" "1=B 2=E 3=C"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "BJT"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "MMBT5401" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "MMBT5401_0_1"
-			(polyline
-				(pts
-					(xy -2.54 0) (xy 0.635 0)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0.635 1.905) (xy 0.635 -1.905)
-				)
-				(stroke
-					(width 0.508)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0.635 0.635) (xy 2.54 2.54)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0.635 -0.635) (xy 2.54 -2.54)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(circle
-				(center 1.27 0)
-				(radius 2.8194)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 2.286 -1.778) (xy 1.778 -2.286) (xy 1.27 -1.27) (xy 2.286 -1.778)
-				)
-				(stroke
-					(width 0)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
-		)
-		(symbol "MMBT5401_1_1"
-			(pin input line
-				(at -5.08 0 0)
-				(length 2.54)
-				(name "B"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 2.54 -5.08 90)
-				(length 2.54)
-				(name "E"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 2.54 5.08 270)
-				(length 2.54)
-				(name "C"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 (symbol "LMS-parts:R_0805"
 		(pin_numbers
 			(hide yes)
@@ -1630,11 +1400,9 @@
 (wire (pts (xy 99.06 76.2) (xy 99.06 91.44)) (stroke (width 0) (type default)) (uuid "04a1bc75-79f5-5e46-8ade-e0bf2f50a3d5"))
 (wire (pts (xy 99.06 91.44) (xy 365.76 91.44)) (stroke (width 0) (type default)) (uuid "aabd7999-ff70-5f8e-b11c-b53bfa25c9f4"))
 (wire (pts (xy 185.42 68.58) (xy 185.42 83.82)) (stroke (width 0) (type default)) (uuid "f22e8713-2721-58d9-9fa1-832b163c0176"))
-(wire (pts (xy 60.96 177.8) (xy 81.28 177.8)) (stroke (width 0) (type default)) (uuid "6d73c87a-c429-5a03-aca5-884ad74ad802"))
-(wire (pts (xy 88.9 172.72) (xy 88.9 162.56)) (stroke (width 0) (type default)) (uuid "3f9f9939-28c8-5723-859d-00f2e947e321"))
-(wire (pts (xy 88.9 182.88) (xy 88.9 193.04)) (stroke (width 0) (type default)) (uuid "03a88944-7d57-5bee-ad17-0d11255ca2bc"))
-(wire (pts (xy 88.9 200.66) (xy 88.9 208.28)) (stroke (width 0) (type default)) (uuid "be40bd56-3436-5b4e-b7c0-c3c63ab5eb59"))
-(wire (pts (xy 88.9 215.9) (xy 88.9 217.17)) (stroke (width 0) (type default)) (uuid "ff6b616b-b5ff-5c08-b4a8-ff26b9adea4c"))
+(wire (pts (xy 73.66 177.8) (xy 88.9 177.8)) (stroke (width 0) (type default)) (uuid "fe02acd7-0a0e-536e-a9ad-904cff84f379"))
+(wire (pts (xy 88.9 185.42) (xy 88.9 193.04)) (stroke (width 0) (type default)) (uuid "f8f6478c-697b-590d-87be-df0e7edbfe24"))
+(wire (pts (xy 88.9 200.66) (xy 88.9 201.93)) (stroke (width 0) (type default)) (uuid "896cd24b-80f1-58b0-9e52-4a7c9ae1cc39"))
 (wire (pts (xy 66.04 68.58) (xy 63.5 68.58)) (stroke (width 0) (type default)) (uuid "d1f14023-49c8-5e23-97ca-e540662118cc"))
 (wire (pts (xy 66.04 73.66) (xy 63.5 73.66)) (stroke (width 0) (type default)) (uuid "1075a05c-3e4e-5071-b5b4-414ff8d9f12a"))
 (junction (at 76.2 43.18) (diameter 0) (color 0 0 0 0) (uuid "8290e8db-4c8f-5336-b18d-d7a71ad9a17f"))
@@ -1673,13 +1441,10 @@
 (text "50 kbit/s" (exclude_from_sim no) (at 340.36 75.692 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "dfa3102c-3d40-5b92-a2f8-7dbcb351e459"))
 (rectangle (start 12.7 132.08) (end 200.66 248.92) (stroke (width 0.25) (type solid) (color 120 130 145 1)) (fill (type none)) (uuid "6d91dc53-4d21-5f2c-bf20-e1833424ac1d"))
 (text "CAN LIGHT" (exclude_from_sim no) (at 15.24 134.366 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "a95cff46-8580-5cc4-9dfe-473d519552e9"))
-(text "Lit while there is traffic on the bus. CAN_RX goes low for each 0 on the bus, which turns Q6 on." (exclude_from_sim no) (at 15.24 138.43 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "9bb249f5-81ab-54c6-a285-02789a8375b9"))
-(symbol (lib_id "LMS-parts:R_0805") (at 57.15 177.8 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "de3d5726-063d-5b0b-a2f5-d9b0c88c617e") (property "Reference" "R13" (at 57.150 175.384 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 57.150 180.316 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 57.150 177.800 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 57.150 177.800 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "5dc94cb7-a98b-5bba-ae7a-3fe844e11442"))(pin "2" (uuid "c4eeeddb-d6ae-546f-b33c-f8013b8ae28c"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "R13") (unit 1)))))
-(symbol (lib_id "LMS-parts:MMBT5401") (at 86.36 177.8 0) (mirror x) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "832fee28-3402-56d2-a75e-a9e703dd6669") (property "Reference" "Q6" (at 91.449 176.600 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "MMBT5401" (at 91.449 179.000 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:SOT-23_Handsoldering" (at 86.360 177.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 86.360 177.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "MMBT5401" (at 86.360 177.800 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "e55aa0ac-c359-50d8-bc87-273ec1a81d44"))(pin "2" (uuid "38958444-d089-5636-a7d5-521ee422f794"))(pin "3" (uuid "6e358e89-7f0d-52ef-b024-e69a63ded74f"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "Q6") (unit 1)))))
-(symbol (lib_id "LMS-parts:+3V3") (at 88.9 162.56 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2c1f8455-d2f6-5dce-9fd0-0265dc04124b") (property "Reference" "#PWR021" (at 88.9 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 88.9 158.860 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 88.9 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 88.9 162.56 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "1a72b772-4f13-5838-9eb9-30cb937c1514")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR021") (unit 1)))))
-(symbol (lib_id "LMS-parts:R_0805") (at 88.9 196.85 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "62736169-b4de-5446-b9ba-96942b8de0a0") (property "Reference" "R14" (at 90.900 195.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1k" (at 90.900 198.050 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 88.900 196.850 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 88.900 196.850 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a564563e-ccde-5f59-a87e-42a494bd8d99"))(pin "2" (uuid "dd0a43ab-7c52-5c27-87b6-c13cf335f0ac"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "R14") (unit 1)))))
-(symbol (lib_id "LMS-parts:LED_YG") (at 88.9 212.09 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "858d0a88-7090-567d-bb3d-454b292e3f48") (property "Reference" "LED3" (at 91.986 210.890 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "CAN" (at 91.986 213.290 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LMS-parts:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 88.900 212.090 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 88.900 212.090 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 88.900 212.090 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 88.900 212.090 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "d41af4e4-18aa-5446-a11b-d53f2ec21ef2"))(pin "2" (uuid "462b082d-c5f3-5f67-815c-20c36472fa10"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "LED3") (unit 1)))))
-(symbol (lib_id "LMS-parts:GND") (at 88.9 217.17 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9a69d4d5-b773-54b8-b867-5afe034dfe94") (property "Reference" "#PWR022" (at 88.9 217.17 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 88.9 221.070 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 88.9 217.17 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 88.9 217.17 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "4fa98eb8-14de-5ab2-ae57-d71942535c7e")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR022") (unit 1)))))
+(text "The firmware blinks it for each message that arrives." (exclude_from_sim no) (at 15.24 138.43 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "cf25d0cd-01a4-5c96-93ed-3a2229a2758f"))
+(symbol (lib_id "LMS-parts:R_0805") (at 88.9 181.61 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "62736169-b4de-5446-b9ba-96942b8de0a0") (property "Reference" "R14" (at 90.900 180.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1k" (at 90.900 182.810 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 88.900 181.610 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 88.900 181.610 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a564563e-ccde-5f59-a87e-42a494bd8d99"))(pin "2" (uuid "dd0a43ab-7c52-5c27-87b6-c13cf335f0ac"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "R14") (unit 1)))))
+(symbol (lib_id "LMS-parts:LED_YG") (at 88.9 196.85 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "858d0a88-7090-567d-bb3d-454b292e3f48") (property "Reference" "LED3" (at 91.986 195.650 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Value" "CAN" (at 91.986 198.050 90) (effects (font (size 1.27 1.27)) (justify right)))(property "Footprint" "LMS-parts:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder" (at 88.900 196.850 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "Datasheet" "" (at 88.900 196.850 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "MPN" "XL-2012SYGC" (at 88.900 196.850 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(property "LCSC" "C965816" (at 88.900 196.850 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))(pin "1" (uuid "d41af4e4-18aa-5446-a11b-d53f2ec21ef2"))(pin "2" (uuid "462b082d-c5f3-5f67-815c-20c36472fa10"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "LED3") (unit 1)))))
+(symbol (lib_id "LMS-parts:GND") (at 88.9 201.93 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2c1f8455-d2f6-5dce-9fd0-0265dc04124b") (property "Reference" "#PWR021" (at 88.9 201.93 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 88.9 205.830 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 88.9 201.93 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 88.9 201.93 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "1a72b772-4f13-5838-9eb9-30cb937c1514")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR021") (unit 1)))))
 (text "Dark means a quiet bus:" (exclude_from_sim no) (at 114.3 175.26 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "af42e849-3093-5260-a61b-ed99eb3bf9ac"))
 (text "check the cable and the base unit" (exclude_from_sim no) (at 114.3 177.292 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "8159bb8c-d285-5293-abd9-f43536e4ca27"))
 (rectangle (start 205.74 132.08) (end 403.86 248.92) (stroke (width 0.25) (type dash) (color 120 130 145 1)) (fill (type none)) (uuid "cb93fddb-8084-55ad-9957-57083b17ffe1"))
@@ -1695,7 +1460,7 @@
 (text "-" (exclude_from_sim no) (at 210.82 156.972 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "a3baf48d-de9a-5dcb-a81c-9a063fb866b2"))
 (global_label "CANH" (shape passive) (at 365.76 60.96 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "aba5941d-9d03-5b65-85e9-5ad4f3942b1e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "CANL" (shape passive) (at 365.76 91.44 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ba379a3d-857d-51e7-b208-14601859f647") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CAN_RX" (shape passive) (at 53.34 177.8 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "03c12f5d-989b-5cb0-b466-5ac1f0df9f56") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CAN_LIGHT" (shape passive) (at 73.66 177.8 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d35798fc-a75e-5786-8fd4-00b45a762e25") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (symbol (lib_id "LMS-parts:GND") (at 99.06 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a0db805d-47f5-5b3b-8ba1-443c1b3376db") (property "Reference" "#PWR053" (at 99.06 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 99.06 54.700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 99.06 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 99.06 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b707855c-1547-5c12-892c-137ccd36aac6")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR053") (unit 1)))))
 (symbol (lib_id "LMS-parts:GND") (at 121.92 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9bb6bd31-1ac3-53a7-b8ba-ae6099444003") (property "Reference" "#PWR054" (at 121.92 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 121.92 54.700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 121.92 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 121.92 50.8 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "14367e1e-66b4-5025-a68d-3d14744bacd5")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/8fce9a1c-e860-526e-81d3-e9b379a698e4" (reference "#PWR054") (unit 1)))))
 (global_label "CAN_TX" (shape passive) (at 63.5 68.58 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6e2d3a09-d1df-5e81-8ed1-6c0707510cc8") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))

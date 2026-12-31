@@ -81,8 +81,8 @@
 <text x="900.0" y="748.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Vérifiez l'absence de tension avant de toucher.</text>
 <text x="870.0" y="836.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Nameplate: outside of the box. The evaluator sets the short-circuit rating and adds the approval mark.</text>
 <rect x="870.0" y="850.0" width="760.0" height="480.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
-<text x="900.0" y="898.0" font-size="28" text-anchor="start" font-weight="bold" fill="#212121">LMS-R4 REMOTE UNIT</text>
-<text x="900.0" y="932.0" font-size="28" text-anchor="start" font-weight="bold" fill="#212121">UNITÉ DISTANTE LMS-R4</text>
+<text x="900.0" y="898.0" font-size="28" text-anchor="start" font-weight="bold" fill="#212121">LMS-R REMOTE UNIT</text>
+<text x="900.0" y="932.0" font-size="28" text-anchor="start" font-weight="bold" fill="#212121">UNITÉ DISTANTE LMS-R</text>
 <text x="900.0" y="972.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Maker</text>
 <text x="900.0" y="992.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Fabricant</text>
 <text x="1205.0" y="982.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">___________________________________</text>

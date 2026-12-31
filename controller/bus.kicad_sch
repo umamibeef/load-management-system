@@ -295,6 +295,161 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "LMS-parts:C_10u"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u 50V X7R"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LMS-parts:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_10u_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_10u_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "LMS-parts:GND"
 		(power global)
 		(pin_numbers
@@ -627,7 +782,237 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "LMS-parts:PTC_0A2"
+(symbol "LMS-parts:MMBT5551"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MMBT5551"
+			(at 5.08 -1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "LMS-parts:SOT-23_Handsoldering"
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "NPN transistor, base/emitter/collector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "NPN"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=B 2=E 3=C"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "BJT"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MMBT5551LT1G" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "MMBT5551_0_1"
+			(polyline
+				(pts
+					(xy -2.54 0) (xy 0.635 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 1.905) (xy 0.635 -1.905)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.27 0)
+				(radius 2.8194)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "MMBT5551_1_1"
+			(polyline
+				(pts
+					(xy 0.635 0.635) (xy 2.54 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 -0.635) (xy 2.54 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "E"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "LMS-parts:PTC_LID"
 		(pin_numbers
 			(hide yes)
 		)
@@ -649,7 +1034,7 @@
 				)
 			)
 		)
-		(property "Value" "0.2A 60V"
+		(property "Value" "0.2A"
 			(at 2.54 0 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -659,7 +1044,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LMS-parts:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder"
+		(property "Footprint" "LMS-parts:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
 			(at 1.27 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -715,8 +1100,8 @@
 				)
 			)
 		)
-		(property "MPN" "1812L020/60GR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "PTC_0A2_0_1"
+		(property "MPN" "1206L020YR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "PTC_LID_0_1"
 			(polyline
 				(pts
 					(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
@@ -753,7 +1138,173 @@
 				)
 			)
 		)
-		(symbol "PTC_0A2_1_1"
+		(symbol "PTC_LID_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "LMS-parts:PTC_MOD"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "F"
+			(at -2.54 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0.5A"
+			(at 2.54 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LMS-parts:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder"
+			(at 1.27 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resettable fuse, polymeric positive temperature coefficient"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "resettable fuse PTC PPTC polyfuse polyswitch"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*polyfuse* *PTC*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206L050/15YR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "PTC_MOD_0_1"
+			(polyline
+				(pts
+					(xy -1.524 2.54) (xy -1.524 1.524) (xy 1.524 -1.524) (xy 1.524 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -0.762 2.54)
+				(end 0.762 -2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "PTC_MOD_1_1"
 			(pin passive line
 				(at 0 3.81 270)
 				(length 1.27)
@@ -2021,14 +2572,23 @@
 		(embedded_fonts no)
 	)
 )
-(wire (pts (xy 243.84 45.72) (xy 287.02 45.72)) (stroke (width 0) (type default)) (uuid "8954a5e8-fc6f-5d07-80dd-ab92a5ac4968"))
-(wire (pts (xy 294.64 45.72) (xy 342.9 45.72)) (stroke (width 0) (type default)) (uuid "a912f210-e7ae-5a5d-91e2-46e12b57e4f5"))
-(wire (pts (xy 243.84 71.12) (xy 287.02 71.12)) (stroke (width 0) (type default)) (uuid "2e158a85-7ce0-5026-ba7b-13dcbc66eb12"))
-(wire (pts (xy 294.64 71.12) (xy 342.9 71.12)) (stroke (width 0) (type default)) (uuid "fdb56290-c83d-5013-b0f1-23880e2f3c1d"))
-(wire (pts (xy 243.84 96.52) (xy 287.02 96.52)) (stroke (width 0) (type default)) (uuid "55d26c4a-d91d-5695-9ce7-354bf78fdd8b"))
-(wire (pts (xy 294.64 96.52) (xy 342.9 96.52)) (stroke (width 0) (type default)) (uuid "4e5ff4fd-f1fa-5cb1-8752-bacdd0689dae"))
-(wire (pts (xy 243.84 121.92) (xy 287.02 121.92)) (stroke (width 0) (type default)) (uuid "033a6ad9-fa31-5880-8fb5-5531fb0d866b"))
-(wire (pts (xy 294.64 121.92) (xy 342.9 121.92)) (stroke (width 0) (type default)) (uuid "edb6aaa2-e425-54db-95f7-864ada006c09"))
+(wire (pts (xy 236.22 43.18) (xy 248.92 43.18)) (stroke (width 0) (type default)) (uuid "26e80c9b-f9f5-530e-a121-94fdd6ac59de"))
+(wire (pts (xy 256.54 43.18) (xy 284.48 43.18)) (stroke (width 0) (type default)) (uuid "c458a146-dc51-52db-9e22-5397907d7a81"))
+(wire (pts (xy 236.22 55.88) (xy 248.92 55.88)) (stroke (width 0) (type default)) (uuid "346b9d98-42ce-5129-a914-7eedf2d40885"))
+(wire (pts (xy 256.54 55.88) (xy 284.48 55.88)) (stroke (width 0) (type default)) (uuid "ac0c768a-1c83-5f0b-8c02-85b875113881"))
+(wire (pts (xy 236.22 68.58) (xy 248.92 68.58)) (stroke (width 0) (type default)) (uuid "ac591e61-7e57-5988-9b3f-aa5c025512c8"))
+(wire (pts (xy 256.54 68.58) (xy 284.48 68.58)) (stroke (width 0) (type default)) (uuid "c2bda555-2a8d-591b-b03a-f3a89dfce532"))
+(wire (pts (xy 236.22 81.28) (xy 248.92 81.28)) (stroke (width 0) (type default)) (uuid "83a95059-c8e4-5c45-ac77-38fa56190a73"))
+(wire (pts (xy 256.54 81.28) (xy 284.48 81.28)) (stroke (width 0) (type default)) (uuid "e3c9fe3f-727c-5db4-8fe6-aae915226bbc"))
+(wire (pts (xy 269.24 81.28) (xy 269.24 86.36)) (stroke (width 0) (type default)) (uuid "95277b0f-8df0-5422-9810-69829293bb1a"))
+(wire (pts (xy 307.34 104.14) (xy 312.42 104.14)) (stroke (width 0) (type default)) (uuid "298a94d2-d7e7-54c9-b13b-4d7debe3b560"))
+(wire (pts (xy 320.04 104.14) (xy 342.9 104.14)) (stroke (width 0) (type default)) (uuid "3ecc9ec7-3d36-55d4-8397-fe00721db7a3"))
+(wire (pts (xy 350.52 99.06) (xy 350.52 91.44)) (stroke (width 0) (type default)) (uuid "268408af-0b82-5c17-bdfa-a37a4602bdaf"))
+(wire (pts (xy 350.52 91.44) (xy 363.22 91.44)) (stroke (width 0) (type default)) (uuid "66b9e893-870d-5d28-9770-751eb2599f02"))
+(wire (pts (xy 350.52 109.22) (xy 350.52 116.84)) (stroke (width 0) (type default)) (uuid "b3aa9f01-71b0-5ef7-916b-b66ce35cba52"))
+(wire (pts (xy 350.52 116.84) (xy 363.22 116.84)) (stroke (width 0) (type default)) (uuid "1c09ad5a-e659-5e7e-8f58-330a48f3e9ca"))
+(wire (pts (xy 317.5 48.26) (xy 325.12 48.26)) (stroke (width 0) (type default)) (uuid "978d3153-ae6c-5518-ab4a-833cef8f80d6"))
+(wire (pts (xy 332.74 48.26) (xy 370.84 48.26)) (stroke (width 0) (type default)) (uuid "8042d83f-3b2c-598c-8606-837474d5117a"))
 (wire (pts (xy 25.4 182.88) (xy 30.48 182.88)) (stroke (width 0) (type default)) (uuid "94827ce4-8507-532f-bb10-9360d5b1f905"))
 (wire (pts (xy 38.1 182.88) (xy 68.58 182.88)) (stroke (width 0) (type default)) (uuid "cf843038-6a9f-51ad-92e0-a20837d75ea3"))
 (wire (pts (xy 104.14 208.28) (xy 154.94 208.28)) (stroke (width 0) (type default)) (uuid "eefd5d85-3fc1-5138-9cb1-76f9247ba9c6"))
@@ -2051,56 +2611,53 @@
 (wire (pts (xy 116.84 76.2) (xy 119.38 76.2)) (stroke (width 0) (type default)) (uuid "19a1983d-6798-5e5c-bda2-a9a615565f41"))
 (wire (pts (xy 104.14 78.74) (xy 101.6 78.74)) (stroke (width 0) (type default)) (uuid "d1c9f525-9a4f-5c37-8446-2ba2158dee05"))
 (wire (pts (xy 116.84 78.74) (xy 119.38 78.74)) (stroke (width 0) (type default)) (uuid "d3fd5fd5-f0a4-57d3-9789-972a7b4cadd0"))
-(wire (pts (xy 104.14 81.28) (xy 101.6 81.28)) (stroke (width 0) (type default)) (uuid "a09311cb-0665-5082-9de0-5e9e44a0a7dd"))
-(wire (pts (xy 116.84 81.28) (xy 119.38 81.28)) (stroke (width 0) (type default)) (uuid "621b488a-bd6a-51d5-b302-66b4e5a88f84"))
 (wire (pts (xy 104.14 83.82) (xy 101.6 83.82)) (stroke (width 0) (type default)) (uuid "76bde489-46ef-5d81-8cf1-1cccb39c76e2"))
 (wire (pts (xy 104.14 86.36) (xy 101.6 86.36)) (stroke (width 0) (type default)) (uuid "850ece86-2b3f-5e3a-b6e9-0ee7c52e55c8"))
 (wire (pts (xy 220.98 203.2) (xy 218.44 203.2)) (stroke (width 0) (type default)) (uuid "666fccf3-30c0-5eae-9eee-cab2908bced9"))
 (wire (pts (xy 220.98 205.74) (xy 218.44 205.74)) (stroke (width 0) (type default)) (uuid "e2262de2-b2a8-5b41-8e23-929a39e97558"))
+(junction (at 269.24 81.28) (diameter 0) (color 0 0 0 0) (uuid "2666430e-fde9-5fcc-8d1e-4d78e2fcf63d"))
 (junction (at 154.94 208.28) (diameter 0) (color 0 0 0 0) (uuid "feab789e-261e-52aa-b7c5-01e45c63df86"))
 (junction (at 154.94 210.82) (diameter 0) (color 0 0 0 0) (uuid "ca4b0c28-a43b-5ef0-a093-9c5ae3352c00"))
 (junction (at 121.92 208.28) (diameter 0) (color 0 0 0 0) (uuid "a2ed7653-4c87-5ba6-84a7-214843a682f0"))
 (junction (at 142.24 210.82) (diameter 0) (color 0 0 0 0) (uuid "374afcfa-c882-50bf-bfd5-7c2a534c93df"))
-(junction (at 317.5 45.72) (diameter 0) (color 0 0 0 0) (uuid "cf19d74d-e2c7-5bd1-aa9d-38bc937d375e"))
-(junction (at 317.5 121.92) (diameter 0) (color 0 0 0 0) (uuid "16169d54-c36d-5663-a8c9-ea032c3f0b80"))
-(junction (at 317.5 96.52) (diameter 0) (color 0 0 0 0) (uuid "dd1928db-f2fb-5332-95d4-6bb7096ca661"))
 (junction (at 55.88 182.88) (diameter 0) (color 0 0 0 0) (uuid "0a52de79-f973-57a2-bbe8-2ca5c0cfe112"))
-(junction (at 317.5 71.12) (diameter 0) (color 0 0 0 0) (uuid "75971983-0a7f-5952-a130-6b496056ea5f"))
-(junction (at 259.08 121.92) (diameter 0) (color 0 0 0 0) (uuid "a365138d-bfaf-58ba-a73f-56d0927fd923"))
-(junction (at 259.08 45.72) (diameter 0) (color 0 0 0 0) (uuid "c1495a70-2127-5caa-912b-01f4c6a6e61f"))
-(junction (at 259.08 96.52) (diameter 0) (color 0 0 0 0) (uuid "af499b5d-3e30-5d2d-a9fe-4c8b22a08329"))
 (junction (at 165.1 210.82) (diameter 0) (color 0 0 0 0) (uuid "b45d3ed7-a860-5f5e-8ac2-6297cbe46aee"))
+(junction (at 350.52 48.26) (diameter 0) (color 0 0 0 0) (uuid "f41d724e-6444-585d-a00f-cfaa62c92396"))
 (junction (at 165.1 208.28) (diameter 0) (color 0 0 0 0) (uuid "9994cf17-0f8d-5a5f-b1ac-c72444fa8056"))
-(junction (at 259.08 71.12) (diameter 0) (color 0 0 0 0) (uuid "dcc6e0e9-4213-5c53-9822-05fbdb5cc29f"))
 (rectangle (start 12.7 15.24) (end 210.82 142.24) (stroke (width 0.25) (type solid) (color 120 130 145 1)) (fill (type none)) (uuid "9f81e7fd-4022-506d-be6c-ca36603b2d02"))
 (text "RAIL BUS" (exclude_from_sim no) (at 15.24 17.526 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "60018289-4bd4-5bca-b300-b52e973b92bd"))
-(text "J2 plugs into the connector in the DIN rail, and so does each switching module. Contacts 1 to 14 reach every module. 15 and 16 number the" (exclude_from_sim no) (at 15.24 21.59 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "40858cd3-6063-5acf-82f8-e5b684ea8b81"))
-(text "modules, starting at 0 next to this board." (exclude_from_sim no) (at 15.24 24.13 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "17e2b7d0-5c31-5074-9ca9-4ccf3711eadf"))
+(text "J2 plugs into the connector in the DIN rail, and so does each switching module. Contacts 1 to 14 reach every module. 15 and 16 are the chain:" (exclude_from_sim no) (at 15.24 21.59 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "9fea6880-ecae-5f1a-8d13-4c93a411f266"))
+(text "commands go down from module to module, and their state comes back up." (exclude_from_sim no) (at 15.24 24.13 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "c9d07dd9-909a-5209-8877-2d91aed17f25"))
+(no_connect (at 104.14 81.28) (uuid "a2aa2215-50ff-5023-9fc3-435d49b273bd"))
+(no_connect (at 116.84 81.28) (uuid "5448a750-970d-5403-8a22-637c819d38d2"))
 (no_connect (at 116.84 83.82) (uuid "5890b32b-1f42-54d0-8c1f-e1f73278f66a"))
 (no_connect (at 116.84 86.36) (uuid "5c45ab89-64a6-58ad-893f-30c4717e02b5"))
 (symbol (lib_id "LMS-parts:Rail_Pins") (at 109.22 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e32b7a0f-fc32-55db-a48a-aad067adf2d0") (property "Reference" "J2" (at 106.680 60.452 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "Rail bus" (at 106.680 62.484 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:PinHeader_2x09_P2.54mm_Vertical" (at 109.220 76.200 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 109.220 76.200 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "PZ254V-12-18P" (at 109.220 76.200 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "7fb6d8cb-b257-5da8-b7ef-461b0d932eb5"))(pin "2" (uuid "88ad1788-88fe-551e-8a34-254be7861752"))(pin "3" (uuid "cc33846a-57d9-5127-b971-e06c0b445ba7"))(pin "4" (uuid "684658ec-d088-5d26-8f22-7ea4a0a7f66d"))(pin "5" (uuid "60ff2017-2359-595b-9e9a-0b2d3e1ae2b2"))(pin "6" (uuid "2a176d8d-6c33-554c-81dd-10ffb23b9162"))(pin "7" (uuid "2ffef5f0-4fea-5691-8e4e-a02980f1ce4f"))(pin "8" (uuid "d528f46d-9d3e-5c59-a59f-ae61110bccc9"))(pin "9" (uuid "65e3a27e-86a4-5f1e-ac30-e5227f5b4e52"))(pin "10" (uuid "bea4baa0-d78d-5a0b-a4ba-569d57962a97"))(pin "11" (uuid "4b4177e0-04f5-5985-ab71-6a3a61cc73ee"))(pin "12" (uuid "5f1ac87c-f84b-532a-9492-082ab1b8a0c4"))(pin "13" (uuid "5b7203fa-e555-5b1c-89e2-acbebbb4ab08"))(pin "14" (uuid "cf05a3bf-da55-5e95-a553-ff9c17bba22b"))(pin "15" (uuid "7a366452-a528-57a4-ac8a-6adca99e2bda"))(pin "16" (uuid "9365a1a7-f01e-5ec1-9e64-8644f9232e05"))(pin "17" (uuid "fb705ed7-df7a-514e-977a-a36e9e98a505"))(pin "18" (uuid "c9579958-b376-558f-80c8-4da1dd831e75"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "J2") (unit 1)))))
 (text "The number in brackets is the contact in the rail. The numbers at J2 are the pins on this board. J2 is fitted on the back." (exclude_from_sim no) (at 17.78 101.6 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "8313d17c-4a3e-5ecb-80fc-ca7064283587"))
 (rectangle (start 215.9 15.24) (end 403.86 142.24) (stroke (width 0.25) (type solid) (color 120 130 145 1)) (fill (type none)) (uuid "359fb41d-3612-5004-8a0d-512bd27d1126"))
-(text "FEEDBACK FILTERS" (exclude_from_sim no) (at 218.44 17.526 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "9b9b5e3d-ff85-5615-b45b-6460f6740603"))
-(text "Low means the contactor's own contact is closed. The isolators are on the switching modules. Each filter takes about 10 ms." (exclude_from_sim no) (at 218.44 21.59 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "c0a708e5-f4ab-598d-82f1-4e13961c0b90"))
-(symbol (lib_id "LMS-parts:R_0805") (at 259.08 41.91 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aa0b7c56-7092-529f-9dcc-ffddee0649d3") (property "Reference" "R21" (at 261.080 40.710 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 261.080 43.110 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 259.080 41.910 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 259.080 41.910 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "95614435-fdf8-5aa2-97da-0bdfdac33aba"))(pin "2" (uuid "46f2ce30-23f6-5424-acc6-d593df7bd6d1"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R21") (unit 1)))))
-(symbol (lib_id "LMS-parts:R_0805") (at 290.83 45.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "84a9cdf7-41fb-589e-81f7-56527a03544d") (property "Reference" "R25" (at 290.830 43.304 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 290.830 48.236 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 290.830 45.720 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 290.830 45.720 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "91a4c477-026e-5c37-8742-311abbe6fdaf"))(pin "2" (uuid "b6aeff06-7380-5db6-9c6d-02176938ec0c"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R25") (unit 1)))))
-(symbol (lib_id "LMS-parts:C_0805") (at 317.5 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9e50ec8d-86c2-5716-a5a2-93220f8703e6") (property "Reference" "C17" (at 320.332 48.330 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 320.332 50.730 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 317.500 49.530 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 317.500 49.530 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "1919e2e5-bfb7-5530-ae71-1a4310d7a294"))(pin "2" (uuid "a501e06d-c00d-5c93-a458-9d5d8db2302f"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "C17") (unit 1)))))
-(symbol (lib_id "LMS-parts:R_0805") (at 259.08 67.31 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d75d72c6-452d-5f09-b315-158f262f5c9d") (property "Reference" "R22" (at 261.080 66.110 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 261.080 68.510 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 259.080 67.310 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 259.080 67.310 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "4ab5cab4-e4e4-52a7-8f74-3fb66c878234"))(pin "2" (uuid "bb7f4e04-b1d2-5937-b73b-8a04a96c0f6a"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R22") (unit 1)))))
-(symbol (lib_id "LMS-parts:R_0805") (at 290.83 71.12 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8c6c630a-1f0f-515e-8dae-5876e71549be") (property "Reference" "R26" (at 290.830 68.704 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 290.830 73.636 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 290.830 71.120 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 290.830 71.120 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "bdac3692-9dbd-559a-9f7e-79023449df10"))(pin "2" (uuid "fa83d050-db2c-58a0-ba25-a2f04c387e97"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R26") (unit 1)))))
-(symbol (lib_id "LMS-parts:C_0805") (at 317.5 74.93 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eec4b26d-2379-511c-9dda-b5a489da4039") (property "Reference" "C18" (at 320.332 73.730 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 320.332 76.130 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 317.500 74.930 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 317.500 74.930 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "78a8d73d-91f4-5b15-b4e8-401f4fe943d5"))(pin "2" (uuid "f8c5e090-ef11-5718-aa72-d289c876e44b"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "C18") (unit 1)))))
-(symbol (lib_id "LMS-parts:R_0805") (at 259.08 92.71 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7b7647a5-9745-59bb-8d85-2b99cfca8e70") (property "Reference" "R23" (at 261.080 91.510 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 261.080 93.910 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 259.080 92.710 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 259.080 92.710 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "1e6bd20e-b542-56c0-af5f-a780996a7fe7"))(pin "2" (uuid "8b93b6eb-729f-5cb5-a8dd-813519dcd50d"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R23") (unit 1)))))
-(symbol (lib_id "LMS-parts:R_0805") (at 290.83 96.52 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8c5cfc42-3874-59be-960e-87313c0c6292") (property "Reference" "R27" (at 290.830 94.104 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 290.830 99.036 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 290.830 96.520 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 290.830 96.520 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "20c95ba1-ba75-5495-9a2b-0e9d091216f5"))(pin "2" (uuid "3a30572d-cd59-5f4d-bd1c-9ce78e429ba0"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R27") (unit 1)))))
-(symbol (lib_id "LMS-parts:C_0805") (at 317.5 100.33 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e8ab0b4e-1c2e-5aa8-b49a-4da2bdf679cd") (property "Reference" "C19" (at 320.332 99.130 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 320.332 101.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 317.500 100.330 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 317.500 100.330 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "aadd0b14-6c6f-5ddf-901f-1732d889aa5d"))(pin "2" (uuid "9183f419-f51c-5064-b687-b0c32ecf3170"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "C19") (unit 1)))))
-(symbol (lib_id "LMS-parts:R_0805") (at 259.08 118.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "27998c12-f718-539f-8f16-23978d1430cd") (property "Reference" "R24" (at 261.080 116.910 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 261.080 119.310 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 259.080 118.110 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 259.080 118.110 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "99b19be9-b08c-515a-9384-7412f0bdab4b"))(pin "2" (uuid "c7aab0c0-127f-56eb-a254-e64c82ddaa01"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R24") (unit 1)))))
-(symbol (lib_id "LMS-parts:R_0805") (at 290.83 121.92 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a7ccc879-6c8d-5ed3-a9a3-2f8947e85c76") (property "Reference" "R28" (at 290.830 119.504 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 290.830 124.436 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 290.830 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 290.830 121.920 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "87508b45-f4ae-5eeb-8ffd-51806ab6e68a"))(pin "2" (uuid "582c971e-688d-5cde-ae11-824580a44b33"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R28") (unit 1)))))
-(symbol (lib_id "LMS-parts:C_0805") (at 317.5 125.73 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fae5a0d2-412e-53d8-85eb-e15e30b32e79") (property "Reference" "C20" (at 320.332 124.530 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1u" (at 320.332 126.930 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 317.500 125.730 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 317.500 125.730 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "70aec6e1-b4ac-5f62-96e6-8870ad7f2a4b"))(pin "2" (uuid "f51b1f47-aba9-5f7c-82d1-2d485aefdda1"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "C20") (unit 1)))))
+(text "CHAIN AND ALL OFF" (exclude_from_sim no) (at 218.44 17.526 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "bd6f04d4-3e56-570f-be85-e8366fd9d530"))
+(text "The resistors calm the edges on the rail and protect the processor. Q8 pulls ALL_OFF low, which lets the modules switch, only while the" (exclude_from_sim no) (at 218.44 21.59 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "9625ecbb-eb7e-52a5-a9cf-667a3ccef9f3"))
+(text "watchdog sees the heartbeat and the processor holds ALLOW low." (exclude_from_sim no) (at 218.44 24.13 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "d75fa142-b9d8-5c6d-901a-caf5c4e33c3b"))
+(symbol (lib_id "LMS-parts:R_0805") (at 252.73 43.18 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "aa0b7c56-7092-529f-9dcc-ffddee0649d3") (property "Reference" "R21" (at 252.730 40.764 90) (effects (font (size 1.27 1.27))))(property "Value" "47" (at 252.730 45.696 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 252.730 43.180 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 252.730 43.180 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "95614435-fdf8-5aa2-97da-0bdfdac33aba"))(pin "2" (uuid "46f2ce30-23f6-5424-acc6-d593df7bd6d1"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R21") (unit 1)))))
+(symbol (lib_id "LMS-parts:R_0805") (at 252.73 55.88 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d75d72c6-452d-5f09-b315-158f262f5c9d") (property "Reference" "R22" (at 252.730 53.464 90) (effects (font (size 1.27 1.27))))(property "Value" "47" (at 252.730 58.396 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 252.730 55.880 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 252.730 55.880 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "4ab5cab4-e4e4-52a7-8f74-3fb66c878234"))(pin "2" (uuid "bb7f4e04-b1d2-5937-b73b-8a04a96c0f6a"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R22") (unit 1)))))
+(symbol (lib_id "LMS-parts:R_0805") (at 252.73 68.58 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7b7647a5-9745-59bb-8d85-2b99cfca8e70") (property "Reference" "R23" (at 252.730 66.164 90) (effects (font (size 1.27 1.27))))(property "Value" "47" (at 252.730 71.096 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 252.730 68.580 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 252.730 68.580 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "1e6bd20e-b542-56c0-af5f-a780996a7fe7"))(pin "2" (uuid "8b93b6eb-729f-5cb5-a8dd-813519dcd50d"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R23") (unit 1)))))
+(symbol (lib_id "LMS-parts:R_0805") (at 252.73 81.28 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "27998c12-f718-539f-8f16-23978d1430cd") (property "Reference" "R24" (at 252.730 78.864 90) (effects (font (size 1.27 1.27))))(property "Value" "1k" (at 252.730 83.796 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 252.730 81.280 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 252.730 81.280 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "99b19be9-b08c-515a-9384-7412f0bdab4b"))(pin "2" (uuid "c7aab0c0-127f-56eb-a254-e64c82ddaa01"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R24") (unit 1)))))
+(symbol (lib_id "LMS-parts:R_0805") (at 269.24 90.17 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "84a9cdf7-41fb-589e-81f7-56527a03544d") (property "Reference" "R25" (at 271.240 88.970 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100k" (at 271.240 91.370 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 269.240 90.170 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 269.240 90.170 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "91a4c477-026e-5c37-8742-311abbe6fdaf"))(pin "2" (uuid "b6aeff06-7380-5db6-9c6d-02176938ec0c"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R25") (unit 1)))))
+(text "Reads 0 with" (exclude_from_sim no) (at 279.4 87.63 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "d93cbd8a-585e-5150-8295-31f0769fe2d4"))
+(text "no modules" (exclude_from_sim no) (at 279.4 89.662 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "b0998697-68d0-5953-a962-63875cc27596"))
+(symbol (lib_id "LMS-parts:R_0805") (at 316.23 104.14 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8c6c630a-1f0f-515e-8dae-5876e71549be") (property "Reference" "R26" (at 316.230 101.724 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 316.230 106.656 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 316.230 104.140 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 316.230 104.140 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "bdac3692-9dbd-559a-9f7e-79023449df10"))(pin "2" (uuid "fa83d050-db2c-58a0-ba25-a2f04c387e97"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R26") (unit 1)))))
+(symbol (lib_id "LMS-parts:MMBT5551") (at 347.98 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ca0e2d6c-12a4-5658-9f5a-439a0ae6313f") (property "Reference" "Q8" (at 353.069 102.940 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "MMBT5551" (at 353.069 105.340 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:SOT-23_Handsoldering" (at 347.980 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 347.980 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "MMBT5551LT1G" (at 347.980 104.140 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "857fa1f0-8c36-5f86-bf6c-d8b93da3cd4d"))(pin "2" (uuid "6ae213e2-2745-57b1-a907-031277ea35a8"))(pin "3" (uuid "f78b5c76-1ba1-5a5c-b6b0-f680378a2ed4"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "Q8") (unit 1)))))
+(text "The pull-ups are on the modules, so a" (exclude_from_sim no) (at 302.26 127.0 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "f3fec5e6-1fbd-54f4-93a8-489edc1cac08"))
+(text "loose contact turns that module off" (exclude_from_sim no) (at 302.26 129.032 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "80c12ae3-bbd5-5630-8119-403278a7a797"))
+(symbol (lib_id "LMS-parts:+3V3") (at 317.5 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3d1b990f-fb6c-5501-b770-62f9ff20e569") (property "Reference" "#PWR027" (at 317.5 48.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 317.5 44.560 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 317.5 48.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 317.5 48.26 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "d6776e17-a662-5d91-abe1-ecd5f5f64455")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR027") (unit 1)))))
+(symbol (lib_id "LMS-parts:PTC_MOD") (at 328.93 48.26 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "54e5efd9-fcb7-5773-80a7-820b56537562") (property "Reference" "F5" (at 328.930 45.336 90) (effects (font (size 1.27 1.27))))(property "Value" "0.5A" (at 328.930 51.284 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder" (at 328.930 48.260 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 328.930 48.260 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "1206L050/15YR" (at 328.930 48.260 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "f21b8790-eda9-51a9-a037-154820546889"))(pin "2" (uuid "c6f0648d-fce8-5ecd-9919-80aece8dd674"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "F5") (unit 1)))))
+(symbol (lib_id "LMS-parts:C_10u") (at 350.52 52.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9e50ec8d-86c2-5716-a5a2-93220f8703e6") (property "Reference" "C17" (at 353.352 50.870 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10u" (at 353.352 53.270 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder" (at 350.520 52.070 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 350.520 52.070 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "1919e2e5-bfb7-5530-ae71-1a4310d7a294"))(pin "2" (uuid "a501e06d-c00d-5c93-a458-9d5d8db2302f"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "C17") (unit 1)))))
+(text "16 modules draw about 240 mA" (exclude_from_sim no) (at 312.42 64.77 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "7efccb06-5fd2-5315-bb02-4c5c1eafa58b"))
 (rectangle (start 12.7 147.32) (end 266.7 248.92) (stroke (width 0.25) (type solid) (color 120 130 145 1)) (fill (type none)) (uuid "d4f8f032-a48c-5280-9125-66d990ae4e10"))
 (text "DISPLAY AND I2C" (exclude_from_sim no) (at 15.24 149.606 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "5880bf51-1753-56d8-a2f4-756df35f4a34"))
-(text "The display and the switching modules share two data wires and one protected supply. F4 opens if a cable to the display is pinched, and resets itself. D10 absorbs static from the" (exclude_from_sim no) (at 15.24 153.67 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "c69ad180-6f0a-5855-85f1-36ff54a58733"))
-(text "display cable." (exclude_from_sim no) (at 15.24 156.21 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "68877037-1ae7-51c6-903b-dfe294e3c163"))
+(text "The display and the metering chips share two data wires. F4 opens if a cable to the display is pinched, and resets itself. D10 absorbs static from the display cable." (exclude_from_sim no) (at 15.24 153.67 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "e877c3ef-b373-561e-87ad-2c5228b6d5fd"))
 (symbol (lib_id "LMS-parts:+3V3") (at 25.4 182.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0f2e666b-a0f8-5574-ae24-643caf0f7d3b") (property "Reference" "#PWR028" (at 25.4 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 25.4 179.180 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 25.4 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 25.4 182.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "6a44940e-cbc4-5818-82e1-e852095f51bd")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR028") (unit 1)))))
-(symbol (lib_id "LMS-parts:PTC_0A2") (at 34.29 182.88 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25df5f51-e6e3-59b5-8c59-731993fdd293") (property "Reference" "F4" (at 34.290 179.956 90) (effects (font (size 1.27 1.27))))(property "Value" "0.2A 60V" (at 34.290 185.904 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder" (at 34.290 182.880 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 34.290 182.880 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "1812L020/60GR" (at 34.290 182.880 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "f3cbf0c8-d7af-51f0-ba32-ae83ceeb2b49"))(pin "2" (uuid "d009e660-09bb-5674-b11a-be92a47fd091"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "F4") (unit 1)))))
+(symbol (lib_id "LMS-parts:PTC_LID") (at 34.29 182.88 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25df5f51-e6e3-59b5-8c59-731993fdd293") (property "Reference" "F4" (at 34.290 179.956 90) (effects (font (size 1.27 1.27))))(property "Value" "0.2A" (at 34.290 185.904 90) (effects (font (size 1.27 1.27))))(property "Footprint" "LMS-parts:Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder" (at 34.290 182.880 90) (hide yes) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 34.290 182.880 90) (hide yes) (effects (font (size 1.27 1.27))))(property "MPN" "1206L020YR" (at 34.290 182.880 90) (hide yes) (effects (font (size 1.27 1.27))))(pin "1" (uuid "f3cbf0c8-d7af-51f0-ba32-ae83ceeb2b49"))(pin "2" (uuid "d009e660-09bb-5674-b11a-be92a47fd091"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "F4") (unit 1)))))
 (symbol (lib_id "LMS-parts:C_0805") (at 55.88 186.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a1851edf-7bc1-57f8-b976-888f07136b71") (property "Reference" "C31" (at 58.712 185.490 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "100n" (at 58.712 187.890 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 55.880 186.690 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 55.880 186.690 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "5bf2c7c4-18a2-5902-b4b8-3d9211d2e553"))(pin "2" (uuid "eb04499f-cfb6-5122-961e-5b9882cfd526"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "C31") (unit 1)))))
 (symbol (lib_id "LMS-parts:R_0805") (at 121.92 199.39 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bd923d3b-707b-5522-ae22-b62e7f32cb01") (property "Reference" "R90" (at 123.920 198.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k" (at 123.920 200.590 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 121.920 199.390 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 121.920 199.390 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "a0b662b4-6be0-5c5a-8bfe-d518f79f3cce"))(pin "2" (uuid "a4a9c27f-5827-54ef-a40d-8973a08dcc61"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R90") (unit 1)))))
 (symbol (lib_id "LMS-parts:R_0805") (at 142.24 199.39 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dee246ff-77e7-5b63-9aff-1298debe9239") (property "Reference" "R91" (at 144.240 198.190 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "4.7k" (at 144.240 200.590 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 142.240 199.390 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 142.240 199.390 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "623bcd36-08cc-5e8b-bca7-b793dc9b78d1"))(pin "2" (uuid "9de690d8-b1b7-5b71-8e61-52ad8a3dba95"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "R91") (unit 1)))))
@@ -2112,72 +2669,68 @@
 (text "3 data" (exclude_from_sim no) (at 231.14 207.264 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "59cb783c-38da-5ed9-8201-223cbcdcd9ce"))
 (text "4 clock" (exclude_from_sim no) (at 231.14 209.296 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "54170898-6a5a-51dd-a361-07713f695a51"))
 (rectangle (start 271.78 147.32) (end 403.86 248.92) (stroke (width 0.25) (type dash) (color 120 130 145 1)) (fill (type none)) (uuid "b0f47181-6749-542b-815d-1458382e812d"))
-(text "HOW THE MODULES GET THEIR NUMBERS" (exclude_from_sim no) (at 274.32 149.606 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "6d70618e-b101-51f1-aa8c-03f4a7f8674b"))
-(text "This board ties both number wires to GND, which reads as 0." (exclude_from_sim no) (at 279.908 157.48 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "3e54eb3a-a897-545f-9896-b38d1196c3ef"))
+(text "HOW THE CHAIN WORKS" (exclude_from_sim no) (at 274.32 149.606 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "e6636f5a-8e2b-5549-a2fa-aee5a4c95ade"))
+(text "Each frame carries 8 bits for each module, about once a millisecond. A module keeps its" (exclude_from_sim no) (at 279.908 157.48 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "0f788934-0f97-512c-a097-d9323fbb68da"))
 (text "-" (exclude_from_sim no) (at 276.86 157.48 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "7d629238-f1aa-5cbc-95e8-94096e475ff7"))
-(text "Each module reads the two wires, then passes the next number to the module after it." (exclude_from_sim no) (at 279.908 161.544 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "88d05b78-462b-5f01-8fdc-018789ae69ed"))
-(text "-" (exclude_from_sim no) (at 276.86 161.544 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "9dcc4e51-b9e1-54a2-ab4b-912114d1f777"))
-(text "Nothing has to be set by hand, and a module keeps its number as long as it keeps its" (exclude_from_sim no) (at 279.908 165.608 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "32825056-6917-5364-8390-d54c4fe39163"))
-(text "-" (exclude_from_sim no) (at 276.86 165.608 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "1c72c180-d3ec-5ac0-8924-b1acc15a86c4"))
-(text "place." (exclude_from_sim no) (at 279.908 168.148 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "93d46e8f-92d0-55b6-8b2a-5262b463fba1"))
-(text "The firmware checks that the numbers run on without a gap or a repeat." (exclude_from_sim no) (at 279.908 172.212 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "704c1790-a744-511e-93d4-7b9a64bfd96a"))
-(text "-" (exclude_from_sim no) (at 276.86 172.212 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "8dbae31d-1e99-5c40-8464-2c28426bd978"))
-(global_label "FB0" (shape passive) (at 243.84 45.72 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "08779837-1558-5d85-8cac-d5550d67bbab") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB0_IN" (shape passive) (at 342.9 45.72 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b73deb77-7f11-5493-a876-6d2a2f574417") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB1" (shape passive) (at 243.84 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c02d9f8d-c20f-5e85-a9da-d4cd26e44d72") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB1_IN" (shape passive) (at 342.9 71.12 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3ada5b93-0e2a-5b87-a974-8245f264619b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB2" (shape passive) (at 243.84 96.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "078fef18-8ef5-5607-947b-25346b588fdb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB2_IN" (shape passive) (at 342.9 96.52 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "db182f6f-1476-59c5-a632-b1b1485804c5") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB3" (shape passive) (at 243.84 121.92 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "864385f2-056b-5cd8-9fba-e6e07a571edc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB3_IN" (shape passive) (at 342.9 121.92 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "eb50947f-bc3c-5ec8-9e30-4733a283cf7f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(text "own 8 bits and passes on the rest." (exclude_from_sim no) (at 279.908 160.02 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "fd4c6d07-cca3-58b8-9c64-4c80bc8af943"))
+(text "Every module answers with its command, its output and its contactor. The end of the" (exclude_from_sim no) (at 279.908 164.084 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "eb1a7363-78ad-5cc0-a1a6-38626bbdfabb"))
+(text "-" (exclude_from_sim no) (at 276.86 164.084 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "e16731b9-85af-5707-994c-c378f7a47b8a"))
+(text "chain reads 0, so the firmware can count the modules." (exclude_from_sim no) (at 279.908 166.624 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "c048aedc-e036-55bf-818e-df0a06cdfd26"))
+(text "The first module is channel 0. Nothing has to be set by hand." (exclude_from_sim no) (at 279.908 170.688 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "2345cf22-3fb6-5332-a5a5-f1bf1157ed7d"))
+(text "-" (exclude_from_sim no) (at 276.86 170.688 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "4810c8f9-e841-5dd2-a319-faf010d0f795"))
+(text "If two frames in a row are wrong, or three in the last 20, the firmware turns everything" (exclude_from_sim no) (at 279.908 174.752 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "76167548-82a4-57d7-8ec3-03224177a6c1"))
+(text "-" (exclude_from_sim no) (at 276.86 174.752 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "d67fadf6-5b89-521f-bacc-b3d8d92710b1"))
+(text "off." (exclude_from_sim no) (at 279.908 177.292 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "5d2e32c7-18b5-51e7-9758-08e7efa3a2ab"))
+(global_label "CLK" (shape passive) (at 236.22 43.18 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e30c6b9e-e8b1-54c6-9e43-d5519e13f5f0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "CLK_BUS" (shape passive) (at 284.48 43.18 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f02394bf-afdc-55fe-8eba-6bdd3fd5a18c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LATCH" (shape passive) (at 236.22 55.88 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "eb8142b6-9c7f-521a-aa69-d2c1e14d8538") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LATCH_BUS" (shape passive) (at 284.48 55.88 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c66a7993-18f6-5dfe-aec5-e887155006d1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "DOWN" (shape passive) (at 236.22 68.58 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a7814886-8132-5f2c-beb5-6edaf0c88a00") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "DOWN_BUS" (shape passive) (at 284.48 68.58 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e88dc834-4402-52ff-9c55-79b0cc863878") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "UP" (shape passive) (at 236.22 81.28 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "052b70d8-16b1-5510-9389-c05a63c4fb2c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "UP_BUS" (shape passive) (at 284.48 81.28 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "af85121a-dd8c-5d76-987a-429d3adcea6d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "WD_OK" (shape passive) (at 307.34 104.14 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0f5919cc-70bc-5767-a4a0-c2b5b05bd91a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "ALL_OFF" (shape passive) (at 363.22 91.44 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5daab2cd-2976-51b4-9232-c3e19700c57b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "ALLOW" (shape passive) (at 363.22 116.84 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "159bad19-138b-5e8b-95c2-d5dc32137024") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "MODULE_3V3" (shape passive) (at 370.84 48.26 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "df92289d-8e43-5bf0-97c1-c54070b7eb09") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "LID_3V3" (shape passive) (at 68.58 182.88 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "835f051f-3d61-52d1-bbdc-6cea3216c6fd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "SDA" (shape passive) (at 104.14 208.28 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "52154816-4cb2-53ed-98d0-30167cb0fab0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "SCL" (shape passive) (at 104.14 218.44 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0cd8949d-bf21-5a0e-ae13-be635f31ecaf") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "MASTER" (shape passive) (at 101.6 66.04 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "932444fc-fd7e-5491-a5bc-3e273f5560a1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "IN_COM" (shape passive) (at 119.38 66.04 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f2e3d5ae-ba6f-5987-8156-6bcc2c970ef6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "GND" (shape passive) (at 101.6 68.58 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "63b10eb7-72ff-5e8a-a2e5-25c1d01daa31") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CMD3" (shape passive) (at 119.38 68.58 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5e289d4a-3214-5978-8bb6-ade798c8ed48") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "GND" (shape passive) (at 119.38 68.58 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "94afb8c5-008e-5525-ab3e-10b7e5956ad1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "SDA" (shape passive) (at 101.6 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "96dcc5b4-122a-529b-843c-dc5276c0c255") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "LID_3V3" (shape passive) (at 119.38 71.12 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b50e6066-8ebd-532e-a1e7-0d6c9d6676fc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB0" (shape passive) (at 101.6 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ab668703-5674-5547-9aad-e7bf61d1df7a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "MODULE_3V3" (shape passive) (at 119.38 71.12 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "fe47c735-9413-568a-b226-55bd6d66ff2b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "GND" (shape passive) (at 101.6 73.66 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b26ef7d3-76b3-5b15-a344-bca10577e9d3") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "SCL" (shape passive) (at 119.38 73.66 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "690edcc6-b951-5b2c-ae24-e61fa1e8742d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB1" (shape passive) (at 101.6 76.2 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "06b344a9-d1d2-5b4a-9180-6b17d29d7aa0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB2" (shape passive) (at 119.38 76.2 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4e016d54-83a2-56ef-b90f-b94791c52648") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "FB3" (shape passive) (at 101.6 78.74 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "988baf92-a76d-56a3-a041-1d828861d6bb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CMD0" (shape passive) (at 119.38 78.74 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "81380487-8535-563b-9aad-739212d7ca13") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CMD1" (shape passive) (at 101.6 81.28 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "51788d1a-2b98-52aa-9b75-226b47f08dc2") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "CMD2" (shape passive) (at 119.38 81.28 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "7be286d3-f622-576f-af31-4a80b95979e1") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "GND" (shape passive) (at 101.6 83.82 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b632743f-9762-5d09-8556-65c3caa3e98c") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(global_label "GND" (shape passive) (at 101.6 86.36 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d5faae72-82d3-5b88-95f2-1143b8c8e742") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(symbol (lib_id "LMS-parts:+3V3") (at 259.08 38.1 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ad87fe75-cd84-52cc-8e74-88588348bb5f") (property "Reference" "#PWR066" (at 259.08 38.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 259.08 34.400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 259.08 38.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 259.08 38.1 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5eb673c0-4812-5d30-bd8b-8febe55f9fee")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR066") (unit 1)))))
-(symbol (lib_id "LMS-parts:GND") (at 317.5 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "86d1c69a-7be4-5de4-82fb-be903d8f8840") (property "Reference" "#PWR067" (at 317.5 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 317.5 57.240 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 317.5 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 317.5 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fa238644-95de-5861-97c5-3ad8476d7485")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR067") (unit 1)))))
-(symbol (lib_id "LMS-parts:+3V3") (at 259.08 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "88a36437-9d65-5204-aebb-2412c5e7f9ce") (property "Reference" "#PWR068" (at 259.08 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 259.08 59.800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 259.08 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 259.08 63.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "8312fca6-ef65-5793-9d0f-cb745d3d7dd8")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR068") (unit 1)))))
-(symbol (lib_id "LMS-parts:GND") (at 317.5 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0572713f-57e3-5170-9fff-96eb0f6fc842") (property "Reference" "#PWR069" (at 317.5 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 317.5 82.640 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 317.5 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 317.5 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3b454292-671c-5b78-9071-82acdda63d4f")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR069") (unit 1)))))
-(symbol (lib_id "LMS-parts:+3V3") (at 259.08 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a5dd0bb7-569e-56cf-b237-19101d9aa00d") (property "Reference" "#PWR070" (at 259.08 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 259.08 85.200 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 259.08 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 259.08 88.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "11b40ed4-4e99-554a-a15f-a733f0b4cf40")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR070") (unit 1)))))
-(symbol (lib_id "LMS-parts:GND") (at 317.5 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "37834bdc-aac2-56c6-9312-021ab36187cb") (property "Reference" "#PWR071" (at 317.5 104.14 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 317.5 108.040 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 317.5 104.14 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 317.5 104.14 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b695cfb1-c0b1-5d09-8d78-0666d548101b")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR071") (unit 1)))))
-(symbol (lib_id "LMS-parts:+3V3") (at 259.08 114.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25e3cc2e-9021-5f25-9cf1-67f160a12365") (property "Reference" "#PWR072" (at 259.08 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 259.08 110.600 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 259.08 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 259.08 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "19232b03-f9ab-56d1-b494-6962c73439fc")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR072") (unit 1)))))
-(symbol (lib_id "LMS-parts:GND") (at 317.5 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fdf8bdb0-f506-53f1-b8bd-91b25ee1ddc8") (property "Reference" "#PWR073" (at 317.5 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 317.5 133.440 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 317.5 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 317.5 129.54 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b3a7680d-281b-57d8-b586-60c8dd5b727f")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR073") (unit 1)))))
-(symbol (lib_id "LMS-parts:GND") (at 55.88 190.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "20ee2cb0-d264-5e86-b88f-0a08b805d1f9") (property "Reference" "#PWR074" (at 55.88 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 55.88 194.400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 55.88 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 55.88 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9dfd4911-d340-5d5f-b328-31ea1fff2780")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR074") (unit 1)))))
-(symbol (lib_id "LMS-parts:+3V3") (at 121.92 195.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d3d83f75-6001-583f-af20-ea2abc6fb62c") (property "Reference" "#PWR075" (at 121.92 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 121.92 191.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 121.92 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 121.92 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fe2962c9-47c8-537b-b113-053a2869ba37")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR075") (unit 1)))))
-(symbol (lib_id "LMS-parts:+3V3") (at 142.24 195.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "987f3175-307c-54ff-a89f-ee55a3b3aeed") (property "Reference" "#PWR076" (at 142.24 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 142.24 191.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 142.24 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 142.24 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "aa5b6473-e951-53f8-9b25-700a4f9be55f")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR076") (unit 1)))))
-(symbol (lib_id "LMS-parts:GND") (at 160.02 215.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7ad3040c-f9de-5300-ad8e-c3be6d96de82") (property "Reference" "#PWR077" (at 160.02 215.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 160.02 219.800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 160.02 215.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 160.02 215.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a039e05d-1bed-59d1-96fd-84e7ee3e8b5c")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR077") (unit 1)))))
-(symbol (lib_id "LMS-parts:+3V3") (at 160.02 203.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "02563f54-0a83-5976-a181-30fa9d8a4c39") (property "Reference" "#PWR078" (at 160.02 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 160.02 199.500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 160.02 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 160.02 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "9f686c8d-cacf-5c85-b69f-07b62b6bd776")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR078") (unit 1)))))
+(global_label "CLK_BUS" (shape passive) (at 101.6 76.2 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3b2fb771-dbc0-56c8-b0f8-febd0fc959a6") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "LATCH_BUS" (shape passive) (at 119.38 76.2 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "320ad25c-fed9-58cb-abb6-a5ca08b104bc") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "ALL_OFF" (shape passive) (at 101.6 78.74 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "61977a01-e823-5887-8028-62b6e4675c4f") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "GND" (shape passive) (at 119.38 78.74 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0fd870c7-38af-5565-b0de-a879bab58ae7") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "DOWN_BUS" (shape passive) (at 101.6 83.82 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "41cf8094-f6ad-5201-b763-ab9b8b115219") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(global_label "UP_BUS" (shape passive) (at 101.6 86.36 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7200d6bd-1ee9-5201-9184-07e3dcfd7433") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
+(symbol (lib_id "LMS-parts:GND") (at 269.24 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ad87fe75-cd84-52cc-8e74-88588348bb5f") (property "Reference" "#PWR066" (at 269.24 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 269.24 97.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 269.24 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 269.24 93.98 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "5eb673c0-4812-5d30-bd8b-8febe55f9fee")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR066") (unit 1)))))
+(symbol (lib_id "LMS-parts:GND") (at 350.52 55.88 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "86d1c69a-7be4-5de4-82fb-be903d8f8840") (property "Reference" "#PWR067" (at 350.52 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 350.52 59.780 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 350.52 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 350.52 55.88 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fa238644-95de-5861-97c5-3ad8476d7485")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR067") (unit 1)))))
+(symbol (lib_id "LMS-parts:GND") (at 55.88 190.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "88a36437-9d65-5204-aebb-2412c5e7f9ce") (property "Reference" "#PWR068" (at 55.88 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 55.88 194.400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 55.88 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 55.88 190.5 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "8312fca6-ef65-5793-9d0f-cb745d3d7dd8")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR068") (unit 1)))))
+(symbol (lib_id "LMS-parts:+3V3") (at 121.92 195.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0572713f-57e3-5170-9fff-96eb0f6fc842") (property "Reference" "#PWR069" (at 121.92 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 121.92 191.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 121.92 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 121.92 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3b454292-671c-5b78-9071-82acdda63d4f")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR069") (unit 1)))))
+(symbol (lib_id "LMS-parts:+3V3") (at 142.24 195.58 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a5dd0bb7-569e-56cf-b237-19101d9aa00d") (property "Reference" "#PWR070" (at 142.24 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 142.24 191.880 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 142.24 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 142.24 195.58 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "11b40ed4-4e99-554a-a15f-a733f0b4cf40")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR070") (unit 1)))))
+(symbol (lib_id "LMS-parts:GND") (at 160.02 215.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "37834bdc-aac2-56c6-9312-021ab36187cb") (property "Reference" "#PWR071" (at 160.02 215.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 160.02 219.800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 160.02 215.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 160.02 215.9 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "b695cfb1-c0b1-5d09-8d78-0666d548101b")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR071") (unit 1)))))
+(symbol (lib_id "LMS-parts:+3V3") (at 160.02 203.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25e3cc2e-9021-5f25-9cf1-67f160a12365") (property "Reference" "#PWR072" (at 160.02 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 160.02 199.500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 160.02 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 160.02 203.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "19232b03-f9ab-56d1-b494-6962c73439fc")) (instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/ece6666e-4e01-556c-90a4-9c79646c4e71" (reference "#PWR072") (unit 1)))))
 (global_label "LID_3V3" (shape passive) (at 218.44 203.2 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c5664a77-85a2-58e1-843d-a4a3279b8390") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
 (global_label "GND" (shape passive) (at 218.44 205.74 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cddc7a8f-1c06-5fd8-957a-fa8dada28b65") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27)))))
-(text "switched 24 V for the outputs (1)" (exclude_from_sim no) (at 89.742 65.278 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "14944aa4-b039-5e4a-bfc8-2aa690232581"))
-(text "ground (3)" (exclude_from_sim no) (at 89.742 67.818 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "6bf7dce4-a107-54e9-868e-b8ab084afd3c"))
-(text "I2C data (6)" (exclude_from_sim no) (at 89.742 70.358 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "f09ee6d8-3250-5617-9596-be843814124e"))
-(text "contactor 0 feedback (8)" (exclude_from_sim no) (at 89.742 72.898 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "20fcf928-8b4b-527d-98e3-dfc2b39825ac"))
-(text "contactor 1 feedback (9)" (exclude_from_sim no) (at 89.742 75.438 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "3c9c7994-cd14-530c-a897-e1401793c38a"))
-(text "contactor 3 feedback (11)" (exclude_from_sim no) (at 89.742 77.978 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "b99fd9f1-92aa-559b-ab89-a2a5075117f3"))
-(text "turn on circuit 1 (13)" (exclude_from_sim no) (at 89.742 80.518 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "e77fccf6-9e55-5a76-a2df-017fb9f4f51f"))
-(text "number wire 0: starts at 0 (15b)" (exclude_from_sim no) (at 89.742 83.058 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "14faa0fc-4f43-5534-8c27-1041507fbdf7"))
-(text "number wire 1: starts at 0 (16b)" (exclude_from_sim no) (at 89.742 85.598 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "8015a6f5-811b-5055-bc31-8426ef919c6a"))
-(text "24 V for the contacts (2)" (exclude_from_sim no) (at 132.381 65.278 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "7f4770ca-b27c-5650-b501-616693ae238c"))
-(text "turn on circuit 3 (4)" (exclude_from_sim no) (at 132.381 67.818 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "d0c50ce2-b83b-5876-85ff-a3976a9c08d2"))
-(text "3.3 V for the modules (5)" (exclude_from_sim no) (at 132.381 70.358 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "42af92a0-2130-5105-ae33-7597f03de091"))
-(text "I2C clock (7)" (exclude_from_sim no) (at 132.381 72.898 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "91ecd781-c5e9-5f4a-9b65-f57e87a8fc22"))
-(text "contactor 2 feedback (10)" (exclude_from_sim no) (at 132.381 75.438 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "8e0771c0-6946-5f03-9bb2-f01119963b86"))
-(text "turn on circuit 0 (12)" (exclude_from_sim no) (at 132.381 77.978 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "ebc3d2f1-7416-53bb-8558-ee36c933b1d1"))
-(text "turn on circuit 2 (14)" (exclude_from_sim no) (at 132.381 80.518 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "cb146e45-344e-5f75-8c2b-ca3746f41048"))
+(text "switched 24 V for the outputs (1)" (exclude_from_sim no) (at 87.456 65.278 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "450f6409-e787-5996-82a6-e9804ba6eb45"))
+(text "ground (3)" (exclude_from_sim no) (at 87.456 67.818 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "ed703be0-4793-56dc-b189-5bf65ff4fd70"))
+(text "I2C data (6)" (exclude_from_sim no) (at 87.456 70.358 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "49671ae4-f5e4-53bf-ad83-321553a2753a"))
+(text "ground (8)" (exclude_from_sim no) (at 87.456 72.898 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "b00e855e-e4ef-5ef1-ae21-1f7afcf308a6"))
+(text "chain clock (9)" (exclude_from_sim no) (at 87.456 75.438 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "e9681781-1bde-54e4-84e4-b11f11e2114f"))
+(text "high turns every module off (11)" (exclude_from_sim no) (at 87.456 77.978 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "f18b6a31-d888-53a9-b324-08dae0104a6d"))
+(text "commands, to the first module (15b)" (exclude_from_sim no) (at 87.456 83.058 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "b491f730-8a55-58f8-8003-4fba52d159d5"))
+(text "state, from the first module (16b)" (exclude_from_sim no) (at 87.456 85.598 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify right top)) (uuid "2dd672cc-ad43-5661-af7a-b191d6929b45"))
+(text "24 V for the contacts (2)" (exclude_from_sim no) (at 135.81 65.278 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "d2e102c4-d0c4-507a-82e0-382ed75a1f87"))
+(text "ground (4)" (exclude_from_sim no) (at 135.81 67.818 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "8f08cc10-5a12-5b9c-84d0-2d515522eb43"))
+(text "3.3 V for the modules (5)" (exclude_from_sim no) (at 135.81 70.358 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "58a11283-32c4-56f7-989c-9bd599737dfa"))
+(text "I2C clock (7)" (exclude_from_sim no) (at 135.81 72.898 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "d13546ba-cf61-5014-b811-803ca1bd114e"))
+(text "chain latch (10)" (exclude_from_sim no) (at 135.81 75.438 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "12c5bbf1-d573-55fb-bb5e-47245a165f09"))
+(text "ground (12)" (exclude_from_sim no) (at 135.81 77.978 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "548df25f-6871-5fe3-b6ea-42788d72973c"))
 )

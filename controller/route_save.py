@@ -1,6 +1,6 @@
-"""Turns route.cpp's result into tracks.json, which the board script reads: route_save.py <tracks.txt> <the .gnd file route_input.py wrote>"""
+"""Turns route.cpp's result into tracks.json, which the board script reads: route_save.py <tracks.txt> <the .gnd file route_input.py wrote>. Run it in the folder of the board"""
 import sys, json
-H = 677; G = 100000; out = []; back = 0
+H = int(open(sys.argv[2][:-4]).readline().split()[1]); G = 100000; out = []; back = 0
 for line in open(sys.argv[1]):
     name, big, n, *p = line.split(); name = name.replace("~", " "); p = [(int(s)//2//H, int(s)//2 % H, int(s) % 2) for s in p]; w = 400000 if big == "1" else 200000; i = 0
     while i < len(p)-1:

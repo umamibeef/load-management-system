@@ -5,30 +5,33 @@
 #include "lms_store.h"
 
 namespace ls {
-// answers: has answered since the start. It stays true when a module goes silent later, so its circuit keeps working
+// What a module's metering chip says. answers: has answered since the start. A module without metering parts never does
 // 0.1 V, mA, 0.1 W signed, mHz, 0.001
 struct Reading {
-  bool answers = false, valid = false, out_on = false;
+  bool answers = false, valid = false;
   int32_t dv = 0, ma = 0, dw = 0, mhz = 0, pf = 0;
   uint32_t at = 0;
 };
 
 struct BoxIn {
-  bool open_contact[CH] = {}, button[CH] = {};
+  // From the chain: the feedback contact and the output of each module, and how many modules there are
+  bool open_contact[CH] = {}, out_on[CH] = {}, button[BTNS] = {};
+  int modules = 0;
   int32_t rail_mv = 0;
   int temp = 20;
   Reading rd[CH];
-  bool scanned = false, bus_off = false, no_display = false, store_full = false, hold = false;
+  bool scanned = false, chain_bad = false, bus_off = false, no_display = false, store_full = false, hold = false;
 };
 
 // R, g, b: the RGB LED, 0 to 4095
 struct BoxOut {
-  bool cmd[CH] = {}, beat = false;
+  bool cmd[CH] = {}, beat = false, allow = false;  // allow: false makes ALL OFF turn off every module
   uint16_t r = 0, g = 0, b = 0;
 };
 
 enum Fault : uint8_t {
   F_MASTER,
+  F_CHAIN,
   F_OUTPUT,
   F_STUCK_ON,
   F_STAYS_OFF,
@@ -80,7 +83,7 @@ class Box {
  public:
   // --- saved
   int32_t set[BOX_KEYS], cset[CH][CIRC_KEYS];
-  char name[CH + 1][NAME + 1];  // name[4] = the box
+  char name[CH + 1][NAME + 1];  // name[CH] = the box
   uint8_t number = 0, serial[6] = {0};
   bool dirty = false, settings_bad = false;  // dirty: something needs saving
   // --- live
@@ -96,7 +99,8 @@ class Box {
   LogEntry log[24];
   int logged = 0;
   bool permit_seen = false;
-  uint8_t permit_count = 0, permit_flags = 0, permit_bits = 0, permit_wait = 0;
+  uint8_t permit_count = 0, permit_flags = 0, permit_wait = 0;
+  uint16_t permit_bits = 0;
   uint32_t permit_at = 0, rx_count = 0;
   Check check = CK_NONE;
   int check_ch = -1;
@@ -111,6 +115,7 @@ class Box {
   Box() { defaults(); }
 
   void defaults();
+  static constexpr int SAVE_MAX = 2 + 2 * BOX_KEYS + NAME + CH * (2 * CIRC_KEYS + NAME + 16);
   int save(uint8_t *d) const;  // settings, names, number, forced off and energy, as bytes
   bool load(const uint8_t *d, int n);
   void tick(uint32_t ms);
@@ -127,11 +132,11 @@ class Box {
 
   int circuits() const { return set[K_CIRCUITS]; }
 
-  bool accepted() const { return number && permit_ok() && (permit_flags & FL_ACCEPT << (number - 1)); }
+  bool accepted() const { return number && permit_ok() && (permit_flags & FL_ACCEPT); }
 
   bool permit_ok() const { return permit_seen && now - permit_at <= (uint32_t) set[K_PERMIT] * 1000; }
 
-  bool contactor_on(int ch) const { return !in.open_contact[ch]; }
+  bool contactor_on(int ch) const { return closed_[ch]; }  // without its bounce
 
   Why why(int ch) const;
   int rest_left(int ch) const;
@@ -147,7 +152,7 @@ class Box {
   // Time to open the contactors and to put "Restarting" on the display, which stays there while the chip starts
   bool restart_now() const { return restart && restart_at_ && now - restart_at_ >= 800; }
 
-  bool present(int ch) const { return in.rd[ch].valid && now - in.rd[ch].at < 5000; }
+  bool present(int ch) const { return ch < in.modules && in.rd[ch].valid && now - in.rd[ch].at < 5000; }
 
   // The sensors are optional. A contactor that is on proves that the circuit is live, so no volts then is no reading
   bool volts_ok(int ch) const {
@@ -158,7 +163,9 @@ class Box {
 
   bool watts_ok(int ch) const { return volts_ok(ch) && amps_ok(ch); }
 
-  bool no_sensors(int ch) const { return present(ch) && !cset[ch][C_HAS_V] && !cset[ch][C_HAS_A]; }
+  bool no_sensors(int ch) const {
+    return (present(ch) || !in.rd[ch].answers) && !cset[ch][C_HAS_V] && !cset[ch][C_HAS_A];
+  }
 
  protected:
   void fault(Fault f, int ch, bool on);
@@ -167,6 +174,7 @@ class Box {
   void light();
   // The steps of tick(), in order
   void begin_();
+  void read_contacts_();
   void prove_master_();
   bool switch_circuits_(bool run, bool acc);
   void compare_(int c);
@@ -189,12 +197,13 @@ class Box {
 
   uint32_t stage_at_ = 0, changed_[CH] = {}, opened_[CH] = {}, wrong_[CH] = {}, short_[CH] = {}, retry_[CH] = {},
            forced_at_[CH] = {}, last_rd_[CH] = {}, low_ = 0, rail_off_ = 0, report_at_ = 0, new_at_ = 0, alarm_at_ = 0,
-           check_at_ = 0, test_step_ = 0, restart_at_ = 0, idle_ = 0, over_[CH] = {}, tested_ = 0, sent_state_ = 0;
-  bool beating_ = false, tick_ = false, test_level_ = false, on_[CH] = {};
+           check_at_ = 0, test_step_ = 0, restart_at_ = 0, idle_ = 0, over_[CH] = {}, contact_at_[CH] = {}, tested_ = 0, sent_state_ = 0;
+  bool beating_ = false, tick_ = false, test_level_ = false, on_[CH] = {}, closed_[CH] = {};
+  uint8_t stuck_[CH] = {};
   int32_t base_ma_[CH] = {};
   uint8_t state_count_ = 0;
   int slot_ = 0, flicker_ = 0;
   bool overdue_ = false;
-  char part_[CH + 4][22] = {};
+  char part_[CH + 1][22] = {};
 };
 }  // namespace ls

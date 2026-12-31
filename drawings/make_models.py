@@ -114,11 +114,10 @@ def trim(s, lo, hi): return s.common(B(-50, -60, lo, 100, 120, hi-lo))
 GREY, BASE, LID = "#c6cbca", "#23282b", "#cfe6f2"   # light grey top, black base and a clear lid, as Phoenix sells them
 hollow = B(-20.4, -7.6, 4, 40.8, 15.2, 60)
 save("bc178", (BASE, trim(H_, 0, 13).cut([foot(17.6), hollow])), (GREY, trim(H_, 13, 58).cut(hollow)), (LID, trim(H_, 58, 62.2), .12), ("#2e7d32", Part.makeCompound(term)), (STEEL, Part.makeCompound(scr)))
-b = across([(44.85, 1), (44.85, 13), (33.8, 13), (33.8, 46), (22.5, 46), (22.5, 62.2)], 71.4)
-room = fuse(B(-43.4, -34.5, 4, 86.8, 69, 9.1), B(-32.2, -34.5, 13, 64.4, 69, 31.4), B(-20.6, -34.5, 40, 41.2, 69, 30))
-vents = [B(s_*28.2-3.6, -28+7*i, 40, 7.2, 1.6, 10) for s_ in (-1, 1) for i in range(9)]
-fill = [B(s_*39.4-5.4, .1, 13, 10.8, 35.4, 31) for s_ in (-1, 1)]   # filler plugs, 35.6 mm, over the empty upper half of each connector strip
-save("bc716", (BASE, trim(b, 0, 13).cut([foot(71.4), room])), (GREY, trim(b, 13, 60).cut([room]+vents)), (GREY, Part.makeCompound([f.cut(B(-43.3, .8, 12, 86.6, 34, 30.5)) for f in fill])), (LID, trim(b, 60, 62.2), .12))
+b = across([(44.85, 1), (44.85, 13), (33.8, 13), (33.8, 46), (22.5, 46), (22.5, 62.2)], 53.4)
+room = fuse(B(-43.4, -25.5, 4, 86.8, 51, 9.1), B(-32.2, -25.5, 13, 64.4, 51, 31.4), B(-20.6, -25.5, 40, 41.2, 51, 30))
+vents = [B(s_*28.2-3.6, -21+7*i, 40, 7.2, 1.6, 10) for s_ in (-1, 1) for i in range(7)]
+save("bc536", (BASE, trim(b, 0, 13).cut([foot(53.4), room])), (GREY, trim(b, 13, 60).cut([room]+vents)), (LID, trim(b, 60, 62.2), .12))
 # --- WAGO 221-413: 18.8 x 18.6 x 8.4. Wires enter at the top (+y). Origin: middle
 b = prism([(-9.3, 0), (9.3, 0), (9.3, 6.4), (7.4, 8.4), (-7.6, 8.4), (-9.3, 6)], -9.4, 18.8).cut([B(-8.7+6.0*i, -6.5, 1, 5.4, 17, 4.6) for i in range(3)])
 save("wago", ("#dfe7ea", b, .45), ("#ef6a1a", Part.makeCompound([rnd(B(-8.8+6.0*i, -3.6, 6.2, 5.6, 12.6, 2.3), .6, up) for i in range(3)])), (COPPER, B(-8.6, -6.2, 1.2, 17.2, 3, 1)))

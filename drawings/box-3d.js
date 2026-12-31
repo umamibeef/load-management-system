@@ -73,7 +73,7 @@ function build(ver) {
     block(parts, x - 11.8, d.ccase[1] + 1, 23.6, d.end - d.ccase[1] - 2, PLATE + 1.2, RAIL + 1.5, mat('#23282b'), 'Bus connector in the rail (Phoenix HBUS): carries power and data to every module', 0.5);
     for (const y of d.brackets) model('bracket', parts, x, y + 4, RAIL, 'End bracket: stops the rail parts sliding', Math.PI / 2); }
   const cases = box.userData.cases = [], caseMat = m => { if (m.opacity < 1 || !['c6cbca', '23282b'].includes(m.color.getHexString())) return m; const c = m.clone(); cases.push(c); return c; };
-  model('bc716', parts, d.vrail[0], d.ccase[1] + 35.8, RAIL, 'Controller case: Phoenix Contact BC 71,6. The lid over the middle is clear and opens', 0, caseMat); pcb('control', parts, ...d.ctrl, CTRL, 'Controller');
+  model('bc536', parts, d.vrail[0], d.ccase[1] + 26.8, RAIL, 'Controller case: Phoenix Contact BC 53,6. The lid over the middle is clear and opens', 0, caseMat); pcb('control', parts, ...d.ctrl, CTRL, 'Controller');
   d.met.forEach(([x, y], i) => { const [cw, ch] = d.case, n = `Switching module, channel ${i}`; model('bc178', parts, x + cw / 2, y + ch / 2, RAIL, n + ': Phoenix Contact BC 17,8', 0, caseMat);
     const g = new THREE.Group(); parts.add(g); pcb('switching', g, W / 2, H / 2, 0, n + ', its board'); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0))); g.position.copy(V(x + cw / 2 - 42.15, y + 5.4, RAIL + 60)); }); // the board stands on edge, its lights toward the door
   for (const [key, x, y, n] of d.plugs) model(key, parts, x, y, CTRL + 1.6, n, Math.PI / 2);

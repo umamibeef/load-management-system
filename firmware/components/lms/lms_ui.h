@@ -11,8 +11,8 @@ class Ui {
 
   explicit Ui(Box &b) : b_(b) { scr.clear(); }
 
-  void tick(uint32_t now, const bool down[CH]);  // every millisecond, before Box::tick
-  void draw();                                   // about ten times a second
+  void tick(uint32_t now, const bool down[BTNS]);  // every millisecond, before Box::tick
+  void draw();                                     // about ten times a second
 
   bool home() const { return depth_ == 0; }
 
@@ -50,10 +50,10 @@ class Ui {
 
   struct Level {
     Page p;
-    uint8_t a, top;
+    uint16_t a, top;
   };
 
-  void go(Page p, uint8_t a = 0) {
+  void go(Page p, uint16_t a = 0) {
     if (depth_ < 7) {
       st_[++depth_] = {p, a, 0};
     }
@@ -82,7 +82,7 @@ class Ui {
 
   void act();
   // The steps of tick(), in order
-  int read_buttons_(const bool d[CH]);
+  int read_buttons_(const bool d[BTNS]);
   void both_buttons_(int n);
   void act_on_buttons_();
   void let_go_(int i);
@@ -127,7 +127,14 @@ class Ui {
   void one_();
   void graph_(int k, const char *name);
   void wide_bar_(int row, int32_t v, int32_t full);  // a bar and percent, the whole line
-  void line_(int c);
+  void line_(int row, int c);
+  // With more than four circuits, home has pages of three, and the bottom button goes to the next one. Left alone, the
+  // pages turn by themselves, or stay on those with a fault. The first press then only stops that
+  bool paged_() const { return b_.circuits() > 4; }
+  int pages_() const { return (b_.circuits() + 2) / 3; }
+  bool turning_() const;
+  int page_now_() const;
+  int circuit_at_(int button) const;  // -1: none
   char icon_(int c) const;  // the symbol for what circuit c is doing
   void bar_(int row, int x, int cells, int32_t v, int32_t full);
   void big_(int row, int x, const Txt &t);  // digits two lines high
@@ -140,9 +147,9 @@ class Ui {
   bool list_page() const;
   Box &b_;
   Level st_[8] = {{P_HOME, 0, 0}};
-  int depth_ = 0;
-  uint32_t now_ = 0, since_[CH] = {}, down_at_[CH] = {}, last_ = 0, both_ = 0, rep_ = 0, msg_at_ = 0;
-  bool raw_[CH] = {}, down_[CH] = {}, dead_[CH] = {true, true, true, true}, done_[CH] = {}, chord_ = false,
+  int depth_ = 0, page_ = 0;
+  uint32_t now_ = 0, since_[BTNS] = {}, down_at_[BTNS] = {}, last_ = 0, both_ = 0, rep_ = 0, msg_at_ = 0;
+  bool raw_[BTNS] = {}, down_[BTNS] = {}, dead_[BTNS] = {true, true, true, true}, done_[BTNS] = {}, chord_ = false,
        dark_press_ = false, unlocked_ = false;
   // What a number page and a text page are for
   static constexpr int NUM_CAL_V = 100, NUM_CAL_A = 101;  // above every setting
@@ -157,7 +164,7 @@ class Ui {
   bool digits_ = false;
   char buf_[NAME + 1] = {0};
   static constexpr int PAST = 20, PAST_S = 180;  // the graph: 20 columns of 3 minutes
-  // Tens of watts. Row 4: all circuits
+  // Tens of watts. The last row: all circuits
   int16_t past_[CH + 1][PAST] = {};
   int32_t sum_[CH + 1] = {};
   int taken_ = 0;

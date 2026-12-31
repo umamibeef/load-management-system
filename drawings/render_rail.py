@@ -1,5 +1,5 @@
 """Renders the controller and modules on their rail with Blender's path tracer. make_pictures.sh runs it:
-blender -b -P render_rail.py -- <folder with neutral.json, two240.json, four.json from box-3d.html> <output folder> <samples> [picture ...]"""
+blender -b -P render_rail.py -- <folder with neutral.json, four.json from box-3d.html> <output folder> <samples> [picture ...]"""
 import bpy, json, math, sys
 from mathutils import Vector
 SRC, OUT, N, *ONLY = sys.argv[sys.argv.index("--")+1:]; S = .01  # one unit is 100 mm
@@ -41,10 +41,19 @@ def look(name, hexa, alpha, metal):
     if hexa == "23282b": return material("case black", (.014, .016, .018), .48, edge=.4)
     return material("plastic "+hexa, lin(hexa), .5, edge=.3)
 
-def load(version, dx=0):
-    """Adds one assembly with the rail's middle at x = dx mm and the controller's top edge at z = 0."""
+def load(version, dx=0, more=0):
+    """Adds one assembly with the rail's middle at x = dx mm and the controller's top edge at z = 0. more: further modules below the last one."""
     d = json.load(open(f"{SRC}/{version}.json")); rail = next(o[2] for o in d if o[0].startswith("DIN rail")); x0 = (min(rail[0::3])+max(rail[0::3]))/2
     case = next(o[2] for o in d if o[0].startswith("Controller case")); y0 = min(case[1::3])
+    end, step = max(max(o[2][1::3]) for o in d if o[0].startswith("Switching module, channel")), 17.8; down = lambda p, k: [c+step*k if i % 3 == 1 else c for i, c in enumerate(p)]
+    if more:
+        new = []
+        for n, inst, p, *rest in d:
+            if n.startswith("End bracket") and min(p[1::3]) > end-3: p = down(p, more)
+            if n.startswith("Bus connector"): p = [c+step*more if i % 3 == 1 and c > end-8 else c for i, c in enumerate(p)]
+            new.append([n, inst, p, *rest])
+            if n.startswith(last(d)): new += [[n, inst, down(p, k), *rest] for k in range(1, more+1)]
+        d = new
     for n, inst, p, ix, ends, (h, a, m) in d:
         if not n: continue  # the wall and the extra rail
         if n.startswith("DIN rail"): lo, hi = min(p[1::3]), max(p[1::3]); p = [c if i % 3 != 1 else y0-400 if c-lo < 1 else y0+600 if hi-c < 1 else c for i, c in enumerate(p)]
@@ -76,7 +85,7 @@ want = lambda *n: not ONLY or set(n) & set(ONLY)
 # at: the point looked at, in mm (right, out of the wall is negative, up from the controller's top edge). eye: direction from it to the camera
 if want("rail-loaded", "controller-case"):
     stage(); load("four")
-    if want("rail-loaded"): shoot("rail-loaded", (0, -35, -74), (-.42, -1, .26), 540, 85, (1400, 1050))
+    if want("rail-loaded"): shoot("rail-loaded", (0, -35, -63), (-.42, -1, .26), 540, 85, (1400, 1050))
     if want("controller-case"): shoot("controller-case", (4, -40, -42), (-.30, -1, .20), 430, 85, (1400, 1050))
 if want("rail-add", "switching-case"):
     lift = 80; stage(); load("four"); lift = 0
@@ -84,5 +93,5 @@ if want("rail-add", "switching-case"):
     if want("switching-case"): shoot("switching-case", (6, -105, -130), (-.62, -1, .62), 400, 85, (1400, 1050))
 if want("rail-modules"):
     stage(2)
-    for i, v in enumerate(("neutral", "two240", "four")): load(v, (i-1)*150)
-    shoot("rail-modules", (-4, -30, -80), (-.26, -1, .17), 3000, 235, (1920, 900))
+    for i, (v, more) in enumerate((("neutral", 0), ("four", 0), ("four", 12))): load(v, (i-1)*165, more)
+    shoot("rail-modules", (-4, -30, -166), (-.26, -1, .17), 3000, 168, (1920, 1200))

@@ -4,15 +4,15 @@
 
 In a power outage, the house runs from solar panels and a battery through an inverter, and the inverter can only supply so much power. The LMS turns off large loads such as the heat pump, hot water tank, EV chargers and induction range so they do not overload it. You choose which loads come first, and the LMS can keep those running in an outage. It can also meter each circuit.
 
-A base unit reads the shed signal. Up to four remote units, each with its own cable, switch up to four circuits each. Metering is optional: leave the sensors out and a circuit still switches. Everything we build runs on 24 V DC, Class 2.
+A base unit reads the shed signal. Up to four remote units, each with its own cable, switch up to 16 circuits each. Most boxes need only one or two. Metering is optional: leave the sensors out and a circuit still switches. Everything we build runs on 24 V DC, Class 2.
 
 ![Five cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Cooking in an outage: the range is on, and the other large loads stay off. Grid back: the LMS turns the large loads on again one at a time](docs/images/why.jpg)
 
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 
-![The same controller with one, two and four switching modules clipped onto its rail](docs/images/rail-modules.jpg)
+![The same controller with 1, 4 and 16 switching modules clipped onto its rail](docs/images/rail-modules.jpg)
 
-Each box has one controller and one switching module for each circuit. The modules clip onto the same rail and number themselves. Each one also has inputs for a voltage and a current sensor, to meter its circuit.
+Each box has one controller and one switching module for each circuit. The modules clip onto the same rail and number themselves, so a circuit can be added later. Each one also has inputs for a voltage and a current sensor, to meter its circuit.
 
 ## Start here
 

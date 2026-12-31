@@ -47,9 +47,9 @@ for rot in (0, 90, 180, 270):
 else: print("RAIL PINS: no fitting rotation")
 f.SetPosition(pcbnew.VECTOR2I(mm(W/2+10.16)-P["1"].x, mm(.75+3.88+2.54)-P["1"].y)); taken["J2"] = (W/2-11.2, 3.75, 22.4, 4.4)      # only its solder joints are on this side
 [f.Delete(d) for d in list(f.GraphicalItems()) if d.GetLayer() == pcbnew.B_SilkS]
-# left end: the trunk plug. Right end: test header, USB, buttons and display. All of them open to the front, outside the case's lid
-pins_at("J1", 3.1, 41.2, 270)
-centre("J7", 83.3, 11.2, 0); F["J7"].SetDNP(True); centre("J5", 80.95, 26.6, 90); centre("J3", 81.6, 43.6, 270); centre("J4", 81.6, 58.6, 270)
+# left end: the test header and the trunk plug. Right end: display, USB and buttons. All of them open to the front, outside the case's lid
+pins_at("J1", 3.1, 24.9, 270)
+centre("J7", 3.1, 10.8, 0); F["J7"].SetDNP(True); centre("J5", 80.95, 26.6, 90); centre("J4", 81.6, 9, 270); centre("J3", 81.6, 41.3, 270)
 # trunk power and CAN: one block, turned a quarter so that the plug is on its left
 def turned(ref, x, y, rot=0): put(ref, 0, 0, rot); _, _, w, h = taken[ref]; put(ref, rb.TX-y-h, rb.TY+x, rot+270)
 for ref, *a in (("F1", 8.1, 84.8, 90), ("D2", 8.1, 74.4, 90), ("D1", 14.4, 74.4, 90), ("C1", 18.1, 75.2), ("D3", 26.9, 74.4, 270), ("C8", 30.9, 75.4), ("F2", 8.1, 62.2), ("D4", 8.1, 66.5, 180), ("C3", 8.1, 70.5), ("R4", 15.2, 70.3, 90),
@@ -61,17 +61,17 @@ put("U1", 55.05, .8, 0)      # as far right as the case's wall lets it go
 # USB's protection parts, under the processor
 put("D6", 55.2, 28.3, 180); put("D8", 65.6, 28.3, 0); put("R8", 70.5, 28.5, 180); put("R9", 70.5, 30.6, 180)
 # what a person looks at and presses
-centre("S1", 70.7, 39.6, 90); centre("S2", 63.4, 39.6, 90); centre("LED1", 56.6, 39.6, 90)
+centre("S1", 69.6, 36, 0); centre("S2", 60.4, 36, 0); centre("LED1", 49.6, 37.6, 90)
 # Everything that is free to move: place.cpp searched for the places with the shortest nets and the fewest crossings. See place_input.py
 import json
 FOUND = json.load(open("placement.json"))
 for r, (x, y, a) in FOUND.items():
     if r != "ROWS": f = F[r]; f.SetOrientationDegrees(a); f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); taken[r] = box(f)
-# the four button inputs, all alike: from the plug inwards. They move as one block
+# the four button inputs, all alike, two and two. They move as one block
 for i in range(4):
-    x, y, _ = FOUND["ROWS"]; y += 5.05*i-2.495; q = 72 + 4*i
-    put(f"R{q}", x+19.5, y, 90); put(f"U{11+i}", x+10.5, y+.4, 180)
-    for k, p in enumerate((f"R{q+1}", f"R{q+3}", f"C{26+i}", f"R{q+2}", f"LED{4+i}")): put(p, x + 2.08*k, y+.6, 90)
+    x, y, _ = FOUND["ROWS"]; x += 10.3*(i % 2); y += 5.05*(i//2)-2.3; q = 72 + 4*i
+    put(f"R{q}", x, y, 90)
+    for k, p in enumerate((f"R{q+1}", f"R{q+2}", f"C{26+i}")): put(p, x+3.4+2.08*k, y+.5, 90)
 for d in list(F["J1"].GraphicalItems()):
     if d.GetLayer() == pcbnew.F_SilkS and d.GetBoundingBox().GetLeft() < mm(.3): F["J1"].Delete(d)
 for d in list(F["U1"].GraphicalItems()):     # the module's end is flush with the board's edge, so its printed outline stops short of it
@@ -80,11 +80,12 @@ for d in list(F["U1"].GraphicalItems()):     # the module's end is flush with th
         if max(p.y, q.y) < mm(1.3): F["U1"].Delete(d)
         elif p.y < q.y: d.SetStart(pcbnew.VECTOR2I(p.x, mm(1.4)))
         else: d.SetEnd(pcbnew.VECTOR2I(q.x, mm(1.4)))
+[d.Move(pcbnew.VECTOR2I(mm(.95), mm(-.05))) for d in F["U5"].GraphicalItems() if d.GetLayer() == pcbnew.F_SilkS and d.GetShape() == pcbnew.SHAPE_T_POLY]     # clear of a via that would cut into the pin 1 mark
 for r in F:
     if r not in taken: print("NOT PLACED", r)
 for r, (x, y, w, h) in taken.items():
     if r not in ("J1", "J2", "J3", "J4", "J5", "J7") and (x < 11.85 or x+w > W-(11.65 if r == "U1" else 11.85) or y < (.75 if x+w > rb.NX0 and x < rb.NX1 else 0)+.4 and r != "U1" or y+h > H-.75-.4): print("under the case's wall or too near the edge:", r, round(x, 2), round(y, 2), round(x+w, 2), round(y+h, 2))
-    if r[0] == "J" and r != "J2" and (x+w > 9.45 and x < W-9.45 or y < H/2+2.2 and y+h > H/2-2.2): print("plug outside its space:", r, [round(v, 2) for v in (x, y, x+w, y+h)])
+    if r[0] == "J" and r != "J2" and x+w > 9.45 and x < W-9.45: print("plug outside its space:", r, [round(v, 2) for v in (x, y, x+w, y+h)])
 L = list(taken.items())
 for i, (r, (x, y, w, h)) in enumerate(L):
     for s, (a, b, c, d) in L[i+1:]:
@@ -125,23 +126,22 @@ def mid(ref): x, y, w, h = taken[ref]; return x+w/2, y+h/2
 # every plug has its name above it and the names of the wires people connect beside its pins
 for ref, title, names, dx in (("J1", "TRUNK", "SHLD 24V GND CANH CANL", 5.3), ("J3", "BUTTONS", "COM B0 B1 B2 B3", 0), ("J4", "DISPLAY", "3V3 GND SDA SCL", 0), ("J7", "TEST", "3V3 TX RX BEAT GND MSTR", 0), ("J5", "USB", "", 0)):
     x, y, w, h = taken[ref]; word(title, x+w/2-(.3 if ref == "J3" else 0) if ref != "J1" else 4.7, y-(.72 if ref == "J3" else 1), .9)   # BUTTONS sits close to its plug, clear of the notch above it
-    for k, n in enumerate(names.split()): word(n, 9 if ref == "J1" else 81.7 if ref == "J7" else 77.3, pin(ref, k+1)[1], .8, left=ref == "J1", right=ref != "J1")
-word("PWR", 17.8, mid("LED2")[1], .9); word("CAN", 17.8, mid("LED3")[1], .9); [word(n, mid(q)[0], 33.4 if q != "LED1" else 35.3, .9) for q, n in (("LED1", "STATUS"), ("S1", "BOOT"), ("S2", "RESET"))]
-[word(f"B{i}", FOUND["ROWS"][0]-1.1, mid(f"LED{4+i}")[1], .9) for i in range(4)]; word("F1  1 A SLOW 125 V", mid("F1")[0], taken["F1"][1]-.8, .85)
+    for k, n in enumerate(names.split()): word(n, 9 if ref == "J1" else 5.5 if ref == "J7" else 77.3, pin(ref, k+1)[1], .8, left=ref in ("J1", "J7"), right=ref not in ("J1", "J7"))
+word("PWR", 17.8, mid("LED2")[1], .9); word("CAN", 17.8, mid("LED3")[1], .9); [word(n, mid(q)[0], 33.3, .9) for q, n in (("LED1", "STATUS"), ("S1", "BOOT"), ("S2", "RESET"))]
+word("F1  1 A SLOW", mid("F1")[0], taken["F1"][1]-.75, .8)
 # the board's own label: a bare copper frame joined to GND, the words lined up on the left inside it, and a white strip to write the box and serial number on
-FX, FY, FW, FH = 1.8, 1.4, 7.25, 29   # middle of the copper line
+FX, FY, FW, FH = rb.LX, rb.LY, rb.LW, rb.LH
 def rectangle(x, y, w, h, layer, line, fill):
     b = pcbnew.PCB_SHAPE(bd, pcbnew.SHAPE_T_RECT); b.SetStart(pcbnew.VECTOR2I(mm(x), mm(y))); b.SetEnd(pcbnew.VECTOR2I(mm(x+w), mm(y+h))); b.SetLayer(layer); b.SetWidth(mm(line)); b.SetFilled(fill); bd.Add(b); return b
 for x, y, w, h in ((FX-.3, FY-.3, FW+.6, .6), (FX-.3, FY+FH-.3, FW+.6, .6), (FX-.3, FY-.3, .6, FH+.6), (FX+FW-.3, FY-.3, .6, FH+.6)):   # four solid bars, because a drawn line has round corners
-    bar = rectangle(x, y, w, h, pcbnew.F_Cu, 0, True); bar.SetHasSolderMask(True); bar.SetNet(bd.FindNet("GND"))
-# the label stands on its side, so it reads along the rail
-def side(txt, row, size): word(txt, FX+row, FY+FH-1.1, size, 90, left=True)
-side("LOAD MANAGEMENT SYSTEM", 1.25, 1.1); side("LMS-C  CONTROLLER  4 CHANNELS", 2.85, .95); side("REV A  24 V DC CLASS 2  1 A MAX", 4.3, .9)
-rectangle(FX+5.2, FY+1, 1.5, FH-2, pcbnew.F_SilkS, .1, True)
+    bar = rectangle(x, y, w, h, pcbnew.B_Cu, 0, True); bar.SetHasSolderMask(True); bar.SetNet(bd.FindNet("GND"))
+for txt, y, size in (("LMS-C  CONTROLLER", 1.7, 1), ("FOR 1 TO 16 CIRCUITS", 3.5, .95), ("LOAD MANAGEMENT SYSTEM", 5.05, .8), ("REV A  24 V DC CLASS 2", 6.5, .8)):      # read from the back, so they start at the right
+    t = pcbnew.PCB_TEXT(bd); t.SetText(txt); style(t, FX+FW-1.1, FY+y, size, 0); t.SetLayer(pcbnew.B_SilkS); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT); t.SetMirrored(True); bd.Add(t)
+rectangle(FX+1.1, FY+7.7, FW-2.2, 1.9, pcbnew.B_SilkS, .1, True)
 UP, DN, LF, RT, LV, RV = (0, -1, 0), (0, 1, 0), (-1, 0, 0), (1, 0, 0), (-1, 0, 90), (1, 0, 90)
 SIDE = {}   # which side of the part its name goes, the same for every part in a group
 SIDE.update({"U5": LV, "U2": RV})
-PRINTED = "U2 U4 U5".split()   # only the main chips; every other part's name is in the KiCad files, not on the board
+PRINTED = []   # no part names on the board: they are in the KiCad files
 missing = []
 NAMED = "C1 D5 U1 J1 J3 J4 J5 J6 F1 S1 S2 LED1".split()
 for r in sorted(F, key=lambda r: (r[0] not in "UQL", r)):
@@ -162,7 +162,7 @@ for r in sorted(F, key=lambda r: (r[0] not in "UQL", r)):
     if not done: missing.append(r)
 print("no room for the names of:", *missing)
 print(f"{sum(r in taken for r in F)} of {len(F)} parts placed")
-[p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL) for p in F["J2"].Pads() if p.GetNumber() == "3"]   # tracks leave no room for two spokes at the bus connector's GND pin
+[p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL) for p in F["J2"].Pads() if p.GetNumber() in ("3", "7")]   # tracks leave no room for two spokes at these GND pins of the bus connector
 rb.apply(bd, auto="bare" not in sys.argv); none = rb.stitch(bd) if "bare" not in sys.argv else []; print("GND pads without their own via:", *none)
 for z in F["J5"].Zones():     # no via beside the USB socket's metal pegs
     b = z.GetBoundingBox(); b.Inflate(mm(.35)); [bd.Delete(t) for t in list(bd.GetTracks()) if t.GetClass() == "PCB_VIA" and t.GetNetname().split("/")[-1] == "GND" and b.Contains(t.GetPosition())]

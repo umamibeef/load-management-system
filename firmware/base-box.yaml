@@ -8,7 +8,7 @@ sensor:
 text_sensor:
   - { platform: template, name: "Box ${b} state", web_server: { sorting_group_id: "g_box${b}", sorting_weight: 5 }, update_interval: 2s, lambda: "return id(base).state(${b});" }
 text:
-  - { platform: template, name: "Box ${b} name", web_server: { sorting_group_id: "g_box${b}", sorting_weight: 6 }, mode: text, min_length: 1, max_length: 20, update_interval: 10s, lambda: "return id(base).name(${b}, 4);", set_action: [{ lambda: "id(base).set_name(${b}, 4, x);" }] }
+  - { platform: template, name: "Box ${b} name", web_server: { sorting_group_id: "g_box${b}", sorting_weight: 6 }, mode: text, min_length: 1, max_length: 20, update_interval: 10s, lambda: "return id(base).name(${b}, 16);", set_action: [{ lambda: "id(base).set_name(${b}, 16, x);" }] }
 button:
   - { platform: template, name: "Box ${b} accept", web_server: { sorting_group_id: "g_box${b}", sorting_weight: 7 }, on_press: [{ lambda: "id(base).accept(${b});" }] }
   - { platform: template, name: "Box ${b} replace with the new box", web_server: { sorting_group_id: "g_box${b}", sorting_weight: 8 }, on_press: [{ lambda: "id(base).replace(${b});" }] }

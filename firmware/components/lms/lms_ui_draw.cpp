@@ -196,7 +196,7 @@ const char *Ui::state_word_(Why w) const {
   return w == W_NO_PERMIT && b_.permit_ok() ? "NEW" : WORD[w];
 }
 
-void Ui::line_(int c) {  // one circuit on its own line
+void Ui::line_(int row, int c) {  // one circuit on its own line
   const uint32_t t = now_ / 2000;
   const char *nm = b_.name[c];
   int l = len(nm), off = 0;
@@ -204,18 +204,18 @@ void Ui::line_(int c) {  // one circuit on its own line
     int span = l - 8 + 6, p = (int) (now_ / 400) % span;
     off = clampi(p - 3, 0, l - 8);
   }
-  scr.put(c, 0, Txt().c(icon_(c)).s(nm + off, 8));
+  scr.put(row, 0, Txt().c(icon_(c)).s(nm + off, 8));
   int f = b_.first_fault(c);
   if (f >= 0 && t & 1) {
-    scr.put(c, 10, FAULT_TEXT[f].brief);
+    scr.put(row, 10, FAULT_TEXT[f].brief);
     return;
   }
   Why w = b_.why(c);
   // Full = the breaker's rating
   if (w == W_ON && b_.amps_ok(c)) {
-    bar_(c, 10, 4, b_.in.rd[c].ma, b_.cset[c][C_BREAKER] * 1000);
+    bar_(row, 10, 4, b_.in.rd[c].ma, b_.cset[c][C_BREAKER] * 1000);
   } else {
-    scr.put(c, 10, state_word_(w));
+    scr.put(row, 10, state_word_(w));
   }
   const Reading &r = b_.in.rd[c];
   Txt v;
@@ -240,10 +240,10 @@ void Ui::line_(int c) {  // one circuit on its own line
     v.d(div_round(r.dv, 10)).c('V');
   }
   // A five-letter word leaves four places
-  if (v.n > 4 && scr.c[c][14] != ' ' && scr.c[c][10] != '_' && !is_glyph(scr.c[c][10])) {
+  if (v.n > 4 && scr.c[row][14] != ' ' && scr.c[row][10] != '_' && !is_glyph(scr.c[row][10])) {
     v = show == 0 ? Txt().d(div_round(r.dw, 1000), 1).c('k') : Txt();
   }
-  scr.right(c, v);
+  scr.right(row, v);
 }
 
 void Ui::wide_bar_(int r, int32_t v, int32_t full) {
@@ -316,10 +316,7 @@ void Ui::one_() {  // a box with one circuit gives it the whole screen
 
 // A box without circuits: what it has found
 void Ui::home_new_() {
-  int m = 0;
-  for (auto &r : b_.in.rd) {
-    m += r.answers;
-  }
+  const int m = b_.in.modules;
   scr.put(0, 0, "New box, not set up");
   scr.put(1, 0, Txt().s("Modules found: ").d(m));
   for (int i = 0; i < FAULTS; i++) {
@@ -402,12 +399,19 @@ void Ui::home_() {
   }
   if (n == 1) {
     one_();
+  } else if (paged_()) {
+    const int p = page_now_();
+    for (int i = 0; i < 3 && p * 3 + i < n; i++) {
+      line_(i, p * 3 + i);
+    }
+    scr.put(3, 0, Txt().s("Page ").d(p + 1).s(" of ").d(pages_()));
+    scr.right(3, "More");
   } else {
     for (int c = 0; c < n; c++) {
-      line_(c);
+      line_(c, c);
     }
   }
-  // With four circuits it shares the bottom line, one time in three
+  // With four circuits or more it shares the bottom line, one time in three
   const Txt m = box_line_();
   if (m.n && (n < 4 || msg_[0] || now_ < 5000 || now_ / 2000 % 3 == 2)) {
     scr.blank(3);
@@ -544,12 +548,8 @@ void Ui::draw_box_() {
          b_.permit_seen ? Txt().d((int32_t) ((now_ - b_.permit_at) / 100), 1).s(" s") : Txt().s("none"));
     line(2, "CAN", b_.in.bus_off ? Txt().s("fault") : Txt().d((int32_t) b_.rx_count).s(" msgs"));
   } else if (l.top == 2) {
-    int m = 0;
-    for (auto &r : b_.in.rd) {
-      m += r.answers;
-    }
     line(0, "Box number", b_.number ? Txt().d(b_.number) : Txt().s("none"));
-    line(1, "Modules", Txt().d(m).s(" of ").d(b_.circuits()));
+    line(1, "Modules", Txt().d(b_.in.modules).s(" of ").d(b_.circuits()));
     line(2, "Accepted", Txt().s(b_.accepted() ? "yes" : "no"));
   } else {
     line(0, "Master test",
@@ -565,7 +565,7 @@ void Ui::draw_box_() {
 
 void Ui::draw_fault_() {
   const Level &l = st_[depth_];
-  const int f = l.a >> 2, c = l.a & 3;
+  const int f = l.a / CH, c = l.a % CH;
   scr.put(0, 0, FAULT_TEXT[f].full);
   scr.put(1, 0, FAULT_TEXT[f].ch ? b_.name[c] : "The whole box");
   scr.put(2, 0, FAULT_TEXT[f].tip);
@@ -587,7 +587,7 @@ void Ui::draw_log_() {
     const LogEntry &e = b_.log[(b_.logged - 1 - l.top - i) % 24];
     scr.put(i, 0, Txt().c(e.on ? '+' : '-').s(FAULT_TEXT[e.code].brief));
     if (FAULT_TEXT[e.code].ch) {
-      scr.put(i, 12, Txt().d(e.ch));
+      scr.put(i, e.ch > 9 ? 11 : 12, Txt().d(e.ch));
     }
     scr.right(i, time((now_ - e.at) / 1000));
   }

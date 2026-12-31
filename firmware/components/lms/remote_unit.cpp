@@ -5,18 +5,20 @@
 #include <cstring>
 #include <driver/ledc.h>
 #include <esp_mac.h>
+#include <esp_rom_sys.h>
 #include <esp_system.h>
 
 namespace esphome::lms {
 static const char *const TAG = "lms";
 // The controller's pins, from "GPIO allocation" in the design document
-static constexpr gpio_num_t CMD[ls::CH] = {GPIO_NUM_18, GPIO_NUM_8, GPIO_NUM_9, GPIO_NUM_4},
-                            FB[ls::CH] = {GPIO_NUM_7, GPIO_NUM_15, GPIO_NUM_16, GPIO_NUM_17},
-                            BTN[ls::CH] = {GPIO_NUM_38, GPIO_NUM_37, GPIO_NUM_36, GPIO_NUM_35},
+static constexpr gpio_num_t CLK = GPIO_NUM_6, LATCH = GPIO_NUM_7, DOWN = GPIO_NUM_15, UP = GPIO_NUM_16,
+                            ALLOW = GPIO_NUM_17, CAN_LIGHT = GPIO_NUM_9,
+                            BTN[ls::BTNS] = {GPIO_NUM_38, GPIO_NUM_37, GPIO_NUM_36, GPIO_NUM_35},
                             RGB[3] = {GPIO_NUM_14, GPIO_NUM_21, GPIO_NUM_47}, BEAT = GPIO_NUM_11;
 // GPIO10, through 100 k over 10 k
 static constexpr int CAN_TX = 12, CAN_RX = 13;
 static constexpr adc_channel_t RAIL = ADC_CHANNEL_9;
+static constexpr int PLENTY = 900;  // of 1024 places for settings, kept erased
 
 static const char *reason() {
   switch (esp_reset_reason()) {
@@ -40,14 +42,9 @@ static const char *reason() {
 }
 
 void RemoteUnit::setup_pins_() {
-  uint64_t outs = 1ull << BEAT, ins = 0;
-  for (auto p : CMD) {
-    outs |= 1ull << p;
-    gpio_set_level(p, 0);
-  }
-  for (auto p : FB) {
-    ins |= 1ull << p;
-  }
+  uint64_t outs = 1ull << BEAT | 1ull << LATCH | 1ull << ALLOW | 1ull << CAN_LIGHT, ins = 0;
+  gpio_set_level(ALLOW, 1);  // high = ALL OFF
+  gpio_set_level(LATCH, 1);
   for (auto p : BTN) {
     ins |= 1ull << p;
   }
@@ -58,7 +55,6 @@ void RemoteUnit::setup_pins_() {
   gpio_config_t i = {};
   i.pin_bit_mask = ins;
   i.mode = GPIO_MODE_INPUT;
-  i.pull_up_en = GPIO_PULLUP_ENABLE;
   gpio_config(&i);
 }
 
@@ -86,6 +82,23 @@ void RemoteUnit::setup_light_() {
   }
 }
 
+// Mode 0: both kinds of shift register take a bit at the rising edge
+bool RemoteUnit::setup_chain_() {
+  spi_bus_config_t b = {};
+  b.mosi_io_num = DOWN;
+  b.miso_io_num = UP;
+  b.sclk_io_num = CLK;
+  b.quadwp_io_num = b.quadhd_io_num = -1;
+  b.max_transfer_sz = ls::Chain::BYTES;
+  spi_device_interface_config_t d = {};
+  d.clock_speed_hz = 1000000;
+  d.mode = 0;
+  d.spics_io_num = -1;
+  d.queue_size = 1;
+  return spi_bus_initialize(SPI2_HOST, &b, SPI_DMA_DISABLED) == ESP_OK &&
+         spi_bus_add_device(SPI2_HOST, &d, &spi_) == ESP_OK && spi_device_acquire_bus(spi_, portMAX_DELAY) == ESP_OK;
+}
+
 // Measures the 24 V behind the master switch
 bool RemoteUnit::setup_analog_() {
   adc_oneshot_unit_init_cfg_t u = {};
@@ -107,7 +120,7 @@ bool RemoteUnit::setup_analog_() {
 
 // Every output is off, so this is the time to erase flash
 void RemoteUnit::load_settings_() {
-  static uint8_t d[500];
+  static uint8_t d[Saved::BODY];
   bool found = flash_.find("settings") && store_.begin(&flash_, flash_.size());
   if (found) {
     int n = store_.load(d);
@@ -117,7 +130,7 @@ void RemoteUnit::load_settings_() {
     }
   }
   if (flash_.size()) {
-    for (int n = 0; n < 40 && store_.free() < 1900 && store_.make_room(); n++) {
+    for (int n = 0; n < 40 && store_.free() < PLENTY && store_.make_room(); n++) {
       App.feed_wdt();
     }
   }
@@ -126,8 +139,8 @@ void RemoteUnit::load_settings_() {
 void RemoteUnit::setup() {
   setup_pins_();
   setup_light_();
-  if (!setup_analog_()) {
-    ESP_LOGE(TAG, "No analog input: outputs stay off");
+  if (!setup_analog_() || !setup_chain_()) {
+    ESP_LOGE(TAG, "No analog input or no module chain: outputs stay off");
     this->mark_failed();
     return;
   }
@@ -149,12 +162,18 @@ void RemoteUnit::read_inputs_() {
   if (adc_oneshot_read(adc_, RAIL, &raw) == ESP_OK && adc_cali_raw_to_voltage(cali_, raw, &mv) == ESP_OK) {
     rail_ += (mv * 11 - rail_) / 4;
   }
-  // Low = contact closed
   ls::BoxIn &in = box_.in;
   in.rail_mv = rail_;
   for (int i = 0; i < ls::CH; i++) {
-    in.open_contact[i] = !gpio_get_level(FB[i]);
-    in.button[i] = !gpio_get_level(BTN[i]);
+    in.open_contact[i] = chain_.open_contact[i];
+    in.out_on[i] = chain_.out_on[i];
+  }
+  in.modules = chain_.found;
+  in.scanned = chain_.settled();
+  in.chain_bad = chain_.broken;
+  modules_ = chain_.found;
+  for (int i = 0; i < ls::BTNS; i++) {
+    in.button[i] = gpio_get_level(BTN[i]);
   }
   in.temp = temp_;
   in.no_display = no_display_;
@@ -165,14 +184,29 @@ void RemoteUnit::read_inputs_() {
     in.rd[i] = rd_[i];
     sensor_[i] = box_.cset[i][ls::C_SENSOR];
   }
-  in.scanned = scanned_;
   portEXIT_CRITICAL(&lock_);
 }
 
-void RemoteUnit::write_outputs_() {
-  for (int i = 0; i < ls::CH; i++) {
-    gpio_set_level(CMD[i], box_.out.cmd[i]);
+// LATCH low takes in every module's state, and its rising edge puts the bits of the last pass on the outputs. Then the
+// new commands go down while the states come up
+void RemoteUnit::move_chain_() {
+  chain_.prepare(box_.circuits(), box_.out.cmd, meter_, box_.out.allow);
+  gpio_set_level(ALLOW, !chain_.allow);
+  gpio_set_level(LATCH, 0);
+  esp_rom_delay_us(1);
+  gpio_set_level(LATCH, 1);
+  spi_transaction_t t = {};
+  t.length = ls::Chain::BYTES * 8;
+  t.tx_buffer = chain_.tx;
+  t.rx_buffer = chain_.rx;
+  if (spi_device_polling_transmit(spi_, &t) != ESP_OK) {
+    memset(chain_.rx, 0xFF, sizeof(chain_.rx));  // counts as a bad pass
   }
+  chain_.judge();
+}
+
+void RemoteUnit::write_outputs_() {
+  move_chain_();
   gpio_set_level(BEAT, box_.out.beat);
   const uint16_t c[3] = {box_.out.r, box_.out.g, box_.out.b};
   for (int i = 0; i < 3; i++) {
@@ -187,7 +221,7 @@ void RemoteUnit::write_outputs_() {
 // Settings to save and a calibration go to the main loop, which may take its time
 void RemoteUnit::hand_over_() {
   if (box_.dirty) {
-    static uint8_t d[500];
+    static uint8_t d[ls::Box::SAVE_MAX];
     int n = box_.save(d);
     bool taken = false;
     portENTER_CRITICAL(&lock_);
@@ -218,7 +252,11 @@ void RemoteUnit::control() {
   ls::Frame f;
   for (int i = 0; i < 8 && can_.receive(f); i++) {
     box_.receive(f);
+    if (now - heard_at_ > 80) {
+      heard_at_ = now;
+    }
   }
+  gpio_set_level(CAN_LIGHT, heard_at_ && now - heard_at_ < 40);  // one blink for a message
   ui_.tick(now, box_.in.button);
   box_.in.hold = erase_;
   box_.tick(now);
@@ -270,10 +308,10 @@ void RemoteUnit::loop() {
   }
 }
 
-// ---- switching modules. One question, then its answer at least 20 ms later, so the loop never waits
-bool RemoteUnit::reg_read_(int ch, uint8_t reg, uint8_t *d, int n) {
+// ---- the metering chips. One question, then its answer at least 20 ms later, so the loop never waits
+bool RemoteUnit::reg_read_(uint8_t reg, uint8_t *d, int n) {
   uint8_t f[40];
-  if (!ask_(ls::METER_ADDRESS[ch], f, ls::frame_read(f, reg, n))) {
+  if (!ask_(ls::METER_ADDRESS, f, ls::frame_read(f, reg, n))) {
     return false;
   }
   delay(20);
@@ -284,9 +322,9 @@ bool RemoteUnit::reg_read_(int ch, uint8_t reg, uint8_t *d, int n) {
   return true;
 }
 
-bool RemoteUnit::reg_write_(int ch, uint8_t reg, const uint8_t *d, int n) {
+bool RemoteUnit::reg_write_(uint8_t reg, const uint8_t *d, int n) {
   uint8_t f[40];
-  if (!ask_(ls::METER_ADDRESS[ch], f, ls::frame_write(f, reg, d, n))) {
+  if (!ask_(ls::METER_ADDRESS, f, ls::frame_write(f, reg, d, n))) {
     return false;
   }
   delay(20);
@@ -296,7 +334,7 @@ bool RemoteUnit::reg_write_(int ch, uint8_t reg, const uint8_t *d, int n) {
 // Amplifier gain 1 on both inputs, and our ranges. Written once to the chip's own memory
 bool RemoteUnit::prepare_(int ch) {
   uint8_t c[4], r[4], g[6];
-  if (!reg_read_(ch, ls::REG_CONFIG, c, 4) || !reg_read_(ch, ls::REG_RANGE, r, 4)) {
+  if (!reg_read_(ls::REG_CONFIG, c, 4) || !reg_read_(ls::REG_RANGE, r, 4)) {
     return false;
   }
   if (!(c[3] & 0x3f) && (uint32_t) ls::get32(r) == ls::RANGES) {
@@ -305,7 +343,7 @@ bool RemoteUnit::prepare_(int ch) {
   if ((uint32_t) ls::get32(r) != ls::RANGES_CHIP) {
     ESP_LOGW(TAG, "Module %d has unknown ranges %08x", ch, (unsigned) ls::get32(r));
   }
-  if (!reg_read_(ch, ls::REG_GAINS, g, 6)) {
+  if (!reg_read_(ls::REG_GAINS, g, 6)) {
     return false;
   }
   for (int i = 0; i < 3; i++) {
@@ -314,8 +352,8 @@ bool RemoteUnit::prepare_(int ch) {
   c[3] &= 0xC0;
   ls::put32(r, ls::RANGES);
   uint8_t f[4];
-  bool ok = reg_write_(ch, ls::REG_GAINS, g, 6) && reg_write_(ch, ls::REG_CONFIG, c, 4) &&
-            reg_write_(ch, ls::REG_RANGE, r, 4) && ask_(ls::METER_ADDRESS[ch], f, ls::frame_save(f));
+  bool ok = reg_write_(ls::REG_GAINS, g, 6) && reg_write_(ls::REG_CONFIG, c, 4) &&
+            reg_write_(ls::REG_RANGE, r, 4) && ask_(ls::METER_ADDRESS, f, ls::frame_save(f));
   delay(60);
   ok = ok && answer_(f, 1) && f[0] == 0x06;
   ESP_LOGI(TAG, "Module %d set up for our sensors: %s", ch, ok ? "ok" : "failed");
@@ -341,7 +379,7 @@ void RemoteUnit::calibrate_() {
     return;
   }
   uint8_t g[6], f[4];
-  bool ok = r.valid && r.ma >= rating * 200 && reg_read_(ch, ls::REG_GAINS, g, 6);
+  bool ok = r.valid && r.ma >= rating * 200 && reg_read_(ls::REG_GAINS, g, 6);
   if (ok) {
     int32_t p = r.dw < 0 ? -r.dw : r.dw,
             n[3] = {ls::new_gain((uint16_t) ls::get16(g), ma, r.ma),
@@ -352,10 +390,17 @@ void RemoteUnit::calibrate_() {
       ls::put16(g + 2 * i, n[i]);
     }
   }
-  ok = ok && reg_write_(ch, ls::REG_GAINS, g, 6) && ask_(ls::METER_ADDRESS[ch], f, ls::frame_save(f));
+  ok = ok && reg_write_(ls::REG_GAINS, g, 6) && ask_(ls::METER_ADDRESS, f, ls::frame_save(f));
   delay(60);
   ok = ok && answer_(f, 1) && f[0] == 0x06;
   ESP_LOGI(TAG, "Module %d calibration: %s", ch, ok ? "ok" : "refused");
+}
+
+// The chain needs a few milliseconds to move the bus to another chip. meters_() waits 20 before it asks
+void RemoteUnit::choose_(int ch) {
+  ch_ = ch;
+  meter_ = ch;
+  chosen_ = true;
 }
 
 void RemoteUnit::meters_() {
@@ -364,13 +409,31 @@ void RemoteUnit::meters_() {
     return;
   }
   meter_at_ = now;
+  const int n = ls::clampi(modules_, 0, ls::CH);
+  if (!n) {
+    chosen_ = asked_ = false;
+    ch_ = 0;
+    return;
+  }
+  if (!chosen_) {
+    choose_(ch_ < n ? ch_ : 0);
+    return;
+  }
   const int c = ch_;
   uint8_t f[40];
   if (!asked_) {
+    int cal;
+    portENTER_CRITICAL(&lock_);
+    cal = cal_ch_;
+    portEXIT_CRITICAL(&lock_);
+    if (cal < n && cal != c) {
+      choose_(cal);
+      return;
+    }
     calibrate_();
     bool ok = ready_[c] || prepare_(c);
     ready_[c] = ok;
-    asked_ = ok && ask_(ls::METER_ADDRESS[c], f, ls::frame_read(f, ls::REG_DATA, 28));
+    asked_ = ok && ask_(ls::METER_ADDRESS, f, ls::frame_read(f, ls::REG_DATA, 28));
     if (asked_) {
       return;
     }
@@ -389,24 +452,18 @@ void RemoteUnit::meters_() {
       rd_[c] = r;
       portEXIT_CRITICAL(&lock_);
       tries_[c] = 0;
-      ch_ = (c + 1) % ls::CH;
-      if (!ch_) {
-        scanned_ = true;
-      }
+      choose_((c + 1) % n);
       return;
     }
   }
-  // Three tries before a module counts as silent
-  if (++tries_[c] >= 3) {
+  // Three tries before a chip counts as silent. A module without metering parts gets one a round
+  if (++tries_[c] >= 3 || !rd_[c].answers) {
     portENTER_CRITICAL(&lock_);
     rd_[c].valid = false;
     portEXIT_CRITICAL(&lock_);
     ready_[c] = false;
     tries_[c] = 0;
-    ch_ = (c + 1) % ls::CH;
-    if (!ch_) {
-      scanned_ = true;
-    }
+    choose_((c + 1) % n);
   }
 }
 
@@ -444,7 +501,7 @@ void RemoteUnit::save_() {
   if (!flash_.size()) {
     return;
   }
-  static uint8_t d[500];
+  static uint8_t d[ls::Box::SAVE_MAX];
   int n;
   portENTER_CRITICAL(&lock_);
   n = blob_n_;
@@ -468,7 +525,7 @@ void RemoteUnit::save_() {
   }
   spare_ = store_.free() > 32;
   // The control task holds the outputs off meanwhile
-  if (idle_ && now - room_at_ >= 1000 && store_.free() < 1900) {
+  if (idle_ && now - room_at_ >= 1000 && store_.free() < PLENTY) {
     room_at_ = now;
     erase_ = true;
     delay(5);

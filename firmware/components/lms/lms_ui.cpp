@@ -38,10 +38,48 @@ void Ui::back() {
   }
 }
 
+bool Ui::turning_() const {
+  return depth_ == 0 && paged_() && now_ - last_ > 10000 && !msg_[0] && b_.check == CK_NONE;
+}
+
+int Ui::page_now_() const {
+  const int n = pages_(), page = page_ < n ? page_ : 0;
+  if (!turning_()) {
+    return page;
+  }
+  bool bad[(CH + 2) / 3] = {};
+  int m = 0;
+  for (int c = 0; c < b_.circuits(); c++) {
+    if (b_.first_fault(c) >= 0 && !bad[c / 3]) {
+      bad[c / 3] = true;
+      m++;
+    }
+  }
+  int turn = (int) ((now_ - last_ - 10000) / 5000);
+  if (!m) {
+    return (page + turn) % n;
+  }
+  turn %= m;
+  for (int p = 0; p < n; p++) {
+    if (bad[p] && !turn--) {
+      return p;
+    }
+  }
+  return page;
+}
+
+int Ui::circuit_at_(int k) const {
+  if (!paged_()) {
+    return k < b_.circuits() ? k : -1;
+  }
+  const int c = page_now_() * 3 + k;
+  return k < 3 && c < b_.circuits() ? c : -1;
+}
+
 // 25 ms without a change before a press or a release counts. Returns how many are down
-int Ui::read_buttons_(const bool d[CH]) {
+int Ui::read_buttons_(const bool d[BTNS]) {
   int n = 0;
-  for (int i = 0; i < CH; i++) {
+  for (int i = 0; i < BTNS; i++) {
     if (d[i] != raw_[i]) {
       raw_[i] = d[i];
       since_[i] = now_;
@@ -55,6 +93,10 @@ int Ui::read_buttons_(const bool d[CH]) {
     if (down_[i] && !was) {
       down_at_[i] = now_;
       done_[i] = false;
+      if (turning_()) {
+        page_ = page_now_();
+        dark_press_ = true;
+      }
       if (!light || splash_ || (depth_ == 0 && view_())) {
         dark_press_ = true;
       }
@@ -89,11 +131,8 @@ void Ui::both_buttons_(int n) {
 
 // A new box: what it found is most likely what it has
 void Ui::offer_count_() {
-  int m = 0;
-  while (m < CH && b_.in.rd[m].answers) {
-    m++;
-  }
-  if (m) {
+  const int m = b_.in.modules;
+  if (m > 0) {
     act_ch_ = m;
     ask(A_COUNT, Txt().s("This box has").b, Txt().d(m).s(m > 1 ? " circuits?" : " circuit?").b);
   }
@@ -102,8 +141,10 @@ void Ui::offer_count_() {
 void Ui::let_go_(int i) {
   if (depth_) {
     press(i, false);
-  } else if (i < b_.circuits()) {
-    b_.tap(i);
+  } else if (paged_() && i == 3) {
+    page_ = (page_now_() + 1) % pages_();
+  } else if (circuit_at_(i) >= 0) {
+    b_.tap(circuit_at_(i));
   } else if (!b_.circuits() && i == 3 && b_.in.scanned) {
     offer_count_();
   }
@@ -111,7 +152,7 @@ void Ui::let_go_(int i) {
 
 // Held: once after a while, or again and again for + and -
 void Ui::act_on_buttons_() {
-  for (int i = 0; i < CH; i++) {
+  for (int i = 0; i < BTNS; i++) {
     bool quiet = chord_ || dark_press_ || dead_[i];
     uint32_t t = now_ - down_at_[i];
     if (down_[i] && !quiet) {
@@ -161,7 +202,7 @@ void Ui::watch_calm_(bool any) {
   calm_ = calm;
 }
 
-void Ui::tick(uint32_t now, const bool d[CH]) {
+void Ui::tick(uint32_t now, const bool d[BTNS]) {
   now_ = now;
   if (!b_.loading) {
     splash_ = false;
@@ -194,7 +235,8 @@ void Ui::tick(uint32_t now, const bool d[CH]) {
 }
 
 void Ui::hold(int k) {
-  if (k >= b_.circuits()) {
+  k = circuit_at_(k);
+  if (k < 0) {
     return;
   }
   b_.force_on(k);
@@ -503,7 +545,7 @@ void Ui::pick(int i) {
     case P_FAULTS:
       if (i < b_.fault_count()) {
         active(i, f, c);
-        go(P_FAULT, (uint8_t) (f << 2 | c));
+        go(P_FAULT, (uint16_t) (f * CH + c));
       } else if (i == b_.fault_count()) {
         go(P_LOG);
       } else {

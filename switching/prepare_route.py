@@ -14,6 +14,7 @@ for f in bd.GetFootprints():
         if not p.GetDrillSize().x: keep(p.GetBoundingBox())
 for x in (25.65, 58.65): keep(pcbnew.BOX2I(pcbnew.VECTOR2I(mm(x-1), mm(37.2)), pcbnew.VECTOR2I(mm(2), mm(11))), True)   # the case holds the board here
 def box(a, b, c, d): return pcbnew.BOX2I(pcbnew.VECTOR2I(mm(a), mm(b)), pcbnew.VECTOR2I(mm(c-a), mm(d-b)))
+keep(box(37.2, .9, 54, 10.9))      # no holes in the label on the back
 keep(box(54.4, .4, 61.4, 6.9), True)   # the output's cooling area
 keep(box(62.2, 33.5, 73.3, 47), True); keep(box(66, 28, 73.3, 47), True)   # 5 mm around the feedback wire
 pcbnew.ZONE_FILLER(bd).Fill(bd.Zones()); bd.Save(sys.argv[1])

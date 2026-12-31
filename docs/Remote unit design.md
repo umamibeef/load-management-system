@@ -7,18 +7,18 @@ How the remote unit is built, what has been checked and what is still open. What
 | Element | State |
 | --- | --- |
 | Controller and switching module | Boards laid out, rule checks pass, not built |
-| Boxes | Drawn in 3D in nine versions, no parts collide. Heat not calculated |
+| Boxes | Drawn in 3D in nine versions, for one, two and four circuits. No parts collide. Heat not calculated. Nothing drawn for more than four circuits |
 | CAN and power cabling | Simulated and calculated, not measured |
 | Display board | Not designed |
 | Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Sockets, fuses and box not designed |
 | 24 V supply, trunk cable, buttons | Exact parts not picked |
-| Firmware | Written, and compiles for both units. 50 tests pass on a computer. Not run on a board |
+| Firmware | Written, and compiles for both units. 71 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
 ## The controller
 
-The Load Management System (LMS) turns off large loads in a power outage so they do not overload the inverter that powers the house. The controller is a small 24 V board that runs one remote unit. It listens to the base unit on CAN and switches up to four household circuits through switching modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
+The Load Management System (LMS) turns off large loads in a power outage so they do not overload the inverter that powers the house. The controller is a small 24 V board that runs one remote unit. It listens to the base unit on CAN and switches up to 16 household circuits through switching modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 53,6 case.
 
 ![The controller in its case on the upright rail, with four switching modules below it and every plug fitted](images/rail-loaded.jpg)
 
@@ -26,10 +26,11 @@ The Load Management System (LMS) turns off large loads in a power outage so they
 | --- | --- | --- |
 | ESP32-S3 processor, CAN, 3.3 V supply | 24 V output for one interface relay, with a current limit | ABB contactors and their coil circuits |
 | Watchdog and master switch, which cut the 24 V to every output | Isolated input for one contactor's feedback contact | Phoenix PLC-RSC-24DC/21 interface relays |
+| ALL OFF, a wire that turns every module off | Takes its own command and passes the rest on |  |
 | Inputs for four buttons, port for the display | Meter for volts, amps, watts and energy | Voltage and current sensors |
 | USB-C for programming | Lights for power, output and feedback | Fuses, override switches, the display and buttons |
 
-The same controller serves every remote unit. Fit one switching module for each circuit, one to four. The modules take their channel numbers from their order on the rail, so there is nothing to set. They have their own document: [switching module design](Switching%20module%20design.md).
+The same controller serves every remote unit. Fit one switching module for each circuit, 1 to 16. Most boxes need only one or two, and more can be clipped on later. The modules take their channel numbers from their order on the rail, so there is nothing to set. They have their own document: [switching module design](Switching%20module%20design.md).
 
 ## Circuits it switches
 
@@ -42,7 +43,7 @@ The box switches ordinary household branch circuits: single-phase, 120 V or 240 
 | 240 V, both hots switched | 50 or 60 A | ABB DP60C3P-2, 60 A | 230 to 240 V |
 | 240 V range or dryer, both hots switched, neutral passes through | 30 to 60 A | DP40C3P-2 up to 40 A, DP60C3P-2 above | 230 to 240 V |
 
-One controller handles up to four of these circuits in one box, in any mix. Each circuit has its own switching module, contactor, interface relay, coil fuse and override switch.
+One controller handles up to 16 of these circuits, in any mix. The boxes drawn so far hold one, two or four. Each circuit has its own switching module, contactor, interface relay, coil fuse and override switch.
 
 - The contactor’s coil is fed from the circuit it switches, so the coil voltage follows the circuit voltage.
 - These are definite-purpose contactors. The currents are ABB’s full-load motor ratings. For heating-type loads they are rated 40, 50 and 75 A.
@@ -63,15 +64,17 @@ flowchart LR
   CPU -- heartbeat --> WD[Watchdog] -- holds on --> MAIN[Master switch]
   PROT --> MAIN
   MAIN -- 24 V for the outputs --> BUS[Rail bus]
-  CPU -- 4 command wires --> BUS
-  BUS -- 4 feedback wires --> CPU
+  CPU -- commands --> BUS
+  BUS -- state --> CPU
+  WD -- allows --> OFF[ALL OFF]
+  CPU -- allows --> OFF --> BUS
   CPU <-- I2C --> BUS
-  BUS <--> M[Switching modules, channels 0 to 3]
+  BUS <--> M[Switching modules, channels 0 to 15]
   CPU <-- I2C --> J4[J4 display]
-  J3[J3 buttons] --> ISO[4 optocouplers] --> CPU
+  J3[J3 buttons] --> FIL[4 filters] --> CPU
 ```
 
-An output is on only when the controller commands it and the watchdog holds the master switch on. Each command and each feedback signal has its own wire on the bus. Only metering, the output check and the display use I2C, so a stuck I2C bus cannot change what is switched.
+An output is on only when three things agree: the controller commands it, the ALL OFF wire is held low, and the watchdog holds the master switch on. Commands and states travel on their own wires, from module to module. Only metering and the display use I2C, so a stuck I2C bus cannot change what is switched.
 
 ## Connectors and pinouts
 
@@ -86,7 +89,7 @@ J1 follows the M12 receptacle's pin numbers, so its five leads land in order.
 |  |  | 5 CANL | CAN low |
 | J2 rail bus | 2 x 9 pins on the back, into the connector in the rail | | See the next table |
 | J3 BUTTONS | 5-position locking header | 1 COM | 24 V for the buttons, through a resettable fuse. The board supplies it, so never connect a supply to it. |
-|  |  | 2 to 5 | B0 to B3, the buttons for channels 0 to 3 |
+|  |  | 2 to 5 | B0 to B3, the four buttons, from top to bottom |
 | J4 DISPLAY | 4-position locking header | 1 3V3 | +3.3 V, through a resettable fuse |
 |  |  | 2 GND | GND |
 |  |  | 3 SDA | I2C data |
@@ -94,20 +97,28 @@ J1 follows the M12 receptacle's pin numbers, so its five leads land in order.
 | J5 USB | USB-C receptacle, upright |  | Programming and logs, at the bench |
 | J7 TEST | 6-pin header, not fitted | | 3V3, TX, RX, BEAT (heartbeat), GND, MSTR (the switched 24 V) |
 
-**The rail bus.** Phoenix's HBUS connector has 16 contacts. Contacts 1 to 14 run straight through to every case. Contacts 15 and 16 stop at each case and start again, so each module can pass something to the next one. That is how they number themselves.
+**The rail bus.** Phoenix's HBUS connector has 16 contacts. Contacts 1 to 14 run straight through to every case. Contacts 15 and 16 stop at each case and start again, so data can pass from one module to the next.
 
 | Contact | Signal | Contact | Signal |
 | --- | --- | --- | --- |
-| 1 | 24 V for the outputs, from the master switch | 9 | Feedback 1 |
-| 2 | 24 V for the feedback contacts, through fuse F3 | 10 | Feedback 2 |
-| 3 | GND | 11 | Feedback 3 |
-| 4 | Command 3 | 12 | Command 0 |
-| 5 | 3.3 V, through fuse F4 | 13 | Command 1 |
-| 6 | I2C data | 14 | Command 2 |
-| 7 | I2C clock | 15 | Number, first wire. The controller ties it to GND |
-| 8 | Feedback 0 | 16 | Number, second wire. The controller ties it to GND |
+| 1 | 24 V for the outputs, from the master switch | 9 | Chain clock |
+| 2 | 24 V for the feedback contacts, through fuse F3 | 10 | Latch |
+| 3 | GND | 11 | ALL OFF |
+| 4 | GND | 12 | GND |
+| 5 | 3.3 V, through fuse F5 | 13 | Spare |
+| 6 | I2C data | 14 | Spare |
+| 7 | I2C clock | 15 | Commands, down from module to module |
+| 8 | GND | 16 | State, back up from module to module |
 
-Each module reads the two number wires as 00, 10, 11 or 01, for channels 0, 1, 2 and 3, and sends the next number on. It then connects itself to the command and feedback wires with that number. The pin positions on both boards were compared with Phoenix's circuit diagram (data sheet 102981, figures 11, 12 and 57) for the rail standing upright with the controller at the top.
+The two 24 V contacts touch only each other and GND in the connector.
+
+**The chain.** Once a millisecond the controller sends 17 bytes down the rail, whatever the number of modules. Each module keeps the 8 bits meant for it and passes the rest on. At the same time every module sends 8 bits back up: the command it holds, whether its output is on, and whether its contactor is closed. The first module's bits arrive first, so the order on the rail is the channel number. The end of the chain reads 0, which is how the firmware counts the modules.
+
+- **A wrong command** is seen on the next pass, because each module sends back the command it holds. Two bad passes in a row, or three in 20, turn everything off. An output follows its command only after about 4 ms, so a single bad pass switches nothing.
+- **ALL OFF** (contact 11) turns every module off without any data. It is off when high and off when its wire is loose. The controller pulls it low only while the watchdog sees the heartbeat and the processor asks for it.
+- **At start-up** the firmware commands every module on for 12 passes while ALL OFF forbids it. No output may turn on. This proves that ALL OFF works in each module.
+
+The pin positions on both boards were compared with Phoenix's circuit diagram (data sheet 102981, figures 11, 12 and 57) for the rail standing upright with the controller at the top.
 
 The shield is connected to earth at the base unit only, so J1 pin 1 is just a safe place to park it. J3 and J4 are the same family with five and four positions, and the display plug can be pushed onto J3 by mistake. See Wiring and setup mistakes.
 
@@ -121,21 +132,22 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 | --- | --- | --- | --- |
 | Processor | Module soldered directly to the board by its 1.27 mm edge pads. Espressif says the pad underneath need not be soldered, so leave it open to keep the module removable | [ESP32-S3-WROOM-1-N8](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) | Variants without PSRAM are rated -40 to 85 C. The R8 and R16V variants are only rated to 65 C, so avoid them. |
 | CAN | 3.3 V transceiver, SOIC-8. Its standby and shutdown pins are both tied low; a high level on either one stops it. | [TI TCAN3414DR](https://www.ti.com/lit/ds/symlink/tcan3414.pdf) | 3.0 to 3.6 V supply, bus pins rated +/-58 V |
-| 3.3 V supply | The only regulator on the board. A switching converter makes 3.3 V straight from the trunk or from USB. 33 uH coil (SMNR5040-330MT), 2.2 uF 100 V input and two 22 uF output capacitors, 31.6 k and 10 k 1 percent feedback resistors. | [TI LMR51606XFDBVR](https://www.ti.com/lit/ds/symlink/lmr51606.pdf), SOT-23-6 | 4 to 65 V in, 70 V absolute maximum, 0.6 A, junction -40 to 150 C |
+| 3.3 V supply | The only regulator on the board. A switching converter makes 3.3 V straight from the trunk or from USB, for the modules too: 16 take about 240 mA. 33 uH coil (SMNR5040-330MT), 2.2 uF 100 V input and two 22 uF output capacitors, 31.6 k and 10 k 1 percent feedback resistors. | [TI LMR51606XFDBVR](https://www.ti.com/lit/ds/symlink/lmr51606.pdf), SOT-23-6 | 4 to 65 V in, 70 V absolute maximum, 0.6 A, junction -40 to 150 C |
 | 3.3 V over-voltage clamp | An SMF5.0A across the 3.3 V rail. If the converter fails shorted, it holds the rail down until the trunk fuse blows. Without it, 24 V would reach the processor and watchdog. | SMF5.0A, SOD-123FL | Starts to conduct at 6.4 V, so the processor would probably be damaged. The watchdog has its own clamp, so it survives and turns the outputs off. Test this fault on a spare board. |
 | Input protection | Fuse in a holder, suppressor across the input, then a series Schottky diode for reverse polarity and a 63 V bulk capacitor | Littelfuse 0154001.DRT 1 A slow fuse and holder, SMBJ28CA, SS110 | SMBJ28CA: 28 V standoff, 45.4 V clamp at 13.3 A, works in both directions. SS110: 100 V, 1 A. Both are surface-mount with two large end pads. |
 | Master switch | One PNP transistor that feeds the outputs of all the switching modules, turned on only by the watchdog chip through an MMBT5551. Its 3.3 k base resistor dissipates about 0.22 W at 28 V, so it is a 0.5 W 1210 part. | BCX53-16 | 80 V, 1 A, -55 to 150 C, SOT-89 |
-| Watchdog (heartbeat detector) | A retriggerable timer. Every heartbeat pulse restarts its countdown. If the pulses stop, its output goes off and stays off until they return. It responds to edges, so a pin stuck high or low both count as stopped. The chip holds two timers: both watch the heartbeat, and the first also holds the second in reset, so either one timing out turns the outputs off. A 10 k resistor holds the heartbeat pin low while the processor is in reset. | Nexperia 74HC123D in SOIC-16. Each timer has a 110 k 1 percent resistor and a 1 uF X7R capacitor, both 1206. No discharge diode is fitted: its leakage when hot would shorten the timing, and the 3.3 V rail should fall slowly enough not to need one. Check this on the first board. A 220 ohm resistor and a 5.1 V zener clamp the chip’s own supply, and a 1 k resistor feeds its heartbeat input. | Worst case from `sim/watchdog.py`: outputs off about 25 to 92 ms after the last pulse, including the switch. No single timing part can keep the outputs on. A failed chip could hold the master switch on, but the channel switches still turn off, and the master switch test finds it. |
-| Button inputs | One optocoupler per button, AC-input type so polarity does not matter. Series resistor of 3.3 k, which gives about 5.5 mA with 20 V at J1 and 8 mA at 28 V, 0.2 W. Use a 0.5 W part in 1210. Filter on the collector, pull-up to 3.3 V. The input’s light is on this side too, because in series with the contact it would cut the current below 5 mA. | Lite-On LTV-354T-A, SOP-4 with 2.54 mm pitch | -55 to 110 C, AC input, 3.75 kV, per LCSC’s listing |
-| Feedback inputs | The optocouplers are on the modules. On the controller, each wire has a 10 k pull-up to 3.3 V, then 10 k and 1 uF, which filters for about 10 to 20 ms. | | |
-| Display port | 3.3 V I2C, shared with the switching modules, so a bad cable there stops only the display and metering. Pull-ups, protection array at the connector, resettable fuse on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
-| Display board | Not designed yet. Small board on the display’s pins: a PCF8574 drives the display in 4-bit mode, wired like the common LCD adapter (P0 RS, P1 RW, P2 E, P3 backlight, P4 to P7 data), so ESPHome's own driver runs it. An AO3400A switches the backlight, because the chip's pin gives too little current for an ordinary transistor. A trimmer sets the contrast. Four loose wires with crimped plugs run to J4. | TI PCF8574DW, set to I2C address 0x27 | Its address must stay clear of the modules, 0x74 to 0x77 |
-| USB | Upright surface-mount USB-C receptacle in the right-hand strip of the case, behind the filler plug, 5.1 k resistors on both CC pins. A protection array sits right behind the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s GND. | G-Switch GT-USB-7051A, USBLC6-2SC6 | -40 to 85 C per the seller's page. The footprint is KiCad’s own for this part. USB data is on GPIO19 and GPIO20 of the module. |
+| Watchdog (heartbeat detector) | A retriggerable timer. Every heartbeat pulse restarts its countdown. If the pulses stop, its output goes off and stays off until they return. It responds to edges, so a pin stuck high or low both count as stopped. The chip holds two timers: both watch the heartbeat, and the first also holds the second in reset, so either one timing out turns the outputs off. A 10 k resistor holds the heartbeat pin low while the processor is in reset. | Nexperia 74HC123D in SOIC-16. Each timer has a 110 k 1 percent resistor and a 1 uF X7R capacitor, both 1206. No discharge diode is fitted: its leakage when hot would shorten the timing, and the 3.3 V rail should fall slowly enough not to need one. Check this on the first board. A 220 ohm resistor and a 5.1 V zener clamp the chip’s own supply, and a 1 k resistor feeds its heartbeat input. | Worst case from `sim/watchdog.py`: outputs off about 25 to 92 ms after the last pulse, including the switch. No single timing part can keep the outputs on. A failed chip could hold the master switch on, but each module still turns off on command, and the master switch test finds it. |
+| Button inputs | Four alike. The contact puts 24 V on a 3.3 k resistor, so about 6 mA flows with 20 V at J1 and 8 mA at 28 V. Then 100 k and 22 k scale the voltage for the processor, and 1 uF filters for about 20 ms. No optocouplers, because these wires never leave the low-voltage side. The 100 k limits a surge or a wiring mistake to a fraction of a milliamp at the pin. | Yageo RC1210FR-073K3L, 0.5 W, 1210 | At 28 V the resistor dissipates 0.24 W |
+| ALL OFF | Q8 pulls the wire low only while the watchdog's output is on and the processor holds ALLOW low. A resistor on every module pulls it high. | MMBT5551 | Every fault of this wire is in `sim/chain.py` |
+| Chain | The processor's SPI port at about 1 MHz, with a series resistor on each wire | | Logic simulated. Edges on a full rail not measured |
+| Display port | 3.3 V I2C, shared with the metering chips, so a bad cable there stops only the display and metering. Pull-ups, protection array at the connector, resettable fuse F4 (Littelfuse 1206L020YR) on the 3.3 V pin | [Newhaven NHD-0420AZ-FSW-GBW-33V3](https://newhavendisplay.com/content/specs/NHD-0420AZ-FSW-GBW-33V3.pdf) | 3.0 to 3.5 V, 2.5 mA maximum plus a 20 mA typical backlight, 2.54 mm pins, -20 to +70 C operating, -30 to +80 C storage |
+| Display board | Not designed yet. Small board on the display’s pins: a PCF8574 drives the display in 4-bit mode, wired like the common LCD adapter (P0 RS, P1 RW, P2 E, P3 backlight, P4 to P7 data), so ESPHome's own driver runs it. An AO3400A switches the backlight, because the chip's pin gives too little current for an ordinary transistor. A trimmer sets the contrast. Four loose wires with crimped plugs run to J4. | TI PCF8574DW, set to I2C address 0x27 | Its address must stay clear of the metering chips, which all use 0x74 |
+| USB | Upright surface-mount USB-C receptacle in the right-hand strip of the case, between the DISPLAY and BUTTONS plugs, 5.1 k resistors on both CC pins. A protection array sits right behind the receptacle. USB and trunk power may be connected together: D3 (from the trunk) and D4 (from USB) feed the 3.3 V converter from whichever voltage is higher, so the trunk wins when both are present, and neither feeds back into the other. If D4 fails shorted, 24 V must pass a resettable fuse (1812L050/60) to reach the USB connector, where an SMF5.0A clamp holds it down until the fuse trips. Test this fault with a dummy load, not a computer. A 1 k resistor across the USB supply drains D4’s leakage. USB power never reaches the 24 V side, so the outputs cannot turn on from USB alone. Use a laptop on battery or a USB isolator when the trunk is connected, because USB ties the computer’s ground to the trunk’s GND. | G-Switch GT-USB-7051A, USBLC6-2SC6 | -40 to 85 C per the seller's page. The footprint is KiCad’s own for this part. USB data is on GPIO19 and GPIO20 of the module. |
 | Status LED | Surface-mount 5 x 5 mm RGB LED, common cathode, about 3 mA per colour from its own pins, so a stuck display bus cannot freeze it. | GL5050RGB01-A | -40 to 85 C. Green and blue have little headroom on 3.3 V, so check brightness on the bench. |
 | Echo absorber | 120 ohm (R1) in series with 4.7 nF, 100 V X7R (C32) across the CAN pair, next to J1. See CAN and trunk wiring. | KEMET C315C472K1R5TA | Voltage and type from the part number. Stock not checked. |
 | CAN protection | One surge clamp from each CAN line to GND at J1, sized for a long outdoor cable. The 33 V standoff is above the trunk’s 28 V, so a trunk wire touching a CAN line does not make it conduct. | Two SMBJ33CA | 53.3 V clamp at 11.3 A, inside the CAN chip’s +/-58 V. Each adds about 390 pF, per LCSC’s listing, which is included in the cable simulation. |
 
-**How the fail-safe works:** Each output passes through two switches in series. The master switch, on the controller, feeds all the modules and is enabled only while the watchdog chip sees heartbeat pulses. Each module has its own switch, enabled by its own command wire. A heartbeat pin stuck high or low gives no more edges, so the timer runs out, the master switch opens and every output drops. A channel switch that fails shorted is still cut off by the master switch. A master switch that fails shorted leaves each channel under command, and the firmware finds it at start-up by reading the master rail before the heartbeat starts. The heartbeat must be toggled by the control loop itself. A hardware PWM channel would keep running after a crash and defeat the purpose.
+**How the fail-safe works:** Each output passes through two switches in series. The master switch, on the controller, feeds all the modules and is enabled only while the watchdog chip sees heartbeat pulses. Each module has its own switch, which needs two command bits, one high and one low. A heartbeat pin stuck high or low gives no more edges, so the timer runs out, the master switch opens and every output drops. A module's switch that fails shorted is still cut off by the master switch. A master switch that fails shorted leaves each module under command and under ALL OFF, and the firmware finds it at start-up by reading the master rail before the heartbeat starts. The heartbeat must be toggled by the control loop itself. A hardware PWM channel would keep running after a crash and defeat the purpose.
 
 ## CAN and trunk wiring
 
@@ -166,6 +178,7 @@ Both are built from one source folder, so the CAN messages, the settings and the
 | --- | --- |
 | `base-box.yaml`, `base-circuit.yaml`, `base-tools.yaml` | Parts of the base unit's page: one box, one circuit, and the settings and history. `common.yaml` is what both programs share |
 | `components/lms/lms_box` | Remote unit: permits, outputs, faults, wiring check, master switch test, energy |
+| `.../lms_chain.h` | The chain to the modules: commands, states, counting and checking |
 | `.../lms_ui.cpp` | The menus, and what each button does on each page |
 | `.../lms_ui_draw.cpp` | What each page shows |
 | `.../lms_glyph.h` | The symbols and the pieces of bars, graphs and big digits, as dots |
@@ -182,12 +195,12 @@ Both are built from one source folder, so the CAN messages, the settings and the
 
 | Task | Runs | Does | If it hangs |
 | --- | --- | --- | --- |
-| Control task, high priority | Every 1 ms | Reads feedback, buttons, 24 V and CAN, decides the outputs, toggles the heartbeat, sets the status light | The heartbeat stops and the outputs go off within 100 ms. The chip restarts after 5 seconds |
+| Control task, high priority | Every 1 ms | Runs the chain to the modules, reads the buttons, 24 V and CAN, decides the outputs, toggles the heartbeat, sets the status light | The heartbeat stops and the outputs go off within 100 ms. The chip restarts after 5 seconds |
 | ESPHome's loop, low priority | When there is time | Reads the meters, draws the display, saves settings, writes the log | Switching carries on. The chip restarts after 5 seconds |
 
 The two exchange copies of the readings, the screen and the settings, held for a few microseconds.
 
-- **Meters:** the loop asks one module, and reads the answer at least 20 ms later. All four take about a quarter of a second. Three failed tries in a row mark a module as silent.
+- **Meters:** every metering chip has the same address. The loop picks one module over the chain, asks it, and reads the answer at least 20 ms later. That takes about 60 ms, so 16 modules take about a second. Three failed tries in a row mark a module as silent.
 - **Meter set-up:** at the first start the firmware sets the chip's input gain to 1 and its ranges for our sensors, and saves that in the chip. The ratios are calculated from the data sheet's reference circuit, so readings may be some percent off until the module is calibrated.
 - **Calibration:** run a plain heater, measure volts and amps with a good meter, and enter both under Circuits, Calibrate meter. The chip keeps the result. It needs more than 20 percent of the sensor's rating.
 - **Sensor rating:** the chip always works as if the sensor were rated 100 A, and the controller scales. Changing the rating needs no new calibration.
@@ -195,8 +208,9 @@ The two exchange copies of the readings, the screen and the settings, held for a
 - **Symbols and bars:** the display's controller holds 8 characters of our own at a time. The firmware loads the ones a screen needs, about 13 ms each, so there can be 36 in all. A screen never needs more than 8: the big digits take 3, and the graph 7.
 - **Graph:** 20 columns of 3 minutes each, kept in memory. It starts empty after a restart.
 - **Names:** the display has no accented letters. They become plain ones, and other characters it lacks become `?`.
-- **Saving:** settings go one after another into a 1 MB ring in flash, each with a checksum, so a cut during saving leaves the previous copy. Old space is erased at start, or one piece a second while every output is off. While erasing, no output may turn on. If the outputs are never all off, the space lasts about three months of hourly saves, and the last 32 places are kept for settings.
-- **CAN:** the ESP32's own controller, 50 kbit/s. It leaves the bus after too many errors and comes back by itself.
+- **Saving:** settings go one after another into a 1 MB ring in flash, each with a checksum, so a cut during saving leaves the previous copy. Old space is erased at start, or one piece a second while every output is off. While erasing, no output may turn on. If the outputs are never all off, the space lasts at least five weeks of hourly saves, and the last places are kept for settings.
+- **Pages:** with more than four circuits the home screen shows three at a time. The bottom line says `Page 1 of 6` and `More`, and the bottom button turns the page. After 10 seconds without a press, the pages turn by themselves every 5 seconds. If a circuit has a fault, only the pages with faults take turns.
+- **CAN:** the ESP32's own controller, 50 kbit/s. With more than 8 circuits, a box sends its readings every 2 seconds, so that four full boxes fill about 21 percent of the bus. It leaves the bus after too many errors and comes back by itself.
 
 ### Menu map
 
@@ -230,19 +244,21 @@ The Home Assistant action `change_setting` does the same with these numbers. The
 
 | Whose | Setting numbers |
 | --- | --- |
-| The box, circuit 4 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every, 18 Also show, 19 Turns of |
-| A circuit, 0 to 3 | 0 Mode, 1 Wiring checked, 2 Voltage, 3 Sensor rating, 4 Breaker, 5 May force on, 6 May send back, 7 Volts sensor, 8 Amps sensor |
+| The box, circuit 16 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every, 18 Also show, 19 Turns of |
+| A circuit, 0 to 15 | 0 Mode, 1 Wiring checked, 2 Voltage, 3 Sensor rating, 4 Breaker, 5 May force on, 6 May send back, 7 Volts sensor, 8 Amps sensor |
 
 Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring check. Volts sensor and Amps sensor say what the box has found, so they can be read but not set to yes.
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 56 tests against the pretend house in about 10 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 71 tests against the pretend house in about 20 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
 - welded contactor, dead coil, shorted relay wire, output stuck on, master switch stuck on, a frozen program
-- a missing or extra module, a dead meter, reverse power, overload, low 24 V
+- the chain to the modules: loose and shorted wires, wrong bits, a wrong count, and a module pulled out while running
+- boxes with 16 circuits, their pages and their buttons, four such boxes on one base unit, and modules without metering parts
+- a dead meter, reverse power, overload, low 24 V
 - the wiring check, with six kinds of mistake
 - circuits with both sensors, one or none, a sensor plugged in later, and one that is lost
 - priorities in an outage: what fits, making room for a forced circuit, missing sizes, and 400 random presses that never leave the limit exceeded for 0.1 second
@@ -287,17 +303,17 @@ Check these on the board before relying on it:
 
 How the firmware meets the PRD's required behaviours with this hardware.
 
-1. **Start-up:** Every output stays off until a self-test passes, the control loop is running, the heartbeat is toggling, and a valid permit message has arrived from the base unit. The self-test confirms that the master rail is off before the heartbeat starts.
-2. **Permit timeout:** The base unit broadcasts a permit once a second, with a separate flag for each circuit and a counter. A permit whose counter has not moved does not count. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again.
-3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. If an output’s check pin or the master rail reads on when it should be off, the firmware stops the heartbeat and leaves it stopped until the board is restarted. A stall of more than about 20 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
-4. **Feedback check:** The firmware compares each feedback input with its command for that circuit. The feedback contact is normally closed, so the input is on when the contactor is open. Input off while commanded open means a welded contactor, a welded interface relay, the override switch in use, or a broken feedback wire. Input on while commanded closed means the contactor did not pull in, usually a lost coil supply. Both are reported on CAN and the display.
-5. **Buttons:** one button each for circuits 0 to 3. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base unit within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart. It is saved in the processor’s own flash. Erasing flash can stop the program long enough to drop every output, so the firmware erases only while every output is off. Saving a button press is then two short writes of about 1 ms each. If the saved setting cannot be read, every circuit starts forced off and the fault is reported.
+1. **Start-up:** Every output stays off until a self-test passes, the modules have been counted and have obeyed ALL OFF, the control loop is running, the heartbeat is toggling, and a valid permit message has arrived from the base unit. The self-test confirms that the master rail is off before the heartbeat starts.
+2. **Permit timeout:** The base unit sends each box its own permit once a second, with a separate flag for each circuit and a counter. A permit whose counter has not moved does not count. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again.
+3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. If an output or the master rail reads on when it should be off, or a module stops answering, the firmware stops the heartbeat and leaves it stopped until the board is restarted. A stall of more than about 20 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
+4. **Feedback check:** The firmware compares each circuit's feedback with its command. The feedback contact is normally closed, so its loop carries current while the contactor is open. No current while commanded open means a welded contactor, a welded interface relay, the override switch in use, or a broken feedback wire. Current while commanded closed means the contactor did not pull in, usually a lost coil supply. Both are reported on CAN and the display.
+5. **Buttons:** each button works on the line beside it. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base unit within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart. It is saved in the processor’s own flash. Erasing flash can stop the program long enough to drop every output, so the firmware erases only while every output is off. Saving a button press is then two short writes of about 1 ms each. If the saved setting cannot be read, every circuit starts forced off and the fault is reported.
 6. **Numbers, names and channels:**
    - **Number:** A new box sends its ESP32 serial number on CAN, with part of that number as the message ID and a random delay, so several new boxes do not collide. The base unit answers with a free number. Both ends store it, and it never changes by itself.
    - **Which box is where:** The boxes share one CAN bus, so the base unit cannot tell where a box is. A person confirms each new box once, by plugging boxes in one at a time or by pressing a button on the box. Outputs stay off until then.
    - **Name:** The base unit keeps the names and sends them to the box, which stores a copy for its display.
    - **Replacement:** The base unit reports one box missing and one new. A person confirms the swap, and the new board takes over the number and the names.
-   - **Channels:** Each switching module answers on I2C at an address that comes from its number: 0x74, 0x75, 0x77 and 0x76 for channels 0 to 3. When the box is confirmed, a person confirms how many circuits it has, and that is stored. At every start, exactly the modules 0 to n-1 must answer. If not, every output stays off, and the display and the base unit say which are missing. If a module stops answering while running, that is reported and its readings are marked missing, but its circuit keeps following commands, because those have their own wire. The wiring check below has to pass before a channel is accepted.
+   - **Channels:** The order on the rail gives the channel numbers. When the box is confirmed, a person confirms how many circuits it has, and that is stored. At every start, exactly that many modules must answer. If not, every output stays off, and the display and the base unit say how many were found. It starts by itself once the right number is there. If a module stops answering while the box is running, every output turns off and stays off until a restart, because every module below it is lost too. A metering chip that stops answering only loses its readings. The wiring check below has to pass before a channel is accepted.
 7. **Temperature:** The box temperature is estimated from the processor’s built-in sensor and reported on CAN, with warning thresholds at or inside the box’s design limits of -25 and +55 C. The chip runs warmer than the air, so the difference is measured once on the bench and subtracted. This is a warning only, not a precise reading.
 8. **Display:** A blank, missing or faulty display, or a stuck display bus, never delays or changes the switching of a circuit. The display recovers by itself when it warms up.
 9. **RGB status LED:** Steady purple is starting or restarting, for about 3 seconds. After that, flashing red is a fault, blue is no permit from the base unit, yellow is a circuit forced on or off, and white is all circuits in automatic with no fault. White is the normal state because it lights all three colours alike, so they wear evenly. The first that applies wins. Blue, yellow and white breathe once every 5 seconds, 2 in and 3 out, along a bell curve. The shape and pace follow [Avital Pekker's measurements of a MacBook's light](https://avital.ca/notes/a-closer-look-at-apples-breathing-light). The chip's dimmer (LEDC) makes the brightness in 4,096 steps, and the control loop works out each one. Any other colour that stands still, purple that lasts, or no light means the firmware is not running. The control loop drives it, so it also shows that the loop is alive.
@@ -305,8 +321,8 @@ How the firmware meets the PRD's required behaviours with this hardware.
 11. **Resets:** The task watchdog and brown-out detector are enabled, and the reset reason is reported after every restart.
 12. **Shorted output:** An output that reads as shorted for 1 second is switched off and reported. The firmware tries it again once a minute. The hardware limits the current on its own, so this only keeps the transistor cool.
 13. **Wiring check:** When a box is confirmed, and again whenever someone asks for it, the firmware tests one channel at a time. A person starts it, because it turns each load on for a few seconds. A channel that fails is never switched on, and the display and the base unit say which test failed.
-    - Command off: the feedback input must be on, and the output's check pin must read low.
-    - Command on: the feedback input must go off, the check pin must read high, and neither may flicker.
+    - Command off: the contactor must read open and the output off.
+    - Command on: the contactor must read closed and the output on, and neither may flicker.
     - Turning on channel N must raise the amps on module N and on no other module, with positive watts. This finds a current sensor on the wrong circuit and reversed sensors. It needs a load that is drawing current, so without one the display says that this part was not tested.
     - No volts and no amps means that no sensors are plugged in. The check then passes on the feedback alone and ends with "Passed, no sensors". The contactor's coil is fed from the circuit it switches, so a closed contactor proves that the circuit is live.
     - The person confirms that the right load came on and went off. Nothing else can find two circuits that are swapped completely.
@@ -327,12 +343,13 @@ stateDiagram-v2
   state "Restarting: all off" as Restarting
   [*] --> ProveOff
   ProveOff --> ProveOn: 24 V is off after 0.2 s
-  ProveOff --> LockedOut: 24 V is still on
+  ProveOff --> LockedOut: 24 V is still on, or the modules do not answer
   ProveOn --> Running: after 0.2 s
+  ProveOn --> LockedOut: an output is on when told to be off
   Running --> Testing: monthly, by hand, or daily when all is off
   Testing --> Running: 24 V dropped within 0.1 s
   Testing --> LockedOut: 24 V stayed on
-  Running --> LockedOut: an output is on when told to be off
+  Running --> LockedOut: an output is on when told to be off, or a module is lost
   Running --> Restarting: menu or base unit
   LockedOut --> Restarting: menu or base unit
   Restarting --> ProveOff: after 0.8 s
@@ -467,6 +484,7 @@ stateDiagram-v2
   state "Start-up page" as Splash
   state "Home: the circuits" as Home
   state "Home: total or graph" as Turns
+  state "Home: next page" as Next
   state "Asks for the menu code" as Code
   state "Menu" as Menu
   state "Restarting" as Bye
@@ -474,6 +492,8 @@ stateDiagram-v2
   Splash --> Home: 2.5 s, or a press
   Home --> Turns: its turn
   Turns --> Home: turn over, press or fault
+  Home --> Next: bottom button, or by itself
+  Next --> Home: shown
   Home --> Menu: top and bottom held for 2 s
   Home --> Code: same, with a code set
   Code --> Menu: right code
@@ -482,7 +502,7 @@ stateDiagram-v2
   Menu --> Bye: Restart or Factory reset
 ```
 
-Total and graph only take turns when "Also show" is on and nothing is wrong. The light goes off after 5 minutes without a press. The first press then only turns it on. The wiring check page stays until the check is over.
+A box with up to four circuits has one page of circuits, so it never goes to **next page**. Total and graph only take turns when "Also show" is on and nothing is wrong. The light goes off after 5 minutes without a press. The first press then only turns it on. The wiring check page stays until the check is over.
 
 ### The display's cable
 
@@ -519,14 +539,14 @@ Each part of these circuits was taken as failing open, shorted or stuck. The que
 | D7 open | Nothing, until the 3.3 V supply also fails high | Not found by any test. It takes two failures to matter. |
 | D3 or D4 shorted | 24 V can reach the USB supply (D4), or USB can reach the 24 V rail (D3) | F2 and D8 protect the USB side. USB's 5 V is too low to work a relay. |
 | Processor hangs, or its clock stops | The heartbeat stops | Outputs off within 92 ms |
-| One command wire stuck high | That output stays on, and its check pin shows it | The firmware stops the heartbeat, and every output turns off |
+| A module's command stuck on | Its output stays on. The module reports an output or a command that does not match | The firmware stops the heartbeat, and every output turns off |
+| ALL OFF stuck low | Commands and the watchdog still turn the outputs off | The start-up trial finds it, and the box does not start |
+| ALL OFF stuck high, or its wire loose | The modules it reaches turn off | They no longer hold their commands. The firmware sees that and turns everything off |
 | Heartbeat pin bridged to CAN transmit next to it | CAN traffic could keep the watchdog fed during a partial hang | It takes two failures to matter. The master switch test finds it, because the 24 V does not drop. |
-| Bus contact 1 bridged to contact 3, or 2 to 3 | 24 V is shorted to GND, limited by the trunk fuse or F3 | Outputs off, or feedback reads as if every contactor were closed and is reported |
 | Bus contact 1 bridged to contact 2 | The outputs' 24 V bypasses the master switch | The same as a master switch stuck on. The master switch test finds it. |
-| Bus contact 2 bridged to contact 4 | 24 V reaches command 3. It may destroy the processor and the selector chip on each module | The heartbeat stops with the processor, so the outputs go off |
-| A module's selector chip, U3, connects the wrong command wire | That module follows another channel's command | Its feedback goes to the wrong wire too, so the wiring check at commissioning finds it only if metering shows the current in the wrong place. Later, it shows as a mismatch whenever the two channels differ. |
-| A number contact loose | Two modules take the same number, or nothing changes | Caught at start-up. See `sim/report.html` |
-| A number contact on the first of four modules shorted to 3.3 V | All four modules take the wrong number | **Not caught by the firmware.** It would switch the wrong circuits. Confirming each circuit at commissioning finds it. A short that appears later shows as the wrong load turning off. |
+| Bus contact 1 bridged to contact 3, or 2 to 4 | 24 V is shorted to GND, limited by the trunk fuse or F3. No other contacts lie next to the 24 V ones | Outputs off, or feedback reads as if every contactor were closed and is reported |
+| A chain contact loose or shorted: clock, latch, commands or state | Commands and states no longer match, or modules go missing | Everything turns off, or nothing changes. `sim/chain.py` tried 7,506 cases in boxes of 1 to 16 modules, and none held a wrong output for the 4 ms it takes to act |
+| A module without power, or with a dead chip | It and every module below it stop answering | Everything turns off until a restart |
 | BOOT or RESET stuck down | The processor stays in reset, or waits for programming at the next start | Outputs off |
 
 What the review leaves open:
@@ -545,16 +565,17 @@ What happens if a wire goes to the wrong place or something is set wrong. The mo
 | 24 V on CANH or CANL | No damage. The CAN chip withstands 58 V, the clamps do not conduct below 33 V, and C32 blocks steady current | No CAN light, and the base unit does not see any box |
 | CANH and CANL swapped | No communication. Outputs stay off | As above |
 | Display plug pushed onto J3 | 24 V reaches the display board and may destroy it. The controller is not harmed | The display stays blank. Switching carries on |
-| Fewer modules than circuits set up, or a gap between them | A gap breaks the numbering, so two modules can take the same number | The firmware counts the modules at start-up and keeps every output off until the count and numbers are right |
+| Fewer or more modules than circuits set up | Every output stays off | The firmware counts the modules at start-up and says how many it found |
+| A gap between two modules | The chain ends at the gap, so the modules past it are not found | As above |
 | Two modules swapped, each place keeping its own wires | Nothing changes. The number belongs to the place on the rail | Nothing to find |
 | Two modules' wires swapped, or a module moved together with its wires | The wrong circuit is shed. Metering, feedback and output all move together, so the firmware cannot tell | A person: at commissioning, switch each circuit and confirm that the right load goes off. Label each module with its circuit |
-| A fifth module | It has no slot. The rail connectors for four circuits have four slots, and a module gets its power, command and number only through one. If someone added another connector, the fifth would take number 0 again and follow channel 0 | Prevented by the parts fitted. The firmware could not tell |
-| A module or the controller pulled out or clipped in with the power on | Phoenix's data sheet does not say that this is allowed. Taking the controller out turns every output off | Turn off the 24 V first |
+| A seventeenth module | It answers, and the count is wrong. The firmware accepts 16 circuits at most | As above |
+| A module or the controller pulled out or clipped in with the power on | Phoenix's data sheet does not say that this is allowed. Taking out the controller or any module turns every output off | Turn off the 24 V first |
 | Module clipped in upside down | It should not plug in, because its pins are off-centre. Check on a real case | The case does not seat |
 | A second unit without its echo absorber, or two bus speeds | CAN errors | The base unit reports the error count |
 | Override switch left on | The load stays on when shed | Feedback does not match the command, and it is reported |
 
-The numbering rows come from `sim/numbering.py`. The rest were worked out from the circuit and the data sheets, not tested. The firmware's checks were tested in `firmware/test`.
+The chain rows come from `sim/chain.py`. The rest were worked out from the circuit and the data sheets, not tested. The firmware's checks were tested in `firmware/test`.
 
 ## GPIO allocation
 
@@ -562,18 +583,21 @@ This is the allocation for the ESP32-S3-WROOM-1-N8, arranged so that signals lea
 
 | Function | Pin | Direction | Note |
 | --- | --- | --- | --- |
-| Command 0 to 3 | GPIO18, 8, 9, 4 | Out | Each module has its own pull-down |
-| Feedback 0 to 3 | GPIO7, 15, 16, 17 | In | Low when the normally closed contact is closed, meaning the contactor is open |
-| Buttons 0 to 3 | GPIO38, 37, 36, 35 | In | Low when pressed |
+| Chain clock, latch | GPIO6, GPIO7 | Out | To every module |
+| Commands down | GPIO15 | Out | To the first module |
+| State up | GPIO16 | In | From the first module. Reads 0 without one |
+| ALLOW | GPIO17 | Out | Low lets ALL OFF go low. Floats in reset, which means off |
+| Buttons 0 to 3 | GPIO38, 37, 36, 35 | In | High when pressed |
+| CAN light | GPIO9 | Out | Blinks for each message |
 | Master rail sense | GPIO10 | Analog in | Divider from the switched 24 V, through its own 10 k protection resistor |
 | Heartbeat | GPIO11 | Out | Feeds the watchdog chip; toggled by the control loop |
 | CAN transmit, receive | GPIO12, GPIO13 | Out, in | The CAN controller can be routed to any pin |
-| I2C data, clock | GPIO5, GPIO6 | Both, out | Display and switching modules |
-| RGB status light | GPIO14, 21, 47 | Out | Red, green, blue. The CAN light is driven by hardware. |
+| I2C data, clock | GPIO4, GPIO5 | Both, out | Display and metering chips |
+| RGB status light | GPIO14, 21, 47 | Out | Red, green, blue |
 | USB | GPIO19, GPIO20 |  | D- and D+ |
 | BOOT button | GPIO0 | In | Strapping pin, pull-up |
 | Console | GPIO43, GPIO44 |  | To the test header J7 only |
-| Spare | GPIO1, 2, 39 to 42, 48 |  | Not connected |
+| Spare | GPIO1, 2, 8, 18, 39 to 42, 48 |  | Not connected |
 
 The CAN chip's standby and shutdown pins are tied low.
 
@@ -581,8 +605,8 @@ The CAN chip's standby and shutdown pins are tied low.
 
 **What the display shows and the buttons do**
 
-- **Display:** four lines of 20 characters, one line for each circuit: its name, on or off, mode, and amps or watts. A fault takes over a line and stays until it is cleared. The box's name and number show for a few seconds at start-up and while a button is held.
-- **Four buttons,** one for each circuit, beside its line. Tap for automatic or forced off, hold for 3 seconds for forced on. The full rules are in the PRD.
+- **Display:** four lines of 20 characters, one line for each circuit: its name, on or off, mode, and amps or watts. With more than four circuits, they come in pages of three. A fault takes over a line and stays until it is cleared. The box's name and number show for a few seconds at start-up and while a button is held.
+- **Four buttons,** each beside its line. With pages, the bottom one turns the page. Tap for automatic or forced off, hold for 3 seconds for forced on. The full rules are in the PRD.
 - **Cold:** the display may go blank below -20 C. Buttons and switching keep working.
 
 **Parts**
@@ -616,25 +640,25 @@ None of these is our own design. They sit on the line-voltage side of the partit
 
 ## Mechanical
 
-- **Case:** Phoenix Contact BC 71,6. It is 71.6 mm along the rail, 89.7 mm across it and 62.2 mm deep. The base is black, the upper part is light grey with vents, and a clear lid over the middle hinges open. The STATUS light shows through the lid. The PWR and CAN lights are under the grey part, so take that off to see them.
-- **Rail:** upright, with the controller at the top and the switching modules below it, touching each other. An end bracket at each end stops them sliding. **Fit only as many module slots as the box has circuits, up to four, and cut the rail to length:** 97 mm plus 17.8 mm for each module. That leaves no slot, and no room beside the end bracket, for a fifth module.
-- **Board:** 86.4 x 67.7 mm, 1.6 mm thick, two layers, black solder mask with white printing. The notches at the sides are for the case and its filler plugs. No screws.
-- **Plugs:** the case has an open strip at each end, 11 mm wide. TRUNK is in the lower half of the left strip. BUTTONS and DISPLAY are in the lower half of the right one. Snap-in filler plugs close the upper halves. USB and the test header are behind the right-hand filler plug.
+- **Case:** Phoenix Contact BC 53,6. It is 53.6 mm along the rail, 89.7 mm across it and 62.2 mm deep. The base is black, the upper part is light grey with vents, and a clear lid over the middle hinges open. The STATUS light shows through the lid. The PWR and CAN lights are under the grey part, so take that off to see them.
+- **Rail:** upright, with the controller at the top and the switching modules below it, touching each other. An end bracket at each end stops them sliding. The modules must follow each other with no empty slot between them, because an empty slot breaks the chain.
+- **Board:** 86.4 x 49.7 mm, 1.6 mm thick, two layers, black solder mask with white printing. The notches along the edges are for the case. No screws.
+- **Plugs:** the case has an open strip at each end, 11 mm wide. The left one has the test header above TRUNK. The right one has DISPLAY at the top, USB in the middle and BUTTONS at the bottom.
+- **Length on the rail:** 53.6 mm for the controller and 17.8 mm for each module: 71 mm with one, 125 mm with four and 338 mm with 16. The two end brackets and their gaps add about 25 mm.
 - **Antenna:** the radio is off, and nothing depends on it. The processor's antenna is at the top edge, so wireless can be used later. The case is plastic, but its range inside this box, beside a steel plate, has not been checked.
 
 Parts for one controller case:
 
 | Part | Phoenix number |
 | --- | --- |
-| Lower part, BC 71,6 UT HBUS BK | 2896267 |
-| Upper part, BC 71,6 OT U11 KMGY | 2896050 |
-| Clear hinged lid, BC 71,6 DKL S TRANS | 2896128 |
-| Two filler plugs, BC 35,6 BS U11 KMGY | 2896209 |
-| Rail connector for the controller, HBUS 71,6-16P-1S BK | 2896296 |
-| Rail connector for the modules: HBUS 35,6-16P-2S for one or two, HBUS 53,6-16P-3S for three, two of the 2-slot ones for four | 2896319, 2896322 |
+| Lower part, BC 53,6 UT HBUS BK | 2896403 |
+| Upper part, BC 53,6 OT U11 KMGY | 2896416 |
+| Clear hinged lid, BC 53,6 DKL S TRANS | 2896445 |
+| Rail connector for the controller, HBUS 53,6-16P-1S BK | 2896458 |
+| Rail connectors for the modules: HBUS 35,6-16P-2S for two, HBUS 53,6-16P-3S for three. They push together, so any number up to 16 can be made up | 2896319, 2896322 |
 | Cover caps for the open end of the bus and for an empty slot, HBUS-B SET BK | 2278173 |
 
-With one circuit, the second slot of the 2-slot connector stays empty and gets a cover cap. Not confirmed: the case's temperature rating, which Phoenix has to give, and the fit of our board in a real case.
+With an odd slot left over, as in a box with one circuit, the last slot stays empty and gets a cover cap. Empty slots must be below the last module, never between two. Not confirmed: the case's temperature rating, which Phoenix has to give, and the fit of our board in a real case.
 
 ### Inside the single-circuit box
 
@@ -710,7 +734,7 @@ One 240 V circuit and one 120 V circuit:
 
 ### Inside the four-circuit box
 
-Four circuits use every channel. `drawings/make_box4.py` draws four 240 V, four 120 V, or two of each, and `drawings/box-3d.html` shows all three.
+`drawings/make_box4.py` draws four 240 V, four 120 V, or two of each, and `drawings/box-3d.html` shows all three.
 
 ![The box with four 240 V circuits in 3D](images/box-four-3d.png)
 
@@ -728,6 +752,10 @@ Four circuits use every channel. `drawings/make_box4.py` draws four 240 V, four 
 - **Neutrals:** four separate terminals, never joined.
 - **Heat:** not calculated. This is the hottest version, with four contactors and four loads.
 - **Three circuits:** use this box, leave the last column empty and fit three modules, with no gap between them.
+
+### More than four circuits
+
+No box has been drawn for more than four circuits. The rail and the boards are ready for them. The contactors decide the size: 16 of them side by side, each with its own column of parts, would be about 1.9 m wide, so they would need several rows. The heat of that many contactors has to be calculated before a box is chosen. Two smaller boxes may be the better answer, because each box sits where its cables run.
 
 ### Covers and labels
 
@@ -772,23 +800,25 @@ Who may do the work also depends on the province. Ontario and BC let many homeow
 
 ![The back of the controller board](images/board-back.png)
 
-`controller/make_board.py` places and builds it, and also checks for overlaps, for parts or printing too near the edge, and for any track or copper area that is not level, upright or at 45 degrees. The connectors, the processor, the buttons and the power section have chosen places. `controller/place.cpp` searched for the places of all other parts, for short connections with few crossings. All 121 parts fit. `docs/images/board-3d.png` shows it in 3D.
+`controller/make_board.py` places and builds it, and also checks for overlaps, for parts or printing too near the edge, and for any track or copper area that is not level, upright or at 45 degrees. The connectors, the processor, the buttons and the power section have chosen places. `controller/place.cpp` searched for the places of all other parts, for short connections with few crossings. All 104 parts fit.
 
-- **Lower left:** trunk power. It goes from J1 to the fuse, then through the surge clamp, the polarity diode and the bulk capacitor to the 3.3 V converter. The CAN clamps and the echo absorber sit beside the CAN pins, and the CAN chip is just above the fuse row.
-- **Upper left:** the label, the power and CAN lights, the watchdog with its timing parts, and the master switch it controls.
-- **Top middle:** the rail bus pins, on the back, with the filters for the four feedback wires below them.
-- **Upper right:** the processor, the test header at the edge, and USB. The processor is as far right as it can go: the case's wall stands on the board from 9.45 to 11.88 mm in from the edge.
-- **Lower right:** the status light, RESET and BOOT in one row, then four identical rows for the buttons, next to their plug.
-- **Label:** a bare copper frame carries the names of the system, unit and board, the number of channels, the revision and the rating, with a white strip to write the serial number on.
+- **Left edge:** the test header, then the trunk plug.
+- **Lower left:** trunk power. It goes from the plug to the fuse, then through the surge clamp, the polarity diode and the bulk capacitor to the 3.3 V converter. The CAN chip, its clamps and the echo absorber sit beside the CAN pins.
+- **Upper left:** the power and CAN lights and the watchdog with its timing parts. The master switch it controls is to its right.
+- **Top middle:** the rail bus pins, on the back.
+- **Upper right:** the processor, with its antenna at the top edge.
+- **Right edge:** DISPLAY, USB and BUTTONS.
+- **Lower right:** the status light, RESET and BOOT in one row, then the four button inputs, all alike.
+- **Label:** on the back. A bare copper frame carries the names of the board and the system, the number of circuits, the revision and the rating, with a white strip to write the serial number on.
 - **Printing:** connectors have a title and a name on every pin. Lights, buttons and the fuse are labelled with what they do. Other part names are in the KiCad files only.
 - **Surface-mount** except for the connectors, the bulk capacitor and C32.
 - The layout borrows from two Adafruit open designs, the [Metro ESP32-S3](https://github.com/adafruit/Adafruit-Metro-ESP32-S3-PCB) and the [RP2040 CAN Bus Feather](https://github.com/adafruit/Adafruit-RP2040-CAN-Bus-Feather-PCB): protection sits right behind its connector, power parts follow the order the current flows, and each regulator has its capacitors against it.
 
 ## Switching modules
 
-![The same controller with one, two and four switching modules](images/rail-modules.jpg)
+![The same controller with 1, 4 and 16 switching modules](images/rail-modules.jpg)
 
-One module switches one circuit, and meters it when sensors are plugged in. To add a circuit, clip another module onto the rail below the last one, up to four. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [switching module design](Switching%20module%20design.md).
+One module switches one circuit, and meters it when sensors are plugged in. To add a circuit, clip another module onto the rail below the last one, up to 16. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [switching module design](Switching%20module%20design.md).
 
 ## Schematic
 
@@ -797,7 +827,7 @@ The schematic is a KiCad 10 project in `controller/`: open `LMS-C.kicad_pro`. [`
 - Every part comes from the project's own library, `LMS-parts`, which holds its symbol, footprint and maker's part number.
 - `controller/make_schematic.py` wrote the files and `controller/make_board.py` builds the board. Both overwrite edits made by hand, so stop running them once you edit in KiCad.
 - `controller/route_board.py` draws the power copper. The other tracks are in `controller/tracks.json`. They came from our own router, `controller/route.cpp`. If a part moves, route again: the steps are at the top of `controller/route_board.py`.
-- KiCad's electrical rule check passes with no errors or warnings. The design rule check passes with no errors and nothing left unconnected. Its remaining warnings are three notes about footprints.
+- KiCad's electrical rule check passes with no errors or warnings. The design rule check passes with no errors and nothing left unconnected. Its remaining warnings are four notes about footprints that were changed on purpose.
 - Every part has a 3D shape. The RGB light, fuse holder, resettable fuses and USB socket use simple shapes from `controller/make_3d.py`. The USB socket's height, 10.5 mm, comes from the seller's page and is not confirmed.
 
 ## Safety and certification
@@ -824,11 +854,11 @@ The boards stay certifiable by never touching line voltage. The two sides meet o
 | A capacitor loses value in the cold | Unstable supply | Use ceramic capacitors where the values allow |
 | A chosen part is out of stock at the assembler | Delay or a late substitution | Name an alternate for every active part before ordering. For the display board's PCF8574, NXP makes the same chip. |
 
-One controller runs up to four circuits, so its failure opens all four at once. That is the safe direction, and it takes four circuits down together.
+One controller runs up to 16 circuits, so its failure opens all of them at once. A failed module does the same, because the modules pass data to each other. That is the safe direction, but one fault takes the whole box down.
 
 ## Before ordering boards
 
-1. Check the remaining footprints against the makers' drawings. The status light, optocouplers and coil are done. The USB socket is KiCad's own footprint for that part.
+1. Check the remaining footprints against the makers' drawings. The status light and coil are done. The USB socket is KiCad's own footprint for that part.
 2. Try a bare board of each kind in a real case with a real rail connector.
 3. Export fabrication files with a parts list and placement file for assembly.
 4. On the first boards, measure what `sim/report.html` lists at its end.
@@ -836,14 +866,18 @@ One controller runs up to four circuits, so its failure opens all four at once. 
 ## Design decisions and open points
 
 - [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. An SMBJ28CA suppressor clamps at 45.4 V at its 13.3 A peak rating. The output transistors, input diode and 3.3 V converter are all rated 65 V or more, so the margin is wide.
-- [x] **Master switch and four channels:** Five BCX53 transistors, one as the master and one per channel, each channel with its own current limit. The master is on the controller and each channel's is on its module. These replace the protected switch chips chosen earlier, which came in packages that are hard to replace by hand.
+- [x] **Master switch and module switches:** One BCX53 transistor as the master, on the controller, and one on each module with its own current limit.
+- [x] **How many circuits:** 16. The first design had one command wire and one feedback wire for each circuit, which used up the rail's contacts at four. The chain needs four wires for any number. 16 is a limit set in the firmware and by the 3.3 V supply, the CAN messages and the trunk cable.
+- [x] **Isolated buttons:** No. The optocouplers were dropped, and the PRD's R8 changed, to fit the smaller case.
+- [x] **Protected switch chips:** Not used. They come in packages that are hard to replace by hand.
 - [ ] **Feedback contact:** Use the normally closed side of ABB’s CADP40-11 block, rated 600 V, so a broken wire shows as a fault. It fits the DP60: ABB’s [2020 catalogue](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf), its 2020 control catalogue and its 2011 brochure all list it for the DP20 to DP60 3- and 4-pole contactors. The documents that disagree are from 2007 and 2009. They list a CADP60-11 for this size, or none, and the later ones no longer mention that part. Some shops still describe the CADP40-11 as for 20 to 40 A only. Still to get from ABB: its size, and its minimum load, because R8 gives it only about 24 V and 5 mA and a contact made for heavier loads may not switch that reliably. ABB does not call it a mirror contact, so weld detection is likely but not guaranteed. No safety function depends on it.
 - [x] **Derating rule:** 80 percent for operating voltage, 60 percent for current and power.
-- [x] **Lowest trunk voltage:** At least 20 V at the box, up to 95 m on 22 AWG. See CAN and trunk wiring.
-- [x] **Box layout for four circuits:** Tracked outside this PRD, because it does not hold up the board. It must include a heat check.
+- [x] **Lowest trunk voltage:** At least 20 V at the box. The longest cable depends on the number of circuits: see the table in the PRD.
+- [ ] **Heat in the boxes:** Not calculated for any size.
 - [x] **Display supply and logic levels:** The Newhaven NHD-0420AZ-FSW-GBW-33V3 runs on 3.3 V and has an ordinary 2.54 mm pin row, so there is no ribbon and no level shifter. A small adapter board solders to its pins and turns its parallel interface into I2C.
 - [x] **Display temperature rating:** The display is an LCD, not an OLED. The 20 x 4 LCDs checked are rated to operate from -20 to +70 C and to be stored from -30 to +80 C, so they fall 5 C short of the box’s -25 C. Accepted: the display may be slow, unreadable or blank below -20 C. Chosen: Newhaven NHD-0420AZ-FSW-GBW-33V3.
-- [x] **Buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
+- [x] **Buttons:** Four buttons, one per line. Tap for automatic or forced off, hold 3 seconds for forced on.
+- [ ] **Fuses F4 and F5:** Ratings from distributors' listings, 0.2 A and 24 V, and 0.5 A and 15 V. Take F5 as 1206L050/15YR, because the 6 V version is below the 9.2 V that the clamp allows. Its drop with 16 modules still has to be measured.
 - [x] **Address switch or stored address:** No switch: the base unit gives each box a number, and the box stores it.
 - [x] **RS-485 footprint:** Left out.
 - [x] **Input clearance:** The 5 mm rule applies between the feedback wire and other circuits on the module. The exceptions are listed under safety and certification.

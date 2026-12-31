@@ -3,7 +3,8 @@
 #include <stdint.h>
 
 namespace ls {
-constexpr int CH = 4, BOXES = 4, COLS = 20, ROWS = 4, NAME = 20;
+// CH: circuits in the largest box. BTNS: buttons beside the display
+constexpr int CH = 16, BTNS = 4, BOXES = 4, COLS = 20, ROWS = 4, NAME = 20;
 
 inline int len(const char *s) {
   int n = 0;

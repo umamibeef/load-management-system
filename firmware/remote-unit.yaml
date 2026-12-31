@@ -6,8 +6,8 @@ esphome:
   name: lms-remote-unit
   project: { name: lms.remote_unit, version: "0.1.0" }
 i2c:
-  sda: GPIO5
-  scl: GPIO6
+  sda: GPIO4
+  scl: GPIO5
   frequency: 100kHz
   timeout: 13ms   # a metering chip may hold the clock for up to 10 ms
   scan: false

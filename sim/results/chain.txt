@@ -1,0 +1,17 @@
+what goes wrong | cases | caught | not caught, but harmless | MISSED | longest wrong output, frames
+no fault | 25 | 0 | 25 | 0 | 0
+loose shared contact | 792 | 792 | 0 | 0 | 0
+loose or shorted link | 792 | 761 | 31 | 0 | 0
+loose ALL OFF contact | 198 | 98 | 100 | 0 | 0
+module that ignores ALL OFF | 198 | 18 | 180 | 0 | 0
+module without power | 198 | 198 | 0 | 0 | 0
+missed clock pulses | 198 | 174 | 24 | 0 | 2
+command pin stuck | 1188 | 626 | 562 | 0 | 0
+state pin stuck | 3168 | 1616 | 1552 | 0 | 0
+driver stuck on | 198 | 109 | 89 | 0 | 3
+driver stuck off | 198 | 89 | 109 | 0 | 0
+shared wire shorted | 124 | 124 | 0 | 0 | 0
+ALL OFF wire shorted | 62 | 37 | 25 | 0 | 0
+read wire shorted | 62 | 62 | 0 | 0 | 0
+wrong number of modules | 105 | 105 | 0 | 0 | 0
+7506 cases, boxes of 1, 2, 3, 4, 8, 12, 16 modules, 0 missed

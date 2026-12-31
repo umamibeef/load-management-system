@@ -10,12 +10,15 @@ struct Unit {
   uint8_t serial[6] = {0};
   bool known = false, accepted = false;
   char name[CH + 1][NAME + 1];
-  bool follow[CH] = {true, true, true, true};
+  uint16_t follow = 0xFFFF;    // the circuits that follow the shed signal, a bit each
   uint8_t priority[CH] = {0};  // 0 comes first
   uint8_t size[CH] = {0};      // in 100 W, entered by a person. 0 = not entered
   bool online = false;
   uint32_t at = 0;
-  uint8_t cmd = 0, on = 0, modes = 0, status = 0, circuits = 0, faults = 0;
+  uint16_t cmd = 0, on = 0;
+  uint32_t modes = 0;
+  uint8_t status = 0, circuits = 0, faults = 0;
+  int say = 0;  // the next name to tell this box after it came back, CH + 1 = told them all
   int32_t volts10 = 0;
   int temp = 0;
   uint32_t test_day = 0;
@@ -66,7 +69,7 @@ class Base {
   bool contact = false;
   int hour = -1;
   uint32_t day = 0;
-  uint16_t permits = 0;
+  uint64_t permits = 0;  // 16 bits for each box
   bool shed = true;
   Queue<Frame, 64> tx;
   Queue<Event, 64> events;
@@ -92,6 +95,7 @@ class Base {
 
   // The sizes of the circuits that are on, in 100 W
   int32_t counted() const;
+  static constexpr int SAVE_MAX = 8 + BOXES * (13 + 2 * CH + (CH + 1) * NAME);
   int save(uint8_t *d) const;
   bool load(const uint8_t *d, int n);
 
@@ -109,7 +113,8 @@ class Base {
   // The steps of tick(), in order
   void read_signal_();
   void drop_silent_();
-  uint16_t fits_() const;
+  uint64_t fits_() const;
+  void take_box_(int n) { permits &= ~(0xFFFFull << (CH * n)); }
   void make_room_();
   void return_one_();
   void repeat_name_();
@@ -118,15 +123,16 @@ class Base {
   void hear_new_(const Frame &f);
   void hear_meter_(const Frame &f);
   void hear_state_(int n, const Frame &f);
+  void hear_switch_(int n, const Frame &f);
   void hear_name_(int n, const Frame &f);
 
   void event_(int b, uint8_t c, int ch, bool on) { events.push({(uint8_t) b, c, (uint8_t) ch, on}); }
 
   bool started_ = false, closed_ = false, raw_ = false, ready_ = false,
        change_ = false;  // change_: the permits must go out now
-  uint16_t room_ = 0;  // in an outage: the circuits that fit under the limit
+  uint64_t room_ = 0;  // in an outage: the circuits that fit under the limit
   uint8_t count_ = 0;
-  uint32_t closed_at_ = 0, raw_at_ = 0, sent_at_ = 0, step_at_ = 0, name_at_ = 0, waiting_at_ = 0, test_at_ = 0;
+  uint32_t closed_at_ = 0, raw_at_ = 0, sent_at_ = 0, step_at_ = 0, name_at_ = 0, say_at_ = 0, waiting_at_ = 0, test_at_ = 0;
   int name_i_ = 0;
   char part_[BOXES][CH + 1][22] = {};
 };

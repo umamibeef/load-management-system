@@ -4,9 +4,11 @@ How the switching module, with its built-in metering, is built. What it must do 
 
 ![A switching module in its case, pulled off the rail below three others](images/rail-add.jpg)
 
-A switching module (LMS-S) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy if its sensors are plugged in. They are optional: an empty sensor terminal reads about zero, because 4.7 k resistors hold the inputs at GND. Fit one module for each circuit, one to four.
+A switching module (LMS-S) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy if its sensors are plugged in. They are optional: an empty sensor terminal reads about zero, because 4.7 k resistors hold the inputs at GND. Fit one module for each circuit, up to 16.
 
 Each module sits in its own 17.8 mm case and clips onto the DIN rail below the controller. The connector in the rail gives it power, its command and its data. The only wires you connect are the eight for its own circuit. There is no address to set and no program to load.
+
+The metering parts can also be left off the board when it is made. Such a module switches in the same way, and the firmware finds out by itself.
 
 ![The board from above](images/switching-top.png)
 
@@ -14,14 +16,14 @@ Each module sits in its own 17.8 mm case and clips onto the DIN rail below the c
 
 | # | Requirement | How it is met |
 | --- | --- | --- |
-| 1 | One module per circuit, up to four | The connector in the rail joins them. Each takes its channel number, 0 to 3, from its place on the rail |
-| 2 | Switches one interface relay | A 24 V output with a current limit, on its own command wire. The controller's watchdog can cut the 24 V |
-| 3 | Reads the contactor's feedback contact | An isolated input on its own feedback wire |
+| 1 | One module per circuit, up to 16 | The connector in the rail joins them. Each takes its channel number, 0 to 15, from its place on the rail |
+| 2 | Switches one interface relay | A 24 V output with a current limit. It needs two command bits that agree, and ALL OFF overrides them. The controller's watchdog can cut the 24 V |
+| 3 | Reads the contactor's feedback contact | An isolated input, sent back with the module's state |
 | 4 | Current and voltage for each circuit, on any line | Each module has its own current sensor input and its own voltage input |
 | 5 | The board never touches line voltage, so it stays on the Class 2 side | See Isolation |
-| 6 | A metering fault cannot turn an output on or hold one on | The command does not go through the metering chips or I2C |
+| 6 | A metering fault cannot turn an output on or hold one on | The command does not go through the metering chip or I2C |
 | 7 | Based on proven circuits | See Circuit |
-| 8 | Repairable | 0805 parts, through-hole terminals. A case clips off the rail and opens without tools. The metering chip has no legs and a pad underneath, so replacing it takes hot air. The selector has 0.65 mm pin spacing |
+| 8 | Repairable | 0805 parts, through-hole terminals. A case clips off the rail and opens without tools. The metering chip has no legs and a pad underneath, so replacing it takes hot air. The other chips have legs 1.27 mm apart |
 | 9 | Works from -25 to +55 C in the box | The metering chip is rated -40 to +125 C. No temperature rating was found for the case, which is polycarbonate, UL 94 V-0 |
 | 10 | A wiring or setup mistake does no damage, and shows | See Wiring and setup mistakes |
 
@@ -54,38 +56,50 @@ The middle position of every terminal block is left empty, so a stray strand can
 
 - 24 V for its output and 24 V for its feedback contact, 3.3 V and GND.
 - The I2C data and clock wires, for metering.
-- One of the four command wires and one of the four feedback wires, picked by its number.
-- Contacts 15 and 16, where the number comes in from above and the next number goes out below.
+- Clock, latch and ALL OFF, which reach every module.
+- Contacts 15 and 16, where commands come in from above and go out below, and states come back up.
 
-## How a module gets its number
+## The chain
 
-Contacts 15 and 16 of the rail connector do not run straight through. Each slot's outgoing side meets the next slot's incoming side.
+Contacts 15 and 16 of the rail connector do not run straight through. Each slot's outgoing side meets the next slot's incoming side, so data passes from module to module.
 
-| Module | Number wires in (N0, N1) | Channel | I2C address |
-| --- | --- | --- | --- |
-| First, next to the controller | 0, 0 | 0 | 0x74 |
-| Second | 1, 0 | 1 | 0x75 |
-| Third | 1, 1 | 2 | 0x77 |
-| Fourth | 0, 1 | 3 | 0x76 |
+- **Commands:** U3, a 74HC595, holds the last 8 bits that went by when the latch rises. Three are used: ON_A, ON_B and METER_ON. The output turns on only with ON_A high and ON_B low.
+- **State:** U4, a 74HC165, reads the state of the module while the latch is low, and sends it up the rail ahead of the states from below. The table shows its 8 bits.
+- **Channel number:** the first module's state arrives first, so the order on the rail is the number. The first module is channel 0.
+- **End of the chain:** R20 pulls the last module's input to GND, so the controller reads zeros after the last module.
 
-- One inverter, U4, makes the next number from this one.
-- The same two wires set the metering chip's address and tell the selector, U3, which command and feedback wires to use.
-- R11 and R12 pull both wires to GND, so a loose contact reads as 0. `sim/numbering.py` tried every gap, missing module, loose contact and short. Every gap, missing module and loose contact either changes nothing or is caught by the firmware's count. N1 must not be pulled up instead, because a loose contact could then shift all four numbers unnoticed.
-- **No fifth module:** the two number wires only count to four, so a fifth would take number 0 again. It cannot connect, because the rail connectors fitted have at most four slots and the rail is cut to length. See Mechanical in the remote unit design.
+| Bit | Says |
+| --- | --- |
+| 1 | Always 1 |
+| 2 | Always 0 |
+| 3, 4 | ON_A and ON_B, as the module holds them |
+| 5 | Its output is on |
+| 6 | The contactor is closed. A broken feedback wire reads the same |
+| 7 | Its metering chip is connected |
+| 8 | Always 1 |
+
+The fixed bits tell a module from an empty slot, from a dead wire and from a stuck one.
+
+- **Every pass is checked.** Each module sends back the command it holds, so the controller sees a wrong one on the next pass, a millisecond later. An output takes at least 4 ms to follow, because R17 and C5 delay it.
+- **ALL OFF:** when this wire is high or loose, U3 lets go of its outputs. R12 then pulls ON_A low and R19 pulls ON_B high, which is off.
+- **When power arrives,** U3 may hold anything. ALL OFF is high until the controller has started and sent commands, so the output stays off.
+- **A dead module cuts off those below it.** The firmware then turns the whole box off.
+
+`sim/chain.py` breaks one thing at a time in boxes of 1 to 16 modules: every contact, clock pulse, chip pin and count. Of 7,506 cases none is missed, and no wrong command lasts long enough to switch an output.
 
 ## Circuit
 
-- **Output:** the same circuit that was simulated for the controller before the channels moved here. Q1 (BCX53-16) switches the 24 V, R14 and Q2 limit the current to 15 to 23 mA, and Q3 drives it from the command wire. The relay needs about 10 mA. R18 holds the output off when no command arrives. LED2, OUT, lights when it is on.
-- **Output check:** R19, R20 and R21 feed the output's voltage to a spare analog input of the metering chip, so the firmware can see an output that is on when it should not be.
-- **Feedback:** the contact switches about 7 mA at 24 V through R23 and the optocoupler U2. LED3, FB, lights when the contact is closed, which means the contactor is open. The controller filters the signal.
-- **Selector, U3:** a 74HC4052, an analog switch with two groups of four. One group picks the command wire and the other the feedback wire.
-- **Metering chip, U1:** Microchip MCP39F521. It speaks I2C itself and has two address pins, so the number wires set its address and four modules share the bus. It is wired as in the application circuit of its data sheet, without the optional crystal. The display board is at 0x27, so they do not clash.
+- **Output:** the same circuit that was simulated for the controller before the channels moved here. Q1 (BCX53-16) switches the 24 V, R14 and Q2 limit the current to 15 to 23 mA, and Q3 drives it. Q3's base comes from ON_A through R17, and its emitter goes to ON_B, so it conducts only when the two bits differ in the right direction. The relay needs about 10 mA. R18 holds the output off when no command arrives. LED2, OUT, lights when it is on.
+- **Output check:** R27, R28 and R29 feed the output's voltage to U4, so the firmware sees an output that is on when it should not be, or off when it should be on. It needs no metering parts.
+- **Feedback:** the contact switches about 7 mA at 24 V through R23 and the optocoupler U2. LED3, FB, lights when the contact is closed, which means the contactor is open. The firmware ignores bounce of up to 15 ms.
+- **Meter switch:** every metering chip has the same address, 0x74. Q4 and Q5 (BSS138) join one module's chip at a time to the I2C wires, on its METER_ON bit.
+- **Metering chip, U1:** Microchip MCP39F521. It speaks I2C itself. It is wired as in the application circuit of its data sheet, without the optional crystal. The display board is at 0x27, so they do not clash.
 - **Sensor inputs:** all four sensor wires have the same circuit: 10 k in series, 4.7 k to GND and a 10 nF filter. The chip sees about a third of the sensor's voltage: 108 mV from a 240 V circuit, 54 mV from a 120 V one, and 104 mV from a current sensor at its full rating. Neither wire of a sensor is joined to GND. Because both inputs are the same, their timing matches, and either one survives the other's wires.
 - **Current sensors:** 0.333 V types only. They read correctly up to 1.5 times their rating. Above that, the clamps at the chip start to add an error when hot, about 3 % at 2.5 times. Do not use current sensors with a current output, because there is no load resistor for them.
 - **Clamps at the chip:** the chip's sensor pins survive 2 V at most. A BAV199 on each, one diode each way to GND, holds them to about 1 V.
 - **Surge clamps:** one SMF4L43CA on each of the four sensor wires. They stay off at 24 V, so with the 10 k resistors the module survives trunk power on any sensor terminal.
-- **3.3 V clamp:** D5, an SMF5.0A, with its striped end on 3.3 V. The 3.3 V comes from the controller through its resettable fuse F4. LED1, ON, shows that it is there.
-- **Supply:** about 15 mA per module from the 3.3 V, including its lights.
+- **3.3 V clamp:** D5, an SMF5.0A, with its striped end on 3.3 V. The 3.3 V comes from the controller through its resettable fuse F5. LED1, ON, shows that it is there.
+- **Supply:** about 15 mA per module from the 3.3 V, including its lights. That is 240 mA for 16.
 
 ### Differences from the reference circuit
 
@@ -100,7 +114,7 @@ Contacts 15 and 16 of the rail connector do not run straight through. Each slot'
 
 `sim/metering_input.py` runs both inputs in ngspice. Every judged case passes: normal use, a grounded sensor, a 6 kV surge on the mains, 8 kV static, 28 V DC trunk power on any or all of the sensor terminals, sensor wires swapped, and each part failing one at a time. Every pin stays within 1.1 V, and its limit is 2 V. The clamps change the reading by less than 0.5 % up to 1.5 times the current sensor's rating, with a leaky part at 85 C. With 5 % capacitors the two inputs match in timing to 0.07 degrees, which is 0.2 % in watts at a power factor of 0.5, before calibration.
 
-The output is in `sim/transistors.py`, with the controller's master switch and four modules: the lowest and highest trunk voltage, -40 to 85 C, strong and weak transistors, shorts, and 75 single-part faults. All 19 checks pass. With the command and the watchdog both off, no single fault leaves the output on. `sim/miswired_channel.py` covers wrong orders of the four contactor wires. All results are in `sim/report.html`.
+The output is in `sim/transistors.py`, with the controller's master switch and 16 modules: the lowest and highest trunk voltage, -40 to 85 C, strong and weak transistors, shorts, and 86 single-part faults. All 17 checks pass. `sim/chain_output.py` adds every combination of the two command bits and a wrong command of 4 ms. `sim/chain.py` covers the chain. With the command and the watchdog both off, no single fault leaves the output on. `sim/miswired_channel.py` covers wrong orders of the four contactor wires. All results are in `sim/report.html`.
 
 - **Not covered:** line voltage reaching the sensor wires, through a failed sensor or a wiring mistake. That would destroy the board.
 - **Assumed:** how the BAV199 behaves at very small currents, the voltage sensor's output resistance (10 ohm) and the capacitance between its sides (100 pF).
@@ -113,18 +127,19 @@ The voltage sensor is specified at 1 %, from about 23 to 299 V, with a timing sh
 
 The controller runs all of this. A module has no program.
 
-- Run the bus at 100 kHz. At start-up, look for modules at 0x74, 0x75, 0x77 and 0x76.
-- **With n circuits set up, exactly modules 0 to n-1 must answer. If not, keep every output off and report which are missing.**
-- Read the output check from the metering chip's analog input. Above 1.5 V means on. If it is on with the command off, treat it as a failed output: stop the heartbeat and report it.
+- Run the chain once a millisecond, and I2C at 100 kHz. Connect one metering chip at a time.
+- **With n circuits set up, exactly n modules must answer. If not, keep every output off and report how many were found.**
+- If the output check is on with the command off, treat it as a failed output: stop the heartbeat and report it.
 - The chip can hold the I2C clock low for up to 10 ms while it works. Set the bus timeout longer than that, and never wait for it in the control loop.
 - Every message has a checksum. Discard a reading whose checksum is wrong.
 - Add up energy in the controller from the watts. The library for the Dr. Wattson board, which uses this chip, reports that the chip's own energy counters are wrong at any averaging setting but the default.
 - Power is measured in both directions. The chip's active power has no sign of its own: read bit 4 of the status register, SIGN_PA, where 1 is power used and 0 is power sent back. Amps have no sign.
 - During commissioning, negative watts mean that the current sensor or the voltage sensor is connected backwards, so report it. After that test has passed, negative watts are real reverse power: show and add them up separately.
 - Take part in the controller's wiring check: when channel N turns on, amps must rise on module N and on no other.
-- If a module stops answering while running, report it and mark its readings as missing. Its circuit keeps following commands, because those have their own wire.
+- If a module stops answering on the chain, turn every output off and lock the box until a restart. If only its metering chip stops answering, mark its readings as missing and keep switching.
+- If a metering chip never answered and no sensor was ever seen, take the module as one without metering parts and report nothing.
 
-### States of a module, as the controller sees it
+### States of a metering chip, as the controller sees it
 
 ```mermaid
 stateDiagram-v2
@@ -140,12 +155,12 @@ stateDiagram-v2
   Silent --> SetUp: next turn
 ```
 
-The modules take turns, about four times a second each. The three failed tries must be in a row. A silent module only loses its readings. Its circuit keeps switching.
+The chips take turns: four of them about four times a second each, 16 about once a second. The three failed tries must be in a row. A silent chip only loses its readings. Its circuit keeps switching.
 
 ## Mechanical
 
 - **Case:** Phoenix Contact BC 17,8, a stepped rail housing. It takes 17.8 mm of rail, is 89.7 mm across the rail and 62.2 mm deep. Modules sit directly below the controller, touching each other, and an end bracket below the last one stops them sliding.
-- **Board:** 84.3 x 51 mm in the outline Phoenix gives for this case, 1.2 mm thick, 2 layers, black solder mask, 60 parts. The case takes boards up to 1.5 mm. No screws.
+- **Board:** 84.3 x 51 mm in the outline Phoenix gives for this case, 1.2 mm thick, 2 layers, black solder mask, 68 parts. The case takes boards up to 1.5 mm. No screws.
 - **Lights:** ON, OUT and FB show through the clear lid.
 - **Fit:** checked in 3D in all nine box versions, with the case shape taken from the data sheet and its details approximate.
 
@@ -175,7 +190,7 @@ The rail connectors are listed in the remote unit design.
 | Sensor wires on COIL or FEEDBACK | 24 V reaches the sensor's output winding, which could overheat | No readings. Check the marks on the board before power is applied |
 | Current sensor on another circuit's wire | Amps follow the wrong circuit | The wiring check |
 | Two modules' wires swapped as complete sets | The wrong circuit is shed | Only by a person confirming which load goes off |
-| A gap between modules, or one missing | The numbers are wrong or one does not answer | The firmware's count. All outputs stay off |
+| A gap between modules, or one missing | The modules past the gap are not found | The firmware's count. All outputs stay off |
 
 The sensor rows and the wire orders were simulated. The others were worked out from the circuit, not tested.
 
@@ -214,25 +229,26 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 ## Open points
 
-1. **Space:** the voltage sensor and one module fit in the single-circuit box, the Bud NBF-32422. See the box drawing in the remote unit design. Two of each fit in the two-circuit box, the Bud NBF-32428. Four of each fit in the four-circuit box, the Bud NBF-32440.
-2. **Supply at the far end:** four modules and the display draw about 80 mA through fuse F4 on the controller. At F4's highest resistance, 4.4 ohm, that leaves about 2.95 V. The metering chip works to its specification from 2.7 V. Measure it with four modules.
-3. **Metering chip:** Dr. Wattson is the only open project found that uses it, and its schematic was not found. Try the chip on Microchip's ADM00686 demo board or a first module before ordering a batch.
-4. **Shared bus:** the display and the modules share the two data wires, so a fault there also stops the display. Shedding carries on.
-5. **Parts:** stock changes. Check it before ordering.
-6. **Fuse and approval:** the electrician or inspector confirms the voltage sensor's fuse and the installation.
-7. **Voltage sensor:** ask Magnelab for its operating temperature (this box needs -25 to +55 C), and whether its output counts as Class 2.
-8. **Two current sensors in parallel:** calculated, not tested. Check it on the bench with a load on L1 only, on L2 only, and on both.
-9. **Current sensor temperature:** the CTML-0350 is rated -20 to +55 C, but this box needs -25 C. Ask Continental about -25 C, or choose another current sensor. The box must also stay under +55 C at full load.
-10. **Terminal pins:** the board's holes for the Phoenix terminals are 1.3 mm. That size is assumed, because the drawing found does not give it. Try one terminal and one case on a bare board, and check which way round the three poles come out, before ordering a batch.
-11. **Feedback contact at low current:** ABB does not give the smallest load for the contactor's auxiliary contact at 24 V. The module puts about 7 mA through it. Ask ABB.
-12. **Case:** ask Phoenix for its temperature rating. The terminals and lids are sold in packs, so check the smallest quantity first.
-13. Nothing has been built or measured. The figures above are calculated or simulated.
+1. **Space:** the voltage sensor and one module fit in the single-circuit box, the Bud NBF-32422. See the box drawing in the remote unit design. Two of each fit in the two-circuit box, the Bud NBF-32428. Four of each fit in the four-circuit box, the Bud NBF-32440. No box has been drawn for more.
+2. **Supply at the far end:** 16 modules draw about 240 mA through fuse F5 on the controller and one contact of each rail connector. The metering chip works to its specification from 2.7 V. Measure the 3.3 V at the last of 16 modules.
+3. **Edges on a long rail:** clock and latch reach 16 modules over about 290 mm of rail. Look at them with an oscilloscope at the last module.
+4. **Metering chip:** Dr. Wattson is the only open project found that uses it, and its schematic was not found. Try the chip on Microchip's ADM00686 demo board or a first module before ordering a batch.
+5. **Shared bus:** the display and the modules share the two data wires, so a fault there also stops the display. Shedding carries on.
+6. **Parts:** stock changes. Check it before ordering.
+7. **Fuse and approval:** the electrician or inspector confirms the voltage sensor's fuse and the installation.
+8. **Voltage sensor:** ask Magnelab for its operating temperature (this box needs -25 to +55 C), and whether its output counts as Class 2.
+9. **Two current sensors in parallel:** calculated, not tested. Check it on the bench with a load on L1 only, on L2 only, and on both.
+10. **Current sensor temperature:** the CTML-0350 is rated -20 to +55 C, but this box needs -25 C. Ask Continental about -25 C, or choose another current sensor. The box must also stay under +55 C at full load.
+11. **Terminal pins:** the board's holes for the Phoenix terminals are 1.3 mm. That size is assumed, because the drawing found does not give it. Try one terminal and one case on a bare board, and check which way round the three poles come out, before ordering a batch.
+12. **Feedback contact at low current:** ABB does not give the smallest load for the contactor's auxiliary contact at 24 V. The module puts about 7 mA through it. Ask ABB.
+13. **Case:** ask Phoenix for its temperature rating. The terminals and lids are sold in packs, so check the smallest quantity first.
+14. Nothing has been built or measured. The figures above are calculated or simulated.
 
 ## Files
 
 All in `switching/`, except where a path is given.
 
-- `LMS-S.kicad_pro`: the KiCad project. [`LMS-S.pdf`](../switching/LMS-S.pdf) is the schematic printout: a block diagram, then a page each for the rail bus and channel number, the output and feedback, and the metering.
+- `LMS-S.kicad_pro`: the KiCad project. [`LMS-S.pdf`](../switching/LMS-S.pdf) is the schematic printout: a block diagram, then a page each for the rail bus and the chain, the output and feedback, and the metering.
 - `make_schematic.py` and `make_board.py` write the schematic and the board, and overwrite any edits made by hand.
 - `place_input.py` and `controller/place.cpp` find the places of the parts: the shortest connections with the fewest crossings, inside the board's outline. The result is in `placement.json`.
 - `parts.csv`: the parts on the board, written by `make_parts.py`.

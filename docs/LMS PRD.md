@@ -1,6 +1,6 @@
 # Load Management System (LMS): PRD
 
-Dec 30, 2026 · @Michel Kakulphimp
+Dec 31, 2026 · @Michel Kakulphimp
 
 This document says what the Load Management System (LMS) must do and why. How it is built is in the [remote unit design](Remote%20unit%20design.md) and the [switching module design](Switching%20module%20design.md).
 
@@ -25,7 +25,7 @@ What each part does when the grid fails and when it returns:
 | 24 V supply | Powers everything on the low-voltage side |
 | Trunk cables | One to each remote unit, with 24 V and CAN |
 | CAN network | Carries permits, states and readings |
-| Remote unit, LMS-R4 | A box that switches one to four circuits, placed where their cables run |
+| Remote unit, LMS-R | A box that switches 1 to 16 circuits, placed where their cables run |
 | Controller, LMS-C | Runs one remote unit |
 | Switching module, LMS-S | Switches one circuit, and meters it when sensors are plugged in |
 | Display board, LMS-D | Behind the display, on the front of the box. Shows the state and lets a person force a circuit on or off |
@@ -51,6 +51,7 @@ What each part does when the grid fails and when it returns:
 | CAN, shorted anywhere | Every remote unit opens its circuits after 3 seconds |
 | A controller, hung | Its outputs drop within 100 ms, by hardware |
 | One part of a switching module | It cannot hold its circuit on when both the command and the master switch are off |
+| The link between the controller and its modules, broken or shorted | Every circuit of that remote unit opens and stays open until the box restarts |
 | Display, buttons or metering | Switching carries on |
 
 ## Names
@@ -62,15 +63,16 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Load Management System | The whole system | LMS |
 | Shed signal | The dry contact that tells the base unit when to shed. Closed means that the circuits may be on |  |
 | Base unit | The one box that takes the shed signal and powers the remote units | LMS-B |
-| Remote unit 1, 2, 3... | A box with four channels, so it can switch up to four circuits. The base unit gives it its number, and a person can give it a name. | LMS-R4 |
+| Remote unit 1 to 4 | A box with one switching module for each of its circuits, up to 16. The base unit gives it its number, and a person can give it a name. | LMS-R |
 | Controller | The main board, one in each remote unit | LMS-C |
-| Switching module | The plug-in board that switches one circuit and can also meter it, one to four in each remote unit | LMS-S |
+| Switching module | The plug-in board that switches one circuit and can also meter it, 1 to 16 in each remote unit | LMS-S |
 | Display board | The small board behind the display | LMS-D |
 | Rail bus | The connection in the DIN rail that joins the controller to the switching modules |  |
 | Trunk cable | The cable that carries 24 V and CAN from the base unit to one remote unit. Each remote unit has its own. |  |
-| Channel 0 to 3 | Everything that belongs to one circuit: its switching module and its button. The module next to the controller is channel 0. |  |
-| Circuit 0 to 3 | The household circuit that the channel with the same number switches |  |
-| Button | The button beside the display that forces one circuit on or off through the controller |  |
+| Channel 0 to 15 | Everything that belongs to one circuit in a remote unit. The module next to the controller is channel 0, the one below it is channel 1, and so on. |  |
+| ALL OFF | The wire in the rail bus that turns every module off at once |  |
+| Circuit 0 to 15 | The household circuit that the channel with the same number switches |  |
+| Button | One of the four buttons beside the display. Each works on the line next to it |  |
 | Contactor | The part that opens and closes the circuit's own wires |  |
 | Interface relay | The small relay between a switching module and a contactor's coil |  |
 | Override switch | The switch inside the box that turns a contactor on without the controller |  |
@@ -109,8 +111,9 @@ Safety outranks every other requirement here. Where a requirement conflicts with
 | 240 V | 30 to 60 A | Both hots |
 | 240 V range or dryer with a neutral | 30 to 60 A | Both hots. The neutral passes through |
 
-- One remote unit must take one to four of these in any mix, each fully independent of the others.
-- One system must take up to four remote units, so up to 16 circuits.
+- One remote unit must take 1 to 16 of these in any mix, each fully independent of the others.
+- One system must take up to four remote units, so up to 64 circuits.
+- Most boxes will switch one or two circuits. A small box must not cost more, or be larger, because a large one is possible.
 - Our boards must never carry the circuit's current.
 - The installer must be able to cut the existing cable once, exactly where the box goes, with the supply side entering at the top and the load side leaving at the bottom, and no added cable.
 
@@ -202,7 +205,7 @@ In an outage the inverter may have room for some of the large loads, but not for
 | ID | The supply must | Why |
 | --- | --- | --- |
 | P1 | Be approved for Canada and marked Class 2, 24 V DC, within 5 percent | The low-voltage side needs no approval of its own only behind a Class 2 supply |
-| P2 | Give at least 60 W and no more than Class 2 allows | Four remote units on the longest cables take about 22 W. The rest is for the base unit and start-up |
+| P2 | Give at least 60 W and no more than Class 2 allows | Four remote units with 16 circuits each take about 34 W on the longest cables. The rest is for the base unit and start-up |
 | P3 | Be the only source of 24 V | Two in parallel could exceed the Class 2 limit |
 | P4 | Be fed from the side that stays powered in an outage | If it stops, every contactor opens |
 | P5 | Allow its negative to be connected to earth | B9 needs it |
@@ -212,13 +215,22 @@ In an outage the inverter may have room for some of the large loads, but not for
 | ID | Each cable must | Why |
 | --- | --- | --- |
 | T1 | Run from the base unit to one remote unit | There is no route for a cable from one box to the next |
-| T2 | Be up to 95 m long on 22 AWG, or up to 100 m on 20 AWG or thicker | At least 20 V must reach the box. Worst case: 22.8 V at the supply, 4.8 W at the box, copper at 50 C |
+| T2 | Be no longer than the table below allows | At least 20 V must reach the box, and CAN is simulated up to 100 m |
 | T3 | Have two twisted pairs, one for power and one for CAN, and a shield. The CAN pair must be 120 ohm | The wrong pair picks up noise and echoes |
 | T4 | Be rated for where it runs: outdoors, or in the ground | |
 | T5 | End in an M12 connector at the box | A box must unplug without tools |
 | T6 | Have its shield earthed at the base unit only | |
 
-If a cable splits, the shared part carries both boxes, so allow half the length.
+Longest cable, by the number of circuits in the box:
+
+| Circuits | Power at the box | 22 AWG | 20 AWG | 18 AWG or thicker |
+| --- | --- | --- | --- | --- |
+| Up to 4 | 4.8 W | 95 m | 100 m | 100 m |
+| 5 to 8 | 6.0 W | 75 m | 100 m | 100 m |
+| 9 to 12 | 7.3 W | 60 m | 100 m | 100 m |
+| 13 to 16 | 8.5 W | 50 m | 85 m | 100 m |
+
+Worst case: 22.8 V at the supply, every circuit on, copper at 50 C. If a cable splits, the shared part carries both boxes, so allow half the length.
 
 ## CAN network requirements
 
@@ -261,15 +273,16 @@ Simulated with `sim/can_star.py ways`, for ideal cables without loss, which is t
 
 ### Messages
 
-A message carries up to 8 bytes. A lower ID wins when two units start together, so the permit always goes first. N is the remote unit's number, 1 to 4, and C the channel, 0 to 3.
+A message carries up to 8 bytes. A lower ID wins when two units start together, so the permit always goes first. N is the remote unit's number, 1 to 4, and C the channel, 0 to 15.
 
 | ID | From | Message | How often |
 | --- | --- | --- | --- |
-| 0x010 | Base unit | Permit: counter, one bit for each circuit of every remote unit, state of the shed signal, which boxes are accepted | Once a second, and at every change |
+| 0x010 + N | Base unit | Permit for one remote unit: counter, one bit for each of its circuits, state of the shed signal, whether the box is accepted | Once a second, and at every change |
 | 0x100 + N | Remote unit | Alarm: a new fault, with its code | When it happens, then once a minute while it lasts |
-| 0x200 + N | Remote unit | State: each circuit's command, feedback and mode, 24 V level, temperature, counter | Once a second, and on a change |
-| 0x300 + 16N + C | Remote unit | Volts, amps and watts of one circuit | Once a second |
-| 0x400 + 16N + C | Remote unit | Energy of one circuit, and its power factor | Once a second |
+| 0x200 + N | Remote unit | State of the box: 24 V level, temperature, faults, number of circuits, counter | Once a second, and on a change |
+| 0x280 + N | Remote unit | State of the circuits: the command, feedback and mode of each | Once a second, and on a change |
+| 0x300 + 16N + C | Remote unit | Volts, amps and watts of one circuit | Once a second. Every 2 seconds in a box with more than 8 circuits |
+| 0x400 + 16N + C | Remote unit | Energy of one circuit, and its power factor | The same |
 | 0x500 + N | Base unit | Requests: master switch test, wiring check, number of circuits, restart, circuit mode, and reading or changing any setting | When needed |
 | 0x580 + N | Remote unit | Answer to a request: done or refused, and the value | In answer |
 | 0x600 + N | Base unit | Names, in three parts | When changed, at start-up, and one every 2 seconds in turn |
@@ -277,7 +290,7 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | 29-bit ID with the end of the serial number | New remote unit | “I am new”, with the full serial number | Every few seconds, at a random moment, until answered |
 | 0x7E0 | Base unit | “Serial number X, you are number N” | In answer |
 
-- **Load:** one permit, four states, 32 readings and two parts of names a second make 39 messages. At up to 2.7 ms each that is about 11 percent of the bus. Below about 30 percent, waiting times stay short.
+- **Load:** four boxes with 16 circuits each send 64 readings a second. With 4 permits, 8 states and two parts of names that makes 78 messages. At up to 2.7 ms each they fill about 21 percent of the bus. Below about 30 percent, waiting times stay short.
 - **How fast a shed is:** the base unit sends an extra permit at once when something changes, so a circuit goes off a few milliseconds later, plus the relay and contactor. The once-a-second rhythm only covers a lost message.
 - **Two units with the same number** would send the same ID with different contents and cause errors. The serial number in the answer prevents it, and a unit that sees its own ID from another unit stops sending and reports a fault.
 - **Software updates over CAN:** out of scope. At this speed 1 MB takes at least six minutes with nothing else on the bus. Use USB.
@@ -302,44 +315,48 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | ID | The remote unit must | Priority | How it is verified |
 | --- | --- | --- | --- |
 | R1 | Run from 10 to 28 V DC, survive reversed polarity, and clamp surges on the trunk to below 48 V | Must | Supply swept from 10 to 28 V with all outputs on. Leads reversed for one minute. Surge by analysis |
-| R2 | Draw no more than 200 mA at 24 V with all four outputs on and the display lit | Should | Current measured |
+| R2 | Draw no more than 200 mA at 24 V with four outputs on and the display lit, and no more than 400 mA with 16 | Should | Current measured |
 | R3 | Meet the CAN network requirements, and survive 24 V on either CAN wire | Must | 24 V applied to each CAN wire for one minute, then traffic resumes |
-| R4 | Drive four relays independently. A short on one output must be limited, must be reported, and must not disturb the others | Must | Each output shorted to GND in turn while the others stay on |
+| R4 | Drive the relay of each of its circuits independently, up to 16. A short on one output must be limited, must be reported, and must not disturb the others | Must | Each output shorted to GND in turn while the others stay on |
 | R5 | Keep an output on only while the firmware proves that it is running. All outputs must drop within 100 ms when it stops, and stay off during reset, start and programming | Must | Firmware stopped with its signal high, then low, and the time measured. Outputs watched through reset, start and an upload |
 | R6 | Pass each output through two switches in series: one for the circuit, and a master switch that only the watchdog hardware can hold on. No single failed part may turn an output on or keep it on | Must | Each switch shorted in turn on a test board. Failure review of the schematic |
 | R7 | Detect a failed output or master switch: at start, once a month on request, and whenever all outputs have been off for a while, at most once a day | Must | Each switch shorted in turn is reported and named correctly |
-| R8 | Read each contactor's feedback contact and each button through isolated inputs that put at least 5 mA through the contact and ignore bounce of up to 10 ms | Must | Each contact opened and closed at 10 and 28 V. Current measured |
-| R9 | Drive the display over a cable of up to 0.5 m | Must | 24 hours with four modules and no wrong character or reading |
-| R10 | Need no address setting. Boxes must be told apart by serial number, and modules by their place | Must | Three new boxes plugged in together get different numbers and keep them after a power cut. A missing module keeps every output off |
+| R8 | Put at least 5 mA through each contactor's feedback contact and each button, and ignore bounce of up to 10 ms. The feedback contacts must be read through isolated inputs. The buttons need none, because their wires stay in the low-voltage side of the box | Must | Each contact opened and closed at 10 and 28 V. Current measured |
+| R9 | Drive the display over a cable of up to 0.5 m | Must | 24 hours with 16 modules and no wrong character or reading |
+| R10 | Need no address setting. Boxes must be told apart by serial number, and modules by their place on the rail | Must | Three new boxes plugged in together get different numbers and keep them after a power cut. A missing module keeps every output off |
 | R11 | Be programmed over USB-C without the 24 V, and allow both at once with no current flowing from one into the other | Must | Firmware uploaded with USB only, then with both connected |
-| R12 | Show power, CAN activity, each button, and the box's overall state with lights | Should | Each light and state forced in turn |
+| R12 | Show power, CAN activity and the box's overall state with lights | Should | Each light and state forced in turn |
 | R13 | Work with the air in the box from -25 to +55 C, with parts rated at least -40 to +80 C, and report an estimate of the box temperature | Must | Parts list checked against data sheets. A night in a freezer |
 | R14 | Use parts at no more than 80 percent of rated voltage and 60 percent of rated current and power. Surge clamps are exempt from the voltage figure | Should | Parts list checked against the worst case in the schematic |
-| R15 | Clip onto one upright DIN rail in cases that connect through the rail, using no more than 143 mm of it with four modules | Must | Fitted in the box |
+| R15 | Clip onto one upright DIN rail in cases that connect through the rail, using no more than 125 mm of it with four modules and 340 mm with 16 | Must | Fitted in the box |
 | R16 | Take field wires of 22 to 16 AWG, and let the controller be removed without loosening a wire | Must | Both sizes fitted and pulled by hand |
 | R17 | Have no steady voltage above 36 V on any board | Must | Schematic review |
 | R18 | Work with Wi-Fi and Bluetooth off | Must | Every test run with the radio off |
 | R19 | Use the same controller, module and firmware in every remote unit, with nothing set by hand | Must | Two controllers swapped between boxes |
-| R20 | Work at 20 V at its trunk connector, and so at the end of the longest cable allowed | Must | One remote unit at full load through a resistance equal to 95 m of 22 AWG, from 22.8 V |
+| R20 | Work at 20 V at its trunk connector, and so at the end of the longest cable allowed | Must | Remote units with 4 and 16 modules at full load, from 22.8 V, each through a resistance equal to its longest 22 AWG cable |
 | R21 | Be repairable: every joint visible except under the metering chip, no part smaller than 0805 or SOT-23, no chip sockets, no ribbon cables, connectors through-hole, terminals and trunk fuse replaceable without soldering. Pins at least 0.95 mm apart, except on the USB socket and on chips made only finer, down to 0.5 mm. Only the metering chip may need hot air to replace | Must | The processor, one chip and one transistor replaced on a test board without damage |
 | R22 | Show the names given at the base unit, up to 20 characters, on the display and in every report | Must | A name changed at the base unit appears on the display, and passes to a replacement board |
+| R23 | Take 1 to 16 switching modules on one rail, and take more later without changing the controller | Must | Run with 1, 2, 4, 8 and 16 modules |
+| R24 | Check every command to its modules and every answer from them. A broken wire, a short or a wrong bit between them must not turn a circuit on, and must be reported | Must | Each rail contact opened and shorted in turn, at both ends of a row of 16 modules |
+| R25 | Be able to turn every module off with one wire of its own. A break in that wire must turn them off too | Must | The wire opened, then shorted to GND and to 3.3 V, with outputs on |
 
 ## Switching module requirements
 
 | ID | The switching module must |
 | --- | --- |
 | M1 | Serve one circuit, clip onto the rail below the controller, and connect to it through the rail |
-| M2 | Take its channel number, 0 to 3, from its place on the rail, with nothing to set and no program to load |
+| M2 | Take its channel number, 0 to 15, from its place on the rail, with nothing to set and no program to load |
 | M3 | Drive one interface relay from its own command, through a current limit, with the 24 V under the controller's master switch |
 | M4 | Read the contactor's feedback contact through an isolated input |
 | M5 | Measure volts, amps, watts and energy of its circuit when both sensors are plugged in, with power counted separately in each direction, for 120 V and 240 V, through sensors that keep it isolated from line voltage |
 | M6 | Keep switching when its metering fails. No metering fault may turn an output on or hold one on |
 | M7 | Survive 24 V on any sensor terminal and any order of its four contactor wires |
-| M8 | Show power, output, feedback and its channel number on its front, visible with the case closed |
+| M8 | Show power, output and feedback on its front, visible with the case closed, with room for a label with its channel number |
 | M9 | Be repairable by the same rules as R21 |
-| M10 | Switch its circuit in full with either sensor or both left out, with nothing to set and no fault reported |
+| M10 | Switch its circuit in full with either sensor or both left out, with nothing to set and no fault reported. The same must hold for a module built without its metering parts |
+| M11 | Keep its output off when it starts, when ALL OFF says so, and when its command is not a valid one |
 
-A box must have no slot for more modules than it has circuits, and never more than four.
+A box must have no more modules than circuits, and never more than 16. If one is missing or one too many is there, every output must stay off.
 
 ## Display and button requirements
 
@@ -347,7 +364,7 @@ A box must have no slot for more modules than it has circuits, and never more th
 | --- | --- |
 | D1 | Show each circuit's name, on or off, mode, and amps or watts, on a display of 4 lines of 20 characters |
 | D2 | Show a fault in place of a line until it is cleared, and the box's name and number at start-up |
-| D3 | Have one button for each circuit, beside its line: tap for automatic or forced off, hold 3 seconds for forced on |
+| D3 | Have four buttons, each beside its line. With up to four circuits, each button works on one of them: tap for automatic or forced off, hold 3 seconds for forced on |
 | D4 | Keep the box's weather rating around the display and buttons |
 | D5 | Keep the buttons working at -25 C. The display may go blank below -20 C |
 | D6 | Show the right text again within 3 seconds after its cable was loose or unplugged, however short the break |
@@ -357,6 +374,7 @@ A box must have no slot for more modules than it has circuits, and never more th
 | D10 | Use the whole home screen in a box with one or two circuits, because most boxes will have no more. One circuit must fill it, with its power in large digits. Two must share it, with their total in large digits |
 | D11 | Offer to take turns between the circuits, the total in large digits, and the graph. A fault or a press must bring the circuits back, and that press must not switch anything |
 | D12 | Show nothing in place of a reading on a circuit without sensors. `--` is for a reading that is missing. A total must only show when every circuit in the box has both sensors |
+| D13 | With more than four circuits, show three on each page and use the bottom button to turn the page. When nobody touches the buttons, the pages must turn by themselves. While a circuit has a fault, only the pages with faults may take turns |
 
 ## Firmware requirements
 
@@ -376,7 +394,7 @@ One firmware must serve every remote unit, and one the base unit. These rules ad
 
 ### Home screen
 
-The display must show one line per circuit, beside its button, and redraw within half a second of a change.
+The display must show one line per circuit, beside its button, and redraw within half a second of a change. With more than four circuits it must show them in pages of three, with the page number and the word “More” on the bottom line. A press that stops the pages from turning must not switch anything.
 
 | Part of the line | Must show |
 | --- | --- |
@@ -389,7 +407,6 @@ The display must show one line per circuit, beside its button, and redraw within
 | --- | --- |
 | Bar | On, in automatic. Full means the rating of the breaker |
 | `ON` | On, in automatic, on a circuit without a current sensor |
-| `ON` | The same, when there is no reading to draw |
 | `F-ON`, `F-OFF` | Forced on, forced off |
 | `SHED` | Off because of the shed signal, or waiting for its turn to come back |
 | `WAIT` | Resting after it opened. The reading must count down the seconds |
@@ -406,7 +423,7 @@ A fault of a circuit must alternate with its line. A fault of the whole box must
 
 | Press | On the home screen | In a menu |
 | --- | --- | --- |
-| Tap | Automatic or forced off | Choose the words beside the button |
+| Tap | Automatic or forced off. Next page, on the bottom button of a box with more than four circuits | Choose the words beside the button |
 | Hold | After 3 seconds, forced on | Bottom button: go back. `+` and `-`: run on, faster after 2 seconds |
 | Top and bottom together for 2 seconds | Open the menu | Nothing |
 
@@ -434,7 +451,7 @@ Every setting must be changeable at the remote unit and from the base unit, and 
 
 | Setting | Range | At first | Notes |
 | --- | --- | --- | --- |
-| Circuits | 0 to 4 | 0 | A change calls for a new wiring check of every circuit |
+| Circuits | 0 to 16 | 0 | A change calls for a new wiring check of every circuit |
 | Permit limit | 1 to 3 s | 3 s | Never longer |
 | Rest time | 30 to 600 s | 30 s | Never shorter |
 | Contactor | 200 to 2000 ms | 500 ms | How long a contactor may take before a mismatch is a fault |
@@ -452,12 +469,12 @@ Every setting must be changeable at the remote unit and from the base unit, and 
 | Low 24 V | 18.5 to 23.0 V | 19.0 V | Warning |
 | Too cold, too hot | -25 to 10 C, 30 to 55 C | -25 C, 55 C | Warnings |
 | Temp. adjust | -30 to +10 C | 0 C | Measured once on the bench |
-| Report every | 1 to 5 s | 1 s | Readings on CAN |
+| Report every | 1 to 5 s | 1 s | Readings on CAN. Never under 2 s with more than 8 circuits |
 
 | Setting of each circuit | Range | At first | Notes |
 | --- | --- | --- | --- |
 | Mode | automatic, forced off, forced on | automatic | Forced on is never saved |
-| Name | up to 20 characters | Circuit 0 to 3 | Kept by the base unit too |
+| Name | up to 20 characters | Circuit 0 to 15 | Kept by the base unit too |
 | Voltage | 120 or 240 V | 240 V | A change calls for a new wiring check |
 | Sensor rating | 5 to 200 A | 50 A | The same |
 | Breaker | 15 to 60 A | 40 A | Warns above 80 percent of it for a minute |
@@ -470,7 +487,7 @@ Every setting must be changeable at the remote unit and from the base unit, and 
 | Time between circuits | 5 to 60 s | 5 s |
 | Hour of the monthly test | 0 to 23 | 10 |
 | For each circuit: follows the shed signal | yes, no | yes |
-| For each circuit: priority | 1 to 16, 1 is first | In order of number |
+| For each circuit: priority | 1 to 64, 1 is first | In order of number |
 | For each circuit: size | none, or up to 25 kW | none |
 | Outage limit | none, or up to 50 kW | none: every circuit stays off |
 
@@ -479,6 +496,7 @@ Every setting must be changeable at the remote unit and from the base unit, and 
 | Fault | Raised when | Circuits |
 | --- | --- | --- |
 | Master switch stuck | The 24 V is there without proof of life, at start or in the test | All stay off until a restart |
+| Module link failed | A module stops answering, or an answer does not match its command | All stay off until a restart |
 | Output stuck on | An output has 24 V without a command | All stay off until a restart |
 | On, should be off | The contactor does not follow the command | Keep following commands. Stays listed until cleared |
 | Off, should be on | The same | The same |
@@ -490,7 +508,7 @@ Every setting must be changeable at the remote unit and from the base unit, and 
 | 24 V is too low | Below the limit for 2 seconds | No change |
 | Too hot or too cold | Outside the limits | No change |
 | Master test overdue | No passed test within the set time | No change |
-| Meter not answering | No reading for 5 seconds | No change |
+| Meter not answering | No reading for 5 seconds from a module that meters | No change |
 | Over 80% of breaker | For a minute | No change |
 | Power flows backward | More than 50 W, on a circuit where it is not expected | No change |
 | Wiring check failed | Any step of the check fails | That circuit stays off |
@@ -500,7 +518,7 @@ Every setting must be changeable at the remote unit and from the base unit, and 
 
 ### Verification
 
-Every rule above must have an automatic test that runs the firmware against a simulated box: button presses, cut cables, welded contactors, dead meters, wrong wiring and power cuts. All must pass before a version is loaded onto a board. The bench tests of the other requirements then repeat the important ones on real parts.
+Every rule above must have an automatic test that runs the firmware against a simulated box: button presses, cut cables, welded contactors, dead meters, lost modules, wrong wiring and power cuts. All must pass before a version is loaded onto a board. The bench tests of the other requirements then repeat the important ones on real parts.
 
 ## Line-voltage requirements
 
@@ -519,7 +537,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 
 | ID | The box must |
 | --- | --- |
-| X1 | Be no larger than its circuits need, in versions for one, two and four circuits |
+| X1 | Be no larger than its circuits need, in versions for one, two and four circuits. Larger ones, for up to 16, must follow the same rules |
 | X2 | Be weatherproof (NEMA 4X), for use outdoors out of direct sun, with the air inside from -25 to +55 C at full load |
 | X3 | Keep line voltage and low voltage apart with one straight, flame-rated partition. Low-voltage wires that start on the line side must run in a grounded steel duct |
 | X4 | Cover live terminals against touch with the door open |
@@ -535,7 +553,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 
 ## Required behaviours
 
-1. **Start:** every output must stay off until the self-test has passed, the right number of modules has answered, and a valid permit has arrived.
+1. **Start:** every output must stay off until the self-test has passed, the right number of modules has answered, the modules have been seen to obey ALL OFF, and a valid permit has arrived.
 2. **Permit:** after 3 seconds without a permit whose counter has moved, every output must drop, forced-on circuits included. A circuit that has opened must wait at least 30 seconds before it closes.
 3. **Proof of life:** the signal that keeps the outputs on must come from the main control loop, only while its own checks pass, and never from a timer that could outlive a crash.
 4. **Feedback:** each circuit's feedback must be compared with its command. A circuit that is on when it should be off, or off when it should be on, must be reported on CAN and the display.
@@ -568,4 +586,4 @@ Decisions that change the requirements:
 3. **One CAN bus or one port for each remote unit?** Separate ports keep a damaged cable from stopping every box.
 4. **Province:** it decides who may install this and how the box is approved.
 5. **Turning loads off by what is measured?** With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.
-6. **Values to confirm:** the 60 second wait (G4), the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2's 200 mA, and the CAN message list.
+6. **Values to confirm:** the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2's currents, and the CAN message list.

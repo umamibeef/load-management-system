@@ -37,7 +37,7 @@ enum BoxKey : uint8_t {
 };
 
 constexpr Def BOX_DEF[BOX_KEYS] = {
-    {"Circuits", "", 0, 4, 1, 0, F_NUM},         // confirmed by a person
+    {"Circuits", "", 0, CH, 1, 0, F_NUM},         // confirmed by a person
     {"Permit limit", "s", 1, 3, 1, 3, F_NUM},    // may only be made stricter than 3 s
     {"Rest time", "s", 30, 600, 10, 30, F_NUM},  // never below 30 s
     {"Hold to force", "s", 3, 10, 1, 3, F_NUM},
