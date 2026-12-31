@@ -2,9 +2,11 @@
 
 ![A two-circuit box with its door open](docs/images/front-box.jpg)
 
-Switches off large electric loads when the house needs the power for something else, and meters each one. A base unit reads the shed signal. Up to four remote units, each with its own cable, switch and meter up to four circuits each. Everything we build runs on 24 V DC, Class 2.
+In a power outage, the house runs from a battery through an inverter, and the inverter can only supply so much power. The LMS turns off large appliances such as the range and dryer so they do not overload it. It also meters each circuit.
 
-![The house with the grid on and in a power outage. In the outage the battery keeps the lights and fridge on, and the remote unit opens the contactor of the range or dryer. When the grid is back, circuits return one at a time](docs/images/power-outage.svg)
+A base unit reads the shed signal. Up to four remote units, each with its own cable, switch and meter up to four circuits each. Everything we build runs on 24 V DC, Class 2.
+
+![Three houses. With the grid on, everything runs. In an outage without the LMS, all the appliances load the inverter at once, it overloads and the house goes dark. In an outage with the LMS, the range and dryer are off, and the lights, television and fridge stay on](docs/images/why.svg)
 
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 

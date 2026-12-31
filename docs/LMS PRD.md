@@ -6,13 +6,17 @@ This document says what the Load Management System (LMS) must do and why. How it
 
 ## Purpose
 
-When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home that runs on a SolarEdge battery inverter during an outage and cannot carry its large appliances. The LMS must do this without anyone touching a breaker, and it must fail towards off.
+When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with a SolarEdge battery inverter. In an outage the inverter powers the whole house, and it can only supply so much. A range, a dryer and other large loads running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.
 
-![The house with the grid on and in a power outage. In the outage the battery keeps the lights and fridge on, and the remote unit opens the contactor of the range or dryer. When the grid is back, circuits return one at a time](images/power-outage.svg)
+![Three houses. With the grid on, everything runs. In an outage without the LMS, all the appliances load the inverter at once, it overloads and the house goes dark. In an outage with the LMS, the range and dryer are off, and the lights, television and fridge stay on](images/why.svg)
 
 ## The system
 
 ![A shed signal into the base unit, and a cable to each remote unit](images/trunk-star.svg)
+
+What each part does when the grid fails and when it returns:
+
+![The house with the grid on and in a power outage. In the outage the battery keeps the lights and fridge on, and the remote unit opens the contactor of the range or dryer. When the grid is back, circuits return one at a time](images/power-outage.svg)
 
 | Element | Purpose |
 | --- | --- |

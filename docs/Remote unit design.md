@@ -18,7 +18,7 @@ Next steps: order prototype boards, bring them up against the PRD's requirements
 
 ## The controller
 
-The controller is a small 24 V board that runs one remote unit of the Load Management System (LMS). It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
+The Load Management System (LMS) turns off large appliances in a power outage so they do not overload the inverter that powers the house. The controller is a small 24 V board that runs one remote unit. It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
 
 ![The controller in its case on the upright rail, with four metering modules below it and every plug fitted](images/rail-loaded.jpg)
 
