@@ -2,7 +2,7 @@
 
 Dec 30, 2026 · @Michel Kakulphimp
 
-This document says what the Load Shedder must do and why. How it is built is in the [remote unit design](Remote%20unit%20design.md) and the [circuit module design](metering/Circuit%20module%20design.md).
+This document says what the Load Shedder must do and why. How it is built is in the [remote unit design](Remote%20unit%20design.md) and the [metering module design](metering/Metering%20module%20design.md).
 
 ## Purpose
 
@@ -21,8 +21,8 @@ When a signal says so, the Load Shedder must turn off chosen circuits, and it mu
 | CAN network | Carries permits, states and readings |
 | Remote unit, LS-RU | A box that switches one to four circuits, placed where their cables run |
 | Controller, LS-RU-CTRL | Runs one remote unit |
-| Circuit module, LS-RU-METER | Switches and meters one circuit |
-| Door display and buttons, LS-RU-DISP | Show the state and let a person force a circuit on or off |
+| Metering module, LS-RU-METER | Switches and meters one circuit |
+| Display board, LS-RU-DISP | On the door, with the door buttons. Shows the state and lets a person force a circuit on or off |
 | Line-voltage parts | Contactors, interface relays, fuses, override switches and sensors |
 
 **How one shed must work**
@@ -30,7 +30,7 @@ When a signal says so, the Load Shedder must turn off chosen circuits, and it mu
 1. The shed signal's contact opens.
 2. The base unit clears the permits and sends them on CAN at once.
 3. The controller turns off each circuit's command.
-4. The circuit module turns off its 24 V output, and the interface relay opens.
+4. The metering module turns off its 24 V output, and the interface relay opens.
 5. The relay cuts the contactor's coil, and the contactor opens the circuit.
 6. The contactor's feedback contact and the metered amps confirm it, and the remote unit reports it to the base unit.
 
@@ -44,7 +44,7 @@ When a signal says so, the Load Shedder must turn off chosen circuits, and it mu
 | One trunk cable, broken or unplugged | That remote unit opens its circuits. The others carry on |
 | CAN, shorted anywhere | Every remote unit opens its circuits after 3 seconds |
 | A controller, hung | Its outputs drop within 100 ms, by hardware |
-| One part of a circuit module | It cannot hold its circuit on when both the command and the master switch are off |
+| One part of a metering module | It cannot hold its circuit on when both the command and the master switch are off |
 | Display, buttons or metering | Switching carries on |
 
 ## Names
@@ -58,12 +58,18 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Base unit | The one box that takes the shed signal and powers the remote units | LS-BU |
 | Remote unit 1, 2, 3... | A box with four channels, so it can switch up to four circuits. The base unit gives it its number, and a person can give it a name. | LS-RU |
 | Controller | The main board, one in each remote unit | LS-RU-CTRL |
-| Circuit module | The plug-in board that switches and meters one circuit, one to four in each remote unit | LS-RU-METER |
+| Metering module | The plug-in board that switches and meters one circuit, one to four in each remote unit | LS-RU-METER |
 | Display board | The small board behind the door display | LS-RU-DISP |
-| Rail bus | The connection in the DIN rail that joins the controller to the circuit modules |  |
+| Rail bus | The connection in the DIN rail that joins the controller to the metering modules |  |
 | Trunk cable | The cable that carries 24 V and CAN from the base unit to one remote unit. Each remote unit has its own. |  |
-| Channel 0 to 3 | Everything that belongs to one circuit: its circuit module and its door button. The module next to the controller is channel 0. |  |
+| Channel 0 to 3 | Everything that belongs to one circuit: its metering module and its door button. The module next to the controller is channel 0. |  |
 | Circuit 0 to 3 | The household circuit that the channel with the same number switches |  |
+| Door button | The button on the door that forces one circuit on or off through the controller |  |
+| Contactor | The part that opens and closes the circuit's own wires |  |
+| Interface relay | The small relay between a metering module and a contactor's coil |  |
+| Override switch | The switch inside the box that turns a contactor on without the controller |  |
+| Current sensor | The ring around a circuit's wire, one or two for each circuit |  |
+| Voltage sensor | The sealed transformer that gives the metering module a small copy of the circuit's voltage |  |
 
 - “Box” means only the enclosure.
 - Order codes and files use the short code and the revision, for example `LS-RU-CTRL rev B`. Serial numbers add three digits: `LS-RU-CTRL-B-001`.
@@ -288,9 +294,9 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | R21 | Be repairable: every joint visible except under the metering chip, no part smaller than 0805 or SOT-23, no chip sockets, no ribbon cables, connectors through-hole, terminals and trunk fuse replaceable without soldering. Pins at least 0.95 mm apart, except on the USB socket and on chips made only finer, down to 0.5 mm. Only the metering chip may need hot air to replace | Must | The processor, one chip and one transistor replaced on a test board without damage |
 | R22 | Show the names given at the base unit, up to 20 characters, on the display and in every report | Must | A name changed at the base unit appears on the display, and passes to a replacement board |
 
-## Circuit module requirements
+## Metering module requirements
 
-| ID | The circuit module must |
+| ID | The metering module must |
 | --- | --- |
 | M1 | Serve one circuit, clip onto the rail below the controller, and connect to it through the rail |
 | M2 | Take its channel number, 0 to 3, from its place on the rail, with nothing to set and no program to load |

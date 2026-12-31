@@ -26,7 +26,7 @@ for name,inst,p,ix,ends in D:
     V=[p[k:k+3] for k in range(0,len(p),3)]; ix=ix or list(range(len(V))); F=[ix[k:k+3] for k in range(0,len(ix),3)]
     if ends: key='WIRE '+name[:38]+' @%d,%d'%(ends[0][0],ends[0][1])
     elif inst: key=inst+' '+name[:30]
-    elif re.match('Controller$|Circuit module.*board$',name): key=name[:26]
+    elif re.match('Controller$|Metering module.*board$',name): key=name[:26]
     else:
         key=name[:34]+' #%d'%len(G) if not re.match('DIN rail,',name) else name[:20]
     g=G.setdefault(key,[[],[],ends,name]); o=len(g[0]); g[0].extend(V); g[1].extend([[a+o for a in t] for t in F])
@@ -44,7 +44,7 @@ def skip(a,b):
     if P('Nylon','Clear cover|Steel back'): return 1
     if P('push-on','^\\d+\\. |^Contactor'): return 1
     if P('Wiring duct','Wiring duct|Partition'): return 1
-    if P('^Circuit module|^Controller','^Circuit module|^Controller|^Bus|^(9|1\\d)\\. |^DIN rail') or P(' plug: ','^Controller|^(9|1\\d)\\. ') or P('^Bus','^DIN rail|^End bracket'): return 1   # a board inside its case, wires in their terminals, plugs in their sockets
+    if P('^Metering module|^Controller','^Metering module|^Controller|^Bus|^(9|1\\d)\\. |^DIN rail') or P(' plug: ','^Controller|^(9|1\\d)\\. ') or P('^Bus','^DIN rail|^End bracket'): return 1   # a board inside its case, wires in their terminals, plugs in their sockets
     if P('^Box','Clear door') or P('Partition|Wiring duct|Grommet',r'^(9|1\d)\. ') or P('^DIN rail,','file|Override|relay|KN-P4') or P('^Feedback','^Contactor'): return 1
     lo=r'^(9|1\d)\. '; hv=r'^[123]\. '
     if re.search(lo,A) and re.search(lo,B): return 1

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the KiCad schematic, project library and footprints for the circuit module, LS-RU-METER.
+"""Writes the KiCad schematic, project library and footprints for the metering module, LS-RU-METER.
 Uses the same helper as the controller, ../hardware/kisch.py. Stop running it once the schematic is edited by hand: it overwrites."""
 import os, re, shutil, subprocess, sys, tempfile
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, "../hardware")
@@ -94,7 +94,7 @@ for n, b in pr.lib.items():
     if not q: continue
     pads = set(re.findall(r'\(pad "([^"]+)"', open(f"LS-parts.pretty/{q[1]}.kicad_mod").read())); ps = {k for u in pins(b).values() for k in u}
     if ps ^ pads: print("PIN AND PAD MISMATCH", n, ps ^ pads)
-write(pr, "Load Shedder remote unit: circuit module")
+write(pr, "Load Shedder remote unit: metering module")
 if not os.path.exists("LS-RU-METER.kicad_pro"): open("LS-RU-METER.kicad_pro", "w").write('{"meta": {"filename": "LS-RU-METER.kicad_pro", "version": 1}}\n')
 
 # ---------------------------------------------------------------- check KiCad reads the same circuit that was intended

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every way to mix up the four wires from the contactor to a circuit module. Run: python3 miswired_channel.py
+"""Every way to mix up the four wires from the contactor to a metering module. Run: python3 miswired_channel.py
 The wires are the interface relay's A1 and A2, and the two ends of the contactor's normally closed feedback contact. They go to COIL (OUT, GND) and FEEDBACK (COM, which is 24 V, and FB).
 For each of the 24 orders this works out what the relay and the contactor do with the output off and on, and whether the firmware's wiring check notices.
 ASSUMED: the relay's coil side is 24 V, about 9 mA, works from 18.5 V, drops out below 4 V and conducts only from A1 to A2. The contactor follows it at once."""

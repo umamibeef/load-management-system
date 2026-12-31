@@ -1,4 +1,4 @@
-"""Builds the circuit module: parts, printing, tracks and copper areas. Run with KiCad's own Python:
+"""Builds the metering module: parts, printing, tracks and copper areas. Run with KiCad's own Python:
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 make_board.py
 Overwrites LS-RU-METER.kicad_pcb. The tracks are in tracks.json; if parts move, route again (add the word bare to leave the tracks out)."""
 import json, math, os, re, subprocess, sys, tempfile
@@ -58,7 +58,7 @@ def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
 FX, FY, FW, FH = 38.3, 1.4, 15.2, 9.6      # the label is on the back, where there are no parts
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.B_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
 bw = lambda t, x, y, z: word(t, FX+FW-x, y, z, left=True, layer=pcbnew.B_SilkS)
-bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("CIRCUIT MODULE", 1, FY+3.7, 1); bw("REV D  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.8, FW-2, 1.8, pcbnew.B_SilkS)
+bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("METERING MODULE", 1, FY+3.7, 1); bw("REV D  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.8, FW-2, 1.8, pcbnew.B_SilkS)
 # ---- tracks and the GND areas, which fill both sides
 NET = lambda n: next(k for k in (str(q) for q in bd.GetNetsByName()) if k.split("/")[-1] == n)
 # drawn by hand: the output transistor's cooling area on both sides, the two 24 V feeds, and the feedback wire

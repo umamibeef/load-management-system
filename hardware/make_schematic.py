@@ -163,7 +163,7 @@ n_ref["Q"] = 6
 
 # ================================================================ outputs
 s = Sheet(pr, "outputs", "Outputs", "A3")
-s.text("MASTER SWITCH: on only while the watchdog sees the heartbeat. Feeds the outputs of all the circuit modules.", 4, 4)
+s.text("MASTER SWITCH: on only while the watchdog sees the heartbeat. Feeds the outputs of all the metering modules.", 4, 4)
 ox, oy = 14, 12
 s.pw("+24V", ox, oy-1); s.wire((ox, oy-1), (ox, oy+1.5)); s.wire((ox, oy), (ox+6, oy), (ox+6, oy+.5))
 s.place("Q1", "BCX53-16", ox+1, oy+3.5, {"3": "+24V", "1": "MASTER_B", "2": "MASTER"}, rot=180, quiet="312", tpos=((-7, -.6), (-7, .4)))
@@ -224,8 +224,8 @@ for k in range(4): inp(k, 12 + 50*(k % 2), 44 + 20*(k//2))
 
 # ================================================================ address, display, metering
 s = Sheet(pr, "lid", "Display", "A4")
-n_ref.update(C=30, R=89)   # numbers of parts that moved to the circuit modules are not used again
-s.text("DISPLAY AND CIRCUIT MODULES: share one protected supply and one pair of wires.", 4, 34)
+n_ref.update(C=30, R=89)   # numbers of parts that moved to the metering modules are not used again
+s.text("DISPLAY AND METERING MODULES: share one protected supply and one pair of wires.", 4, 34)
 two(s, "PTC_0A2", 10, 44, "+3V3", "LID_3V3", ref="F4"); two(s, "C_0805", 18, 44, "LID_3V3", "GND", "100n"); two(s, "R_0805", 26, 44, "+3V3", "SDA", "4.7k"); two(s, "R_0805", 34, 44, "+3V3", "SCL", "4.7k")
 s.place("D10", "USBLC6-2SC6", 48, 44, {"1": "SDA", "6": "SDA", "3": "SCL", "4": "SCL", "2": "GND", "5": "+3V3"}, tpos=((3, -3), (3, -2.1)))
 s.place("J4", "KK_4", 68, 44, {"1": "LID_3V3", "2": "GND", "3": "SDA", "4": "SCL"}, val="Display", tpos=((-1, -3), (-1, -2.1)), quiet="2"); s.wire((66, 44), (60, 44), (60, 48)); s.pw("GND", 60, 48)

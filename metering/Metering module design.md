@@ -1,10 +1,10 @@
-# Load Shedder circuit module: design
+# Load Shedder metering module: design
 
-How the circuit module is built. What it must do is in the [PRD](../Load%20Shedder%20PRD.md).
+How the metering module is built. What it must do is in the [PRD](../Load%20Shedder%20PRD.md).
 
-![A circuit module in 3D](../images/metering-3d.png)
+![A metering module in 3D](../images/metering-3d.png)
 
-A circuit module (LS-RU-METER) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy. Fit one module for each circuit, one to four.
+A metering module (LS-RU-METER) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy. Fit one module for each circuit, one to four.
 
 Each module sits in its own 17.8 mm case and clips onto the DIN rail below the controller. The connector in the rail gives it power, its command and its data. The only wires you connect are the eight for its own circuit. There is no address to set and no program to load.
 
@@ -17,7 +17,7 @@ Each module sits in its own 17.8 mm case and clips onto the DIN rail below the c
 | 1 | One module per circuit, up to four | The connector in the rail joins them. Each takes its channel number, 0 to 3, from its place on the rail |
 | 2 | Switches one interface relay | A 24 V output with a current limit, on its own command wire. The controller's watchdog can cut the 24 V |
 | 3 | Reads the contactor's feedback contact | An isolated input on its own feedback wire |
-| 4 | Current and voltage for each circuit, on any line | Each module has its own CT input and its own voltage input |
+| 4 | Current and voltage for each circuit, on any line | Each module has its own current sensor input and its own voltage input |
 | 5 | The board never touches line voltage, so it stays on the Class 2 side | See Isolation |
 | 6 | A metering fault cannot turn an output on or hold one on | The command does not go through the metering chips or I2C |
 | 7 | Based on proven circuits | See Circuit |
@@ -30,7 +30,7 @@ Each module sits in its own 17.8 mm case and clips onto the DIN rail below the c
 - **Voltage:** each circuit has its own voltage sensor in the line-voltage compartment, a sealed transformer that gives 0.333 V for 230 V. Its input side connects to that circuit through a fuse. Only the 0.333 V output comes to the board.
 - **Certification:** the sensor is a UL Recognized component, tested at 2,500 V RMS between its two sides. Nothing found says that its output counts as Class 2. Confirm this with Magnelab and with whoever approves the box. If the answer is no, a listed Class 2 transformer such as the TR40VA040 is the fallback, and R1 to R4 and C1 and C2 go back to 100 k, 1 k and 33 nF.
 - **Fuse:** use the fused tap that already feeds the circuit's contactor coil if the fuse suits the sensor's 14 AWG leads. Otherwise give the sensor its own fuse.
-- **Current:** a CT goes around each circuit's insulated wire. Only its 0.333 V output comes to the board.
+- **Current:** a current sensor goes around each circuit's insulated wire. Only its 0.333 V output comes to the board.
 - **Wiring:** keep the sensor outputs apart from line-voltage wiring, or use line-rated insulation where they share a compartment.
 - **Output:** it drives the 24 V coil of a PLC-RSC-24DC/21 interface relay, which is tested at 4 kV between coil and contact.
 - **Feedback:** the wires go to a separate auxiliary contact on the contactor. They pass through the line-voltage compartment, so use line-rated insulation. On the board they keep 5 mm from other circuits. The exceptions are their own 24 V supply and the far side of the optocoupler, 4.3 mm away because of the part's size.
@@ -43,7 +43,7 @@ The rail stands upright, so a module lies on its side: sensors at the left end, 
 | Ref | Part | Connections |
 | --- | --- | --- |
 | J1 VOLTAGE | Phoenix MKDSO 2,5/3-R, 2854092, upper step, left end | + (white) and − (black) from the voltage sensor |
-| J2 CURRENT | The same, lower step, left end | + and − from the CT |
+| J2 CURRENT | The same, lower step, left end | + and − from the current sensor |
 | J3 COIL | Phoenix MKDSO 2,5/3-L, 2854102, upper step, right end | OUT to the interface relay's A1, GND to its A2 |
 | J4 FEEDBACK | The same, lower step, right end | COM to one side of the contactor's normally closed auxiliary contact, FB to the other. COM is 24 V that the module supplies, so never connect a supply to it |
 | J5 | 2 x 9 pin header, 2.54 mm, right angle | Goes into the connector in the rail |
@@ -80,8 +80,8 @@ Contacts 15 and 16 of the rail connector do not run straight through. Each slot'
 - **Feedback:** the contact switches about 7 mA at 24 V through R23 and the optocoupler U2. LED3, FB, lights when the contact is closed, which means the contactor is open. The controller filters the signal.
 - **Selector, U3:** a 74HC4052, an analog switch with two groups of four. One group picks the command wire and the other the feedback wire.
 - **Metering chip, U1:** Microchip MCP39F521. It speaks I2C itself and has two address pins, so the number wires set its address and four modules share the bus. It is wired as in the application circuit of its data sheet, without the optional crystal. The display board is at 0x21, so they do not clash.
-- **Sensor inputs:** all four sensor wires have the same circuit: 10 k in series, 4.7 k to GND and a 10 nF filter. The chip sees about a third of the sensor's voltage: 108 mV from a 240 V circuit, 54 mV from a 120 V one, and 104 mV from a CT at its full rating. Neither wire of a sensor is joined to GND. Because both inputs are the same, their timing matches, and either one survives the other's wires.
-- **CTs:** 0.333 V types only. They read correctly up to 1.5 times their rating. Above that, the clamps at the chip start to add an error when hot, about 3 % at 2.5 times. Do not use CTs with a current output, because there is no load resistor for them.
+- **Sensor inputs:** all four sensor wires have the same circuit: 10 k in series, 4.7 k to GND and a 10 nF filter. The chip sees about a third of the sensor's voltage: 108 mV from a 240 V circuit, 54 mV from a 120 V one, and 104 mV from a current sensor at its full rating. Neither wire of a sensor is joined to GND. Because both inputs are the same, their timing matches, and either one survives the other's wires.
+- **Current sensors:** 0.333 V types only. They read correctly up to 1.5 times their rating. Above that, the clamps at the chip start to add an error when hot, about 3 % at 2.5 times. Do not use current sensors with a current output, because there is no load resistor for them.
 - **Clamps at the chip:** the chip's sensor pins survive 2 V at most. A BAV199 on each, one diode each way to GND, holds them to about 1 V.
 - **Surge clamps:** one SMF4L43CA on each of the four sensor wires. They stay off at 24 V, so with the 10 k resistors the module survives trunk power on any sensor terminal.
 - **3.3 V clamp:** D5, an SMF5.0A. The 3.3 V comes from the controller through its resettable fuse F4. LED1, ON, shows that it is there.
@@ -98,7 +98,7 @@ Contacts 15 and 16 of the rail connector do not run straight through. Each slot'
 
 ## Simulation
 
-`sim/metering_input.py` runs both inputs in ngspice. Every judged case passes: normal use, a grounded sensor, a 6 kV surge on the mains, 8 kV static, 28 V DC trunk power on any or all of the sensor terminals, sensor wires swapped, and each part failing one at a time. Every pin stays within 1.1 V, and its limit is 2 V. The clamps change the reading by less than 0.5 % up to 1.5 times the CT's rating, with a leaky part at 85 C. With 5 % capacitors the two inputs match in timing to 0.07 degrees, which is 0.2 % in watts at a power factor of 0.5, before calibration.
+`sim/metering_input.py` runs both inputs in ngspice. Every judged case passes: normal use, a grounded sensor, a 6 kV surge on the mains, 8 kV static, 28 V DC trunk power on any or all of the sensor terminals, sensor wires swapped, and each part failing one at a time. Every pin stays within 1.1 V, and its limit is 2 V. The clamps change the reading by less than 0.5 % up to 1.5 times the current sensor's rating, with a leaky part at 85 C. With 5 % capacitors the two inputs match in timing to 0.07 degrees, which is 0.2 % in watts at a power factor of 0.5, before calibration.
 
 The output is in `sim/transistors.py`, with the controller's master switch and four modules: the lowest and highest trunk voltage, -40 to 85 C, strong and weak transistors, shorts, and 75 single-part faults. All 19 checks pass. With the command and the watchdog both off, no single fault leaves the output on. `sim/miswired_channel.py` covers wrong orders of the four contactor wires. All results are in `sim/report.html`.
 
@@ -120,7 +120,7 @@ The controller runs all of this. A module has no program.
 - Every message has a checksum. Discard a reading whose checksum is wrong.
 - Add up energy in the controller from the watts. The library for the Dr. Wattson board, which uses this chip, reports that the chip's own energy counters are wrong at any averaging setting but the default.
 - Power is measured in both directions. The chip's active power has no sign of its own: read bit 4 of the status register, SIGN_PA, where 1 is power used and 0 is power sent back. Amps have no sign.
-- During commissioning, negative watts mean that the CT or the voltage sensor is connected backwards, so report it. After that test has passed, negative watts are real reverse power: show and add them up separately.
+- During commissioning, negative watts mean that the current sensor or the voltage sensor is connected backwards, so report it. After that test has passed, negative watts are real reverse power: show and add them up separately.
 - Take part in the controller's wiring check: when channel N turns on, amps must rise on module N and on no other.
 - If a module stops answering while running, report it and mark its readings as missing. Its circuit keeps following commands, because those have their own wire.
 
@@ -171,15 +171,15 @@ The sensor rows and the wire orders were simulated. The others were worked out f
 
 - **Tap before the contactor:** the coil and the voltage sensor connect on the breaker side, so volts still read while the circuit is shed.
 - **240 V:** both hot wires are live, so each tap has a fuse. On a 120 V circuit only the hot tap has one. Never fuse the neutral.
-- **CT:** each one goes around one hot wire only. Around both hots, or hot and neutral together, it reads close to zero.
-- **Range or dryer with a neutral:** these also use 120 V inside, so L1 and L2 carry different currents. Use two CTs of the same part number and rating: one on L1 with its "Label Toward Source" side facing the breaker, one on L2 with that side facing the load. Join white to white and black to black in two lever connectors, then run one pair to CURRENT + and −. [Continental allows this](https://ctlsys.com/support/paralleling_current_transformers/) and says the effect on accuracy is negligible.
-  - Why: L1 and L2 currents flow in opposite directions, so turning one CT around makes both read the same way.
+- **Current sensor:** each one goes around one hot wire only. Around both hots, or hot and neutral together, it reads close to zero.
+- **Range or dryer with a neutral:** these also use 120 V inside, so L1 and L2 carry different currents. Use two current sensors of the same part number and rating: one on L1 with its "Label Toward Source" side facing the breaker, one on L2 with that side facing the load. Join white to white and black to black in two lever connectors, then run one pair to CURRENT + and −. [Continental allows this](https://ctlsys.com/support/paralleling_current_transformers/) and says the effect on accuracy is negligible.
+  - Why: L1 and L2 currents flow in opposite directions, so turning one current sensor around makes both read the same way.
 
     ![How the two current sensors connect](../images/two-current-sensors.png)
   - The board then sees the average of the two currents. Times the L1 to L2 voltage, that is the total power, including the 120 V parts. No change to the board, its scaling or its channel count.
   - The extra error is at most about half the percentage difference between the L1 and L2 voltages. If they differ by 2 %, that is about 1 %.
   - The amps shown are the average of L1 and L2, not the higher one.
-  - If one CT comes loose or faces the wrong way, the reading is wrong with no fault reported. At commissioning, compare it with a clamp meter on each hot.
+  - If one current sensor comes loose or faces the wrong way, the reading is wrong with no fault reported. At commissioning, compare it with a clamp meter on each hot.
 - **Low-voltage wires on the line side:** the sensor outputs and the feedback pair start there. They go into a lidded steel duct that passes through the partition. Voltage and current pairs share the duct but are never joined. Only the two current sensors of one 240 V circuit are joined, in their own connectors.
 - **Polarity:** if the watts read negative, swap the two CURRENT wires.
 
@@ -202,8 +202,8 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 5. **Parts:** stock changes. Check it before ordering.
 6. **Fuse and approval:** the electrician or inspector confirms the voltage sensor's fuse and the installation.
 7. **Voltage sensor:** ask Magnelab for its operating temperature (this box needs -25 to +55 C), and whether its output counts as Class 2.
-8. **Two CTs in parallel:** calculated, not tested. Check it on the bench with a load on L1 only, on L2 only, and on both.
-9. **Current sensor temperature:** the CTML-0350 is rated -20 to +55 C, but this box needs -25 C. Ask Continental about -25 C, or choose another CT. The box must also stay under +55 C at full load.
+8. **Two current sensors in parallel:** calculated, not tested. Check it on the bench with a load on L1 only, on L2 only, and on both.
+9. **Current sensor temperature:** the CTML-0350 is rated -20 to +55 C, but this box needs -25 C. Ask Continental about -25 C, or choose another current sensor. The box must also stay under +55 C at full load.
 10. **Terminal pins:** the board's holes for the Phoenix terminals are 1.3 mm. That size is assumed, because the drawing found does not give it. Try one terminal and one case on a bare board, and check which way round the three poles come out, before ordering a batch.
 11. **Feedback contact at low current:** ABB does not give the smallest load for the contactor's auxiliary contact at 24 V. The module puts about 7 mA through it. Ask ABB.
 12. **Case:** ask Phoenix for its temperature rating. The terminals and lids are sold in packs, so check the smallest quantity first.

@@ -1,4 +1,4 @@
-// Places the parts of the circuit module by simulated annealing: shortest weighted ratsnest, fewest crossings, no overlaps, parts in line.
+// Places the parts of the metering module by simulated annealing: shortest weighted ratsnest, fewest crossings, no overlaps, parts in line.
 // Build: clang++ -O3 -std=c++17 place.cpp -o place      Run: place input.txt seed seconds > placement.json
 #include <algorithm>
 #include <array>
