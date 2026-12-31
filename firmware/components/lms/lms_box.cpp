@@ -95,8 +95,12 @@ int Box::first_fault(int ch) const {
 }
 
 int Box::rest_left(int ch) const {
-  uint32_t a = now - opened_[ch], r = (uint32_t) set[K_REST] * 1000;
-  return a >= r ? 0 : (int) ((r - a + 999) / 1000);
+  const uint32_t a = now - opened_[ch], r = (uint32_t) set[K_REST] * 1000, b = now - last_on_;
+  uint32_t left = a >= r ? 0 : r - a;
+  if (mode[ch] == M_AUTO && last_on_ && b < APART_MS && APART_MS - b > left) {
+    left = APART_MS - b;  // after a cut every rest ends together, but the loads must not start together
+  }
+  return (int) ((left + 999) / 1000);
 }
 
 Why Box::why(int ch) const {
@@ -459,7 +463,9 @@ bool Box::switch_circuits_(bool run, bool acc) {
       changed_[c] = now;
       short_[c] = wrong_[c] = 0;
       sent_state_ = 0;
-      if (!want) {
+      if (want) {
+        last_on_ = mark(now);
+      } else {
         opened_[c] = now;
       }
     }

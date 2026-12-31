@@ -223,6 +223,7 @@ void Base::hear_state_(int n, const Frame &f) {
   u.at = now;
   if (!u.online) {
     u.online = true;
+    u.back = now;
     event_(n + 1, EV_ONLINE, 0, true);
     u.say = 0;
   }
@@ -396,7 +397,8 @@ void Base::drop_silent_() {
   }
 }
 
-// Circuits return one at a time, by priority. In an outage only those that fit
+// Circuits return one at a time, by priority. In an outage only those that fit. A box that was away rests its circuits for
+// 30 seconds, so permits given sooner would let them return in the wrong order
 void Base::return_one_() {
   const bool settled = now - closed_at_ >= (uint32_t) wait_s * 1000, outage = shed || wait_left();
   if (settled && (!shed || limit)) {
@@ -408,7 +410,8 @@ void Base::return_one_() {
       for (int c = 0; c < CH; c++) {
         const Unit &u = box[n];
         const int i = CH * n + c;
-        if (permits >> i & 1 || !u.accepted || !u.online || c >= u.circuits || (u.follow >> c & 1 && outage && !(shed && settled && room_ >> i & 1))) {
+        if (permits >> i & 1 || !u.accepted || !u.online || now - u.back < 30000 || c >= u.circuits ||
+            (u.follow >> c & 1 && outage && !(shed && settled && room_ >> i & 1))) {
           continue;
         }
         if (u.priority[c] < rank) {

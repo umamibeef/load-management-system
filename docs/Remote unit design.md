@@ -12,7 +12,7 @@ How the remote unit is built, what has been checked and what is still open. What
 | Display board | Not designed |
 | Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Sockets, fuses and box not designed |
 | 24 V supply, trunk cable, buttons | Exact parts not picked |
-| Firmware | Written, and compiles for both units. 71 tests pass on a computer. Not run on a board |
+| Firmware | Written, and compiles for both units. 72 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -251,7 +251,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 71 tests against the pretend house in about 20 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 72 tests against the pretend house in about 20 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -267,6 +267,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 - the base unit's page: every setting read and changed by name, and the history pages in both directions
 - a new box, a replacement, the monthly test, and requests over CAN
 - a power cut at each of the 512 bytes of a save
+- circuits that return 5 seconds apart after a power cut, lost messages or a hang
 
 **Not covered:** the files that touch the ESP32. They compile, but the tests do not run them. Timing, the CAN controller, the real metering chip, the display and flash need a board.
 
@@ -304,7 +305,7 @@ Check these on the board before relying on it:
 How the firmware meets the PRD's required behaviours with this hardware.
 
 1. **Start-up:** Every output stays off until a self-test passes, the modules have been counted and have obeyed ALL OFF, the control loop is running, the heartbeat is toggling, and a valid permit message has arrived from the base unit. The self-test confirms that the master rail is off before the heartbeat starts.
-2. **Permit timeout:** The base unit sends each box its own permit once a second, with a separate flag for each circuit and a counter. A permit whose counter has not moved does not count. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again.
+2. **Permit timeout:** The base unit sends each box its own permit once a second, with a separate flag for each circuit and a counter. A permit whose counter has not moved does not count. After 3 seconds without one, the firmware drops every output. This includes circuits that are forced on. A circuit that has opened waits at least 30 seconds before closing again. The box then closes its circuits 5 seconds apart. A circuit that is forced on does not wait for the others.
 3. **Heartbeat:** The control loop toggles the heartbeat pin on every pass, once every 1 ms, only after its own health checks pass. If an output or the master rail reads on when it should be off, or a module stops answering, the firmware stops the heartbeat and leaves it stopped until the board is restarted. A stall of more than about 20 ms can drop the outputs, so nothing slow, such as the display or a flash write, may hold up this loop. It must not come from a free-running timer or PWM channel.
 4. **Feedback check:** The firmware compares each circuit's feedback with its command. The feedback contact is normally closed, so its loop carries current while the contactor is open. No current while commanded open means a welded contactor, a welded interface relay, the override switch in use, or a broken feedback wire. Current while commanded closed means the contactor did not pull in, usually a lost coil supply. Both are reported on CAN and the display.
 5. **Buttons:** each button works on the line beside it. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base unit within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart. It is saved in the processor’s own flash. Erasing flash can stop the program long enough to drop every output, so the firmware erases only while every output is off. Saving a button press is then two short writes of about 1 ms each. If the saved setting cannot be read, every circuit starts forced off and the fault is reported.
@@ -387,7 +388,7 @@ A circuit is **allowed** when all of these are true:
 - the circuit has passed its wiring check, or is in one now
 - it is forced on, or it is automatic and its permit says yes
 
-**Rested** means off for at least 30 seconds, or the rest time that is set.
+**Rested** means off for at least 30 seconds, or the rest time that is set. In automatic, 5 seconds must also have passed since another circuit of the box turned on.
 
 A contactor that does not follow its command is reported, but does not change the state.
 
@@ -475,7 +476,7 @@ stateDiagram-v2
 - With an outage limit set, some circuits get permits while shedding, after 60 seconds, one every 5 seconds. Those that are on when the contact closes stay on through the wait.
 - **What fits:** the base unit starts with the limit and takes off the sizes of circuits that are forced on or do not follow the signal. It then goes down the list by priority and takes each circuit that still fits. A smaller one further down may fit where a larger one did not.
 - **Making room:** it works this out again on every pass, once a millisecond. A circuit that no longer fits loses its permit at once. A forced circuit turns on at its own box first, and the message about it reaches the base unit a few milliseconds later.
-- A box that is silent for 5 seconds loses its permits. When it is back, its circuits return one at a time.
+- A box that is silent for 5 seconds loses its permits. When it is back, the base unit waits 30 seconds, and its circuits then return one at a time.
 
 ### The display's pages
 
@@ -522,6 +523,59 @@ stateDiagram-v2
 ```
 
 Checked every 2 seconds and before each redraw. None of this touches the switching.
+
+## Power-up and power loss
+
+These charts come from the real firmware. `drawings/make_power.py` runs it against the pretend house and draws when each signal changes. Every chart shows one box with two circuits. A raised, filled line means on, and the time axis skips ahead at each pair of slashes.
+
+The pretend house leaves out the time the hardware takes to start: the 3.3 V supply, the reset circuit and the ESP32's own start-up come before 0 on the first chart. The outputs stay off during that time, because the heartbeat pin is held low and ALL OFF is on. It also counts 60 ms for the watchdog, where the real one takes 25 to 87 ms, and 25 ms for a contactor to move. None of this has been measured on a board yet.
+
+| What loses power | What opens the circuits | When they return, once power is back |
+| --- | --- | --- |
+| Nothing: the inverter takes over at once | The shed signal, within 0.1 second | 60 seconds after the contact closes, one every 5 seconds |
+| The whole house | The contactors, because their coils have no supply | 60 seconds after the contact closes, one every 5 seconds |
+| The whole house, for a moment, while the 24 V supply stays on | The contactors, because their coils have no supply | At once, all together |
+| The 24 V supply | The box, because its outputs have no supply | 60 seconds after the base unit starts, one every 5 seconds |
+| One trunk cable | That box, because its outputs have no supply | After 30 seconds, one every 5 seconds |
+| Only the data wires | The box, 3 seconds after the last permit | After 30 seconds, one every 5 seconds |
+| The controller, because its program hangs | The watchdog, within 0.1 second | 30 seconds after it restarts, one every 5 seconds |
+| One circuit, at its breaker | Its contactor, because its coil has no supply | At once |
+| One switching module | The box, which locks | 30 seconds after someone restarts it, one every 5 seconds |
+
+**Two limits:**
+
+- When the house power drops out for a moment and the 24 V supply stays on, the outputs never turn off, so all contactors close together when power is back.
+- Each box spaces its own circuits, and the base unit spaces circuits on different boxes. If every box loses its messages for more than 3 but less than 5 seconds, the base unit does not notice. Circuits on different boxes can then return together.
+
+### Power-up
+
+![Timing chart of power-up inside the remote unit: the 24 V and 3.3 V, the heartbeat, the master switch, then ALL OFF released after 0.4 second](images/power-up-box.svg)
+
+![Timing chart of power-up of the whole system: the first circuit turns on after 60 seconds and the next one 5 seconds later](images/power-up-system.svg)
+
+### The house loses power
+
+![Timing chart of an outage where the inverter takes over at once: the shed contact opens the circuits, and they return 60 seconds after it closes](images/power-loss-outage.svg)
+
+![Timing chart of an outage where the whole house goes dark, then runs on the inverter, then gets the grid back](images/power-loss-dark.svg)
+
+![Timing chart of the house power gone for a moment while the 24 V stays on: both circuits open and close again together](images/power-loss-flicker.svg)
+
+![Timing chart of one breaker turned off and on: only its own circuit goes off and returns](images/power-loss-breaker.svg)
+
+### The box loses power or messages
+
+![Timing chart of one trunk cable unplugged for 10 seconds: the circuits return 30 seconds after it is plugged in](images/power-loss-cable.svg)
+
+![Timing chart of the 24 V gone for a tenth of a second: the box restarts and the circuits return after 30 seconds](images/power-loss-blink.svg)
+
+![Timing chart of the data wires cut: the circuits open 3 seconds after the last permit](images/power-loss-data.svg)
+
+### The controller or a module stops
+
+![Timing chart of a program that hangs: the watchdog opens the circuits, and the processor restarts after 5 seconds](images/power-loss-hang.svg)
+
+![Timing chart of a switching module that fails: everything turns off until someone restarts the box](images/power-loss-module.svg)
 
 ## Failure review
 

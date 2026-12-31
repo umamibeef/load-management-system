@@ -415,7 +415,7 @@ TEST(t18, "the master switch test passes and the circuits come back") {
   CHECK(h.box.testing);
   h.run(1500);
   CHECK(!h.box.testing && h.box.test_ok);
-  h.run(35000);
+  h.run(50000);
   CHECK(on(h) == 4);
 }
 
@@ -2180,6 +2180,56 @@ TEST(saved_size, "what a box saves grows with its circuits and loads again") {
       CHECK(b.used[c] == a.used[c] && b.cset[c][C_BREAKER] == 15 + c && !strcmp(b.name[c], a.name[c]));
     }
     last = k;
+  }
+}
+
+// The shortest time between two circuits turning on, and how many turned on
+static int apart(House &h, uint32_t ms, int &n) {
+  int least = 1 << 30, was = on(h);
+  uint32_t last = 0;
+  n = 0;
+  for (uint32_t i = 0; i < ms; i++) {
+    h.step();
+    const int k = on(h);
+    if (k > was) {
+      if (n) {
+        least = std::min(least, (int) (h.t - last));
+      }
+      last = h.t;
+      n += k - was;
+      if (k > was + 1) {
+        least = 0;
+      }
+    }
+    was = k;
+  }
+  return least;
+}
+
+TEST(one_at_a_time, "after a cut, a blink or a hang the circuits come back one at a time, 5 s apart") {
+  for (int cut : {100, 3500, 7000, 20000, 60000}) {
+    for (int kind = 0; kind < 2; kind++) {  // 0: 24 V gone, the box restarts. 1: only the data gone
+      if (kind && cut < 3000) {
+        continue;  // the box does not even notice
+      }
+      NEW;
+      ready(h, 6);
+      CHECK(on(h) == 6);
+      h.cable = false;
+      h.trunk = kind;
+      h.stalled = !kind;
+      h.run(cut);
+      h.cable = h.trunk = true;
+      h.stalled = false;
+      if (!kind) {
+        h.reboot();
+      }
+      CHECK(on(h) == 0);
+      int n;
+      const int least = apart(h, 90000, n);
+      CHECK(n == 6);
+      CHECK(least >= 4900);
+    }
   }
 }
 

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 502" font-family="Helvetica,Arial,sans-serif"><rect width="1080" height="502" fill="#fff"/>
+<text x="20.0" y="34.0" font-size="22" font-weight="bold" fill="#1f2933" text-anchor="start">The controller's program hangs</text>
+<path d="M215.0 330H506.2" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M215.0 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="215.0" y="351.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">-100 ms</text>
+<path d="M287.8 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="287.8" y="351.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">0</text>
+<path d="M360.6 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="360.6" y="351.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">100 ms</text>
+<path d="M433.4 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="433.4" y="351.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">200 ms</text>
+<path d="M506.2 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M528.2 330H732.1" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M586.5 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="586.5" y="351.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">5 s</text>
+<path d="M659.3 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="659.3" y="351.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">5.5 s</text>
+<path d="M732.1 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M754.1 330H1055.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M829.3 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="829.3" y="351.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">35 s</text>
+<path d="M1017.4 330v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1017.4" y="351.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">40 s</text>
+<path d="M512.2 336l4 -12M518.2 336l4 -12" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M738.1 336l4 -12M744.1 336l4 -12" stroke="#1f2933" stroke-width="1.5"/>
+<text x="201.0" y="121.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V at the box</text>
+<rect x="215.0" y="103" width="291.2" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 103H506.2" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="528.2" y="103" width="203.9" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M528.2 103H732.1" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="754.1" y="103" width="300.9" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M754.1 103H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="159.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Heartbeat</text>
+<rect x="215.0" y="141" width="72.8" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 141H287.8V163H506.2" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="586.5" y="141" width="0.6" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<rect x="617.8" y="141" width="114.3" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M528.2 163H586.5V141H587.0V163H617.8V141H732.1" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="754.1" y="141" width="300.9" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M754.1 141H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="197.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V for the outputs</text>
+<rect x="215.0" y="179" width="116.5" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 179H331.5V201H506.2" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="617.9" y="179" width="114.2" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M528.2 201H617.9V179H732.1" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="754.1" y="179" width="300.9" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M754.1 179H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="235.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Output 0</text>
+<rect x="215.0" y="217" width="116.5" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 217H331.5V239H506.2" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<path d="M528.2 239H732.1" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="829.4" y="217" width="225.6" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M754.1 239H829.4V217H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="273.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Circuit 0</text>
+<rect x="215.0" y="255" width="134.7" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M215.0 255H349.7V277H506.2" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M528.2 277H732.1" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<rect x="830.3" y="255" width="224.7" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M754.1 277H830.3V255H1055.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="201.0" y="311.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Circuit 1</text>
+<rect x="215.0" y="293" width="134.7" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M215.0 293H349.7V315H506.2" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M528.2 315H732.1" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<rect x="1018.4" y="293" width="36.6" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M754.1 315H1018.4V293H1055.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M287.8 92V330" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="287.8" cy="82" r="10.5" fill="#1f2933"/>
+<text x="287.8" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<circle cx="32" cy="377" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="381.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="54.0" y="382.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The heartbeat stops. The program can no longer turn anything off.</text>
+<path d="M331.5 92V330" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="331.5" cy="82" r="10.5" fill="#1f2933"/>
+<text x="331.5" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<circle cx="32" cy="407" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="411.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="54.0" y="412.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The watchdog chip opens the master switch, 92 ms after the last beat at the latest. The contactors open.</text>
+<path d="M586.5 92V330" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="586.5" cy="82" r="10.5" fill="#1f2933"/>
+<text x="586.5" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<circle cx="32" cy="437" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="441.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="54.0" y="442.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The processor restarts itself and makes every check again.</text>
+<path d="M829.3 92V330" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="829.3" cy="82" r="10.5" fill="#1f2933"/>
+<text x="829.3" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<circle cx="32" cy="467" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="471.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="54.0" y="472.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">After the 30 second rest, the circuits return one at a time.</text>
+</svg>

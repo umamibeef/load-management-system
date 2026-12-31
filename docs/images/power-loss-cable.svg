@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 578" font-family="Helvetica,Arial,sans-serif"><rect width="1080" height="578" fill="#fff"/>
+<text x="20.0" y="34.0" font-size="22" font-weight="bold" fill="#1f2933" text-anchor="start">One trunk cable unplugged: 24 V and data</text>
+<path d="M215.0 406H356.6" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M215.0 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="215.0" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">-1 s</text>
+<path d="M271.6 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="271.6" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">0</text>
+<path d="M328.3 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="328.3" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">1 s</text>
+<path d="M378.6 406H473.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M378.6 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="378.6" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">3 s</text>
+<path d="M425.8 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="425.8" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">4 s</text>
+<path d="M473.0 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M495.0 406H636.6" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M495.0 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="495.0" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">9 s</text>
+<path d="M551.6 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="551.6" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">10 s</text>
+<path d="M608.2 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="608.2" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">11 s</text>
+<path d="M658.6 406H1055.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M746.7 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="746.7" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">40 s</text>
+<path d="M966.9 406v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="966.9" y="427.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">45 s</text>
+<path d="M362.6 412l4 -12M368.6 412l4 -12" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M479.0 412l4 -12M485.0 412l4 -12" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M642.6 412l4 -12M648.6 412l4 -12" stroke="#1f2933" stroke-width="1.5"/>
+<text x="201.0" y="121.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V at the box</text>
+<rect x="215.0" y="103" width="56.6" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 103H271.6V125H356.6" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<path d="M378.6 125H473.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="551.6" y="103" width="85.0" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M495.0 125H551.6V103H636.6" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="658.6" y="103" width="396.4" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M658.6 103H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="159.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">3.3 V in the box</text>
+<rect x="215.0" y="141" width="56.6" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 141H271.6V163H356.6" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<path d="M378.6 163H473.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="551.6" y="141" width="85.0" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M495.0 163H551.6V141H636.6" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="658.6" y="141" width="396.4" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M658.6 141H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="197.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V for the outputs</text>
+<rect x="215.0" y="179" width="56.6" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 179H271.6V201H356.6" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<path d="M378.6 201H473.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="563.8" y="179" width="72.7" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M495.0 201H563.8V179H636.6" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="658.6" y="179" width="396.4" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M658.6 179H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="235.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit messages arrive</text>
+<rect x="215.0" y="217" width="56.6" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 217H271.6V239H356.6" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<path d="M378.6 239H473.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="552.9" y="217" width="83.7" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M495.0 239H552.9V217H636.6" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="658.6" y="217" width="396.4" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M658.6 217H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="273.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit, circuit 0</text>
+<rect x="215.0" y="255" width="141.6" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 255H356.6" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="378.6" y="255" width="48.2" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M378.6 255H426.8V277H473.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<path d="M495.0 277H636.6" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="746.7" y="255" width="308.3" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M658.6 277H746.7V255H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="311.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit, circuit 1</text>
+<rect x="215.0" y="293" width="141.6" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 293H356.6" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="378.6" y="293" width="48.2" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M378.6 293H426.8V315H473.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<path d="M495.0 315H636.6" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="966.9" y="293" width="88.1" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M658.6 315H966.9V293H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="349.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Circuit 0</text>
+<rect x="215.0" y="331" width="58.1" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M215.0 331H273.1V353H356.6" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M378.6 353H473.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M495.0 353H636.6" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<rect x="747.8" y="331" width="307.2" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M658.6 353H747.8V331H1055.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="201.0" y="387.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Circuit 1</text>
+<rect x="215.0" y="369" width="58.1" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M215.0 369H273.1V391H356.6" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M378.6 391H473.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M495.0 391H636.6" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<rect x="968.1" y="369" width="86.9" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M658.6 391H968.1V369H1055.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M271.6 92V406" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="271.6" cy="82" r="10.5" fill="#1f2933"/>
+<text x="271.6" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<circle cx="32" cy="453" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="457.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="54.0" y="458.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The box has no power, so its contactors open at once. Boxes on other cables carry on.</text>
+<path d="M426.8 92V406" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="426.8" cy="82" r="10.5" fill="#1f2933"/>
+<text x="426.8" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<circle cx="32" cy="483" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="487.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="54.0" y="488.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The base unit has not heard from the box for 5 seconds. It takes back the permits and reports the box as missing.</text>
+<path d="M551.6 92V406" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="551.6" cy="82" r="10.5" fill="#1f2933"/>
+<text x="551.6" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<circle cx="32" cy="513" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="517.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="54.0" y="518.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The cable is plugged in again. The box checks itself, then rests its circuits for 30 seconds.</text>
+<path d="M746.7 92V406" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="746.7" cy="82" r="10.5" fill="#1f2933"/>
+<text x="746.7" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<circle cx="32" cy="543" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="547.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="54.0" y="548.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The first circuit returns, then the next one 5 seconds later.</text>
+</svg>

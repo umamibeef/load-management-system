@@ -423,7 +423,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>B4</td>
-<td>Turn circuits back on one at a time, by priority, 5 seconds apart</td>
+<td>Turn circuits back on one at a time, by priority, 5 seconds apart. Each remote unit must keep its own circuits 5 seconds apart too, also after it was without power or messages</td>
 <td>Several large loads starting together could overload the source again</td>
 </tr>
 <tr>
@@ -857,8 +857,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>CAN comes back</td>
-<td>Waits for permits, and for 30 seconds since each circuit opened</td>
-<td>Turns circuits on one at a time</td>
+<td>Waits for permits, and for 30 seconds since each circuit opened. Then turns circuits on 5 seconds apart</td>
+<td>If the unit was missing, waits 30 seconds, then permits its circuits one at a time</td>
 </tr>
 </tbody></table></div>
 <p><strong>Verification:</strong> on the real cables, measure the signal at the far end of the longest and shortest cable with an oscilloscope, then run for 24 hours with all four boxes connected and their contactors switching. No message may be lost.</p>
@@ -1734,7 +1734,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <h2 id="required-behaviours">Required behaviours</h2>
 <ol>
 <li><strong>Start:</strong> every output must stay off until the self-test has passed, the right number of modules has answered, the modules have been seen to obey ALL OFF, and a valid permit has arrived.</li>
-<li><strong>Permit:</strong> after 3 seconds without a permit whose counter has moved, every output must drop, forced-on circuits included. A circuit that has opened must wait at least 30 seconds before it closes.</li>
+<li><strong>Permit:</strong> after 3 seconds without a permit whose counter has moved, every output must drop, forced-on circuits included. A circuit that has opened must wait at least 30 seconds before it closes, and circuits in automatic must close 5 seconds apart.</li>
 <li><strong>Proof of life:</strong> the signal that keeps the outputs on must come from the main control loop, only while its own checks pass, and never from a timer that could outlive a crash.</li>
 <li><strong>Feedback:</strong> each circuit&#39;s feedback must be compared with its command. A circuit that is on when it should be off, or off when it should be on, must be reported on CAN and the display.</li>
 <li><strong>Buttons:</strong> a tap must switch between automatic and forced off, and holding for 3 seconds must force the circuit on. Forced on overrides a shed, but never a missing permit or a fault, and must end at a restart. Forced off must survive a restart.</li>

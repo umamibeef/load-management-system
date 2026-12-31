@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" font-family="Helvetica,Arial,sans-serif"><rect width="1080" height="540" fill="#fff"/>
+<text x="20.0" y="34.0" font-size="22" font-weight="bold" fill="#1f2933" text-anchor="start">Power-up: inside the remote unit, from the moment its program starts</text>
+<path d="M215.0 368H1055.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M296.3 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="296.3" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">0</text>
+<path d="M431.8 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="431.8" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">100 ms</text>
+<path d="M567.3 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="567.3" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">200 ms</text>
+<path d="M702.7 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="702.7" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">300 ms</text>
+<path d="M838.2 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="838.2" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">400 ms</text>
+<path d="M973.7 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="973.7" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">500 ms</text>
+<text x="201.0" y="121.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V at the box</text>
+<rect x="297.6" y="103" width="757.4" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 125H297.6V103H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="159.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">3.3 V in the box</text>
+<rect x="297.6" y="141" width="757.4" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 163H297.6V141H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="197.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Heartbeat</text>
+<rect x="297.6" y="179" width="5.4" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<rect x="588.9" y="179" width="466.1" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 201H297.6V179H303.1V201H588.9V179H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="235.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V for the outputs</text>
+<rect x="590.3" y="217" width="464.7" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 239H590.3V217H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="273.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">ALL OFF released</text>
+<rect x="859.9" y="255" width="195.1" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 277H859.9V255H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="311.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit messages arrive</text>
+<rect x="297.6" y="293" width="757.4" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 315H297.6V293H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="349.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Output 0</text>
+<path d="M215.0 353H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<path d="M297.6 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="297.6" cy="82" r="10.5" fill="#1f2933"/>
+<text x="297.6" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<circle cx="32" cy="415" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="419.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="54.0" y="420.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The 24 V is there and the program starts. Every output is held off by ALL OFF, by the master switch and by its own command.</text>
+<path d="M303.1 68V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="303.1" cy="58" r="10.5" fill="#1f2933"/>
+<text x="303.1" y="62.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<circle cx="32" cy="445" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="449.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="54.0" y="450.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The program tries every output with ALL OFF still on, and none may turn on. It counts the modules, then stops the heartbeat.</text>
+<path d="M588.9 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="588.9" cy="82" r="10.5" fill="#1f2933"/>
+<text x="588.9" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<circle cx="32" cy="475" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="479.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="54.0" y="480.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The 24 V for the outputs was off for 0.2 s without a heartbeat, as it must be. The heartbeat starts, and the master switch closes.</text>
+<path d="M859.9 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="859.9" cy="82" r="10.5" fill="#1f2933"/>
+<text x="859.9" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<circle cx="32" cy="505" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="509.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="54.0" y="510.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">Every output stayed off for another 0.2 s. ALL OFF is released. The box is ready, and waits for a permit.</text>
+</svg>

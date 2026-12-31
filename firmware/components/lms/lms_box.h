@@ -67,6 +67,7 @@ enum Check : uint8_t { CK_NONE, CK_OFF, CK_ON, CK_ASK_ON, CK_OPENING, CK_ASK_OFF
 // Times in ms that no setting changes
 constexpr uint32_t PROVE_MS = 200;       // the start: each half of the master switch check
 constexpr uint32_t SHORT_MS = 1000;      // no 24 V at a relay for this long: its wire is shorted
+constexpr uint32_t APART_MS = 5000;      // between two circuits that turn on by themselves
 constexpr uint32_t RETRY_MS = 60000;     // then off for this long
 constexpr uint32_t OVERLOAD_MS = 60000;  // over 80 % of the breaker for this long is a fault
 // A sensor is there once it reads this much: 20 V, 0.3 A. An empty terminal reads about nothing
@@ -196,7 +197,7 @@ class Box {
   enum { S_BOOT, S_PROVE_OFF, S_PROVE_ON, S_RUN } stage_ = S_BOOT;
 
   uint32_t stage_at_ = 0, changed_[CH] = {}, opened_[CH] = {}, wrong_[CH] = {}, short_[CH] = {}, retry_[CH] = {},
-           forced_at_[CH] = {}, last_rd_[CH] = {}, low_ = 0, rail_off_ = 0, report_at_ = 0, new_at_ = 0, alarm_at_ = 0,
+           forced_at_[CH] = {}, last_rd_[CH] = {}, low_ = 0, rail_off_ = 0, last_on_ = 0, report_at_ = 0, new_at_ = 0, alarm_at_ = 0,
            check_at_ = 0, test_step_ = 0, restart_at_ = 0, idle_ = 0, over_[CH] = {}, contact_at_[CH] = {}, tested_ = 0, sent_state_ = 0;
   bool beating_ = false, tick_ = false, test_level_ = false, on_[CH] = {}, closed_[CH] = {};
   uint8_t stuck_[CH] = {};

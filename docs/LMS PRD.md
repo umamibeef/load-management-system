@@ -170,7 +170,7 @@ SolarEdge does not say how quickly the contact opens after the grid fails, what 
 | B1 | Turn the shed signal into a permit for each circuit, and send the permits once a second and at every change | Remote units open after 3 seconds without one |
 | B2 | Build each permit in the same loop that reads the shed signal, with a counter that goes up by one each time | A crashed program whose CAN hardware keeps repeating the last message must not look alive |
 | B3 | Let a person choose which circuits follow the shed signal, and give each circuit a priority. By default every circuit follows it | A circuit may be in a box for metering or control only |
-| B4 | Turn circuits back on one at a time, by priority, 5 seconds apart | Several large loads starting together could overload the source again |
+| B4 | Turn circuits back on one at a time, by priority, 5 seconds apart. Each remote unit must keep its own circuits 5 seconds apart too, also after it was without power or messages | Several large loads starting together could overload the source again |
 | B5 | Start with every permit off after a restart, until G4 is met, or until the wait in O2 is over | The safe state is off |
 | B6 | Have a socket for each of four remote units, with 24 V, GND, CAN high, CAN low and shield | Each remote unit has its own cable |
 | B7 | Fuse the 24 V of each socket separately | A damaged cable must take down one remote unit, not all |
@@ -304,7 +304,7 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | Permit counter stuck | The same as no permit | Restarts itself with its own watchdog |
 | Too many errors: the CAN controller takes itself off the bus | Opens its circuits after 3 seconds and tries again every second | Reports it |
 | A unit talks without stopping | The CAN chip cuts it off after a few milliseconds | Reports the unit missing |
-| CAN comes back | Waits for permits, and for 30 seconds since each circuit opened | Turns circuits on one at a time |
+| CAN comes back | Waits for permits, and for 30 seconds since each circuit opened. Then turns circuits on 5 seconds apart | If the unit was missing, waits 30 seconds, then permits its circuits one at a time |
 
 **Verification:** on the real cables, measure the signal at the far end of the longest and shortest cable with an oscilloscope, then run for 24 hours with all four boxes connected and their contactors switching. No message may be lost.
 
@@ -554,7 +554,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 ## Required behaviours
 
 1. **Start:** every output must stay off until the self-test has passed, the right number of modules has answered, the modules have been seen to obey ALL OFF, and a valid permit has arrived.
-2. **Permit:** after 3 seconds without a permit whose counter has moved, every output must drop, forced-on circuits included. A circuit that has opened must wait at least 30 seconds before it closes.
+2. **Permit:** after 3 seconds without a permit whose counter has moved, every output must drop, forced-on circuits included. A circuit that has opened must wait at least 30 seconds before it closes, and circuits in automatic must close 5 seconds apart.
 3. **Proof of life:** the signal that keeps the outputs on must come from the main control loop, only while its own checks pass, and never from a timer that could outlive a crash.
 4. **Feedback:** each circuit's feedback must be compared with its command. A circuit that is on when it should be off, or off when it should be on, must be reported on CAN and the display.
 5. **Buttons:** a tap must switch between automatic and forced off, and holding for 3 seconds must force the circuit on. Forced on overrides a shed, but never a missing permit or a fault, and must end at a restart. Forced off must survive a restart.

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 510" font-family="Helvetica,Arial,sans-serif"><rect width="1080" height="510" fill="#fff"/>
+<text x="20.0" y="34.0" font-size="22" font-weight="bold" fill="#1f2933" text-anchor="start">Power-up: the whole system</text>
+<path d="M215.0 368H434.5" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M215.0 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="215.0" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">-2 s</text>
+<path d="M288.2 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="288.2" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">0</text>
+<path d="M361.3 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="361.3" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">2 s</text>
+<path d="M434.5 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M456.5 368H1055.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M594.6 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="594.6" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">60 s</text>
+<path d="M824.8 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="824.8" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">65 s</text>
+<path d="M1055.0 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="1055.0" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">70 s</text>
+<path d="M440.5 374l4 -12M446.5 374l4 -12" stroke="#1f2933" stroke-width="1.5"/>
+<text x="201.0" y="121.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V at the box</text>
+<rect x="288.2" y="103" width="146.3" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 125H288.2V103H434.5" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="456.5" y="103" width="598.5" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M456.5 103H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="159.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V for the outputs</text>
+<rect x="296.1" y="141" width="138.4" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 163H296.1V141H434.5" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="456.5" y="141" width="598.5" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M456.5 141H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="197.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Shed contact closed</text>
+<rect x="288.2" y="179" width="146.3" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 201H288.2V179H434.5" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="456.5" y="179" width="598.5" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M456.5 179H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="235.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit, circuit 0</text>
+<path d="M215.0 239H434.5" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="595.6" y="217" width="459.4" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M456.5 239H595.6V217H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="273.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit, circuit 1</text>
+<path d="M215.0 277H434.5" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="825.8" y="255" width="229.2" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M456.5 277H825.8V255H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="311.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Circuit 0</text>
+<path d="M215.0 315H434.5" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<rect x="596.8" y="293" width="458.2" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M456.5 315H596.8V293H1055.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="201.0" y="349.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Circuit 1</text>
+<path d="M215.0 353H434.5" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<rect x="827.0" y="331" width="228.0" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M456.5 353H827.0V331H1055.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M288.2 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="288.2" cy="82" r="10.5" fill="#1f2933"/>
+<text x="288.2" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<circle cx="32" cy="415" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="419.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="54.0" y="420.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The base unit and the boxes get power together. Each box checks itself in half a second.</text>
+<path d="M595.6 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="595.6" cy="82" r="10.5" fill="#1f2933"/>
+<text x="595.6" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<circle cx="32" cy="445" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="449.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="54.0" y="450.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The shed contact has been closed for 60 seconds. The base unit permits the first circuit.</text>
+<path d="M825.8 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="825.8" cy="82" r="10.5" fill="#1f2933"/>
+<text x="825.8" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<circle cx="32" cy="475" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="479.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="54.0" y="480.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">Five seconds later, the next one. This goes on until all are on.</text>
+</svg>

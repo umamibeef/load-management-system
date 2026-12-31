@@ -14,7 +14,7 @@ struct Unit {
   uint8_t priority[CH] = {0};  // 0 comes first
   uint8_t size[CH] = {0};      // in 100 W, entered by a person. 0 = not entered
   bool online = false;
-  uint32_t at = 0;
+  uint32_t at = 0, back = 0;  // last heard, and when it was first heard after a silence
   uint16_t cmd = 0, on = 0;
   uint32_t modes = 0;
   uint8_t status = 0, circuits = 0, faults = 0;

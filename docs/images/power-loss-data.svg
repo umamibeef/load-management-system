@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" font-family="Helvetica,Arial,sans-serif"><rect width="1080" height="540" fill="#fff"/>
+<text x="20.0" y="34.0" font-size="22" font-weight="bold" fill="#1f2933" text-anchor="start">Data wires cut, and the 24 V stays</text>
+<path d="M215.0 368H535.3" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M215.0 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="215.0" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">-1 s</text>
+<path d="M268.4 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="268.4" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">0</text>
+<path d="M321.8 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="321.8" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">1 s</text>
+<path d="M375.2 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="375.2" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">2 s</text>
+<path d="M428.6 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="428.6" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">3 s</text>
+<path d="M482.0 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="482.0" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">4 s</text>
+<path d="M535.3 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M557.3 368H664.1" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M557.3 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="557.3" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">9 s</text>
+<path d="M600.1 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="600.1" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">10 s</text>
+<path d="M642.8 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M686.1 368H1055.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M768.1 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="768.1" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">40 s</text>
+<path d="M973.0 368v6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="973.0" y="389.0" font-size="12" font-weight="normal" fill="#66737c" text-anchor="middle">45 s</text>
+<path d="M541.3 374l4 -12M547.3 374l4 -12" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M670.1 374l4 -12M676.1 374l4 -12" stroke="#1f2933" stroke-width="1.5"/>
+<text x="201.0" y="121.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V at the box</text>
+<rect x="215.0" y="103" width="320.3" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 103H535.3" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="557.3" y="103" width="106.8" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M557.3 103H664.1" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="686.1" y="103" width="368.9" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M686.1 103H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="159.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">24 V for the outputs</text>
+<rect x="215.0" y="141" width="320.3" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M215.0 141H535.3" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="557.3" y="141" width="106.8" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M557.3 141H664.1" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<rect x="686.1" y="141" width="368.9" height="22" fill="#d98200" fill-opacity="0.16"/>
+<path d="M686.1 141H1055.0" fill="none" stroke="#d98200" stroke-width="2.5"/>
+<text x="201.0" y="197.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit messages arrive</text>
+<rect x="215.0" y="179" width="161.3" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 179H376.3V201H535.3" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="601.0" y="179" width="63.1" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M557.3 201H601.0V179H664.1" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="686.1" y="179" width="368.9" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M686.1 179H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="235.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit, circuit 0</text>
+<rect x="215.0" y="217" width="268.1" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 217H483.1V239H535.3" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<path d="M557.3 239H664.1" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="769.0" y="217" width="286.0" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M686.1 239H769.0V217H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="273.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Permit, circuit 1</text>
+<rect x="215.0" y="255" width="268.1" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M215.0 255H483.1V277H535.3" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<path d="M557.3 277H664.1" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<rect x="973.9" y="255" width="81.1" height="22" fill="#0b6a8f" fill-opacity="0.16"/>
+<path d="M686.1 277H973.9V255H1055.0" fill="none" stroke="#0b6a8f" stroke-width="2.5"/>
+<text x="201.0" y="311.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Circuit 0</text>
+<rect x="215.0" y="293" width="162.7" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M215.0 293H377.7V315H535.3" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M557.3 315H664.1" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<rect x="770.1" y="293" width="284.9" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M686.1 315H770.1V293H1055.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="201.0" y="349.0" font-size="14" font-weight="normal" fill="#1f2933" text-anchor="end">Circuit 1</text>
+<rect x="215.0" y="331" width="162.7" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M215.0 331H377.7V353H535.3" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M557.3 353H664.1" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<rect x="975.0" y="331" width="80.0" height="22" fill="#c0392b" fill-opacity="0.28"/>
+<path d="M686.1 353H975.0V331H1055.0" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M268.4 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="268.4" cy="82" r="10.5" fill="#1f2933"/>
+<text x="268.4" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<circle cx="32" cy="415" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="419.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="54.0" y="420.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">No more messages arrive. The last permit still counts.</text>
+<path d="M376.3 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="376.3" cy="82" r="10.5" fill="#1f2933"/>
+<text x="376.3" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<circle cx="32" cy="445" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="449.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="54.0" y="450.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">Three seconds after the last permit, the box opens its circuits, forced on ones too. The same happens when the base unit's program stops.</text>
+<path d="M600.1 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="600.1" cy="82" r="10.5" fill="#1f2933"/>
+<text x="600.1" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<circle cx="32" cy="475" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="479.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="54.0" y="480.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">Messages are back. The base unit waits 30 seconds before it permits anything on this box.</text>
+<path d="M769.0 92V368" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="769.0" cy="82" r="10.5" fill="#1f2933"/>
+<text x="769.0" y="86.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<circle cx="32" cy="505" r="10.5" fill="#1f2933"/>
+<text x="32.0" y="509.6" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="54.0" y="510.0" font-size="15" font-weight="normal" fill="#1f2933" text-anchor="start">The first circuit returns, then the next one 5 seconds later.</text>
+</svg>
