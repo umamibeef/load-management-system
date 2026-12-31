@@ -1,7 +1,7 @@
 """The low-voltage side that all three box drawings share. One DIN rail runs top to bottom: the controller on top, then one metering module for each channel.
 They connect through the bus in the rail. Sensor wires go to the left end of each module, contactor wires to the right end. Positions are in mm."""
 import json, os
-HERE = os.path.dirname(os.path.abspath(__file__)); BOARD = json.load(open(HERE+"/../hardware/connectors.json")); BW, BH = BOARD["size"]
+HERE = os.path.dirname(os.path.abspath(__file__)); BOARD = json.load(open(HERE+"/../controller/connectors.json")); BW, BH = BOARD["size"]
 CASE, CTRL_H, MOD_H = 89.7, 71.6, 17.8   # Phoenix Contact BC 71,6 and BC 17,8: length across the rail, and how much rail each one takes
 TOP, BRK = 21.5, 9.5      # top of the controller, and the rail an end bracket takes
 UPPER, LOWER = 53.5, 37.5   # how far from the back wall the wires go into a module's two steps

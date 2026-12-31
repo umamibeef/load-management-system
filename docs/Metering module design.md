@@ -1,14 +1,14 @@
 # Load Shedder metering module: design
 
-How the metering module is built. What it must do is in the [PRD](../Load%20Shedder%20PRD.md).
+How the metering module is built. What it must do is in the [PRD](Load%20Shedder%20PRD.md).
 
-![A metering module in 3D](../images/metering-3d.png)
+![A metering module in 3D](images/metering-3d.png)
 
 A metering module (LS-RU-METER) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy. Fit one module for each circuit, one to four.
 
 Each module sits in its own 17.8 mm case and clips onto the DIN rail below the controller. The connector in the rail gives it power, its command and its data. The only wires you connect are the eight for its own circuit. There is no address to set and no program to load.
 
-![The board from above](../images/metering-top.png)
+![The board from above](images/metering-top.png)
 
 ## How it meets its requirements
 
@@ -50,7 +50,7 @@ The rail stands upright, so a module lies on its side: sensors at the left end, 
 
 The middle position of every terminal block is left empty, so a stray strand cannot join the two wires. Each terminal takes one wire, stripped 8 mm.
 
-**The rail bus.** The full contact list is in the [remote unit design](../Remote%20unit%20design.md). A module uses:
+**The rail bus.** The full contact list is in the [remote unit design](Remote%20unit%20design.md). A module uses:
 
 - 24 V for its output and 24 V for its feedback contact, 3.3 V and GND.
 - The I2C data and clock wires, for metering.
@@ -181,11 +181,11 @@ The sensor rows and the wire orders were simulated. The others were worked out f
 
 ## Wiring one circuit
 
-![Wiring of a 240 V circuit](../images/wiring-240v.png)
+![Wiring of a 240 V circuit](images/wiring-240v.png)
 
-![Wiring of a 240 V range or dryer circuit](../images/wiring-240v-neutral.png)
+![Wiring of a 240 V range or dryer circuit](images/wiring-240v-neutral.png)
 
-![Wiring of a 120 V circuit](../images/wiring-120v.png)
+![Wiring of a 120 V circuit](images/wiring-120v.png)
 
 - **Tap before the contactor:** the coil and the voltage sensor connect on the breaker side, so volts still read while the circuit is shed.
 - **240 V:** both hot wires are live, so each tap has a fuse. On a 120 V circuit only the hot tap has one. Never fuse the neutral.
@@ -193,7 +193,7 @@ The sensor rows and the wire orders were simulated. The others were worked out f
 - **Range or dryer with a neutral:** these also use 120 V inside, so L1 and L2 carry different currents. Use two current sensors of the same part number and rating: one on L1 with its "Label Toward Source" side facing the breaker, one on L2 with that side facing the load. Join white to white and black to black in two lever connectors, then run one pair to CURRENT + and −. [Continental allows this](https://ctlsys.com/support/paralleling_current_transformers/) and says the effect on accuracy is negligible.
   - Why: L1 and L2 currents flow in opposite directions, so turning one current sensor around makes both read the same way.
 
-    ![How the two current sensors connect](../images/two-current-sensors.png)
+    ![How the two current sensors connect](images/two-current-sensors.png)
   - The board then sees the average of the two currents. Times the L1 to L2 voltage, that is the total power, including the 120 V parts. No change to the board, its scaling or its channel count.
   - The extra error is at most about half the percentage difference between the L1 and L2 voltages. If they differ by 2 %, that is about 1 %.
   - The amps shown are the average of L1 and L2, not the higher one.
@@ -201,7 +201,7 @@ The sensor rows and the wire orders were simulated. The others were worked out f
 - **Low-voltage wires on the line side:** the sensor outputs and the feedback pair start there. They go into a lidded steel duct that passes through the partition. Voltage and current pairs share the duct but are never joined. Only the two current sensors of one 240 V circuit are joined, in their own connectors.
 - **Polarity:** if the watts read negative, swap the two CURRENT wires.
 
-The drawings show the connections. Wire sizes, fuse sizes and the method are for the electrician. `images/make_wiring.py` draws them.
+The drawings show the connections. Wire sizes, fuse sizes and the method are for the electrician. `drawings/make_wiring.py` draws them.
 
 ## Sensors
 
@@ -229,9 +229,11 @@ The drawings show the connections. Wire sizes, fuse sizes and the method are for
 
 ## Files
 
+All in `metering/`, except where a path is given.
+
 - `LS-RU-METER.kicad_pro`: the KiCad project. `LS-RU-METER.pdf` is the schematic printout.
 - `make_schematic.py` and `make_board.py` write the schematic and the board, and overwrite any edits made by hand.
-- `place_input.py` and `../hardware/place.cpp` find the places of the parts: the shortest connections with the fewest crossings, inside the board's outline. The result is in `placement.json`.
+- `place_input.py` and `controller/place.cpp` find the places of the parts: the shortest connections with the fewest crossings, inside the board's outline. The result is in `placement.json`.
 - `parts.csv`: the parts on the board, written by `make_parts.py`.
 
 ## Sources

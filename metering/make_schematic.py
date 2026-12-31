@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes the KiCad schematic, project library and footprints for the metering module, LS-RU-METER.
-Uses the same helper as the controller, ../hardware/kisch.py. Stop running it once the schematic is edited by hand: it overwrites."""
+Uses the same helper as the controller, ../controller/kisch.py. Stop running it once the schematic is edited by hand: it overwrites."""
 import os, re, shutil, subprocess, sys, tempfile
-os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, "../hardware")
+os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, "../controller")
 from kisch import *
 
 pr = Project("LS-RU-METER"); pr.unfitted = set(); FPD = {}

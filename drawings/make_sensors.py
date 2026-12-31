@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Draws how two current sensors measure one 240 V range or dryer circuit: images/two-current-sensors.svg. Run: python3 make_sensors.py"""
+"""Draws how two current sensors measure one 240 V range or dryer circuit: docs/images/two-current-sensors.svg. Run: python3 make_sensors.py"""
 import os
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE + "/../docs/images")
 o = []; RED, PUR, NEU = "#d32f2f", "#7b1fa2", "#757575"
 def t(x, y, s, size=19, a="start", w="normal", c="#222"): o.append(f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{a}" font-weight="{w}" fill="{c}">{s}</text>')
 def line(c, w, *q): p = " ".join(f"{x},{y}" for x, y in q); o.append(f'<polyline points="{p}" fill="none" stroke="#333" stroke-width="{w+2}"/><polyline points="{p}" fill="none" stroke="{c}" stroke-width="{w}"/>' if c == "#fff" else f'<polyline points="{p}" fill="none" stroke="#fff" stroke-width="{w+5}"/><polyline points="{p}" fill="none" stroke="{c}" stroke-width="{w}"/>')

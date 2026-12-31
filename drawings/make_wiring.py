@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Draws how one circuit is wired: images/wiring-240v.svg, wiring-240v-neutral.svg (range or dryer) and wiring-120v.svg. Run: python3 make_wiring.py"""
+"""Draws how one circuit is wired: docs/images/wiring-240v.svg, wiring-240v-neutral.svg (range or dryer) and wiring-120v.svg. Run: python3 make_wiring.py"""
 import os
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE + "/../docs/images")
 RED, BLK, BLU, LOW, INK = "#c62828", "#111111", "#1565c0", "#2e7d32", "#222222"
 def draw(v240, ntr=False):
     o = []; two = "#6a1b9a" if v240 else "#8a8a8a"; Lx, Nx = 180, 300 if v240 else 70

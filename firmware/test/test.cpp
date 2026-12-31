@@ -1462,7 +1462,7 @@ struct Peek : Box {
 using Arrows = std::set<std::string>;
 
 static std::vector<Arrows> diagrams() {
-  std::ifstream f("../../Remote unit design.md");
+  std::ifstream f("../../docs/Remote unit design.md");
   std::string l;
   std::vector<Arrows> d;
   bool in = false;

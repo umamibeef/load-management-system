@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draws covers.svg (cutting drawing for the clear covers) and labels.svg (warning labels and nameplate). Run after make_box_3d.py: it reads the sizes from box-3d.html."""
 import json, os
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-D = json.JSONDecoder().raw_decode(open("box-3d.html").read().split("const D = ", 1)[1])[0]["versions"]
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE + "/../docs/images")
+D = json.JSONDecoder().raw_decode(open(HERE + "/box-3d.html").read().split("const D = ", 1)[1])[0]["versions"]
 o = []
 def t(x, y, s, z=20, a="start", w="normal", c="#212121"): o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{z}" text-anchor="{a}" font-weight="{w}" fill="{c}">{s}</text>')
 def box(x, y, w, h, f="none", s="#212121", sw=2, e=""): o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{f}" stroke="{s}" stroke-width="{sw}" {e}/>')

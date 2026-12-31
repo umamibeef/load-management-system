@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Draws the inside of the single-circuit box to scale, with every wire: images/box-240v.svg, box-240v-neutral.svg (range or dryer) and box-120v.svg. Run: python3 make_box.py
+"""Draws the inside of the single-circuit box to scale, with every wire: docs/images/box-240v.svg, box-240v-neutral.svg (range or dryer) and box-120v.svg. Run: python3 make_box.py
 Box NBF-32422: 325.6 x 225.6 x 135 mm inside. Steel back plate NBX-32924. All positions are in mm from the top left inside corner."""
 PLATE = (324, 223)  # mm
 import math, os, subprocess, sys
 import low_voltage as lvp
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE + "/../docs/images")
 V240 = sys.argv[1:] != ["120"]; NTR = sys.argv[1:] == ["neutral"]; F = -12 if NTR else 0; NEU = "#ffffff"
 S = 6.2; OX, OY = 60, 165; o = []; RED, PUR, GRN, SIG, GND_, ORG, BRN, TEA, TEB = "#d32f2f", "#7b1fa2", "#388e3c", "#0277bd", "#37474f", "#ef6c00", "#8d3b00", "#00897b", "#004d40"
 X = lambda x: OX+x*S; Y = lambda y: OY+y*S
@@ -136,4 +136,4 @@ x, y = pane(3, "Metering module", ("Phoenix BC 17,8 case. It clips onto the rail
 x, y = pane(4, "Wires", ("Tie bundles to screw-down mounts, within 50 mm of", "each end. Glands hold the power cables. Tie the", "current sensor so it can't slide. Thin wires on tabs", "get insulated crimp connectors.")); R(x+70, y+128, 26, 40, "#eeeeee"); o.append(f'<circle cx="{x+118}" cy="{y+148}" r="24" fill="none" stroke="#111" stroke-width="5"/>'); [o.append(f'<circle cx="{x+118+dx}" cy="{y+148+dy}" r="7" fill="{c}"/>') for dx, dy, c in ((-8, -8, RED), (8, -8, PUR), (0, 8, ORG))]; t(x+160, y+153, "tie mount", 16)
 x, y = pane(1, "Contactor", ("Its own metal base screws flat to the plate, with four", "screws, nuts and lock washers. It is not on a rail.", "Feedback contact snaps onto its side. Fit a clear", "cover over the terminals: they are live and exposed.")); R(x+70, y+80, 6, 140, "#90a4ae"); R(x+76, y+95, 130, 110, "#fff3c4"); t(x+141, y+155, "contactor", 16, "middle"); [R(x+44, y+q_, 44, 9, ORG) for q_ in (84, 207)]
 W, H = 2140, int(y1+430); open(f"box-{240 if V240 else 120}v{'-neutral' if NTR else ''}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Helvetica, Arial, sans-serif"><rect width="{W}" height="{H}" fill="#fff"/>'+"\n".join(o)+"</svg>\n"); print(W, H); print({n: round(v) for n, v in LEN.items()}, "mm of the 225.6 mm available", file=sys.stderr)
-if len(sys.argv) < 2: [subprocess.run([sys.executable, "make_box.py", a], check=True) for a in ("120", "neutral")]
+if len(sys.argv) < 2: [subprocess.run([sys.executable, HERE + "/make_box.py", a], check=True) for a in ("120", "neutral")]

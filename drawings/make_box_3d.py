@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds images/box-3d.html, a 3D view of the boxes that opens in any browser. Run: python3 make_box_3d.py
+"""Builds drawings/box-3d.html, a 3D view of the boxes that opens in any browser. Run: python3 make_box_3d.py
 Positions and wires come from make_box.py, make_box2.py and make_box4.py. The two boards are exported from KiCad with their real parts. Depths are set in box-3d.js."""
 import array, base64, contextlib, io, json, os, runpy, struct, subprocess, sys, tempfile
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 
@@ -40,7 +40,7 @@ def board(pcb, origin):
 def box(script, arg):
     argv, sys.argv = sys.argv, [script, arg]
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()): g = runpy.run_path(script)
-    sys.argv = argv; d = {k.lower(): g[k] for k in ("PARTS", "WIRES", "SCREWS", "RINGS", "LIST")}
+    os.chdir(HERE); sys.argv = argv; d = {k.lower(): g[k] for k in ("PARTS", "WIRES", "SCREWS", "RINGS", "LIST")}
     if "SCENE" in g: return {**d, **g["SCENE"]}
     big = arg != "120"; n = 0 if arg == "240" else 1  # the single-circuit box
     return {**d, "name": "Bud NBF-32422", "w": g["IW"], "h": g["IH"], "deep": 135, "plate": g["PLATE"], "glands": [(125, big)], "px": 218, "sens": [(g["SX"], g["SY"], 56.6, 46.5)], **g["LOW"].scene(),
@@ -54,7 +54,7 @@ def lid(d):  # each clear cover: x, y, width, height. It reaches past its posts,
         xs, ys = [q[0] for q in p]+[c[0]+6, c[0]+c[2]-6], [q[1] for q in p]; ring = max(r[1] for r in d["rings"])+14
         x, y = min(xs)-6, min(ys+[46])-6; yield [round(v, 1) for v in (x, y, max(xs)+6-x, max(ys+[ring])+6-y)]
 D = {"versions": {k: finish(box(f, a)) for k, f, a in (("neutral", "make_box.py", "neutral"), ("240", "make_box.py", "240"), ("120", "make_box.py", "120"), ("two240", "make_box2.py", "240"), ("two120", "make_box2.py", "120"), ("mixed", "make_box2.py", "mixed"), ("four240", "make_box4.py", "240"), ("four120", "make_box4.py", "120"), ("four", "make_box4.py", "mixed"))},
-     "control": board("../hardware/LS-RU-CTRL.kicad_pcb", "0x0mm"), "models": json.load(open("part-models.json")), "metering": board("../metering/LS-RU-METER.kicad_pcb", "0x0mm")}
+     "control": board("../controller/LS-RU-CTRL.kicad_pcb", "0x0mm"), "models": json.load(open("part-models.json")), "metering": board("../metering/LS-RU-METER.kicad_pcb", "0x0mm")}
 h = open("box-3d.template.html").read()
 for k, v in (("/*THREE*/", open("three.min.js").read()), ("/*DATA*/", "const D = "+json.dumps(D, separators=(",", ":"))+";"), ("/*APP*/", open("box-3d.js").read())):
     assert h.count(k) == 1; h = h.replace(k, v.replace("</script", "<\\/script"))

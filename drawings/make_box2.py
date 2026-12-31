@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Draws two-circuit boxes to scale, with every wire: images/box-two-240.svg (two 240 V circuits),
+"""Draws two-circuit boxes to scale, with every wire: docs/images/box-two-240.svg (two 240 V circuits),
 box-two-120.svg (two 120 V circuits) and box-two-mixed.svg (one of each).
 Run: python3 make_box2.py. Each cable is cut once and runs straight through. The 240 V circuits are drawn with a neutral, for a range and a dryer.
 Box NBF-32428: 418.8 x 319 x 145.5 mm inside. Steel back plate NBX-32928. Positions are in mm from the top left inside corner.
 make_box_3d.py reads the same parts and wires. z is a wire's distance from the back wall in the 3D view."""
 import math, os, subprocess, sys
 import low_voltage as lvp
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE + "/../docs/images")
 KIND = (sys.argv[1:] or ["240"])[0]; V = {"240": (True, True), "120": (False, False), "mixed": (True, False)}[KIND]; VOLT = ["240 V" if v else "120 V" for v in V]  # which half of the box is 240 V
 S = 5; OX, OY = 60, 175; o = []; RED, PUR, GRN, SIG, GND_, ORG, BRN, TEA, TEB, NEU = "#d32f2f", "#7b1fa2", "#388e3c", "#0277bd", "#37474f", "#ef6c00", "#8d3b00", "#00897b", "#004d40", "#ffffff"
 IW, IH, DEEP = 418.8, 319.0, 145.5; DY, DH = 202, 17
@@ -153,4 +153,4 @@ LIST = (("1", "From each breaker: hots to the contactor, neutral (white) to its 
 for i, (n, s) in enumerate(LIST): x, y = OX+(i//7)*1000, y0+34+(i%7)*29; t(x, y, n, 17, w="bold"); t(x+34, y, s, 17)
 t(OX, y0+260, "The wiring duct has a lid: only low-voltage wires go inside, mains wires cross over it. Never join the two neutrals. Each goes back to its own breaker's cable. " + ("For a 240 V load without a neutral, leave out its neutral terminal and its second current sensor. " if V[0] else "") + "", 17)
 W, H = 2220, int(y0+290); open(f"box-two-{KIND}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Helvetica, Arial, sans-serif"><rect width="{W}" height="{H}" fill="#fff"/>'+"\n".join(o)+"</svg>\n"); print(W, H); print(LEN, f"mm of the {IH:.0f} mm available", file=sys.stderr)
-if len(sys.argv) < 2: [subprocess.run([sys.executable, "make_box2.py", a], check=True) for a in ("120", "mixed")]
+if len(sys.argv) < 2: [subprocess.run([sys.executable, HERE + "/make_box2.py", a], check=True) for a in ("120", "mixed")]

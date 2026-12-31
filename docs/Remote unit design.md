@@ -1,6 +1,6 @@
 # Load Shedder remote unit: design
 
-How the remote unit is built, what has been checked and what is still open. What it must do is in the [PRD](Load%20Shedder%20PRD.md). The metering module has its own [design document](metering/Metering%20module%20design.md).
+How the remote unit is built, what has been checked and what is still open. What it must do is in the [PRD](Load%20Shedder%20PRD.md). The metering module has its own [design document](Metering%20module%20design.md).
 
 ## Status
 
@@ -29,7 +29,7 @@ The controller is a small 24 V board that runs one remote unit of the Load Shedd
 | Inputs for four door buttons, port for the display | Meter for volts, amps, watts and energy | Voltage and current sensors |
 | USB-C for programming | Lights for power, output and feedback | Fuses, override switches, the display and buttons |
 
-The same controller serves every remote unit. Fit one metering module for each circuit, one to four. The modules take their channel numbers from their order on the rail, so there is nothing to set. They have their own document: [metering module design](metering/Metering%20module%20design.md).
+The same controller serves every remote unit. Fit one metering module for each circuit, one to four. The modules take their channel numbers from their order on the rail, so there is nothing to set. They have their own document: [metering module design](Metering%20module%20design.md).
 
 ## Circuits it switches
 
@@ -113,7 +113,7 @@ The shield is connected to earth at the base unit only, so J1 pin 1 is just a sa
 
 ## Circuit blocks and candidate parts
 
-The full parts list, with alternates and what is still unchecked, is in `parts.csv`.
+The full parts list, with alternates and what is still unchecked, is in `docs/parts.csv`.
 
 Ratings in the “Checked” column come from the maker’s page or data sheet, linked under Sources. Anything else still has to be checked against the data sheet before boards are ordered.
 
@@ -149,7 +149,7 @@ The firmware is written and passes its tests on a computer. Both units compile f
 
 It is built with [ESPHome](https://esphome.io) 2026.12, on Espressif's ESP-IDF. ESPHome supplies the build, the display driver, I2C, logging, network, web page, Home Assistant link and updates. The switching is our own code in one ESPHome component, because ESPHome's loop can pause for a tenth of a second while it draws the display. A pause of 20 ms can drop every output.
 
-**Try it:** open [firmware/simulator.html](firmware/simulator.html) in a browser. It runs the same code for the remote unit and the base unit against a pretend house, with the four buttons and faults to switch on.
+**Try it:** open [firmware/simulator.html](../firmware/simulator.html) in a browser. It runs the same code for the remote unit and the base unit against a pretend house, with the four buttons and faults to switch on.
 
 The display is simulated down to its controller chip. The page draws whatever that chip holds, in the size and colours of the Newhaven part: dark dots on grey with a white light, taking 150 ms to darken and 200 ms to clear. You can pull its cable or scramble it. **Every screen** shows all the different screens found by pressing every button on every page and causing every fault. Click one to open it and carry on from there.
 
@@ -632,7 +632,7 @@ With one circuit, the second slot of the 2-slot connector stays empty and gets a
 
 ### Inside the single-circuit box
 
-Open `images/box-3d.html` in a browser to turn the box around, open the door and pick out wires. `images/make_box_3d.py` builds it from the same positions as the drawings and from the real boards. The bought parts have their real shapes, from `images/make_models.py`:
+Open `drawings/box-3d.html` in a browser to turn the box around, open the door and pick out wires. `drawings/make_box_3d.py` builds it from the same positions as the drawings and from the real boards. The bought parts have their real shapes, from `drawings/make_models.py`:
 
 | Where the shape comes from | Parts |
 |---|---|
@@ -640,7 +640,7 @@ Open `images/box-3d.html` in a browser to turn the box around, open the door and
 | Built from the maker's dimension drawing | Box and door, contactors, override switch, four-wire neutral terminal, current sensor, voltage sensor, lever connectors, cable glands, DIN rail, controller and module cases |
 | Outline only, details guessed | Relay, feedback contact, M12 socket |
 
-ABB calls its own contactor drawings approximate, and some depths were scaled off the drawings, good to about 1 mm. Steel plate corners, wire paths and the door display's position are ours. `images/check_fit.py` looks for parts or wires that run into each other in all nine versions, and finds none. `images/get_models.sh` downloads the makers' files, which stay out of git because no licence is stated for them.
+ABB calls its own contactor drawings approximate, and some depths were scaled off the drawings, good to about 1 mm. Steel plate corners, wire paths and the door display's position are ours. `drawings/check_fit.py` looks for parts or wires that run into each other in all nine versions, and finds none. `drawings/get_models.sh` downloads the makers' files, which stay out of git because no licence is stated for them.
 
 ![The box in 3D, range or dryer version](images/box-3d.png)
 
@@ -658,7 +658,7 @@ ABB calls its own contactor drawings approximate, and some depths were scaled of
 
 - **Box:** Bud NBF-32422, 350 x 250 x 150 mm outside and about 326 x 226 x 135 mm inside, with Bud's steel back plate NBX-32924, 324 x 223 mm. It is the outdoor version, UV-stabilized with a clear door, rated -40 to +75 C, NEMA 4X, UL 508. Bud's NBF-322xx boxes are for indoor use only. The next size down, about 280 x 178 mm inside, is too small. The NBF-32424 is the same box 30 mm deeper, if the door display needs the room. The ground terminal's metal foot joins the plate through its rail, so put lock washers under that rail's screws and check the joint with a meter. The door hinges along the bottom edge and latches at the top. Everything fixes to the plate, so the only holes in the box are for the cable glands, the M12 socket, and the display and buttons in the door.
 - **Heat:** not calculated for this box. The contactor's coil alone gives off heat whenever the circuit is on, so check the inside temperature at full load before relying on the +55 C limit.
-- **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, about 226 mm of it crosses the inside of the box. L1 needs up to 220 mm of that, L2 155 mm, ground up to 201 mm and a neutral up to 194 mm, so trim each wire to its own length. L1 in the 120 V box has only about 5 mm to spare. `images/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 226 mm, and are not counted.
+- **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, about 226 mm of it crosses the inside of the box. L1 needs up to 220 mm of that, L2 155 mm, ground up to 201 mm and a neutral up to 194 mm, so trim each wire to its own length. L1 in the 120 V box has only about 5 mm to spare. `drawings/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 226 mm, and are not counted.
 - **Top entry:** outdoors, the top gland must be rated for the same weather as the box, because rain runs down the cable onto it.
 - **Contactor:** 70 x 96 mm, screwed to the plate by its own base, not on a rail. It has about 50 mm above it, and 62 mm to the opening of its lug, for bending the full-size wires; the electrician confirms that is enough for the largest wire. Its terminals are live and exposed, so a clear cover goes over them. ABB's catalogue lists a cover only for the small 2-pole models, so this one is cut to size (see Covers and labels).
 - **Taps:** 12 AWG wires push onto the contactor's own tabs with insulated crimp connectors, then go to the fuses. Keep them short, because only the circuit breaker protects them up to the fuse. After the fuses, the thin wires are 14 AWG. The electrician confirms both sizes.
@@ -678,7 +678,7 @@ ABB calls its own contactor drawings approximate, and some depths were scaled of
 
 ### Inside the two-circuit box
 
-One box can hold two circuits: two 240 V, two 120 V, or one of each. `images/box-3d.html` has all three. `images/make_box2.py` draws them and checks the cable lengths.
+One box can hold two circuits: two 240 V, two 120 V, or one of each. `drawings/box-3d.html` has all three. `drawings/make_box2.py` draws them and checks the cable lengths.
 
 ![The box with two 240 V circuits in 3D](images/box-two-3d.png)
 
@@ -704,7 +704,7 @@ One 240 V circuit and one 120 V circuit:
 
 ### Inside the four-circuit box
 
-Four circuits use every channel. `images/make_box4.py` draws four 240 V, four 120 V, or two of each, and `images/box-3d.html` shows all three.
+Four circuits use every channel. `drawings/make_box4.py` draws four 240 V, four 120 V, or two of each, and `drawings/box-3d.html` shows all three.
 
 ![The box with four 240 V circuits in 3D](images/box-four-3d.png)
 
@@ -734,7 +734,7 @@ Four circuits use every channel. `images/make_box4.py` draws four 240 V, four 12
 
 - **Labels:** the warning label names every breaker that feeds the box and says a contactor is not a disconnect. The short-circuit rating and approval on the nameplate stay blank until the evaluator sets them. Have the French text checked.
 
-`images/make_labels.py` draws both.
+`drawings/make_labels.py` draws both.
 
 ### Check against the Canadian Electrical Code
 
@@ -764,7 +764,9 @@ Who may do the work also depends on the province. Ontario and BC let many homeow
 
 ![The controller board from above](images/board-top.png)
 
-`hardware/make_board.py` places and builds it, and also checks for overlaps, for parts or printing too near the edge, and for any track or copper area that is not level, upright or at 45 degrees. The connectors, the processor, the buttons and the power section have chosen places. `hardware/place.cpp` searched for the places of all other parts, for short connections with few crossings. All 121 parts fit. `images/board-3d.png` shows it in 3D.
+![The back of the controller board](images/board-back.png)
+
+`controller/make_board.py` places and builds it, and also checks for overlaps, for parts or printing too near the edge, and for any track or copper area that is not level, upright or at 45 degrees. The connectors, the processor, the buttons and the power section have chosen places. `controller/place.cpp` searched for the places of all other parts, for short connections with few crossings. All 121 parts fit. `docs/images/board-3d.png` shows it in 3D.
 
 - **Lower left:** trunk power. It goes from J1 to the fuse, then through the surge clamp, the polarity diode and the bulk capacitor to the 3.3 V converter. The CAN clamps and the echo absorber sit beside the CAN pins, and the CAN chip is just above the fuse row.
 - **Upper left:** the label, the power and CAN lights, the watchdog with its timing parts, and the master switch it controls.
@@ -780,17 +782,17 @@ Who may do the work also depends on the province. Ontario and BC let many homeow
 
 ![A metering module](images/metering-3d.png)
 
-One module switches and meters one circuit. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [metering module design](metering/Metering%20module%20design.md).
+One module switches and meters one circuit. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [metering module design](Metering%20module%20design.md).
 
 ## Schematic
 
-The schematic is a KiCad 10 project in `hardware/`: open `LS-RU-CTRL.kicad_pro`. `hardware/LS-RU-CTRL.pdf` is a printout. There is one sheet each for power, processor and USB, CAN, master switch, rail bus, watchdog, buttons and display.
+The schematic is a KiCad 10 project in `controller/`: open `LS-RU-CTRL.kicad_pro`. `controller/LS-RU-CTRL.pdf` is a printout. There is one sheet each for power, processor and USB, CAN, master switch, rail bus, watchdog, buttons and display.
 
 - Every part comes from the project's own library, `LS-parts`, which holds its symbol, footprint and maker's part number.
-- `hardware/make_schematic.py` wrote the files and `hardware/make_board.py` builds the board. Both overwrite edits made by hand, so stop running them once you edit in KiCad.
-- `hardware/route_board.py` draws the power copper. The other tracks are in `hardware/tracks.json`. They came from our own router, `hardware/route.cpp`. If a part moves, route again: the steps are at the top of `hardware/route_board.py`.
+- `controller/make_schematic.py` wrote the files and `controller/make_board.py` builds the board. Both overwrite edits made by hand, so stop running them once you edit in KiCad.
+- `controller/route_board.py` draws the power copper. The other tracks are in `controller/tracks.json`. They came from our own router, `controller/route.cpp`. If a part moves, route again: the steps are at the top of `controller/route_board.py`.
 - KiCad's electrical rule check passes with no errors or warnings. The design rule check passes with no errors and nothing left unconnected. Its remaining warnings are three notes about footprints.
-- Every part has a 3D shape. The RGB light, fuse holder, resettable fuses and USB socket use simple shapes from `hardware/make_3d.py`. The USB socket's height, 10.5 mm, comes from the seller's page and is not confirmed.
+- Every part has a 3D shape. The RGB light, fuse holder, resettable fuses and USB socket use simple shapes from `controller/make_3d.py`. The USB socket's height, 10.5 mm, comes from the seller's page and is not confirmed.
 
 ## Safety and certification
 

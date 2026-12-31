@@ -92,7 +92,7 @@ def free(i, gap, via):   # clear of other nets; a via also stays out of GND pads
             for net, pad, m, shape, b in others:
                 if m == l and b.Intersects(bb) and (net != "GND" or via and pad) and q.Collide(shape, mm(gap if net != "GND" else .1)): return False
     return True
-AREA = pcbnew.SHAPE_POLY_SET(); AREA.NewOutline(); [AREA.Append(mm(x), mm(y)) for x, y in P[:-1]]; AREA.Inflate(-mm(.6), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.01)); sys.path.insert(0, "../hardware"); import octo; AREA = octo.square(AREA)
+AREA = pcbnew.SHAPE_POLY_SET(); AREA.NewOutline(); [AREA.Append(mm(x), mm(y)) for x, y in P[:-1]]; AREA.Inflate(-mm(.6), pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, mm(.01)); sys.path.insert(0, "../controller"); import octo; AREA = octo.square(AREA)
 def hole(x, y):
     if FX-.6 < x < FX+FW+.6 and FY-.6 < y < FY+FH+.6 or x > 59.8 and y > 25.6: return None     # not in the label, and not where there is no GND copper
     v = pcbnew.PCB_VIA(bd); v.SetPosition(V(x, y)); v.SetWidth(mm(.7)); v.SetDrill(mm(.35)); v.SetNet(gnd); q = v.GetPosition(); near = [t.GetPosition() for t in bd.GetTracks() if t.GetClass() == "PCB_VIA"]
@@ -137,8 +137,8 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z.SetLocalClearance(mm(.25)); z.SetMinThickness(mm(.25)); z.SetThermalReliefGap(mm(.3)); z.SetThermalReliefSpokeWidth(mm(.4)); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); bd.Add(z)
 print(f"{len(taken)} of {len(F)} parts placed")
 pcbnew.SaveBoard(OUT, bd); bd = pcbnew.LoadBoard(OUT); isl = lambda m: [z.SetIslandRemovalMode(m) for z in bd.Zones() if not z.GetIsRuleArea()]; isl(pcbnew.ISLAND_REMOVAL_MODE_NEVER); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones())
-if "bare" not in sys.argv: sys.path.insert(0, "../hardware"); import join_ground; join_ground.join(bd, [pcbnew.BOX2I(V(FX-.3, FY-.3), V(FW+.6, FH+.6))])
-sys.path.insert(0, "../hardware"); import octo; bent = octo.fix(bd); wrong = octo.check(bd)
+if "bare" not in sys.argv: sys.path.insert(0, "../controller"); import join_ground; join_ground.join(bd, [pcbnew.BOX2I(V(FX-.3, FY-.3), V(FW+.6, FH+.6))])
+sys.path.insert(0, "../controller"); import octo; bent = octo.fix(bd); wrong = octo.check(bd)
 close = octo.near_edge(bd, P[:-1], skip=("J5",))      # the rail plug reaches into the rail
 if close: print("TOO NEAR THE EDGE:", *close)
 if bent or wrong[0] or wrong[1]: print("NOT AT 45 DEGREES:", bent, *wrong)
@@ -147,5 +147,5 @@ isl(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones());
 frame = {d.GetNetname() for d in pcbnew.LoadBoard(OUT).GetDrawings() if d.IsOnCopperLayer()}
 if frame != {"GND"}: raise SystemExit(f"the label frame touches {frame-{'GND'}}")
 # black solder mask, white printing: the same layer stack as the controller, but 1.2 mm thick: the BC 17,8 case takes boards up to 1.5 mm
-s = open("../hardware/LS-RU-CTRL.kicad_pcb").read(); a = s.index("\t\t(stackup\n"); stack = s[a:s.index("\n\t\t)\n", a)+5].replace("(thickness 1.51)", "(thickness 1.11)")
+s = open("../controller/LS-RU-CTRL.kicad_pcb").read(); a = s.index("\t\t(stackup\n"); stack = s[a:s.index("\n\t\t)\n", a)+5].replace("(thickness 1.51)", "(thickness 1.11)")
 t = open(OUT).read(); open(OUT, "w").write(t.replace("\n\t(setup\n", "\n\t(setup\n" + stack, 1).replace("(thickness 1.6)", "(thickness 1.2)", 1) if "(stackup" not in t else t)

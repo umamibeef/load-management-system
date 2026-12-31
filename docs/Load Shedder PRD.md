@@ -2,7 +2,7 @@
 
 Dec 30, 2026 · @Michel Kakulphimp
 
-This document says what the Load Shedder must do and why. How it is built is in the [remote unit design](Remote%20unit%20design.md) and the [metering module design](metering/Metering%20module%20design.md).
+This document says what the Load Shedder must do and why. How it is built is in the [remote unit design](Remote%20unit%20design.md) and the [metering module design](Metering%20module%20design.md).
 
 ## Purpose
 
