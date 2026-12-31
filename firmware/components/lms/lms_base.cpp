@@ -263,6 +263,13 @@ void Base::hear_switch_(int n, const Frame &f) {
   }
   u.cmd = cmd;
   u.on = on;
+  for (int c = 0; c < CH; c++) {
+    if (!((on & ~cmd) >> c & 1)) {
+      u.stray_at[c] = 0;
+    } else if (!u.stray_at[c]) {
+      u.stray_at[c] = now ? now : 1;
+    }
+  }
   u.modes = modes;
 }
 
@@ -375,6 +382,13 @@ uint64_t Base::choose_() const {
   for (int i = 0; i < BOXES * CH; i++) {
     const Unit &u = box[i / CH];
     const int c = i % CH, m = u.modes >> (2 * c) & 3;
+    if (u.accepted && u.stray(c, now)) {  // also counts while its box is silent: nothing has opened it
+      if (!u.size[c]) {
+        return 0;
+      }
+      sum.add(u, c);
+      continue;
+    }
     if (!u.accepted || !u.online || c >= u.circuits || m == M_OFF) {
       continue;
     }

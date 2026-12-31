@@ -1,0 +1,239 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installation guide</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E"><style>:root{--ink:#1f2933;--soft:#5b6770;--line:#d9e0e4;--bg:#fff;--tint:#f4f7f8;--link:#0b6a8f}@media(prefers-color-scheme:dark){:root{--ink:#e3e8eb;--soft:#a3b0b8;--line:#37434b;--bg:#161c20;--tint:#1f272c;--link:#6cc3e6}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link)}
+nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;background:var(--tint);border-right:1px solid var(--line);font-size:14px;line-height:1.35}nav a{display:block;padding:4px 6px;color:var(--ink);text-decoration:none;border-radius:4px}nav a:hover{background:var(--line)}nav .h3{padding-left:20px;color:var(--soft)}nav .doc{color:var(--link)}nav .h2:first-of-type,nav .doc+.h2{margin-top:14px}
+main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px;line-height:1.2}h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:24px}h3{margin-top:30px;font-size:19px}h1,h2,h3,h4{scroll-margin-top:12px}
+.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
+@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="LMS%20PRD.html">Open LMS PRD</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="Owner%20guide.html">Open Owner guide</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#before-you-start">Before you start</a><a class="h2" href="#choose-the-place">Choose the place</a><a class="h2" href="#mount-the-box">Mount the box</a><a class="h2" href="#connect-each-circuit">Connect each circuit</a><a class="h2" href="#connect-the-24-v-cable">Connect the 24 V cable</a><a class="h2" href="#first-start">First start</a><a class="h2" href="#check-each-circuit">Check each circuit</a><a class="h2" href="#hand-over">Hand over</a><a class="h2" href="#avant-de-commencer">Avant de commencer</a><a class="h2" href="#choisir-lemplacement">Choisir l&#39;emplacement</a><a class="h2" href="#monter-le-boîtier">Monter le boîtier</a><a class="h2" href="#raccorder-chaque-circuit">Raccorder chaque circuit</a><a class="h2" href="#raccorder-le-câble-de-24-v">Raccorder le câble de 24 V</a><a class="h2" href="#première-mise-en-marche">Première mise en marche</a><a class="h2" href="#vérifier-chaque-circuit">Vérifier chaque circuit</a><a class="h2" href="#remettre-au-propriétaire">Remettre au propriétaire</a></nav><main><h1 id="installation-guide--guide-dinstallation">Installation guide / Guide d&#39;installation</h1>
+<p><strong><a href="#before-you-start">English</a></strong> · <strong><a href="#avant-de-commencer">Français</a></strong></p>
+<blockquote>
+<p><strong>Draft / Ébauche.</strong> No box has been built yet, so none of these steps has been tried. The base unit&#39;s own mounting and wiring will be added once it is designed. / Aucun boîtier n&#39;a encore été construit : ces étapes n&#39;ont pas été essayées. Le montage et le câblage de l&#39;unité de base seront ajoutés quand elle sera conçue.</p>
+</blockquote>
+<h2 id="before-you-start">Before you start</h2>
+<blockquote>
+<p><strong>⚠ WARNING.</strong> Work inside the box is for a qualified electrician. Turn off every breaker named on the box&#39;s label, lock them, and test for voltage before you touch anything. The LMS is not a disconnect. The breaker side of each contactor stays live when its load is off.</p>
+</blockquote>
+<ul>
+<li>Get the permit your province or city asks for. In Ontario, ask the inspector first about a controller in a range or dryer circuit.</li>
+<li>Check that the short-circuit rating on the nameplate is at least the current available at the panel.</li>
+<li>Compare each load&#39;s nameplate with the wiring diagram inside the door. For a motor, check both running and starting current.</li>
+<li>Look at the cable already in the wall. NMD90 is not for wet places. If that is what you have, put the box indoors, or use a wet-rated cable for the outdoor part.</li>
+</ul>
+<h2 id="choose-the-place">Choose the place</h2>
+<ul>
+<li>Over the cable you will cut, with the breaker side coming in at the top and the load side leaving at the bottom.</li>
+<li>Out of direct sun, with free air around the box.</li>
+<li>Where a person can read the display and reach the buttons.</li>
+<li>Within reach of a 24 V cable from the base unit. Each box has its own cable.</li>
+</ul>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Circuits in the box</th>
+<th>22 AWG</th>
+<th>20 AWG</th>
+<th>18 AWG or thicker</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Up to 4</td>
+<td>95 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>5 to 8</td>
+<td>75 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>9 to 12</td>
+<td>60 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>13 to 16</td>
+<td>50 m</td>
+<td>85 m</td>
+<td>100 m</td>
+</tr>
+</tbody></table></div>
+<p>Use cable with two twisted pairs and a shield: one pair for 24 V and GND, and a 120 ohm pair for CAN. It must be rated for where it runs.</p>
+<h2 id="mount-the-box">Mount the box</h2>
+<ol>
+<li>Turn off and lock the breaker. Test for voltage.</li>
+<li>Cut the cable once, where the box will go.</li>
+<li>Mount the box over the cut, on a flat surface, with the door&#39;s hinges at the bottom.</li>
+<li>Bring each cable in through a gland that has the same weather rating as the box. Tighten the glands.</li>
+</ol>
+<h2 id="connect-each-circuit">Connect each circuit</h2>
+<p>Follow the wiring diagram inside the door for that type of load. They are also in the <a href="Remote%20unit%20design.html#wiring-diagrams-for-the-inside-of-the-box">remote unit design</a>.</p>
+<ol>
+<li>Use copper wire sized for the breaker, at 60 C unless the terminals are marked for more.</li>
+<li><strong>Ground:</strong> breaker side on top of the ground terminal, load side below.</li>
+<li><strong>Neutral, if there is one:</strong> breaker side on top of the neutral terminal, load side below. It is never switched. Never join the neutrals of two circuits.</li>
+<li><strong>Hot wires:</strong> breaker side on top of the contactor K1, load side below. At 240 V both hot wires go through K1.</li>
+<li><strong>Current sensor, if there is one:</strong> pass the hot wire through the ring before you connect it, with the label side towards the breaker. A second sensor, on L2 of a range or dryer, faces the other way.</li>
+<li>Tighten every screw to the torque marked on the part.</li>
+<li>Measure from the incoming ground wire to the steel plate and to the duct. Each must read 0.1 ohm or less.</li>
+<li>Put the clear cover back over the live parts.</li>
+<li>On the label by the door, write the breaker number of each circuit.</li>
+</ol>
+<h2 id="connect-the-24-v-cable">Connect the 24 V cable</h2>
+<ol>
+<li>Turn off the 24 V supply at the base unit.</li>
+<li>At the base unit, connect the shield to earth. At the box, leave it off.</li>
+<li>Plug the M12 connector into the bottom of the box.</li>
+<li>Connect the shed signal to input DI1 of the base unit: a dry contact, closed when the circuits may be on and open to shed. Use line-rated wire wherever it shares a box with line voltage.</li>
+<li>Do not use powered Ethernet (PoE) on the base unit. The LMS must have only one source of 24 V.</li>
+</ol>
+<h2 id="first-start">First start</h2>
+<p>Leave the breakers off for steps 1 to 5.</p>
+<ol>
+<li>Turn on the 24 V supply. The display lights up and shows the box&#39;s name and number.</li>
+<li>Hold the top and bottom buttons together for 2 seconds to open the menu. Under <strong>Set up the box</strong>, choose <strong>Circuits</strong> and set the number of circuits.</li>
+<li>Under <strong>Circuits</strong>, open each circuit and set its voltage, its breaker and, with sensors, its sensor rating. For a compressor with no restart delay of its own, set the rest time to 300 s in <strong>Settings</strong>.</li>
+<li>On a phone or computer on the same network, open the base unit&#39;s page, <code>http://lms-base-unit.local</code>. Turn on <strong>Box 1 accept</strong>, and name the box and its circuits.</li>
+<li>On the same page, enter for each circuit whether it follows the shed signal, its priority, its size and its leg. For a motor, also enter the size while it starts. Then enter the outage limit. At 0, everything that follows the signal stays off in an outage.</li>
+<li>Close the box and turn on the breakers.</li>
+</ol>
+<h2 id="check-each-circuit">Check each circuit</h2>
+<ol>
+<li>Close the shed contact and wait 60 seconds.</li>
+<li>In the menu, choose <strong>Set up the box</strong>, then <strong>Check wiring</strong>, then the circuit. The other circuits turn off.</li>
+<li>The circuit turns on. When the display asks <strong>Is it running now?</strong>, look at the load and answer.</li>
+<li>It turns off. Answer <strong>Did it stop?</strong> the same way.</li>
+<li>Read which sensors it found. If one is fitted but not found, find out why.</li>
+<li>Repeat for every circuit. A circuit stays off until it passes.</li>
+</ol>
+<p>Then check the whole system:</p>
+<ol>
+<li>Under <strong>Set up the box</strong>, choose <strong>Test master switch</strong>. All circuits turn off for about 30 seconds. The test must pass.</li>
+<li>Open the shed contact. Every circuit that follows it must turn off at once.</li>
+<li>Wait two minutes. Only the circuits that fit under the outage limit may come back, one at a time.</li>
+<li>Close the contact. After 60 seconds, the others must come back one at a time.</li>
+<li>Unplug the 24 V cable at the box. Every circuit in that box must turn off within 3 seconds. Plug it back in.</li>
+</ol>
+<h2 id="hand-over">Hand over</h2>
+<ul>
+<li>Leave this guide and the <a href="Owner%20guide.html">owner guide</a> with the owner.</li>
+<li>Fill in the blanks on the wiring diagram inside the door: breaker, channel, fuse, sizes and priority.</li>
+<li>Show the owner the breakers, the buttons, and what the box does in an outage.</li>
+</ul>
+<hr>
+<h2 id="avant-de-commencer">Avant de commencer</h2>
+<blockquote>
+<p><strong>⚠ AVERTISSEMENT.</strong> Le travail dans le boîtier est réservé à un électricien qualifié. Coupez tous les disjoncteurs nommés sur l&#39;étiquette du boîtier, cadenassez-les et vérifiez l&#39;absence de tension avant de toucher à quoi que ce soit. Le LMS n&#39;est pas un dispositif de sectionnement. Le côté disjoncteur de chaque contacteur reste sous tension quand sa charge est coupée.</p>
+</blockquote>
+<ul>
+<li>Obtenez le permis exigé par votre province ou votre ville. En Ontario, consultez d&#39;abord l&#39;inspecteur avant de placer un appareil de commande dans le circuit d&#39;une cuisinière ou d&#39;une sécheuse.</li>
+<li>Vérifiez que la tenue aux courts-circuits indiquée sur la plaque signalétique est au moins égale au courant disponible au panneau.</li>
+<li>Comparez la plaque signalétique de chaque charge avec le schéma de câblage dans la porte. Pour un moteur, vérifiez le courant en marche et le courant au démarrage.</li>
+<li>Examinez le câble déjà en place. Le NMD90 ne convient pas aux endroits mouillés. Si c&#39;est votre cas, installez le boîtier à l&#39;intérieur, ou utilisez à l&#39;extérieur un câble prévu pour les endroits mouillés.</li>
+</ul>
+<h2 id="choisir-lemplacement">Choisir l&#39;emplacement</h2>
+<ul>
+<li>Sur le câble à couper, le côté disjoncteur entrant par le haut et le côté charge sortant par le bas.</li>
+<li>À l&#39;abri du soleil direct, avec de l&#39;air libre autour du boîtier.</li>
+<li>Là où une personne peut lire l&#39;afficheur et atteindre les boutons.</li>
+<li>À portée d&#39;un câble de 24 V venant de l&#39;unité de base. Chaque boîtier a son propre câble.</li>
+</ul>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Circuits dans le boîtier</th>
+<th>22 AWG</th>
+<th>20 AWG</th>
+<th>18 AWG ou plus gros</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jusqu&#39;à 4</td>
+<td>95 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>5 à 8</td>
+<td>75 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>9 à 12</td>
+<td>60 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>13 à 16</td>
+<td>50 m</td>
+<td>85 m</td>
+<td>100 m</td>
+</tr>
+</tbody></table></div>
+<p>Utilisez un câble blindé à deux paires torsadées : une pour le 24 V et le GND, et une de 120 ohms pour le CAN. Il doit convenir à l&#39;endroit où il passe.</p>
+<h2 id="monter-le-boîtier">Monter le boîtier</h2>
+<ol>
+<li>Coupez et cadenassez le disjoncteur. Vérifiez l&#39;absence de tension.</li>
+<li>Coupez le câble une seule fois, à l&#39;endroit du boîtier.</li>
+<li>Fixez le boîtier par-dessus la coupure, sur une surface plane, les charnières de la porte en bas.</li>
+<li>Faites entrer chaque câble par un presse-étoupe offrant la même protection contre les intempéries que le boîtier. Serrez les presse-étoupes.</li>
+</ol>
+<h2 id="raccorder-chaque-circuit">Raccorder chaque circuit</h2>
+<p>Suivez le schéma de câblage dans la porte pour ce type de charge. Ces schémas se trouvent aussi dans le <a href="Remote%20unit%20design.html#wiring-diagrams-for-the-inside-of-the-box">document de conception</a>, en anglais.</p>
+<ol>
+<li>Utilisez des fils de cuivre d&#39;un calibre adapté au disjoncteur, à 60 °C sauf si les bornes indiquent plus.</li>
+<li><strong>Mise à la terre :</strong> côté disjoncteur en haut de la borne de terre, côté charge en bas.</li>
+<li><strong>Neutre, s&#39;il y en a un :</strong> côté disjoncteur en haut de la borne du neutre, côté charge en bas. Il n&#39;est jamais coupé. Ne reliez jamais les neutres de deux circuits.</li>
+<li><strong>Fils sous tension :</strong> côté disjoncteur en haut du contacteur K1, côté charge en bas. À 240 V, les deux fils passent par K1.</li>
+<li><strong>Transformateur de courant, s&#39;il y en a un :</strong> passez le fil sous tension dans l&#39;anneau avant de le raccorder, l&#39;étiquette du côté du disjoncteur. Un deuxième, sur L2 d&#39;une cuisinière ou d&#39;une sécheuse, est placé dans l&#39;autre sens.</li>
+<li>Serrez chaque vis au couple indiqué sur la pièce.</li>
+<li>Mesurez entre le fil de terre entrant et la plaque d&#39;acier, puis la goulotte. Chaque mesure doit être de 0,1 ohm ou moins.</li>
+<li>Remettez le couvercle transparent sur les pièces sous tension.</li>
+<li>Sur l&#39;étiquette près de la porte, inscrivez le numéro du disjoncteur de chaque circuit.</li>
+</ol>
+<h2 id="raccorder-le-câble-de-24-v">Raccorder le câble de 24 V</h2>
+<ol>
+<li>Coupez l&#39;alimentation de 24 V à l&#39;unité de base.</li>
+<li>À l&#39;unité de base, reliez le blindage à la terre. Au boîtier, ne le raccordez pas.</li>
+<li>Branchez le connecteur M12 sous le boîtier.</li>
+<li>Raccordez le signal de délestage à l&#39;entrée DI1 de l&#39;unité de base : un contact sec, fermé quand les circuits peuvent fonctionner et ouvert pour délester. Utilisez des fils isolés pour la tension du secteur partout où ils partagent un boîtier avec celle-ci.</li>
+<li>N&#39;utilisez pas l&#39;alimentation par Ethernet (PoE) sur l&#39;unité de base. Le LMS ne doit avoir qu&#39;une seule source de 24 V.</li>
+</ol>
+<h2 id="première-mise-en-marche">Première mise en marche</h2>
+<p>Laissez les disjoncteurs coupés pour les étapes 1 à 5. Les menus sont en anglais.</p>
+<ol>
+<li>Mettez l&#39;alimentation de 24 V en marche. L&#39;afficheur s&#39;allume et montre le nom et le numéro du boîtier.</li>
+<li>Tenez les boutons du haut et du bas ensemble pendant 2 secondes pour ouvrir le menu. Sous <strong>Set up the box</strong>, choisissez <strong>Circuits</strong> et réglez le nombre de circuits.</li>
+<li>Sous <strong>Circuits</strong>, ouvrez chaque circuit et réglez sa tension, son disjoncteur et, avec des transformateurs de mesure, leur courant nominal. Pour un compresseur sans temporisation, réglez le temps de repos à 300 s dans <strong>Settings</strong>.</li>
+<li>Sur un téléphone ou un ordinateur du même réseau, ouvrez la page de l&#39;unité de base, <code>http://lms-base-unit.local</code>. Activez <strong>Box 1 accept</strong>, puis nommez le boîtier et ses circuits.</li>
+<li>Sur la même page, indiquez pour chaque circuit s&#39;il suit le signal de délestage, sa priorité, sa puissance et sa phase. Pour un moteur, indiquez aussi la puissance au démarrage. Entrez ensuite la limite en cas de panne. À 0, tout ce qui suit le signal reste coupé pendant une panne.</li>
+<li>Fermez le boîtier et remettez les disjoncteurs en marche.</li>
+</ol>
+<h2 id="vérifier-chaque-circuit">Vérifier chaque circuit</h2>
+<ol>
+<li>Fermez le contact de délestage et attendez 60 secondes.</li>
+<li>Dans le menu, choisissez <strong>Set up the box</strong>, puis <strong>Check wiring</strong>, puis le circuit. Les autres circuits s&#39;éteignent.</li>
+<li>Le circuit se met en marche. À la question <strong>Is it running now?</strong> (fonctionne-t-il?), regardez la charge et répondez.</li>
+<li>Il s&#39;arrête. Répondez de la même façon à <strong>Did it stop?</strong> (s&#39;est-il arrêté?).</li>
+<li>Lisez quels transformateurs de mesure ont été trouvés. S&#39;il en manque un, cherchez pourquoi.</li>
+<li>Répétez pour chaque circuit. Un circuit reste coupé tant qu&#39;il n&#39;a pas réussi.</li>
+</ol>
+<p>Vérifiez ensuite l&#39;ensemble :</p>
+<ol>
+<li>Sous <strong>Set up the box</strong>, choisissez <strong>Test master switch</strong>. Tous les circuits s&#39;éteignent pendant environ 30 secondes. Le test doit réussir.</li>
+<li>Ouvrez le contact de délestage. Tous les circuits qui le suivent doivent s&#39;éteindre aussitôt.</li>
+<li>Attendez deux minutes. Seuls les circuits qui respectent la limite peuvent revenir, un à la fois.</li>
+<li>Fermez le contact. Après 60 secondes, les autres doivent revenir un à la fois.</li>
+<li>Débranchez le câble de 24 V au boîtier. Tous ses circuits doivent s&#39;éteindre en 3 secondes ou moins. Rebranchez-le.</li>
+</ol>
+<h2 id="remettre-au-propriétaire">Remettre au propriétaire</h2>
+<ul>
+<li>Laissez ce guide et le <a href="Owner%20guide.html">guide du propriétaire</a> sur place.</li>
+<li>Remplissez les espaces du schéma dans la porte : disjoncteur, canal, fusible, puissances et priorité.</li>
+<li>Montrez les disjoncteurs, les boutons et ce que fait le boîtier pendant une panne.</li>
+</ul>
+</main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>

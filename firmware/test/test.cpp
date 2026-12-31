@@ -1777,6 +1777,40 @@ TEST(t55, "no limit, no size, or a forced circuit of unknown size: nothing is as
   CHECK(who(h) == "0100");
 }
 
+TEST(stray_load, "a load that will not turn off takes up its room in an outage") {
+  for (int way = 0; way < 3; way++) {
+    NEW;
+    sized(h, 90, 40, 30, 20, way == 2 ? 0 : 60);
+    if (way != 1) {
+      h.c[3].welded = true;
+    }
+    h.base.contact = false;
+    h.run(500);
+    CHECK(who(h) == (way == 1 ? "0000" : "0001"));
+    if (way == 1) {  // someone uses the override switch in the middle of the outage
+      h.run(100000);
+      CHECK(who(h) == "1110");
+      h.c[3].welded = true;
+      h.run(5000);
+      CHECK(who(h) == "0101" || who(h) == "0011");
+    }
+    int over = 0;
+    for (int i = 0; i < 150000; i++) {
+      h.run(1);
+      int sum = 0;
+      for (int j = 0; j < 4; j++) {
+        sum += h.c[j].closed ? h.base.box[0].size[j] : 0;
+      }
+      over += sum > 90;
+    }
+    CHECK(over == 0);
+    CHECK(who(h) == (way == 2 ? "0001" : "0101"));  // of unknown size: no room for the others
+    h.c[3].welded = false;
+    h.run(100000);
+    CHECK(who(h) == "1110");
+  }
+}
+
 TEST(t56, "the outage limit holds whatever is pressed, and the new settings are saved") {
   NEW;
   sized(h, 90, 40, 30, 20, 60);

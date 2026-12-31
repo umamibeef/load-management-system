@@ -2,9 +2,9 @@
 <rect width="2000" height="1400" fill="#fff"/><rect x="20" y="20" width="1960" height="1360" fill="#fff" stroke="#1f2933" stroke-width="3"/>
 <rect x="20" y="20" width="1960" height="80" fill="#eef2f4" stroke="#1f2933" stroke-width="3"/>
 <text x="40" y="54" font-size="26" text-anchor="start" fill="#1f2933" font-weight="bold">WIRING DIAGRAM / SCHÉMA DE CÂBLAGE</text>
-<text x="40" y="84" font-size="17" text-anchor="start" fill="#1f2933" font-weight="normal">LMS-R remote unit. One circuit, one switching module. Channel / canal: ______</text>
+<text x="40" y="84" font-size="17" text-anchor="start" fill="#1f2933" font-weight="normal">LMS-R &#160; &#160; Channel / Canal: ______</text>
 <text x="1960" y="54" font-size="26" text-anchor="end" fill="#1f2933" font-weight="bold">Electric vehicle charging station / Borne de recharge pour véhicules électriques</text>
-<text x="1960" y="84" font-size="17" text-anchor="end" fill="#1f2933" font-weight="normal">Wired in, or on a 240 V receptacle without neutral</text>
+<text x="1960" y="84" font-size="17" text-anchor="end" fill="#1f2933" font-weight="normal">Wired in, or on a receptacle without neutral / Raccordée, ou sur une prise sans neutre</text>
 <rect x="40" y="260" width="1000" height="680" fill="#fff7f5" stroke="none" stroke-width="0"/>
 <rect x="1040" y="260" width="260" height="680" fill="#f2f7fc" stroke="none" stroke-width="0"/>
 <rect x="40" y="260" width="1260" height="680" fill="none" stroke="#5b6770" stroke-width="2" stroke-dasharray="9 6"/>
@@ -12,7 +12,7 @@
 <text x="380" y="926" font-size="15" text-anchor="start" fill="#5b6770" font-weight="normal">Inside the box / Dans le boîtier</text>
 <text x="1026" y="926" font-size="15" text-anchor="end" fill="#c62828" font-weight="bold">LINE VOLTAGE / TENSION DU SECTEUR</text>
 <text x="1290" y="926" font-size="15" text-anchor="end" fill="#1565c0" font-weight="bold">24 V, CLASS 2 / CLASSE 2</text>
-<text x="1040" y="252" font-size="15" text-anchor="middle" fill="#5b6770" font-weight="normal">partition</text>
+<text x="1040" y="252" font-size="15" text-anchor="middle" fill="#5b6770" font-weight="normal">partition / cloison</text>
 <rect x="40" y="120" width="320" height="100" fill="#fff" stroke="#5b6770" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="380" y="140" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">Panel / Panneau</text>
 <text x="380" y="164" font-size="16" text-anchor="start" fill="#1f2933" font-weight="normal">2-pole breaker / Disjoncteur bipolaire</text>
@@ -43,8 +43,10 @@
 <polyline points="51,566 69,566" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
 <polyline points="56,572 64,572" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
 <text x="62" y="592" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">plate</text>
+<text x="62" y="608" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">plaque</text>
 <rect x="200" y="400" width="320" height="240" fill="#fffdf2" stroke="#1f2933" stroke-width="2.5"/>
-<text x="510" y="424" font-size="17" text-anchor="end" fill="#1f2933" font-weight="bold">Contactor K1</text>
+<text x="520" y="370" font-size="17" text-anchor="end" fill="#1f2933" font-weight="bold">Contactor</text>
+<text x="520" y="390" font-size="17" text-anchor="end" fill="#1f2933" font-weight="bold">Contacteur K1</text>
 <polyline points="320,420 320,620" fill="none" stroke="#c62828" stroke-width="6" stroke-linejoin="miter"/>
 <rect x="313" y="509" width="14" height="22" fill="#fff"/>
 <polyline points="301,509 339,509" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="miter"/>
@@ -107,11 +109,15 @@
 <circle cx="520" cy="460" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <rect x="840" y="280" width="120" height="80" fill="#fff" stroke="#1f2933" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="900" y="316" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">T1</text>
-<text x="900" y="336" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="normal">voltage</text>
-<text x="830" y="292" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">blue</text>
-<text x="830" y="332" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">brown</text>
-<text x="970" y="292" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">white</text>
-<text x="970" y="332" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">black</text>
+<text x="900" y="336" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">voltage / tension</text>
+<text x="830" y="276" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">blue</text>
+<text x="830" y="292" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">bleu</text>
+<text x="830" y="356" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">brown</text>
+<text x="830" y="372" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">brun</text>
+<text x="970" y="276" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">white</text>
+<text x="970" y="292" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">blanc</text>
+<text x="970" y="356" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">black</text>
+<text x="970" y="372" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">noir</text>
 <polyline points="720,420 820,420" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="720,540 820,540" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="720,540 520,540" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
@@ -122,10 +128,10 @@
 <circle cx="720" cy="420" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="720" cy="540" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <text x="690" y="468" font-size="17" text-anchor="end" fill="#1f2933" font-weight="bold">S1</text>
-<text x="690" y="488" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">override</text>
-<text x="690" y="504" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">switch</text>
+<text x="690" y="488" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">override switch</text>
+<text x="690" y="506" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">commande man.</text>
 <rect x="820" y="400" width="160" height="160" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="900" y="392" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">Relay K2</text>
+<text x="900" y="392" font-size="16" text-anchor="middle" fill="#1f2933" font-weight="bold">Relay / Relais K2</text>
 <polyline points="820,420 860,420 860,540 820,540" fill="none" stroke="#1f2933" stroke-width="2.5" stroke-linejoin="miter"/>
 <rect x="853" y="471" width="14" height="18" fill="#fff"/>
 <polyline points="845,471 875,471" fill="none" stroke="#1f2933" stroke-width="3.5" stroke-linejoin="miter"/>
@@ -157,10 +163,12 @@
 <circle cx="820" cy="540" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <ellipse cx="320" cy="720" rx="30" ry="26" fill="none" stroke="#1f2933" stroke-width="6"/>
 <text x="370" y="690" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">T2</text>
-<text x="400" y="690" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">current, label side up, towards the breaker</text>
+<text x="400" y="670" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">current: label side up, towards the breaker</text>
+<text x="400" y="690" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">courant : étiquette vers le haut, côté disjoncteur</text>
 <rect x="1100" y="280" width="180" height="480" fill="#fff" stroke="#1f2933" stroke-width="2.5"/>
 <text x="1190" y="474" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">Switching</text>
-<text x="1190" y="496" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">module LMS-S</text>
+<text x="1190" y="494" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">module LMS-S</text>
+<text x="1190" y="516" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">Module de commutation</text>
 <circle cx="1100" cy="300" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <text x="1116" y="306" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">VOLTAGE +</text>
 <circle cx="1100" cy="340" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
@@ -179,8 +187,8 @@
 <text x="1116" y="746" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">CURRENT −</text>
 <polyline points="1200,760 1200,820" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="miter"/>
 <rect x="1100" y="820" width="180" height="60" fill="#fff" stroke="#1f2933" stroke-width="2.5"/>
-<text x="1190" y="846" font-size="16" text-anchor="middle" fill="#1f2933" font-weight="bold">Controller LMS-C</text>
-<text x="1190" y="868" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">through the rail bus</text>
+<text x="1190" y="844" font-size="16" text-anchor="middle" fill="#1f2933" font-weight="bold">LMS-C</text>
+<text x="1190" y="866" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">controller / contrôleur</text>
 <rect x="40" y="960" width="320" height="160" fill="#fff" stroke="#1f2933" stroke-width="2" stroke-dasharray="9 6"/>
 <text x="380" y="986" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">Load / Charge</text>
 <text x="380" y="1010" font-size="16" text-anchor="start" fill="#1f2933" font-weight="normal">Electric vehicle charging station</text>
@@ -192,8 +200,9 @@
 <polyline points="320,980 320,1020" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="240,980 240,1020" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="miter"/>
 <rect x="220" y="1020" width="120" height="40" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="280" y="1046" font-size="16" text-anchor="middle" fill="#1f2933" font-weight="normal">charger</text>
-<text x="280" y="1088" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="normal">to the car</text>
+<text x="280" y="1046" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">charger / borne</text>
+<text x="280" y="1088" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">to the car</text>
+<text x="280" y="1106" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">vers l'auto</text>
 <circle cx="100" cy="980" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="240" cy="980" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="320" cy="980" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
@@ -214,7 +223,7 @@
 <polyline points="1809,205 1809,235" fill="none" stroke="#1f2933" stroke-width="3.5" stroke-linejoin="miter"/>
 <text x="1800" y="198" font-size="16" text-anchor="middle" fill="#1f2933" font-weight="bold">K1</text>
 <rect x="1560" y="200" width="160" height="40" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="1640" y="226" font-size="16" text-anchor="middle" fill="#1f2933" font-weight="normal">charger</text>
+<text x="1640" y="226" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="normal">charger / borne</text>
 <polyline points="1400,340 1420,340" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="1480,340 1520,340" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="1520,340 1800,340" fill="none" stroke="#1f2933" stroke-width="2.5" stroke-linejoin="miter"/>
@@ -261,7 +270,7 @@
 <circle cx="1520" cy="400" r="5" fill="#1f2933"/>
 <circle cx="1800" cy="340" r="5" fill="#1f2933"/>
 <polyline points="1340,540 1960,540" fill="none" stroke="#5b6770" stroke-width="1.5" stroke-dasharray="9 6" stroke-linejoin="miter"/>
-<text x="1340" y="564" font-size="15" text-anchor="start" fill="#1565c0" font-weight="bold">24 V, CLASS 2: SWITCHING MODULE TERMINALS</text>
+<text x="1340" y="564" font-size="15" text-anchor="start" fill="#1565c0" font-weight="bold">24 V, CLASS 2 / CLASSE 2: MODULE TERMINALS / BORNES DU MODULE</text>
 <polyline points="1500,600 1780,600" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
 <circle cx="1500" cy="600" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="1780" cy="600" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
@@ -298,47 +307,54 @@
 <rect x="1340" y="860" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="878" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Breaker</text>
 <text x="1352" y="894" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Disjoncteur</text>
-<text x="1548" y="886" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">2-pole, up to 60 A</text>
+<text x="1548" y="878" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">2-pole, up to 60 A</text>
+<text x="1548" y="894" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Bipolaire, 60 A au plus</text>
 <rect x="1340" y="900" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="918" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Contactor K1</text>
 <text x="1352" y="934" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Contacteur</text>
-<text x="1548" y="926" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">☐ DP40C3P-2, up to 40 A &#160; ☐ DP60C3P-2, above</text>
+<text x="1548" y="926" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">☐ DP40C3P-2, ≤ 40 A &#160; &#160; ☐ DP60C3P-2, > 40 A</text>
 <rect x="1340" y="940" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="958" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Largest load</text>
 <text x="1352" y="974" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Charge maximale</text>
-<text x="1548" y="966" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">80% of the breaker: 48 A on 60 A, 32 A on 40 A</text>
+<text x="1548" y="958" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">80% of the breaker: 48 A on 60 A, 32 A on 40 A</text>
+<text x="1548" y="974" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">80 % du disjoncteur : 48 A sur 60 A, 32 A sur 40 A</text>
 <rect x="1340" y="980" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="998" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Circuit wire</text>
 <text x="1352" y="1014" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Fil du circuit</text>
-<text x="1548" y="1006" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Copper, sized for the breaker</text>
+<text x="1548" y="998" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">Copper, sized for the breaker</text>
+<text x="1548" y="1014" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Cuivre, calibre selon le disjoncteur</text>
 <rect x="1340" y="1020" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="1038" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Leg</text>
 <text x="1352" y="1054" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Phase</text>
-<text x="1548" y="1046" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">L1 and L2</text>
+<text x="1548" y="1046" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">L1 + L2</text>
 <rect x="1340" y="1060" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="1078" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Contactor screws</text>
 <text x="1352" y="1094" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Vis du contacteur</text>
-<text x="1548" y="1086" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Use the torque marked on the contactor</text>
+<text x="1548" y="1078" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">Use the torque marked on the contactor</text>
+<text x="1548" y="1094" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Serrer au couple indiqué sur le contacteur</text>
 <rect x="1340" y="1100" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="1118" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Fuses F1, F2</text>
 <text x="1352" y="1134" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Fusibles</text>
-<text x="1548" y="1126" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">______ A, class CC, 600 V</text>
+<text x="1548" y="1118" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">______ A, class CC, 600 V</text>
+<text x="1548" y="1134" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">______ A, classe CC, 600 V</text>
 <rect x="1340" y="1140" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="1158" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Size for the outage limit</text>
 <text x="1352" y="1174" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Puissance</text>
-<text x="1548" y="1166" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">____________ W</text>
+<text x="1548" y="1166" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">____________ W</text>
 <rect x="1340" y="1180" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="1198" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Size while starting</text>
 <text x="1352" y="1214" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Au démarrage</text>
-<text x="1548" y="1206" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">____________ W, 0 without a motor</text>
+<text x="1548" y="1198" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">____________ W, 0 without a motor</text>
+<text x="1548" y="1214" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">0 sans moteur</text>
 <rect x="1340" y="1220" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="1238" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Rest time</text>
 <text x="1352" y="1254" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Temps de repos</text>
-<text x="1548" y="1246" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">30 s or more</text>
+<text x="1548" y="1238" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">30 s or more</text>
+<text x="1548" y="1254" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">30 s ou plus</text>
 <rect x="1340" y="1260" width="620" height="40" fill="#fff" stroke="#aab4ba" stroke-width="1"/>
 <text x="1352" y="1278" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Priority</text>
 <text x="1352" y="1294" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Priorité</text>
-<text x="1548" y="1286" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">______</text>
+<text x="1548" y="1286" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">______</text>
 <rect x="40" y="1140" width="1260" height="40" fill="#eef2f4" stroke="#1f2933" stroke-width="2"/>
 <text x="52" y="1166" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">PARTS / PIÈCES</text>
 <text x="52" y="1206" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">K1</text>
@@ -360,4 +376,4 @@
 <rect x="40" y="1280" width="1260" height="80" fill="#fff" stroke="#d98200" stroke-width="3"/>
 <text x="56" y="1304" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">⚠ WARNING / AVERTISSEMENT</text>
 <text x="56" y="1328" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">Turn off the breaker and test for voltage. F1, F2, S1 and the contactor's line side stay live when K1 is off.</text>
-<text x="56" y="1348" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">Coupez le disjoncteur et vérifiez l'absence de tension. Des pièces restent sous tension quand K1 est ouvert.</text></svg>
+<text x="56" y="1348" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">Coupez le disjoncteur et vérifiez l'absence de tension. F1, F2, S1 et le côté disjoncteur du contacteur restent sous tension quand K1 est ouvert.</text></svg>

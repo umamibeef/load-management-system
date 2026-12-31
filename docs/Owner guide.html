@@ -1,0 +1,275 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner guide</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E"><style>:root{--ink:#1f2933;--soft:#5b6770;--line:#d9e0e4;--bg:#fff;--tint:#f4f7f8;--link:#0b6a8f}@media(prefers-color-scheme:dark){:root{--ink:#e3e8eb;--soft:#a3b0b8;--line:#37434b;--bg:#161c20;--tint:#1f272c;--link:#6cc3e6}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link)}
+nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;background:var(--tint);border-right:1px solid var(--line);font-size:14px;line-height:1.35}nav a{display:block;padding:4px 6px;color:var(--ink);text-decoration:none;border-radius:4px}nav a:hover{background:var(--line)}nav .h3{padding-left:20px;color:var(--soft)}nav .doc{color:var(--link)}nav .h2:first-of-type,nav .doc+.h2{margin-top:14px}
+main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px;line-height:1.2}h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:24px}h3{margin-top:30px;font-size:19px}h1,h2,h3,h4{scroll-margin-top:12px}
+.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
+@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="LMS%20PRD.html">Open LMS PRD</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="Installation%20guide.html">Open Installation guide</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#what-it-does">What it does</a><a class="h2" href="#the-four-buttons">The four buttons</a><a class="h2" href="#in-an-outage">In an outage</a><a class="h2" href="#what-the-display-says">What the display says</a><a class="h2" href="#if-something-is-wrong">If something is wrong</a><a class="h2" href="#the-base-units-page">The base unit&#39;s page</a><a class="h2" href="#once-a-month">Once a month</a><a class="h2" href="#ce-quil-fait">Ce qu&#39;il fait</a><a class="h2" href="#les-quatre-boutons">Les quatre boutons</a><a class="h2" href="#pendant-une-panne">Pendant une panne</a><a class="h2" href="#ce-que-dit-lafficheur">Ce que dit l&#39;afficheur</a><a class="h2" href="#en-cas-de-problème">En cas de problème</a><a class="h2" href="#la-page-de-lunité-de-base">La page de l&#39;unité de base</a><a class="h2" href="#une-fois-par-mois">Une fois par mois</a></nav><main><h1 id="owner-guide--guide-du-propriétaire">Owner guide / Guide du propriétaire</h1>
+<p><strong><a href="#what-it-does">English</a></strong> · <strong><a href="#ce-quil-fait">Français</a></strong></p>
+<blockquote>
+<p><strong>Draft / Ébauche.</strong> No box has been built yet. / Aucun boîtier n&#39;a encore été construit.</p>
+</blockquote>
+<h2 id="what-it-does">What it does</h2>
+<p>In a power outage, your house runs from its battery and solar panels, which can only supply so much at once. The LMS turns off large loads such as the heat pump, water heater or car charger, and turns them back on when the grid returns. It does this by itself.</p>
+<p>If you gave it an outage limit, the loads you ranked first can come back during the outage, as long as they fit.</p>
+<blockquote>
+<p><strong>⚠ WARNING.</strong> Turning a load off at the box does not make it safe to work on. Turn off its breaker. Do not open the box: there is house voltage inside.</p>
+</blockquote>
+<h2 id="the-four-buttons">The four buttons</h2>
+<p>Each button works on the circuit written beside it.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Turn a circuit off and keep it off</td>
+<td>Tap its button. The display shows <strong>F-OFF</strong></td>
+</tr>
+<tr>
+<td>Give it back to the LMS</td>
+<td>Tap again</td>
+</tr>
+<tr>
+<td>Run it now, even in an outage</td>
+<td>Hold its button for 3 seconds. The display shows <strong>F-ON</strong></td>
+</tr>
+<tr>
+<td>Open the menu</td>
+<td>Hold the top and bottom buttons together for 2 seconds</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>The first press on a dark display only lights it.</li>
+<li>A circuit waits at least 30 seconds after it stops before it starts again.</li>
+<li>A circuit you turned off stays off, even after a power cut. One you forced on goes back to automatic when the box restarts.</li>
+<li>In a box with more than four circuits, the bottom button turns the page.</li>
+</ul>
+<h2 id="in-an-outage">In an outage</h2>
+<ol>
+<li>The circuits turn off at once.</li>
+<li>After a minute, those that fit under your limit come back one at a time, first priority first.</li>
+<li>To cook, hold the range&#39;s button for 3 seconds. Other loads turn off to make room.</li>
+<li>When you finish, tap the button. The others come back.</li>
+<li>When the grid has been back for a minute, the rest come back one at a time.</li>
+</ol>
+<h2 id="what-the-display-says">What the display says</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Display</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SHED</strong></td>
+<td>Off because of the outage</td>
+</tr>
+<tr>
+<td><strong>WAIT</strong></td>
+<td>Resting before it starts again</td>
+</tr>
+<tr>
+<td><strong>BASE?</strong></td>
+<td>No word from the base unit, so it stays off</td>
+</tr>
+<tr>
+<td><strong>SETUP</strong></td>
+<td>Not set up yet</td>
+</tr>
+<tr>
+<td><strong>F-ON</strong>, <strong>F-OFF</strong></td>
+<td>Someone forced it on or off</td>
+</tr>
+<tr>
+<td><strong>--</strong></td>
+<td>A reading is missing</td>
+</tr>
+</tbody></table></div>
+<p>The light on the controller is white when all is well, yellow when a circuit is forced, blue without the base unit, and flashing red for a fault.</p>
+<h2 id="if-something-is-wrong">If something is wrong</h2>
+<p>Open the menu and choose <strong>Faults</strong>. It names the fault and says what to do.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Fault</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>On, should be off</strong></td>
+<td>The load cannot be turned off by the LMS. In an outage, turn off its breaker. Call the electrician</td>
+</tr>
+<tr>
+<td><strong>Off, should be on</strong></td>
+<td>See whether its breaker has tripped. If not, call the electrician</td>
+</tr>
+<tr>
+<td><strong>Contactor let go</strong></td>
+<td>Usually a short power dip. It comes back by itself</td>
+</tr>
+<tr>
+<td><strong>Over 80% of breaker</strong></td>
+<td>Run less on that circuit</td>
+</tr>
+<tr>
+<td><strong>No word from base</strong></td>
+<td>See whether the base unit has power, and whether the cable under the box is plugged in</td>
+</tr>
+<tr>
+<td><strong>24 V is too low</strong></td>
+<td>Call the electrician</td>
+</tr>
+<tr>
+<td><strong>Too hot or too cold</strong></td>
+<td>Shade the box and keep air around it. If it stays, call the electrician</td>
+</tr>
+<tr>
+<td><strong>Power flows backward</strong>, <strong>Meter not answering</strong>, <strong>Display is missing</strong></td>
+<td>The circuits still switch. Have it looked at</td>
+</tr>
+<tr>
+<td>Any other</td>
+<td>Call the electrician</td>
+</tr>
+</tbody></table></div>
+<p>If a breaker trips again after you reset it, leave it off and call the electrician.</p>
+<h2 id="the-base-units-page">The base unit&#39;s page</h2>
+<p>The base unit has a page on your home network, <code>http://lms-base-unit.local</code>. Your installer gives you the name and password. It shows every circuit, and lets you change names, priorities, sizes, the outage limit and the time of the monthly test. Switching does not need the network: if Wi-Fi is down, only the page stops.</p>
+<h2 id="once-a-month">Once a month</h2>
+<p>The LMS tests itself once a month, at 10 in the morning unless you change it. The circuits of one box turn off for about 30 seconds. If <strong>Master test overdue</strong> appears, open the menu, choose <strong>Set up the box</strong>, then <strong>Test master switch</strong>.</p>
+<hr>
+<h2 id="ce-quil-fait">Ce qu&#39;il fait</h2>
+<p>Pendant une panne de courant, votre maison est alimentée par sa batterie et ses panneaux solaires, qui ne peuvent fournir qu&#39;une puissance limitée. Le LMS éteint les grosses charges, comme la thermopompe, le chauffe-eau ou la borne de recharge, et les rallume au retour du réseau. Il le fait tout seul.</p>
+<p>Si vous avez fixé une limite en cas de panne, les charges que vous avez placées en premier peuvent revenir pendant la panne, tant que la limite est respectée.</p>
+<blockquote>
+<p><strong>⚠ AVERTISSEMENT.</strong> Éteindre une charge au boîtier ne permet pas d&#39;y travailler sans danger. Coupez son disjoncteur. N&#39;ouvrez pas le boîtier : il contient la tension du secteur.</p>
+</blockquote>
+<h2 id="les-quatre-boutons">Les quatre boutons</h2>
+<p>Chaque bouton commande le circuit écrit à côté de lui.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Vous voulez</th>
+<th>Faites ceci</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Éteindre un circuit et le garder éteint</td>
+<td>Appuyez sur son bouton. L&#39;afficheur montre <strong>F-OFF</strong></td>
+</tr>
+<tr>
+<td>Le rendre au LMS</td>
+<td>Appuyez de nouveau</td>
+</tr>
+<tr>
+<td>Le faire fonctionner maintenant, même en panne</td>
+<td>Tenez son bouton pendant 3 secondes. L&#39;afficheur montre <strong>F-ON</strong></td>
+</tr>
+<tr>
+<td>Ouvrir le menu</td>
+<td>Tenez les boutons du haut et du bas ensemble pendant 2 secondes</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Si l&#39;afficheur est éteint, le premier appui ne fait que l&#39;allumer.</li>
+<li>Un circuit attend au moins 30 secondes après son arrêt avant de repartir.</li>
+<li>Un circuit que vous avez éteint le reste, même après une coupure. Un circuit que vous avez forcé en marche redevient automatique quand le boîtier redémarre.</li>
+<li>Dans un boîtier de plus de quatre circuits, le bouton du bas change de page.</li>
+</ul>
+<h2 id="pendant-une-panne">Pendant une panne</h2>
+<ol>
+<li>Les circuits s&#39;éteignent aussitôt.</li>
+<li>Après une minute, ceux qui respectent votre limite reviennent un à la fois, par ordre de priorité.</li>
+<li>Pour cuisiner, tenez le bouton de la cuisinière pendant 3 secondes. D&#39;autres charges s&#39;éteignent pour lui faire de la place.</li>
+<li>Quand vous avez fini, appuyez sur le bouton. Les autres reviennent.</li>
+<li>Une minute après le retour du réseau, le reste revient un circuit à la fois.</li>
+</ol>
+<h2 id="ce-que-dit-lafficheur">Ce que dit l&#39;afficheur</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Afficheur</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SHED</strong></td>
+<td>Éteint à cause de la panne</td>
+</tr>
+<tr>
+<td><strong>WAIT</strong></td>
+<td>Au repos avant de repartir</td>
+</tr>
+<tr>
+<td><strong>BASE?</strong></td>
+<td>Aucune nouvelle de l&#39;unité de base : il reste éteint</td>
+</tr>
+<tr>
+<td><strong>SETUP</strong></td>
+<td>Pas encore configuré</td>
+</tr>
+<tr>
+<td><strong>F-ON</strong>, <strong>F-OFF</strong></td>
+<td>Quelqu&#39;un l&#39;a forcé en marche ou à l&#39;arrêt</td>
+</tr>
+<tr>
+<td><strong>--</strong></td>
+<td>Une mesure manque</td>
+</tr>
+</tbody></table></div>
+<p>Le voyant du contrôleur est blanc quand tout va bien, jaune quand un circuit est forcé, bleu sans l&#39;unité de base, et rouge clignotant en cas de défaut.</p>
+<h2 id="en-cas-de-problème">En cas de problème</h2>
+<p>Ouvrez le menu et choisissez <strong>Faults</strong>. L&#39;afficheur nomme le défaut et dit quoi faire, en anglais.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Défaut</th>
+<th>Ce que vous pouvez faire</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>On, should be off</strong></td>
+<td>Le LMS ne peut pas éteindre la charge. En cas de panne, coupez son disjoncteur. Appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>Off, should be on</strong></td>
+<td>Voyez si son disjoncteur s&#39;est déclenché. Sinon, appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>Contactor let go</strong></td>
+<td>Le plus souvent, une brève baisse de tension. Le circuit revient tout seul</td>
+</tr>
+<tr>
+<td><strong>Over 80% of breaker</strong></td>
+<td>Réduisez la charge sur ce circuit</td>
+</tr>
+<tr>
+<td><strong>No word from base</strong></td>
+<td>Voyez si l&#39;unité de base est alimentée et si le câble sous le boîtier est branché</td>
+</tr>
+<tr>
+<td><strong>24 V is too low</strong></td>
+<td>Appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>Too hot or too cold</strong></td>
+<td>Mettez le boîtier à l&#39;ombre et laissez l&#39;air circuler. Si le message reste, appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>Power flows backward</strong>, <strong>Meter not answering</strong>, <strong>Display is missing</strong></td>
+<td>Les circuits fonctionnent encore. Faites vérifier</td>
+</tr>
+<tr>
+<td>Tout autre</td>
+<td>Appelez l&#39;électricien</td>
+</tr>
+</tbody></table></div>
+<p>Si un disjoncteur se déclenche encore après avoir été réarmé, laissez-le coupé et appelez l&#39;électricien.</p>
+<h2 id="la-page-de-lunité-de-base">La page de l&#39;unité de base</h2>
+<p>L&#39;unité de base a une page sur votre réseau domestique, <code>http://lms-base-unit.local</code>. Votre installateur vous donne le nom d&#39;utilisateur et le mot de passe. Elle montre chaque circuit et permet de changer les noms, les priorités, les puissances, la limite en cas de panne et l&#39;heure du test mensuel. La commande des circuits ne dépend pas du réseau : sans Wi-Fi, seule la page s&#39;arrête.</p>
+<h2 id="une-fois-par-mois">Une fois par mois</h2>
+<p>Le LMS se vérifie une fois par mois, à 10 h sauf si vous changez l&#39;heure. Les circuits d&#39;un boîtier s&#39;éteignent pendant environ 30 secondes. Si <strong>Master test overdue</strong> apparaît, ouvrez le menu, choisissez <strong>Set up the box</strong>, puis <strong>Test master switch</strong>.</p>
+</main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>

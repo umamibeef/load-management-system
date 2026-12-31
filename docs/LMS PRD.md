@@ -98,7 +98,7 @@ Safety outranks every other requirement here. Where a requirement conflicts with
 7. A nuisance trip is acceptable and a failure to open is not. When in doubt, the circuit must open.
 8. Forcing a circuit on must be a deliberate act by a person at the box. It may override a shed, but never a lost trunk or a detected fault. The override switch (L5) is the one exception. It bypasses the electronics, for use when they have failed, and its use must show as a fault.
 9. The box must not be relied on as a disconnect. The breaker is the means of isolation for anyone working on a circuit.
-10. A contactor that has welded shut must be reported. Nothing in this system can open it: the breaker is the only remedy.
+10. A contactor that has welded shut, or an interface relay that has stuck closed, must be reported. Nothing in this system can open that circuit: the breaker is the only remedy.
 11. The design must be reviewed for failure modes before boards are ordered, and the first boards tested by inserting faults.
 
 ## Scope
@@ -122,6 +122,7 @@ Safety outranks every other requirement here. Where a requirement conflicts with
 
 - Three-phase circuits.
 - Serving as a disconnect. The breaker isolates a circuit for anyone working on it.
+- Protecting the inverter, the wiring or a load from overload. The inverter's own protection and the breakers do that. The LMS lowers how much the inverter is asked to supply.
 - Control that depends on Wi-Fi, a cloud service or the internet.
 - Isolated CAN. All units share one GND.
 
@@ -201,6 +202,7 @@ In an outage the inverter may have room for some of the large loads, but not for
 | O8 | Every circuit turned off to make room must be recorded | It tells this apart from a fault |
 | O9 | Each leg of the 240 V supply must have its own limit, half of the outage limit unless a person sets it. A 240 V circuit counts half on each leg. A circuit whose leg is not set must count in full on both | Two 120 V loads on the same leg can overload it while the total still fits |
 | O10 | There must be room for the largest motor to start while every other permitted circuit runs, in total and on each leg. A person may set a higher limit for that moment | A motor draws several times its running power for a second or so, and a thermostat can start it at any time |
+| O11 | A circuit that stays on without a command for 3 seconds must count at its size, and others must go off until the rest fits. If it has no size, all the others must go off | A contactor may weld, or someone may use the override switch. The inverter carries that load either way |
 
 - **The limit depends on the sizes being right.** It counts what a person entered, not what is measured.
 - **One motor at a time.** The room kept is for the largest start alone. The LMS cannot stop two motors that are already permitted from starting in the same second.
@@ -213,7 +215,7 @@ In an outage the inverter may have room for some of the large loads, but not for
 | --- | --- | --- |
 | P1 | Be approved for Canada and marked Class 2, 24 V DC, within 5 percent | The low-voltage side needs no approval of its own only behind a Class 2 supply |
 | P2 | Give at least 60 W and no more than Class 2 allows | Four remote units with 16 circuits each take about 34 W on the longest cables. The rest is for the base unit and start-up |
-| P3 | Be the only source of 24 V | Two in parallel could exceed the Class 2 limit |
+| P3 | Be the only source of 24 V. The base unit's network cable must carry no power | Two in parallel could exceed the Class 2 limit |
 | P4 | Be fed from the side that stays powered in an outage | If it stops, every contactor opens |
 | P5 | Allow its negative to be connected to earth | B9 needs it |
 | P6 | Keep the 24 V up when one trunk cable is shorted, until that cable's protection opens | Otherwise one damaged cable restarts every box |
@@ -347,8 +349,8 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | R23 | Take 1 to 16 switching modules on one rail, and take more later without changing the controller | Must | Run with 1, 2, 4, 8 and 16 modules |
 | R24 | Check every command to its modules and every answer from them. A broken wire, a short or a wrong bit between them must not turn a circuit on, and must be reported | Must | Each rail contact opened and shorted in turn, at both ends of a row of 16 modules |
 | R25 | Be able to turn every module off with one wire of its own. A break in that wire must turn them off too | Must | The wire opened, then shorted to GND and to 3.3 V, with outputs on |
-| R26 | Survive a surge of 1 kV through 42 ohm on each trunk wire, and static of 4 kV by contact and 8 kV through air on every plug, button and door part. An output may drop out, but none may turn on | Must | Both tests on a prototype, by the methods of IEC 61000-4-5 and 61000-4-2 |
-| R27 | Stay within the radio noise limits of ICES-003, class B, with its cables connected | Must | Measured on a prototype |
+| R26 | Survive a surge of 1 kV through 42 ohm on each trunk wire, and static of 4 kV by contact and 8 kV through air on every plug, button and door part. An output may drop out, but none may turn on | Must | On a prototype: five surges of each polarity on each wire, a minute apart, then ten static discharges of each polarity at each point |
+| R27 | With its cables connected, radiate no more than this at 3 m: 40 dBµV/m from 30 to 88 MHz, 43.5 to 216 MHz, 46 to 960 MHz and 54 above | Must | Measured on a prototype |
 | R28 | Open a circuit's output when its contactor lets go by itself, and rest it like any other circuit that opened | Must | House power interrupted for 40 ms, 150 ms, 2 s and 45 s with the 24 V on |
 
 ## Switching module requirements
@@ -559,22 +561,23 @@ Every rule above must have an automatic test that runs the firmware against a si
 | ID | The box must |
 | --- | --- |
 | X1 | Be no larger than its circuits need, in versions for one, two and four circuits. Larger ones, for up to 16, must follow the same rules |
-| X2 | Be weatherproof (NEMA 4X), for use outdoors out of direct sun, with the air inside from -25 to +55 C at full load |
+| X2 | Work indoors, and outdoors out of direct sun. Keep out rain, splashed and hosed water and windblown dust, and not corrode, with every gland, button and opening fitted. The air inside must stay from -25 to +55 C at full load |
 | X3 | Keep line voltage and low voltage apart with one straight, flame-rated partition. Low-voltage wires that start on the line side must run in a grounded steel duct |
 | X4 | Cover live terminals against touch with the door open |
 | X5 | Carry a label, in English and French, that names every breaker feeding it and says that it is not a disconnect |
-| X6 | Meet the Canadian Electrical Code, and be fit for a field evaluation to SPE-1000 |
+| X6 | Pass a field evaluation as a finished box, and the electrical inspection where it is installed |
 | X7 | Carry each circuit's ground wire through without a break, on a terminal bonded to the steel plate and the steel duct. No more than 0.1 ohm may lie between the incoming ground wire and any metal part |
 | X8 | Have a heat calculation for every size, confirmed by measuring a loaded box |
 | X9 | Have a short-circuit rating at least as high as the current available at its panel, marked on the nameplate |
-| X10 | Carry the wiring diagram of each of its circuits inside the door, in English and French |
+| X10 | Carry the wiring diagram of each of its circuits inside the door, with every word in English and French |
+| X11 | Come with an [installation guide](Installation%20guide.md) and an [owner's guide](Owner%20guide.md), in English and French |
 
 ## Safety and certification requirements
 
 - **Class 2:** every net on our boards must be fed from the 24 V Class 2 supply. Our boards must never carry, switch or sense line voltage.
 - **Where the two sides meet:** only at the interface relays, the feedback contacts and the voltage and current sensors.
 - **Feedback wires** must have line-rated insulation, and must keep 5 mm from other circuits on our boards, except at the optocoupler that isolates them.
-- **Boards** must be marked with name, revision, “24 V DC Class 2”, maximum current, fuse type and the name of every terminal. The board material must be UL 94 V-0 with the maker's UL mark.
+- **Boards** must be marked with name, revision, “24 V DC Class 2”, maximum current, fuse type and the name of every terminal. The board material must stop burning within 10 seconds once a flame is taken away, without burning drips, and carry its maker's mark.
 
 ## Required behaviours
 

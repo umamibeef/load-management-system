@@ -34,6 +34,10 @@ struct Unit {
     uint32_t used = 0, sent = 0, at = 0;
     bool ok = false, has_v = false, has_a = false;
   } m[CH];
+  uint32_t stray_at[CH] = {};  // since when a circuit is on without a command, 0 = it is not
+
+  // On although nobody commands it: a welded contactor or relay, or the override switch. A contactor may take 2 s to open
+  bool stray(int c, uint32_t now) const { return stray_at[c] && now - stray_at[c] >= 3000; }
 };
 
 // Box 0 = the base unit itself. Codes under 32 are the box's faults

@@ -19,6 +19,8 @@ Each box has one controller and one switching module for each circuit. The modul
 - [LMS PRD](docs/LMS%20PRD.md): what the system must do
 - [Remote unit design](docs/Remote%20unit%20design.md): controller board, firmware, box and wiring
 - [Switching module design](docs/Switching%20module%20design.md): the board that switches one circuit and can also meter it
+- [Installation guide](docs/Installation%20guide.md): for the electrician, in English and French
+- [Owner guide](docs/Owner%20guide.md): for the people in the house, in English and French
 
 GitHub shows these pages as they are. The website adds the parts that move. Go to the [website](https://umamibeef.github.io/load-management-system/), or open `index.html` in a browser:
 
