@@ -4,6 +4,9 @@ Positions and wires come from make_box.py, make_box2.py and make_box4.py. The tw
 import array, base64, contextlib, io, json, os, runpy, struct, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
+def shapes():
+    if not os.path.isfile("part-models.json"): sys.exit("part-models.json is missing. Run get_models.sh, then make_models.py with FreeCAD")
+    return json.load(open("part-models.json"))
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 
 def board(pcb, origin):
@@ -54,7 +57,7 @@ def lid(d):  # each clear cover: x, y, width, height. It reaches past its posts,
         xs, ys = [q[0] for q in p]+[c[0]+6, c[0]+c[2]-6], [q[1] for q in p]; ring = max(r[1] for r in d["rings"])+14
         x, y = min(xs)-6, min(ys+[46])-6; yield [round(v, 1) for v in (x, y, max(xs)+6-x, max(ys+[ring])+6-y)]
 D = {"versions": {k: finish(box(f, a)) for k, f, a in (("neutral", "make_box.py", "neutral"), ("240", "make_box.py", "240"), ("120", "make_box.py", "120"), ("two240", "make_box2.py", "240"), ("two120", "make_box2.py", "120"), ("mixed", "make_box2.py", "mixed"), ("four240", "make_box4.py", "240"), ("four120", "make_box4.py", "120"), ("four", "make_box4.py", "mixed"))},
-     "control": board("../controller/LMS-C.kicad_pcb", "0x0mm"), "models": json.load(open("part-models.json")), "metering": board("../metering/LMS-M.kicad_pcb", "0x0mm")}
+     "control": board("../controller/LMS-C.kicad_pcb", "0x0mm"), "models": shapes(), "metering": board("../metering/LMS-M.kicad_pcb", "0x0mm")}
 h = open("box-3d.template.html").read()
 for k, v in (("/*THREE*/", open("three.min.js").read()), ("/*DATA*/", "const D = "+json.dumps(D, separators=(",", ":"))+";"), ("/*APP*/", open("box-3d.js").read())):
     assert h.count(k) == 1; h = h.replace(k, v.replace("</script", "<\\/script"))

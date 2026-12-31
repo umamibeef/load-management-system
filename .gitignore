@@ -6,3 +6,5 @@ __pycache__/
 ~*.lck
 fp-info-cache
 drawings/models/
+drawings/part-models.json
+sim/models/

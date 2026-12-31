@@ -6,9 +6,10 @@ Each module's command arrives through its 74HC4052 selector, taken as 200 ohm.
 Relay: 2.7 k (9 mA at 24 V) with a freewheel diode. This is an estimate, not a Phoenix model.
 Run:  python3 sim/transistors.py
 """
-import csv, itertools, os, re, subprocess, tempfile
+import csv, itertools, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
+if not os.path.isdir(f"{HERE}/models"): sys.exit("Download the SPICE models of BCX5316, MMBT5551 and MMBT5401 from diodes.com and save them as sim/models/<name>.txt")
 MODELS = "".join(open(f"{HERE}/models/{n}.txt").read().replace("\r", "") + "\n" for n in ("BCX5316", "MMBT5551", "MMBT5401"))
 BF = {"BCX5316": 300, "MMBT5551": 110, "MMBT5401": 130}
 LED = ".model LED D(IS=1e-18 N=1.9 RS=8)\n.model DW D(IS=1e-9 N=1.8 RS=0.5)\n"

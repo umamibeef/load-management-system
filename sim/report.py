@@ -154,7 +154,7 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 {table(("Cables", "Settles within, µs", "Lowest signal, V", "20 kbit/s", "50 kbit/s", "125 kbit/s", "250 kbit/s"), CR)}
 <h2>To measure on the first board</h2>
 <ul><li>How long the outputs take to drop with the heartbeat stuck high, then stuck low</li><li>That the outputs stay off through power-up, reset and programming</li><li>Current and temperature of a shorted output, and that it recovers</li><li>The current the relay draws, and the voltage at which it drops out</li><li>CAN errors with the real cables, all boxes connected</li></ul>
-<p class="note">To run everything again: <code>python3 sim/report.py</code>. The numbers are in <code>sim/results</code> and the transistor models in <code>sim/models</code>.</p>
+<p class="note">To run everything again: <code>python3 sim/report.py</code>. The numbers are in <code>sim/results</code>. The transistor models belong to Diodes Inc and are not in the repository. Download BCX5316, MMBT5551 and MMBT5401 from diodes.com and save each one in <code>sim/models</code> as a <code>.txt</code> file.</p>
 </main><script>
 document.querySelectorAll(".plot").forEach(p => {{
   const c = JSON.parse(p.dataset.c), svg = p.querySelector("svg"), line = p.querySelector(".cross"), tip = p.querySelector(".tip");

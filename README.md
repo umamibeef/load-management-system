@@ -20,7 +20,7 @@ GitHub shows these pages as they are. The website adds the parts that move. Open
 
 ## The website
 
-The repository is the website: GitHub Pages serves its files as they are, with nothing to build. To switch it on, open **Settings > Pages** on GitHub, choose **Deploy from a branch**, then `main` and `/ (root)`. The address is `https://<account>.github.io/<repository>/`.
+The repository is the website: GitHub Pages serves its files as they are, with nothing to build. To switch it on, open **Settings > Pages** on GitHub, choose **Deploy from a branch**, then `main` and `/ (root)`. The address is `https://umamibeef.github.io/load-management-system/`.
 
 A Pages site is open to anyone, even when the repository is private.
 
@@ -42,5 +42,12 @@ A Pages site is open to anyone, even when the repository is private.
 | A document or `index.html` | `python3 docs/make_html.py`. Add a folder name to get single files to send, with their pictures inside |
 | The firmware | `firmware/test/test.sh`, then `python3 firmware/simulator/build.py` |
 | A box or its wiring | `make_box.py`, `make_box2.py`, `make_box4.py` and `make_box_3d.py` in `drawings/`, then `check_fit.py` |
-| A circuit | `python3 sim/report.py` |
+| A circuit | `python3 sim/report.py`, with the makers' files below |
 | A board | See [Schematic](docs/Remote%20unit%20design.md#schematic). The scripts overwrite edits made by hand |
+
+## Makers' files
+
+The 3D view, its pictures and the simulation results are in the repository. Some of the files they were made from belong to other companies, so those are left out. You need them only to run these scripts again:
+
+- **3D view:** run `drawings/get_models.sh`, then `drawings/make_models.py` with FreeCAD. They write `drawings/part-models.json`, which `make_box_3d.py` reads.
+- **Transistor simulations:** download the SPICE models of BCX5316, MMBT5551 and MMBT5401 from diodes.com and save each one in `sim/models/` as a `.txt` file.
