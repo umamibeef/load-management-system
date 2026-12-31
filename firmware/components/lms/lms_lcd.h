@@ -1,5 +1,5 @@
 #pragma once
-// When to talk to the door display: finds it, starts it, starts it again when it comes back, and redraws only when
+// When to talk to the display: finds it, starts it, starts it again when it comes back, and redraws only when
 // something changed. L is the driver: ESPHome's on the ESP32, a copy that sends the same bytes in the simulator.
 #include "lms_glyph.h"
 

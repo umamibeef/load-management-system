@@ -2,7 +2,7 @@
 
 How the metering module is built. What it must do is in the [PRD](LMS%20PRD.md).
 
-![A metering module in 3D](images/metering-3d.png)
+![A metering module in its case, pulled off the rail below three others](images/rail-add.png)
 
 A metering module (LMS-M) looks after one household circuit. It switches the circuit's contactor through an interface relay, reads back whether the contactor opened, and measures volts, amps, watts and energy. Fit one module for each circuit, one to four.
 

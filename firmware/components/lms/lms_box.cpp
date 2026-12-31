@@ -19,7 +19,7 @@ const FaultText FAULT_TEXT[FAULTS] = {
     {"REVERSED", "Power flows backward", "Swap sensor wires", false, true},
     {"CHECK FAIL", "Wiring check failed", "Fix and check again", true, true},
     {"SETTINGS", "Settings were lost", "Set the box up again", true, false},
-    {"NO DISPLAY", "Display is missing", "Check the door cable", false, false},
+    {"NO DISPLAY", "Display is missing", "Check its cable", false, false},
     {"SAVE FULL", "Cannot save now", "Saves when all off", false, false},
 };
 

@@ -118,7 +118,7 @@ N = {"1": "GND", "40": "GND", "41": "GND", "2": "+3V3", "3": "EN", "13": "USB_DN
      "22": "RGB_R", "23": "RGB_G", "24": "RGB_B", "28": "BTN3", "29": "BTN2", "30": "BTN1", "31": "BTN0", **{k: "" for k in ("15", "16", "25", "26", "32", "33", "34", "35", "38", "39")}}
 s.place("U1", "ESP32-S3-WROOM-1-N8", 38, 27, N, tpos=((2, -12.4), (2, -11.6)), notes={"3": "reset", "27": "start-up mode", "4": "turn on circuit 3", "11": "turn on circuit 0", "12": "turn on circuit 1", "17": "turn on circuit 2", "5": "display and meters", "6": "display and meters",
     "7": "contactor 0 is closed", "8": "contactor 1 is closed", "9": "contactor 2 is closed", "10": "contactor 3 closed", "18": "master switch on?", "19": "to the watchdog", "20": "send", "21": "receive", "22": "status light, red", "23": "status light, green", "24": "status light, blue",
-    "28": "door button 3", "29": "door button 2", "30": "door button 1", "31": "door button 0", "13": "programming", "14": "programming", "36": "test header", "37": "test header"})
+    "28": "button 3", "29": "button 2", "30": "button 1", "31": "button 0", "13": "programming", "14": "programming", "36": "test header", "37": "test header"})
 s.para(["Lines that end in _IN come through a filter on another page.", "HEARTBEAT must keep changing, or the watchdog turns every output off.", "CMD0 to CMD3 go to the metering modules through the rail bus. High turns a circuit's relay on."], 4, 51, 68)
 s.section(2, 68, 34, 26, "SUPPLY FILTER", "Close to the module's 3.3 V pin.")
 s.off = (-74, 64); s.pw("+3V3", 84, 15); s.wire((84, 15), (97, 15)); s.V("C11", "C_10u", 84, 15, "+3V3", "GND", "10u"); s.V("C12", "C_0805", 97, 15, "+3V3", "GND", "100n")
@@ -200,7 +200,7 @@ s.note("The number in brackets is the contact in the rail. The numbers at J2 are
 s.section(82, 2, 74, 50, "FEEDBACK FILTERS", "Low means the contactor's own contact is closed. The isolators are on the metering modules. Each filter takes about 10 ms.")
 for k in range(4):
     y = 14+10*k; s.label(f"FB{k}", 93, y, 180); s.wire((93, y), (110, y)); s.V(f"R{21+k}", "R_0805", 99, y-3, "+3V3", f"FB{k}", "10k"); s.H(f"R{25+k}", "R_0805", 110, y, f"FB{k}", f"FB{k}_IN", "10k"); s.wire((113, y), (132, y)); s.V(f"C{17+k}", "C_0805", 122, y, f"FB{k}_IN", "GND", "1u"); s.label(f"FB{k}_IN", 132, y)
-s.section(2, 54, 100, 40, "DISPLAY AND I2C", "The door display and the metering modules share two data wires and one protected supply. F4 opens if a door cable is pinched, and resets itself. D10 absorbs static from the door.")
+s.section(2, 54, 100, 40, "DISPLAY AND I2C", "The display and the metering modules share two data wires and one protected supply. F4 opens if a cable to the display is pinched, and resets itself. D10 absorbs static from the display cable.")
 s.pw("+3V3", 7, 68); s.wire((7, 68), (9, 68)); s.H("F4", "PTC_0A2", 9, 68, "+3V3", "LID_3V3"); s.wire((12, 68), (24, 68)); s.V("C31", "C_0805", 19, 68, "LID_3V3", "GND", "100n"); s.label("LID_3V3", 24, 68)
 s.label("SDA", 38, 78, 180)
 s.wire((38, 78), (58, 78)); s.wire((41, 79), (58, 79)); s.wire((41, 79), (41, 82), (38, 82)); s.label("SCL", 38, 82, 180)
@@ -211,8 +211,8 @@ s.section(104, 54, 52, 40, "HOW THE MODULES GET THEIR NUMBERS", "", True)
 s.para(["This board ties both number wires to GND, which reads as 0.", "Each module reads the two wires, then passes the next number to the module after it.", "Nothing has to be set by hand, and a module keeps its number as long as it keeps its place.", "The firmware checks that the numbers run on without a gap or a repeat."], 106, 58, 48)
 
 # ================================================================ buttons
-s = Sheet(pr, "inputs", "Door buttons")
-s.section(2, 2, 44, 92, "BUTTON PLUG", "Each door button joins COM, which carries 24 V, to its own wire. F3 opens if a wire touches metal, and resets itself.")
+s = Sheet(pr, "inputs", "Buttons")
+s.section(2, 2, 44, 92, "BUTTON PLUG", "Each button joins COM, which carries 24 V, to its own wire. F3 opens if a wire touches metal, and resets itself.")
 s.V("F3", "PTC_0A2", 25, 24, "+24V", "IN_COM"); s.wire((25, 27), (25, 46), (22, 46)); s.wire((25, 36), (18, 36)); s.label("IN_COM", 18, 36, 180); s.note("Also feeds the|contactor contacts", 5, 38)
 s.place("J3", "KK_5", 20, 48, {"1": "IN_COM", **{str(k+2): f"BTN{k}_WIRE" for k in range(4)}}, val="Buttons", mir="y", tpos=((-.5, 3.4), (-.5, 4.2))); s.note("1 COM|2 button 0|3 button 1|4 button 2|5 button 3", 11, 45.6)
 for k, (px, y) in enumerate(((36, 15), (40, 38), (40, 61), (36, 84))): s.wire((22, 47+k), (px, 47+k), (px, y), (55, y))
@@ -227,8 +227,8 @@ def cover(c):
     c.text("LMS-C, the controller of a remote unit", 3, 1.5, 4, True, INK)
     for i, l in enumerate(wrap("One in each remote unit. It listens to the base unit over CAN and switches up to four household circuits through the metering modules on the rail below it.", 150, 1.8)): c.text(l, 3, 5+1.2*i, 1.8, False, SOFT)
     at = {"power": (4, 14, 44, 13), "can": (4, 40, 44, 13), "inputs": (4, 66, 44, 13), "processor": (62, 40, 34, 13), "safety": (110, 14, 44, 13), "bus": (110, 40, 44, 13)}
-    say = {"power": ["24 V from the trunk cable, or 5 V from USB.", "Fuse, surge clamp and polarity diode.", "3.3 V converter for everything on the board."], "can": ["Talks to the base unit.", "Echo absorber and surge clamps for a cable of its own."], "inputs": ["Four buttons on the door, one for each circuit.", "Isolated, filtered, each with a light."],
-           "processor": ["Runs the firmware.", "USB, reset, boot, status light and test header."], "safety": ["Cuts the 24 V to every output when the processor stops.", "Works without any firmware."], "bus": ["Plug for up to four metering modules on the DIN rail.", "Feedback filters, and the door display."]}
+    say = {"power": ["24 V from the trunk cable, or 5 V from USB.", "Fuse, surge clamp and polarity diode.", "3.3 V converter for everything on the board."], "can": ["Talks to the base unit.", "Echo absorber and surge clamps for a cable of its own."], "inputs": ["Four buttons, one for each circuit.", "Isolated, filtered, each with a light."],
+           "processor": ["Runs the firmware.", "USB, reset, boot, status light and test header."], "safety": ["Cuts the 24 V to every output when the processor stops.", "Works without any firmware."], "bus": ["Plug for up to four metering modules on the DIN rail.", "Feedback filters, and the display."]}
     for n, (x, y, w, h) in at.items(): c.para(say[n], x+1.5, y+1.6, w-3, 1.7)
     N = lambda t, x, y: c.note(t, x, y, z=1.7)
     c.arrow((48, 45), (62, 45)); c.arrow((62, 48), (48, 48)); N("CAN", 53.3, 43)
@@ -236,7 +236,7 @@ def cover(c):
     c.arrow((96, 45), (110, 45)); N("Commands", 98.5, 43); c.arrow((110, 48), (96, 48)); N("Feedback", 98.5, 48.8)
     c.arrow((79, 37.5), (79, 23), (110, 23)); N("Heartbeat", 90, 21); c.arrow((132, 29), (132, 37.5)); N("Switched 24 V", 133.2, 32)
     c.arrow((48, 17), (110, 17)); N("24 V", 77, 15); c.arrow((26, 29), (26, 37.5)); N("3.3 V, to every page", 27.2, 32)
-    c.arrow((132, 55), (132, 64)); N("To the metering modules|and the door display", 119, 65.5)
+    c.arrow((132, 55), (132, 64)); N("To the metering modules|and the display", 119, 65.5)
     c.rect(4, 86, 92, 16, True); c.text("HOW TO READ THESE PAGES", 5.5, 87.2, 2, True, INK); c.para(["Each box holds one circuit and says what it does. Blue words say what a part is for.", "Dashed boxes hold notes, parts that are not fitted, or parts that share one job.", "A name in a flag is picked up somewhere else, on the same page or another. A plain name stays on its page."], 5.5, 90, 88, 1.7)
     return at
 

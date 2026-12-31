@@ -13,7 +13,7 @@ i2c:
   scan: false
 display:
   - platform: lcd_pcf8574
-    id: door
+    id: front_lcd
     address: 0x27
     dimensions: 20x4
     update_interval: never   # the component redraws when something changed
@@ -21,4 +21,4 @@ display:
 lms:
   role: remote_unit
   id: unit
-  display_id: door
+  display_id: front_lcd

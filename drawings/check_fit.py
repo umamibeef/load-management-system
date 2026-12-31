@@ -35,7 +35,7 @@ for k in K:
     v,t,*_=G[k]; T[k]=(BVHTree.FromPolygons(v,t,epsilon=0.0),[min(q[i] for q in v) for i in range(3)],[max(q[i] for q in v) for i in range(3)])
 def skip(a,b):
     A,B=G[a][3],G[b][3]; j=A+'|'+B
-    if re.search('Clear door|display|button',A) and re.search('Clear door|display|button',B): return 1
+    if re.search('Clear door|display|Button \(',A) and re.search('Clear door|display|Button \(',B): return 1
     P=lambda x,y:(re.search(x,A) and re.search(y,B)) or (re.search(x,B) and re.search(y,A))
     if P('^Box',r'gland|cable|socket|plug|^\d+\. '): return 1
     if P('gland|Original','gland|Original|^\\d+\\. |M12'): return 1

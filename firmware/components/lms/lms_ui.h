@@ -1,5 +1,5 @@
 #pragma once
-// The door display (4 lines of 20) and the four buttons beside its lines.
+// The display (4 lines of 20) and the four buttons beside its lines.
 #include "lms_box.h"
 #include "lms_glyph.h"
 

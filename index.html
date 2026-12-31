@@ -15,10 +15,10 @@ p{margin:0 0 18px;max-width:60ch}img{display:block;max-width:100%;height:auto}a{
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
 .sun{background:var(--sun)}.hero{padding-block:clamp(20px,3vw,40px) 0}.hero .two>div{padding-bottom:clamp(20px,3vw,40px)}@media(max-width:760px){.hero .two>div{padding-bottom:0}}.hero p{font-size:20px;line-height:1.45}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}.go a{padding:13px 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}.go a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.go a:hover{background:#000;color:#fff}
-.door{background:linear-gradient(#bbbdbc,#a6aaa8)}.dark{background:var(--ink);color:#fff}.dark p{color:#c9cdcb}
+.front{background:linear-gradient(#bbbdbc,#a6aaa8)}.dark{background:var(--ink);color:#fff}.dark p{color:#c9cdcb}
 .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:34px}.boards img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px}
 ul{list-style:none;padding:0;margin-block:26px 0;border-top:2px solid var(--ink)}li{border-bottom:1px solid var(--line)}li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 30px;padding:18px 0;text-decoration:none}li b{font-size:21px;line-height:1.3}li span{color:var(--soft)}li a:hover b{text-decoration:underline}
-.star{overflow-x:auto;margin-top:26px}.star img{width:100%;min-width:640px}
+.wide{display:block;margin-top:34px}.wide img{width:100%}.star{overflow-x:auto;margin-top:26px}.star img{width:100%;min-width:640px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}footer p{margin:0 auto;max-width:1240px}
 @media(max-width:760px){.two,.boards{grid-template-columns:minmax(0,1fr)}li a{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -39,21 +39,28 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   <div class="star"><img src="docs/images/trunk-star.svg" alt="The base unit in the middle, with its own cable to each of four remote units"></div>
 </section>
 
-<section class="door"><div class="two">
+<section>
+  <h2>One metering module for each circuit</h2>
+  <p>Every box starts with one controller. Each circuit adds one metering module, up to four, on the same rail. A connector in the rail brings the module its power and data, and the module takes its number from its position. There is no address to set and nothing to program.</p>
+  <p>Each circuit also has its own contactor and sensors, so the box is sized for the number of circuits.</p>
+  <a class="wide" href="drawings/box-3d.html#v=four&amp;only=rail&amp;hide=1&amp;lift=75" title="Turn it around in 3D"><img src="docs/images/rail-modules.png" width="1920" height="900" alt="The same controller on a DIN rail three times: with one, two and four metering modules clipped on below it"></a>
+</section>
+
+<section class="front"><div class="two">
   <div>
-    <h2>Work the door yourself</h2>
-    <p>The page runs the real firmware for both units against a pretend house. Press the buttons, open the shed contact, weld a contactor or pull a cable, and see what the box does.</p>
+    <h2>Try it in your browser</h2>
+    <p>The simulator runs the real firmware for both units against a pretend house. Press the buttons, open the shed contact, weld a contactor or pull a cable, and see what the box does.</p>
     <div class="go"><a href="firmware/simulator.html">Open the simulator</a></div>
   </div>
-  <a href="firmware/simulator.html" title="Open the simulator"><img src="docs/images/front-door.png" width="1262" height="496" alt="The door display: Range 6200 W, Dryer 4800 W, together 11.0 kW, with four round buttons beside it"></a>
+  <a href="firmware/simulator.html" title="Open the simulator"><img src="docs/images/display.png" width="1262" height="496" alt="The display: Range 6200 W, Dryer 4800 W, together 11.0 kW, with four round buttons beside it"></a>
 </div></section>
 
 <section class="dark">
-  <h2>Two boards</h2>
-  <p>They clip into one DIN rail case system and connect through the rail. Both are at revision A.</p>
+  <h2>The two boards</h2>
+  <p>Both boards sit in Phoenix Contact cases that clip onto a DIN rail and open without tools. Both are at revision A.</p>
   <div class="boards">
-    <div><img loading="lazy" src="docs/images/board-3d.png" width="1544" height="1152" alt="The controller board"><h3>Controller</h3><p>One in each box. It has the processor, the master switch, CAN, and the door display and buttons. <a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LMS-C.pdf">Schematic</a></p></div>
-    <div><img loading="lazy" src="docs/images/metering-3d.png" width="1544" height="1152" alt="The metering module"><h3>Metering module</h3><p>One for each circuit. It drives the contactor's relay and measures volts, amps and energy. <a href="docs/Metering%20module%20design.html">Design</a> · <a href="metering/LMS-M.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/controller-case.png" width="1400" height="1050" alt="The controller in its case on the DIN rail, with its cable plug fitted and metering modules below it"><h3>Controller</h3><p>One in each box. It has the processor, the master switch, CAN, and the display and buttons. <a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LMS-C.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/metering-case.png" width="1400" height="1050" alt="A metering module in its case, pulled off the rail below three others"><h3>Metering module</h3><p>One for each circuit. It drives the contactor's relay and measures volts, amps and energy. <a href="docs/Metering%20module%20design.html">Design</a> · <a href="metering/LMS-M.pdf">Schematic</a></p></div>
   </div>
 </section>
 

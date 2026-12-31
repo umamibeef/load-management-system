@@ -1,5 +1,5 @@
 #pragma once
-// The door display's electronics: a PCF8574 on I2C, and the ST7066U controller of the Newhaven NHD-0420AZ-FSW-GBW-33V3
+// The display's electronics: a PCF8574 on I2C, and the ST7066U controller of the Newhaven NHD-0420AZ-FSW-GBW-33V3
 // behind it. Commands, times and addresses are from the display's data sheet. Commands that come too early are ignored,
 // as in the real chip, and counted.
 #include "../components/lms/lms_lcd.h"

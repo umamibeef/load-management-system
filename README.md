@@ -6,23 +6,25 @@ Switches off large electric loads when the house needs the power for something e
 
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 
+![The same controller with one, two and four metering modules clipped onto its rail](docs/images/rail-modules.png)
+
+Each box has one controller and one metering module for each circuit. The modules clip onto the same rail and number themselves.
+
 ## Start here
 
 - [LMS PRD](docs/LMS%20PRD.md): what the system must do
 - [Remote unit design](docs/Remote%20unit%20design.md): controller board, firmware, box and wiring
 - [Metering module design](docs/Metering%20module%20design.md): the board that switches and meters one circuit
 
-GitHub shows these pages as they are. The website adds the parts that move. Open `index.html` in a browser, or go to the website once it is switched on:
+GitHub shows these pages as they are. The website adds the parts that move. Go to the [website](https://umamibeef.github.io/load-management-system/), or open `index.html` in a browser:
 
-- `firmware/simulator.html`: the door display and the base unit, running the real firmware
+- `firmware/simulator.html`: the display and the base unit, running the real firmware
 - `drawings/box-3d.html`: the box in 3D, with every wire
 - `sim/report.html`: the circuit simulations
 
 ## The website
 
-The repository is the website: GitHub Pages serves its files as they are, with nothing to build. To switch it on, open **Settings > Pages** on GitHub, choose **Deploy from a branch**, then `main` and `/ (root)`. The address is `https://umamibeef.github.io/load-management-system/`.
-
-A Pages site is open to anyone, even when the repository is private.
+The repository is the website: GitHub Pages serves its files as they are, with nothing to build. It updates a minute or two after each push to `main`. The setting is under **Settings > Pages**: **Deploy from a branch**, `main`, `/ (root)`.
 
 ## Folders
 
@@ -41,7 +43,7 @@ A Pages site is open to anyone, even when the repository is private.
 | --- | --- |
 | A document or `index.html` | `python3 docs/make_html.py`. Add a folder name to get single files to send, with their pictures inside |
 | The firmware | `firmware/test/test.sh`, then `python3 firmware/simulator/build.py` |
-| A box or its wiring | `make_box.py`, `make_box2.py`, `make_box4.py` and `make_box_3d.py` in `drawings/`, then `check_fit.py` |
+| A box or its wiring | `make_box.py`, `make_box2.py`, `make_box4.py` and `make_box_3d.py` in `drawings/`, then `check_fit.py` and `make_pictures.sh` |
 | A circuit | `python3 sim/report.py`, with the makers' files below |
 | A board | See [Schematic](docs/Remote%20unit%20design.md#schematic). The scripts overwrite edits made by hand |
 

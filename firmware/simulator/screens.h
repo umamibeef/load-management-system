@@ -1,5 +1,5 @@
 #pragma once
-// Finds every screen of the door display by pressing every button on every page, and by causing every fault.
+// Finds every screen of the display by pressing every button on every page, and by causing every fault.
 #include "../test/house.h"
 
 namespace ls {

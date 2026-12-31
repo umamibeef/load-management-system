@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "a3bf563e-6db4-5f29-9ebc-19177d94acdc") (paper "A3")
-(title_block (title "Door buttons") (date "2026-12-31") (rev "A") (company "Load Management System (LMS)") (comment 1 "24 V DC, Class 2. Not built or tested."))
+(title_block (title "Buttons") (date "2026-12-31") (rev "A") (company "Load Management System (LMS)") (comment 1 "24 V DC, Class 2. Not built or tested."))
 (lib_symbols
 (symbol "LMS-parts:+24V"
 		(power global)
@@ -1902,8 +1902,8 @@
 (junction (at 335.28 48.26) (diameter 0) (color 0 0 0 0) (uuid "768024bd-6200-57f4-9858-602e79c8bf69"))
 (rectangle (start 12.7 15.24) (end 124.46 248.92) (stroke (width 0.25) (type solid) (color 120 130 145 1)) (fill (type none)) (uuid "3e1659e5-6bc9-5531-893f-84b3cfe5bac4"))
 (text "BUTTON PLUG" (exclude_from_sim no) (at 15.24 17.526 0) (effects (font (size 2.2 2.2) (bold yes) (color 30 40 60 1)) (justify left top)) (uuid "41be0896-02fe-5785-bc60-c216a38caa51"))
-(text "Each door button joins COM, which carries 24 V, to its own wire. F3 opens if a" (exclude_from_sim no) (at 15.24 21.59 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "af749256-edc8-50d0-845a-38ea2baf81e5"))
-(text "wire touches metal, and resets itself." (exclude_from_sim no) (at 15.24 24.13 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "35969546-6455-5a2d-b9f2-49d37c975f58"))
+(text "Each button joins COM, which carries 24 V, to its own wire. F3 opens if a wire" (exclude_from_sim no) (at 15.24 21.59 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "a2f4f317-bc67-5267-8832-78dd7e6600d7"))
+(text "touches metal, and resets itself." (exclude_from_sim no) (at 15.24 24.13 0) (effects (font (size 1.5 1.5) (color 70 76 84 1)) (justify left top)) (uuid "37daa614-8212-59a6-b67f-1e9ff6a57bb6"))
 (symbol (lib_id "LMS-parts:PTC_0A2") (at 71.12 74.93 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4e19668f-5c46-5361-bd23-259741edd789") (property "Reference" "F3" (at 73.444 73.730 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "0.2A 60V" (at 73.444 76.130 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "LMS-parts:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder" (at 71.120 74.930 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "Datasheet" "" (at 71.120 74.930 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(property "MPN" "1812L020/60GR" (at 71.120 74.930 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))(pin "1" (uuid "32828009-d9c1-52ef-8d42-b88d76638b45"))(pin "2" (uuid "c131fec1-649b-569f-bb2d-b2120953c4ff"))(instances (project "LMS-C" (path "/1f234783-b4be-5e65-a442-c24dc84fe7bf/fd7c627e-56ba-540e-bdd7-ec5270cd1e46" (reference "F3") (unit 1)))))
 (text "Also feeds the" (exclude_from_sim no) (at 20.32 106.68 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "c2bf2654-2a80-525e-8d73-9b61453ad406"))
 (text "contactor contacts" (exclude_from_sim no) (at 20.32 108.712 0) (effects (font (size 1.27 1.27) (color 20 90 150 1)) (justify left top)) (uuid "cb9ebb06-aa4b-5dd4-94f7-a00c159cfa45"))

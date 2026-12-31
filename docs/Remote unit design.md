@@ -11,22 +11,22 @@ How the remote unit is built, what has been checked and what is still open. What
 | CAN and power cabling | Simulated and calculated, not measured |
 | Display board | Not designed |
 | Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Sockets, fuses and box not designed |
-| 24 V supply, trunk cable, door buttons | Exact parts not picked |
+| 24 V supply, trunk cable, buttons | Exact parts not picked |
 | Firmware | Written, and compiles for both units. 50 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
 ## The controller
 
-The controller is a small 24 V board that runs one remote unit of the Load Management System (LMS). It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the door buttons and drives the display on the door. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
+The controller is a small 24 V board that runs one remote unit of the Load Management System (LMS). It listens to the base unit on CAN and switches up to four household circuits through metering modules that clip onto the same DIN rail below it. It also reads the buttons and drives the display. It sits on the 24 V Class 2 side of the box, in a Phoenix Contact BC 71,6 case.
 
-![The controller in its case, with one metering module below it](images/controller-3d.png)
+![The controller in its case on the upright rail, with four metering modules below it and every plug fitted](images/rail-loaded.png)
 
 | On the controller | On each metering module | Elsewhere in the box |
 | --- | --- | --- |
 | ESP32-S3 processor, CAN, 3.3 V supply | 24 V output for one interface relay, with a current limit | ABB contactors and their coil circuits |
 | Watchdog and master switch, which cut the 24 V to every output | Isolated input for one contactor's feedback contact | Phoenix PLC-RSC-24DC/21 interface relays |
-| Inputs for four door buttons, port for the display | Meter for volts, amps, watts and energy | Voltage and current sensors |
+| Inputs for four buttons, port for the display | Meter for volts, amps, watts and energy | Voltage and current sensors |
 | USB-C for programming | Lights for power, output and feedback | Fuses, override switches, the display and buttons |
 
 The same controller serves every remote unit. Fit one metering module for each circuit, one to four. The modules take their channel numbers from their order on the rail, so there is nothing to set. They have their own document: [metering module design](Metering%20module%20design.md).
@@ -86,7 +86,7 @@ J1 follows the M12 receptacle's pin numbers, so its five leads land in order.
 |  |  | 5 CANL | CAN low |
 | J2 rail bus | 2 x 9 pins on the back, into the connector in the rail | | See the next table |
 | J3 BUTTONS | 5-position locking header | 1 COM | 24 V for the buttons, through a resettable fuse. The board supplies it, so never connect a supply to it. |
-|  |  | 2 to 5 | B0 to B3, the door buttons for channels 0 to 3 |
+|  |  | 2 to 5 | B0 to B3, the buttons for channels 0 to 3 |
 | J4 DISPLAY | 4-position locking header | 1 3V3 | +3.3 V, through a resettable fuse |
 |  |  | 2 GND | GND |
 |  |  | 3 SDA | I2C data |
@@ -224,7 +224,7 @@ Top and bottom, 2 s
 
 ### Changing settings from the base unit
 
-The base unit's page has the names, modes, return order, shed signal choice, box actions and its own three settings. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the door shows it, such as `19.5 V`, `yes` or `none`.
+The base unit's page has the names, modes, return order, shed signal choice, box actions and its own three settings. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`.
 
 The Home Assistant action `change_setting` does the same with these numbers. The box refuses a value outside its limits.
 
@@ -571,9 +571,9 @@ This is the allocation for the ESP32-S3-WROOM-1-N8, arranged so that signals lea
 
 The CAN chip's standby and shutdown pins are tied low.
 
-## Door display and buttons
+## Display and buttons
 
-**What the door shows and does**
+**What the display shows and the buttons do**
 
 - **Display:** four lines of 20 characters, one line for each circuit: its name, on or off, mode, and amps or watts. A fault takes over a line and stays until it is cleared. The box's name and number show for a few seconds at start-up and while a button is held.
 - **Four buttons,** one for each circuit, beside its line. Tap for automatic or forced off, hold for 3 seconds for forced on. The full rules are in the PRD.
@@ -640,7 +640,7 @@ Open `drawings/box-3d.html` in a browser to turn the box around, open the door a
 | Built from the maker's dimension drawing | Box and door, contactors, override switch, four-wire neutral terminal, current sensor, voltage sensor, lever connectors, cable glands, DIN rail, controller and module cases |
 | Outline only, details guessed | Relay, feedback contact, M12 socket |
 
-ABB calls its own contactor drawings approximate, and some depths were scaled off the drawings, good to about 1 mm. Steel plate corners, wire paths and the door display's position are ours. `drawings/check_fit.py` looks for parts or wires that run into each other in all nine versions, and finds none. `drawings/get_models.sh` downloads the makers' files, which stay out of git because no licence is stated for them.
+ABB calls its own contactor drawings approximate, and some depths were scaled off the drawings, good to about 1 mm. Steel plate corners, wire paths and the display's position are ours. `drawings/check_fit.py` looks for parts or wires that run into each other in all nine versions, and finds none. `drawings/get_models.sh` downloads the makers' files, which stay out of git because no licence is stated for them.
 
 ![The box in 3D, range or dryer version](images/box-3d.png)
 
@@ -656,7 +656,7 @@ ABB calls its own contactor drawings approximate, and some depths were scaled of
 
 ![Inside the box with a 120 V circuit](images/box-120v.png)
 
-- **Box:** Bud NBF-32422, 350 x 250 x 150 mm outside and about 326 x 226 x 135 mm inside, with Bud's steel back plate NBX-32924, 324 x 223 mm. It is the outdoor version, UV-stabilized with a clear door, rated -40 to +75 C, NEMA 4X, UL 508. Bud's NBF-322xx boxes are for indoor use only. The next size down, about 280 x 178 mm inside, is too small. The NBF-32424 is the same box 30 mm deeper, if the door display needs the room. The ground terminal's metal foot joins the plate through its rail, so put lock washers under that rail's screws and check the joint with a meter. The door hinges along the bottom edge and latches at the top. Everything fixes to the plate, so the only holes in the box are for the cable glands, the M12 socket, and the display and buttons in the door.
+- **Box:** Bud NBF-32422, 350 x 250 x 150 mm outside and about 326 x 226 x 135 mm inside, with Bud's steel back plate NBX-32924, 324 x 223 mm. It is the outdoor version, UV-stabilized with a clear door, rated -40 to +75 C, NEMA 4X, UL 508. Bud's NBF-322xx boxes are for indoor use only. The next size down, about 280 x 178 mm inside, is too small. The NBF-32424 is the same box 30 mm deeper, if the display needs the room. The ground terminal's metal foot joins the plate through its rail, so put lock washers under that rail's screws and check the joint with a meter. The door hinges along the bottom edge and latches at the top. Everything fixes to the plate, so the only holes in the box are for the cable glands, the M12 socket, and the display and buttons in the door.
 - **Heat:** not calculated for this box. The contactor's coil alone gives off heat whenever the circuit is on, so check the inside temperature at full load before relying on the +55 C limit.
 - **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, about 226 mm of it crosses the inside of the box. L1 needs up to 220 mm of that, L2 155 mm, ground up to 201 mm and a neutral up to 194 mm, so trim each wire to its own length. L1 in the 120 V box has only about 5 mm to spare. `drawings/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 226 mm, and are not counted.
 - **Top entry:** outdoors, the top gland must be rated for the same weather as the box, because rain runs down the cable onto it.
@@ -780,13 +780,13 @@ Who may do the work also depends on the province. Ontario and BC let many homeow
 
 ## Metering modules
 
-![A metering module](images/metering-3d.png)
+![The same controller with one, two and four metering modules](images/rail-modules.png)
 
-One module switches and meters one circuit. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [metering module design](Metering%20module%20design.md).
+One module switches and meters one circuit. To add a circuit, clip another module onto the rail below the last one, up to four. It has the output for the interface relay, the input for the contactor's feedback contact, and a metering chip for that circuit's voltage and current sensors. It never touches line voltage. See [metering module design](Metering%20module%20design.md).
 
 ## Schematic
 
-The schematic is a KiCad 10 project in `controller/`: open `LMS-C.kicad_pro`. [`controller/LMS-C.pdf`](../controller/LMS-C.pdf) is a printout. The first page is a block diagram. The others are power, processor and USB, CAN, watchdog and master switch, rail bus and display, and door buttons. Each box on a page holds one circuit and says what it does. The metering module's schematic is [`metering/LMS-M.pdf`](../metering/LMS-M.pdf), drawn the same way.
+The schematic is a KiCad 10 project in `controller/`: open `LMS-C.kicad_pro`. [`controller/LMS-C.pdf`](../controller/LMS-C.pdf) is a printout. The first page is a block diagram. The others are power, processor and USB, CAN, watchdog and master switch, rail bus and display, and buttons. Each box on a page holds one circuit and says what it does. The metering module's schematic is [`metering/LMS-M.pdf`](../metering/LMS-M.pdf), drawn the same way.
 
 - Every part comes from the project's own library, `LMS-parts`, which holds its symbol, footprint and maker's part number.
 - `controller/make_schematic.py` wrote the files and `controller/make_board.py` builds the board. Both overwrite edits made by hand, so stop running them once you edit in KiCad.
@@ -837,7 +837,7 @@ One controller runs up to four circuits, so its failure opens all four at once. 
 - [x] **Box layout for four circuits:** Tracked outside this PRD, because it does not hold up the board. It must include a heat check.
 - [x] **Display supply and logic levels:** The Newhaven NHD-0420AZ-FSW-GBW-33V3 runs on 3.3 V and has an ordinary 2.54 mm pin row, so there is no ribbon and no level shifter. A small adapter board solders to its pins and turns its parallel interface into I2C.
 - [x] **Display temperature rating:** The display is an LCD, not an OLED. The 20 x 4 LCDs checked are rated to operate from -20 to +70 C and to be stored from -30 to +80 C, so they fall 5 C short of the box’s -25 C. Accepted: the display may be slow, unreadable or blank below -20 C. Chosen: Newhaven NHD-0420AZ-FSW-GBW-33V3.
-- [x] **Door buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
+- [x] **Buttons:** Four buttons, one per circuit. Tap for automatic or forced off, hold 3 seconds for forced on.
 - [x] **Address switch or stored address:** No switch: the base unit gives each box a number, and the box stores it.
 - [x] **RS-485 footprint:** Left out.
 - [x] **Input clearance:** The 5 mm rule applies between the feedback wire and other circuits on the module. The exceptions are listed under safety and certification.

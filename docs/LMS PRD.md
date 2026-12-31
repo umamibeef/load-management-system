@@ -22,7 +22,7 @@ When a signal says so, the LMS must turn off chosen circuits, and it must turn t
 | Remote unit, LMS-R4 | A box that switches one to four circuits, placed where their cables run |
 | Controller, LMS-C | Runs one remote unit |
 | Metering module, LMS-M | Switches and meters one circuit |
-| Display board, LMS-D | On the door, with the door buttons. Shows the state and lets a person force a circuit on or off |
+| Display board, LMS-D | Behind the display, on the front of the box. Shows the state and lets a person force a circuit on or off |
 | Line-voltage parts | Contactors, interface relays, fuses, override switches and sensors |
 
 **How one shed must work**
@@ -59,12 +59,12 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Remote unit 1, 2, 3... | A box with four channels, so it can switch up to four circuits. The base unit gives it its number, and a person can give it a name. | LMS-R4 |
 | Controller | The main board, one in each remote unit | LMS-C |
 | Metering module | The plug-in board that switches and meters one circuit, one to four in each remote unit | LMS-M |
-| Display board | The small board behind the door display | LMS-D |
+| Display board | The small board behind the display | LMS-D |
 | Rail bus | The connection in the DIN rail that joins the controller to the metering modules |  |
 | Trunk cable | The cable that carries 24 V and CAN from the base unit to one remote unit. Each remote unit has its own. |  |
-| Channel 0 to 3 | Everything that belongs to one circuit: its metering module and its door button. The module next to the controller is channel 0. |  |
+| Channel 0 to 3 | Everything that belongs to one circuit: its metering module and its button. The module next to the controller is channel 0. |  |
 | Circuit 0 to 3 | The household circuit that the channel with the same number switches |  |
-| Door button | The button on the door that forces one circuit on or off through the controller |  |
+| Button | The button beside the display that forces one circuit on or off through the controller |  |
 | Contactor | The part that opens and closes the circuit's own wires |  |
 | Interface relay | The small relay between a metering module and a contactor's coil |  |
 | Override switch | The switch inside the box that turns a contactor on without the controller |  |
@@ -245,7 +245,7 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | 0x500 + N | Base unit | Requests: master switch test, wiring check, number of circuits, restart, circuit mode, and reading or changing any setting | When needed |
 | 0x580 + N | Remote unit | Answer to a request: done or refused, and the value | In answer |
 | 0x600 + N | Base unit | Names, in three parts | When changed, at start-up, and one every 2 seconds in turn |
-| 0x680 + N | Remote unit | A name changed at the door, in three parts | When changed |
+| 0x680 + N | Remote unit | A name changed at the remote unit, in three parts | When changed |
 | 29-bit ID with the end of the serial number | New remote unit | “I am new”, with the full serial number | Every few seconds, at a random moment, until answered |
 | 0x7E0 | Base unit | “Serial number X, you are number N” | In answer |
 
@@ -280,8 +280,8 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | R5 | Keep an output on only while the firmware proves that it is running. All outputs must drop within 100 ms when it stops, and stay off during reset, start and programming | Must | Firmware stopped with its signal high, then low, and the time measured. Outputs watched through reset, start and an upload |
 | R6 | Pass each output through two switches in series: one for the circuit, and a master switch that only the watchdog hardware can hold on. No single failed part may turn an output on or keep it on | Must | Each switch shorted in turn on a test board. Failure review of the schematic |
 | R7 | Detect a failed output or master switch: at start, once a month on request, and whenever all outputs have been off for a while, at most once a day | Must | Each switch shorted in turn is reported and named correctly |
-| R8 | Read each contactor's feedback contact and each door button through isolated inputs that put at least 5 mA through the contact and ignore bounce of up to 10 ms | Must | Each contact opened and closed at 10 and 28 V. Current measured |
-| R9 | Drive the door display over a cable of up to 0.5 m | Must | 24 hours with four modules and no wrong character or reading |
+| R8 | Read each contactor's feedback contact and each button through isolated inputs that put at least 5 mA through the contact and ignore bounce of up to 10 ms | Must | Each contact opened and closed at 10 and 28 V. Current measured |
+| R9 | Drive the display over a cable of up to 0.5 m | Must | 24 hours with four modules and no wrong character or reading |
 | R10 | Need no address setting. Boxes must be told apart by serial number, and modules by their place | Must | Three new boxes plugged in together get different numbers and keep them after a power cut. A missing module keeps every output off |
 | R11 | Be programmed over USB-C without the 24 V, and allow both at once with no current flowing from one into the other | Must | Firmware uploaded with USB only, then with both connected |
 | R12 | Show power, CAN activity, each button, and the box's overall state with lights | Should | Each light and state forced in turn |
@@ -312,9 +312,9 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 
 A box must have no slot for more modules than it has circuits, and never more than four.
 
-## Door display and button requirements
+## Display and button requirements
 
-| ID | The door must |
+| ID | The display and buttons must |
 | --- | --- |
 | D1 | Show each circuit's name, on or off, mode, and amps or watts, on a display of 4 lines of 20 characters |
 | D2 | Show a fault in place of a line until it is cleared, and the box's name and number at start-up |
@@ -399,7 +399,7 @@ A fault of a circuit must alternate with its line. A fault of the whole box must
 
 ### Settings
 
-Every setting must be changeable at the door and from the base unit, and each must keep to its limits wherever it is changed. A setting that affects safety must only go in the safe direction.
+Every setting must be changeable at the remote unit and from the base unit, and each must keep to its limits wherever it is changed. A setting that affects safety must only go in the safe direction.
 
 | Setting | Range | At first | Notes |
 | --- | --- | --- | --- |
