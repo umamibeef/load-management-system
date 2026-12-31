@@ -26655,7 +26655,7 @@
 			)
 		)
 	)
-	(gr_text "REV B  24 V DC CLASS 2  1 A MAX"
+	(gr_text "REV A  24 V DC CLASS 2  1 A MAX"
 		(at 5.5 29.299999 90)
 		(layer "F.SilkS")
 		(uuid "dc19f8dc-8473-454a-ad03-65f76c21e791")

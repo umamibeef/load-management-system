@@ -13505,7 +13505,7 @@
 			)
 		)
 	)
-	(gr_text "REV D  CLASS 2"
+	(gr_text "REV A  CLASS 2"
 		(at 52.5 6.9 0)
 		(layer "B.SilkS")
 		(uuid "4a54d0d4-82b5-4eb8-ac9f-dcc1342e4912")

@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "e83cca7b-7391-51e2-9c52-2305c1e658d7") (paper "A4")
-(title_block (title "Watchdog") (date "2026-12-29") (rev "0.1") (comment 1 "24 V DC Class 2. Not built or tested."))
+(title_block (title "Watchdog") (date "2026-12-29") (rev "A") (comment 1 "24 V DC Class 2. Not built or tested."))
 (lib_symbols
 (symbol "LS-parts:+3V3"
 		(power global)

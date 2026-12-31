@@ -72,7 +72,7 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Voltage sensor | The sealed transformer that gives the metering module a small copy of the circuit's voltage |  |
 
 - “Box” means only the enclosure.
-- Order codes and files use the short code and the revision, for example `LS-RU-CTRL rev B`. Serial numbers add three digits: `LS-RU-CTRL-B-001`.
+- Order codes and files use the short code and the revision, for example `LS-RU-CTRL rev A`. Serial numbers add three digits: `LS-RU-CTRL-A-001`.
 
 ## Safety principles
 

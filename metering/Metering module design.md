@@ -70,7 +70,7 @@ Contacts 15 and 16 of the rail connector do not run straight through. Each slot'
 
 - One inverter, U4, makes the next number from this one.
 - The same two wires set the metering chip's address and tell the selector, U3, which command and feedback wires to use.
-- R11 and R12 pull both wires to GND, so a loose contact reads as 0. `sim/numbering.py` tried every gap, missing module, loose contact and short. Every gap, missing module and loose contact either changes nothing or is caught by the firmware's count. An earlier version pulled N1 up, and there a loose contact could shift all four numbers unnoticed.
+- R11 and R12 pull both wires to GND, so a loose contact reads as 0. `sim/numbering.py` tried every gap, missing module, loose contact and short. Every gap, missing module and loose contact either changes nothing or is caught by the firmware's count. N1 must not be pulled up instead, because a loose contact could then shift all four numbers unnoticed.
 - **No fifth module:** the two number wires only count to four, so a fifth would take number 0 again. It cannot connect, because the rail connectors fitted have at most four slots and the rail is cut to length. See Mechanical in the remote unit design.
 
 ## Circuit

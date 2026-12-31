@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "3ee55790-bedb-52fa-b761-4451ca847718") (paper "A4")
-(title_block (title "Rail bus and channel number") (date "2026-12-29") (rev "0.1") (comment 1 "24 V DC Class 2. Not built or tested."))
+(title_block (title "Rail bus and channel number") (date "2026-12-29") (rev "A") (comment 1 "24 V DC Class 2. Not built or tested."))
 (lib_symbols
 (symbol "LS-parts:+3V3"
 		(power global)

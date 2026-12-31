@@ -132,14 +132,14 @@ class Sheet:
         w += [f'(junction (at {q[0]} {q[1]}) (diameter 0) (color 0 0 0 0) (uuid "{uid(s.name,"j",q)}"))' for q in js]
         used = sorted(set(re.findall(r'lib_id "LS-parts:([^"]+)"', "".join(s.o))))
         lib = "\n".join(s.pr.lib[n].replace(f'(symbol "{n}"', f'(symbol "LS-parts:{n}"', 1) for n in used)
-        return f'(kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "{uid("file",s.name)}") (paper "{s.paper}")\n(title_block (title "{s.title}") (date "2026-12-29") (rev "0.1") (comment 1 "24 V DC Class 2. Not built or tested."))\n(lib_symbols\n{lib}\n)\n' + "\n".join(w + s.o) + f'\n(sheet_instances (path "/" (page "{page}")))\n)\n'
+        return f'(kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "{uid("file",s.name)}") (paper "{s.paper}")\n(title_block (title "{s.title}") (date "2026-12-29") (rev "A") (comment 1 "24 V DC Class 2. Not built or tested."))\n(lib_symbols\n{lib}\n)\n' + "\n".join(w + s.o) + f'\n(sheet_instances (path "/" (page "{page}")))\n)\n'
 def write(pr, title):
     boxes = []
     for i, s in enumerate(pr.sheets):
         x, y = 30 + 80*(i % 3), 40 + 50*(i//3)
         boxes.append(f'(sheet (at {x} {y}) (size 60 25) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.15) (type solid)) (fill (color 0 0 0 0)) (uuid "{s.id}") (property "Sheetname" "{s.title}" (at {x} {y-1} 0) (effects (font (size 1.8 1.8)) (justify left bottom))) (property "Sheetfile" "{s.name}.kicad_sch" (at {x} {y+26} 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "{pr.name}" (path "/{pr.root}" (page "{i+2}")))))')
         open(s.name + ".kicad_sch", "w").write(s.render(i+2).replace(f'\n(sheet_instances (path "/" (page "{i+2}")))', ""))
-    open(pr.name + ".kicad_sch", "w").write(f'(kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "{pr.root}") (paper "A4") (title_block (title "{title}") (date "2026-12-29") (rev "0.1")) (lib_symbols)\n' + "\n".join(boxes) + '\n(sheet_instances (path "/" (page "1")))\n)\n')
+    open(pr.name + ".kicad_sch", "w").write(f'(kicad_sch (version 20250114) (generator "kisch") (generator_version "9.0") (uuid "{pr.root}") (paper "A4") (title_block (title "{title}") (date "2026-12-29") (rev "A")) (lib_symbols)\n' + "\n".join(boxes) + '\n(sheet_instances (path "/" (page "1")))\n)\n')
     open("LS-parts.kicad_sym", "w").write('(kicad_symbol_lib (version 20241209) (generator "kisch") (generator_version "9.0")\n' + "\n".join(pr.lib[k] for k in sorted(pr.lib)) + "\n)\n")
     open("sym-lib-table", "w").write('(sym_lib_table (version 7) (lib (name "LS-parts")(type "KiCad")(uri "${KIPRJMOD}/LS-parts.kicad_sym")(options "")(descr "Every part on this board")))\n')
     open("fp-lib-table", "w").write('(fp_lib_table (version 7) (lib (name "LS-parts")(type "KiCad")(uri "${KIPRJMOD}/LS-parts.pretty")(options "")(descr "Every footprint on this board")))\n')

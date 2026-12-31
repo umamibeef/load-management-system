@@ -142,7 +142,7 @@ for x, y, w, h in ((FX-.3, FY-.3, FW+.6, .6), (FX-.3, FY+FH-.3, FW+.6, .6), (FX-
     bar = rectangle(x, y, w, h, pcbnew.F_Cu, 0, True); bar.SetHasSolderMask(True); bar.SetNet(bd.FindNet("GND"))
 # the label stands on its side, so it reads along the rail
 def side(txt, row, size): word(txt, FX+row, FY+FH-1.1, size, 90, left=True)
-side("LOAD SHEDDER REMOTE UNIT", 1.4, 1.1); side("CONTROLLER  4 CHANNELS", 3.1, .95); side("REV B  24 V DC CLASS 2  1 A MAX", 4.6, .9)
+side("LOAD SHEDDER REMOTE UNIT", 1.4, 1.1); side("CONTROLLER  4 CHANNELS", 3.1, .95); side("REV A  24 V DC CLASS 2  1 A MAX", 4.6, .9)
 rectangle(FX+5.6, FY+1, 1.6, FH-2, pcbnew.F_SilkS, .1, True)
 UP, DN, LF, RT, LV, RV = (0, -1, 0), (0, 1, 0), (-1, 0, 0), (1, 0, 0), (-1, 0, 90), (1, 0, 90)
 SIDE = {}   # which side of the part its name goes, the same for every part in a group
