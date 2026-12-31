@@ -144,7 +144,8 @@ void Box::tick(uint32_t ms) {
   for (int c = 0; c < n; c++) {
     uint32_t age = now - changed_[c]; bool fresh = present(c) && in.rd[c].at - changed_[c] < 0x7fffffff && in.rd[c].at - changed_[c] > 400;
     if (stage_ == S_RUN && check == CK_NONE) {
-      bool wrong = age > (uint32_t) set[K_CONTACT] && contactor_on(c) != on_[c]; if (!wrong) wrong_[c] = 0; else if (++wrong_[c] > 50) fault(on_[c] ? F_STAYS_OFF : F_STUCK_ON, c, true);
+      const bool dead = fresh && on_[c] && rail && !in.rd[c].out_on;      // no 24 V to the relay: that is a short, not a contactor that stays off
+      bool wrong = !dead && age > (uint32_t) set[K_CONTACT] && contactor_on(c) != on_[c]; if (!wrong) wrong_[c] = 0; else if (++wrong_[c] > (on_[c] ? 500u : 50u)) fault(on_[c] ? F_STAYS_OFF : F_STUCK_ON, c, true);
     }
     if (fresh && !on_[c] && in.rd[c].out_on && !testing) fault(F_OUTPUT, c, true), locked = true;
     if (fresh && on_[c] && rail && !in.rd[c].out_on) { if (!short_[c]) short_[c] = mark(now); if (now - short_[c] > 1000) fault(F_SHORT, c, true), retry_[c] = mark(now), on_[c] = out.cmd[c] = false, changed_[c] = opened_[c] = now; }
@@ -185,7 +186,7 @@ void Box::tick(uint32_t ms) {
   // ---- the box as a whole
   fault(F_MODULES, 0, stage_ == S_RUN && in.scanned && n && !modules_ok());
   fault(F_PERMIT, 0, stage_ == S_RUN && now - stage_at_ > 3000 && !permit_ok()); fault(F_CAN, 0, in.bus_off); fault(F_DISPLAY, 0, in.no_display); fault(F_FULL, 0, in.store_full);
-  if (beating_ && in.rail_mv < set[K_LOW24] * 100) { if (!low_) low_ = mark(now); } else low_ = 0;
+  if (beating_ && !locked && in.rail_mv < set[K_LOW24] * 100) { if (!low_) low_ = mark(now); } else low_ = 0;
   fault(F_LOW24, 0, low_ && now - low_ > 2000);
   int temp = in.temp + set[K_TEMP_ADJ]; fault(F_TEMP, 0, temp < set[K_COLD] || temp > set[K_HOT]);
   // ---- proof of life. Only this line moves the pin, only from this loop
