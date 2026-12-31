@@ -6,9 +6,9 @@ This document says what the Load Management System (LMS) must do and why. How it
 
 ## Purpose
 
-When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with a SolarEdge battery inverter. In an outage the inverter powers the whole house, and it can only supply so much. A range, a dryer, an EV charger and other large loads running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.
+When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with solar panels, a battery and a SolarEdge inverter. In an outage the inverter powers the whole house, and it can only supply so much. A heat pump, a hot water tank, EV chargers and an induction range running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.
 
-![Four pictures of a house. Grid on: everything runs. Outage without the LMS: the range, dryer, EV charger and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: the range, dryer and EV charger are off, and the lights, television and fridge stay on. Grid back: the LMS turns the large appliances on again one at a time](images/why.svg)
+![Four cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Grid back: the LMS turns the large loads on again one at a time](images/why.svg)
 
 ## The system
 

@@ -3,7 +3,7 @@
 import os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../docs/images/why.svg")
 INK, SUN, LIVE, DEAD, RED, GREEN = "#17191a", "#ffc915", "#f08a00", "#7f8b93", "#d62f1f", "#2e8b57"
-W, TOP, END = 640, 92, 504   # one scene: width, top of the sky, bottom of the ground
+W, TOP, GND, END = 704, 92, 402, 548   # one scene: width, top of the sky, ground level, bottom of the soil
 o = []
 def add(s): o.append(s)
 def text(x, y, s, size=14, fill=INK, weight="normal", anchor="start"): add(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{s}</text>')
@@ -27,122 +27,147 @@ def tower(x, foot, s, ink, sw):
     for dy, reach in ARMS:
         for e in (-1, 1): path(f"M{P(reach*e, 218-dy)}L{P(reach*e, 207-dy)}", ink, sw*2, more=f'stroke-dasharray="{.1} {2.6*s+.6:.1f}"' if s > .6 else "")
 def hang(x, foot, s): return [(x+e*r*s, foot-(206-dy)*s) for dy, r in ARMS for e in (-1, 1)]
-def grid(on, night):
-    ink = "#a9b6bf" if night else "#37434b"; far = "#5d6d79" if night else "#93a5b0"; line = LIVE if on else (DEAD if not night else "#7b8a95")
-    near, back, last = hang(74, 472, 1), hang(27, 460, .5), hang(5, 454, .27)
-    tower(5, 454, .27, far, .7); tower(27, 460, .5, far, 1)
+def grid(on, storm):
+    ink = "#c3ced5" if storm else "#37434b"; far = "#77868f" if storm else "#93a5b0"; line = LIVE if on else "#8b99a3"
+    near, back, last = hang(64, 418, .95), hang(24, 406, .5), hang(4, 402, .27)
+    tower(4, 402, .27, far, .7); tower(24, 406, .5, far, 1)
     for a, b, sw in ((last, back, .8), (back, near, 1.4)):
         for (x1, y1), (x2, y2) in zip(a, b): path(f"M{x1:.1f} {y1:.1f}Q{(x1+x2)/2:.1f} {(y1+y2)/2+13*sw:.1f} {x2:.1f} {y2:.1f}", line, sw)
-    tower(74, 472, 1, ink, 1.7)
-    x, y = near[3]
-    if on: path(f"M{x} {y}Q128 300 157 284", LIVE, 3.5)
+    tower(64, 418, .95, ink, 1.7); x, y = near[3]
+    if on: path(f"M{x} {y}Q122 292 168 300", LIVE, 3.5)
     else:   # the line has snapped
-        path(f"M{x} {y}Q108 318 104 356", line, 3); path("M157 284Q146 300 148 330", line, 3)
-        path("M112 282l22 22m0-22l-22 22", RED, 6)
+        path(f"M{x} {y}Q99 290 97 326", line, 3); path("M168 300Q152 312 154 338", line, 3); path("M113 270l24 24m0-24l-24 24", RED, 6)
 
 # --- the house
-def dormer(x, on, night):
-    path(f"M{x-35} 234V190L{x} 160L{x+35} 190V234z", INK, 2, "#f3efe6"); path(f"M{x-43} 197L{x} 158L{x+43} 197", INK, 6); path(f"M{x-42} 196L{x} 158L{x+42} 196", "#8c4a36", 3)
-    rect(x-17, 192, 34, 34, "#ffe48a" if on and night else "#26323c" if night else "#a9d4ec"); path(f"M{x} 192V226M{x-17} 209H{x+17}", INK, 1.6); rect(x-21, 226, 42, 5, "#fff", sw=1.5)
-def roof(l, r, top, eave, inset, night):
+def pick(on, a, b): return a if on else b
+WHITE, GREY, DARK = "#fff", "#8b979f", "#4e5b64"
+def roof(l, r, top, eave, inset, storm):
     """A shingled roof seen from the front."""
-    n = round((eave-top)/11); line = "#46545f" if night else "#5a6a75"; rows = ""
-    path(f"M{l} {eave}L{l+inset} {top}H{r-inset}L{r} {eave}z", INK, 2.5, "#5b6b78" if night else "#73838f")
+    n = round((eave-top)/11); line = "#46545f" if storm else "#5a6a75"; rows = ""
+    path(f"M{l} {eave}L{l+inset} {top}H{r-inset}L{r} {eave}z", INK, 2.5, "#5b6b78" if storm else "#73838f")
     for i in range(1, n+1):
         y = top+(eave-top)*i/n; k = inset*(eave-y)/(eave-top); rows += f"M{l+k:.0f} {y:.0f}H{r-k:.0f}" if i < n else ""; x = l+k+8+(i % 2)*8
         while x < r-k-5: rows += f"M{x:.0f} {y:.0f}v-{(eave-top)/n:.0f}"; x += 16
-    path(rows, line, 1.1); rect(l+inset-4, top-4, r-l-2*inset+8, 7, line, r=2); rect(l-4, eave-2, r-l+8, 8, "#fff")
-def chimney():
-    path("M402 158V118H430V158", INK, 2, "#9c5a48"); rect(397, 111, 38, 9, "#7d4538"); path("M402 131H430M402 143H430M416 120V131M409 131V143M423 131V143M416 143V152", "#7d4538", 1.2)
-def window(x, y, night):
-    rect(x, y, 46, 42, "#1c2935" if night else "#bfe3f5"); path(f"M{x+23} {y}V{y+42}M{x} {y+21}H{x+46}", "#fff", 2.5); rect(x, y, 46, 42, "none")
-    for a, b in ((x-5, 1), (x+51, -1)): path(f"M{a} {y-3}h{13*b}q{-2*b} 28 {-11*b} 49h{-2*b}z", INK, 1.5, "#c96f4a")
-    path(f"M{x-9} {y-4}H{x+55}", INK, 3)
-def lamp(on):
-    if on: path("M322 280L319 342H355L340 280z", None, fill="#fff8d8", more='opacity=".8"')
-    path("M330 255V264"); path("M313 281Q314 264 330 264Q346 264 347 281z", INK, 2, SUN if on else "#65737d")
+    path(rows, line, 1.1); rect(l+inset-4, top-4, r-l-2*inset+8, 7, line, r=2); rect(l-4, eave-2, r-l+8, 8, WHITE)
+def solar(storm):
+    for row in range(2):
+        for k in range(6):
+            x, y = 222+31*k, 143+30*row; rect(x, y, 29, 28, "#1f4e79" if not storm else "#24405a", "#dfe7ec", 1.6)
+            path(f"M{x+9.7} {y}v28M{x+19.3} {y}v28M{x} {y+9.3}h29M{x} {y+18.6}h29", "#5f8fbd", .8)
+            if not storm: path(f"M{x+4} {y+22}L{x+20} {y+4}", "#9cc4e6", 2, more='opacity=".7"')
+def window(x, y, storm, c="#c96f4a"):
+    rect(x, y, 36, 32, "#5d6f7e" if storm else "#bfe3f5"); path(f"M{x+18} {y}v32M{x} {y+16}h36", WHITE, 2.2); rect(x, y, 36, 32, "none")
+    for a, b in ((x-4, 1), (x+40, -1)): path(f"M{a} {y-3}h{10*b}q{-1*b} 22 {-8*b} 39h{-2*b}z", INK, 1.4, c)
+    path(f"M{x-7} {y-4}h50", INK, 2.6)
+def lamp(x, y, on, reach):
+    """A ceiling light, hung from height y."""
+    if on: path(f"M{x-8} {y+22}L{x-17} {reach}H{x+17}L{x+8} {y+22}z", None, fill="#fff8d8", more='opacity=".75"')
+    path(f"M{x} {y}v7M{x-14} {y+22}q1-15 14-15q13 0 14 15z", INK, 2, pick(on, SUN, "#65737d"))
+def bedrooms(on, storm):
+    wood = pick(on, "#b98555", "#4d443c"); sheet = pick(on, "#fff", "#88949c")
+    window(208, 232, storm)
+    rect(238, 258, 8, 38, wood); rect(246, 276, 74, 14, sheet, r=3); path("M264 276H314Q320 276 320 282V290H262z", INK, 2, pick(on, "#5a7fb8", "#44525f")); rect(247, 269, 18, 9, sheet, r=4); rect(314, 268, 6, 28, wood); path("M248 290V296", INK, 3)
+    rect(207, 278, 22, 18, wood); path("M207 287H229M216 282.500h4M216 291.500h4", INK, 1.3)
+    window(348, 232, storm, "#6aa58c")
+    rect(336, 262, 7, 34, wood); rect(343, 278, 48, 12, sheet, r=3); path("M358 278H386Q391 278 391 283V290H356z", INK, 2, pick(on, "#e08a5b", "#5a4c46")); rect(344, 271, 15, 9, sheet, r=4); rect(388, 272, 5, 24, wood)
+    rect(410, 272, 48, 5, wood); path("M414 277V296M454 277V296", INK, 3); path("M424 270l3-15h22l-3 15z", INK, 1.6, pick(on, "#6cb7e6", "#2b3740")); path("M420 271H446", INK, 2.4)
 def living(on):
-    a, b = ("#3f7f8c", "#5a9dab") if on else ("#36454f", "#40515c"); rect(247, 308, 62, 22, a, r=6); rect(241, 316, 13, 22, b, r=5); rect(302, 316, 13, 22, b, r=5); rect(254, 321, 48, 14, b, r=3); path("M278 321V335M249 338V342M307 338V342")
-    rect(362, 296, 50, 30, "#1f2930", r=2); rect(365, 299, 44, 24, "#6cb7e6" if on else "#2b3740", None)
-    if on: path("M365 323l12-13 9 8 8-10 15 15z", None, fill="#3d8f63"); dot(401, 305, 3, SUN)
-    wood = "#b98555" if on else "#4d443c"; path("M387 326V330"); rect(358, 330, 58, 12, wood); path("M387 330V342", INK, 1.2)
-    rect(428, 276, 32, 66, wood); path("M428 298H460M428 320H460")
-    for k, (x, y, h) in enumerate(((432, 298, 15), (437, 298, 17), (442, 298, 14), (450, 298, 16), (432, 320, 14), (440, 320, 17), (445, 320, 15), (450, 320, 16), (434, 342, 16), (439, 342, 14), (449, 342, 17))): rect(x, y-h, 4.5, h-1, (("#c0562f", "#2f6f9a", "#e0b23c", "#3d8f63")[k % 4]) if on else "#65737d", None)
+    a, b, wood = pick(on, "#3f7f8c", "#36454f"), pick(on, "#5a9dab", "#40515c"), pick(on, "#b98555", "#4d443c")
+    rect(210, 363, 50, 20, a, r=6); rect(204, 370, 12, 21, b, r=5); rect(254, 370, 12, 21, b, r=5); rect(216, 375, 38, 13, b, r=3); path("M235 375v13M211 391v3M259 391v3")
+    rect(272, 352, 42, 27, "#1f2930", r=2); rect(275, 355, 36, 21, pick(on, "#6cb7e6", "#2b3740"), None)
+    if on: path("M275 376l10-11 7 6 7-8 12 13z", None, fill="#3d8f63"); dot(305, 360, 2.6, SUN)
+    path("M293 379v4"); rect(269, 383, 48, 12, wood); path("M293 383v12", INK, 1.2)
+    rect(216, 334, 30, 20, pick(on, "#f4d9a6", "#5b6871"), sw=1.6); path("M218 352l8-10 6 6 5-7 7 11z", None, fill=pick(on, "#7fa8a0", "#46545f"))
 def kitchen(on, cook):
-    """Fridge, sink and cupboards on the small circuits, the range on its own."""
-    c = "#fff" if on else "#8b979f"; rect(240, 382, 42, 78, c, r=4); path("M240 408H282M246 389V402M246 414V434"); rect(262, 388, 13, 9, "#e4eaed" if on else "#7d8a92", sw=1.2)
-    front, top = ("#7fa8a0", "#e9dfcf") if on else ("#55656c", "#6a757c")
-    rect(286, 380, 40, 24, front); path("M306 380V404M302 390V395M310 390V395", INK, 1.5); rect(286, 426, 40, 34, front); path("M306 430V460M302 438V445M310 438V445", INK, 1.5); rect(284, 421, 44, 6, top); path("M300 421V411Q300 407 305 407Q309 407 309 412", INK, 2.6)
-    body = "#fff" if cook else "#8b979f"; path("M340 380H366L376 391H330z", INK, 2, "#cfd6da" if on else "#77838b")
-    rect(330, 412, 46, 48, body, r=2); rect(330, 405, 46, 8, "#d5dbde" if cook else "#77838b", r=2); path("M330 421H376", INK, 1.6)
-    for x in (337, 346, 360, 369): dot(x, 417, 1.8, INK)
-    rect(337, 430, 32, 21, "#ff8a3c" if cook else "#4e5b64", r=2); path("M339 426H367", INK, 2.4)
-    if cook: path("M343 447q3-9 6-2q3-11 7-1q3-7 6 3", "#ffd84d", 2.5)
-    rect(343, 396, 18, 9, "#b9c3c9" if cook else "#6f7c85", r=2); path("M339 398.500H343M361 398.500H365")
-def laundry(on, small):
-    body = "#fff" if on else "#8b979f"; wood = "#b98555" if small else "#4d443c"; rect(404, 404, 48, 56, body, r=3); path("M404 416H452", INK, 1.6); rect(409, 407.5, 14, 5, "#7fd1a0" if on else "#2b3740", sw=1); dot(444, 410, 2.6, INK)
-    dot(428, 438, 17, "#dfe5e8" if on else "#77838b", INK); dot(428, 438, 12, "#ffd9b8" if on else "#4e5b64", INK, 1.6)
-    if on: path("M420 440q4-9 8-3t8-4M422 445q5-3 11 0", "#c0562f", 2)
-    rect(434, 394, 14, 10, "#6cb7e6" if small else "#5b6871", sw=1.5); path("M438 394v-3h6v3", INK, 1.5)
-def car(on, small):
-    """An electric car on its charger."""
-    rect(490, 388, 20, 30, "#fff" if on else "#8b979f", r=4); dot(500, 397, 3.2, GREEN if on else "#4e5b64", INK, 1.4); path("M500 418Q500 446 512 444Q522 442 524 432", INK, 3.2)
-    paint = "#3b82b8" if small else "#3c5566"
-    path("M514 450V436Q514 427 526 425L538 407Q541 403 548 403H578Q585 403 590 408L603 424Q616 426 617 436V450z", INK, 2.2, paint)
-    glass = "#d6eefa" if small else "#2b3943"; path("M535 424L545 409H560V424zM565 409H578Q582 409 585 413L594 424H565z", INK, 1.6, glass); path("M562.500 424V448M569 431H576", INK, 1.5)
-    for x in (535, 597): dot(x, 450, 10, "#23292d", INK); dot(x, 450, 4.5, "#c9d1d5", INK, 1.4)
-    dot(524, 432, 3.4, SUN if on else "#8b979f", INK, 1.5); rect(612, 430, 5, 7, "#d9483b", sw=1.2)
-    # how the charge is going
-    rect(541, 376, 42, 18, "#fff" if small else "#8b979f", r=3); rect(583, 381, 4, 8, INK, None); rect(544, 379, 26 if on else 12, 12, GREEN if on else "#7f8b93", None)
-    if on: path("M564 377l-7 9h6l-2 7 9-11h-6z", INK, 1.2, SUN)
+    """Fridge, sink and cupboards on the small circuits, the induction range on its own."""
+    rect(328, 330, 34, 66, pick(on, WHITE, GREY), r=4); path("M328 351H362M333 336v10M333 357v16"); rect(346, 335, 11, 8, pick(on, "#e4eaed", "#7d8a92"), sw=1.2)
+    front, top = pick(on, "#7fa8a0", "#55656c"), pick(on, "#e9dfcf", "#6a757c")
+    rect(366, 338, 36, 17, front); path("M384 338v17M380 345v5M388 345v5", INK, 1.4); rect(366, 366, 36, 30, front); path("M384 370v26M380 377v6M388 377v6", INK, 1.4); rect(364, 361, 40, 6, top); path("M378 361v-9q0-4 4-4q4 0 4 5", INK, 2.4)
+    rect(410, 361, 46, 35, pick(cook, WHITE, GREY), r=2); rect(408, 357, 50, 5, "#1b2126", r=1.5); rect(415, 374, 36, 17, pick(cook, "#ff8a3c", DARK), r=2); path("M417 369.500H449", INK, 2.2)
+    if cook: path("M419 355.500h14M438 355.500h12", "#ff4fa0", 3)
+    rect(417, 345, 18, 9, pick(cook, "#b9c3c9", "#6f7c85"), r=2); path("M413 348h4M435 348h4M416 345h20")
+    if cook: path("M422 341q-3-4 0-8M430 341q-3-4 0-8", "#7b8790", 1.6)
+def outdoor(on):
+    """The heat pump's outdoor unit."""
+    rect(106, 398, 48, 5, "#a7b0b5"); rect(108, 358, 44, 40, pick(on, "#f2f4f4", GREY), r=3); dot(126, 378, 15.5, pick(on, "#cfd8dc", "#69767e"), INK, 1.8); path("M146 364v28M149 364v28M143.500 364v28", INK, 1)
+    for a in (0, 120, 240): path("M126 378q3-9 0-13q9 1 7 9z", INK, 1.2, pick(on, "#4b7f9c", DARK), f'transform="rotate({a} 126 378)"')
+    dot(126, 378, 2.6, INK)
+    if on: path("M104 368h-8M104 378h-12M104 388h-8", "#4b9cc4", 2.4)
+def basement_loads(water, air):
+    rect(312, 434, 34, 66, pick(water, "#eef1f2", GREY), r=8); path("M312 447H346M312 488H346", INK, 1.3); path("M320 434v-8M338 434v-8", INK, 4); path("M320 433v-7", "#d9483b", 2); path("M338 433v-7", "#3b82b8", 2)
+    path("M329 455q8 11 8 16a8 8 0 0 1-16 0q0-5 8-16z", INK, 1.5, pick(water, "#4b9cc4", DARK)); rect(322, 490, 14, 6, pick(water, SUN, "#69767e"), sw=1.2)
+    rect(366, 430, 42, 70, pick(air, "#e6ebee", GREY), r=2); path("M366 452H408M366 478H408", INK, 1.5); path("M371 474l8-18 8 18 8-18 8 18", pick(air, "#e0643c", DARK), 2.4); dot(387, 441, 8, pick(air, "#cfd8dc", "#69767e"), INK, 1.6); path("M387 441l5-5M387 441l-7 1M387 441l2 7", INK, 1.8); path("M372 484h30M372 489h30M372 494h30", INK, 1)
+def car(x, on, small, paint, flip):
+    """An electric car on its charger, drawn with its nose at the charger."""
+    side = -1 if flip else 1; add(f'<g transform="translate({x} 0) scale({side} 1)">')
+    rect(0, 322, 17, 26, pick(on, WHITE, GREY), r=3.5); dot(8.5, 330, 2.8, pick(on, GREEN, DARK), INK, 1.3); path("M8.500 348Q8 376 17 376Q25 375 25 371", INK, 2.8)
+    path("M18 392V380Q18 373 28 371L38 356Q41 352 47 352H71Q77 352 81 356L92 370Q102 372 103 380V392z", INK, 2.1, paint if small else "#3c5566")
+    path("M36 370L44 357.500H57V370zM61 357.500H71Q75 357.500 78 361L85 370H61z", INK, 1.5, pick(small, "#d6eefa", "#2b3943")); path("M59 370V390M65 376h5", INK, 1.4)
+    for a in (35, 86): dot(a, 392, 8.5, "#23292d", INK); dot(a, 392, 3.8, "#c9d1d5", INK, 1.2)
+    dot(26, 376, 2.8, pick(on, SUN, GREY), INK, 1.3); rect(99, 375, 4, 6, "#d9483b", sw=1.1)
+    rect(42, 326, 36, 15, pick(small, WHITE, GREY), r=3); rect(78, 330, 3.5, 7, INK, None); rect(44.5, 328.5, 22 if on else 9, 10, pick(on, GREEN, "#7f8b93"), None)
+    if on: path("M61 326.500l-6 8h5l-2 6 8-9h-5z", INK, 1.1, SUN)
+    add("</g>")
+def lms_box(x, y, states):
+    rect(x, y, 36, 42, SUN, r=4, sw=2.2); text(x+18, y+13, "LMS", 12.5, weight="bold", anchor="middle")
+    for k, on in enumerate(states): b = y+21+7.5*k; path(f"M{x+4} {b}h8"+("h12" if on else "l11-5")+f"M{x+24} {b}h8", INK, 2.1)
 def scene(x, y, title, lines, grid_on, small, big, load, says, lms, steps=False):
-    """One house. small: the ordinary circuits have power. big: the same for range, dryer and EV charger. load: how full the bar is, where .7 is the most the inverter can supply."""
-    night = not grid_on; over = load > .9; label = "#fff" if night else INK; cook, dry, charge = big
-    add(f'<g transform="translate({x} {y})">'); text(0, 30, title, 25, weight="bold")
-    for i, t in enumerate(lines): text(0, 57+22*i, t, 17)
-    add(f'<svg x="0" y="{TOP}" width="{W}" height="{END-TOP}" viewBox="0 {TOP} {W} {END-TOP}">')
-    rect(0, TOP, W, END-TOP, "url(#night)" if night else "url(#day)", None)
-    if night:
-        path("M52 112a21 21 0 1 0 23 31a18 18 0 0 1-23-31z", None, fill="#f4eecb")
-        for a, b, c in ((118, 120, 1.6), (150, 168, 1.2), (20, 172, 1.4), (228, 112, 1.5), (326, 118, 1.1), (478, 128, 1.7), (520, 172, 1.2), (110, 196, 1.2), (172, 118, 1), (18, 108, 1.2), (566, 116, 1.4), (612, 156, 1.6), (590, 214, 1.1), (536, 232, 1.4)): dot(a, b, c, "#fff")
+    """One house. small: the ordinary circuits have power. big: the same for range, hot water, heat pump and EV chargers. load: how full the bar is, where .7 is the most the inverter can supply."""
+    storm = not grid_on; over = load > .9; label = WHITE if storm else INK; cook, water, heat, charge = big
+    add(f'<g transform="translate({x} {y})">'); text(0, 30, title, 26, weight="bold")
+    for i, t in enumerate(lines): text(0, 57+22*i, t, 18)
+    add(f'<svg x="0" y="{TOP}" width="{W}" height="{END-TOP}" viewBox="0 {TOP} {W} {END-TOP}">'); rect(0, TOP, W, END-TOP, "url(#storm)" if storm else "url(#day)", None)
+    dot(52, 134, 31, "#ffe9a0" if not storm else "#8a8f8c"); dot(52, 134, 20, SUN if not storm else "#d9c98a")
+    cloud = lambda a, b, k, c: path(f"M{a-24*k} {b}a{9*k} {9*k} 0 0 1 {8*k}-{15*k}a{14*k} {14*k} 0 0 1 {26*k}-{3*k}a{10*k} {10*k} 0 0 1 {12*k} {18*k}z", None, fill=c)
+    if storm:
+        path("".join(f"M{(37*k) % W} {110+(83*k) % 285}l-5 15" for k in range(74)), "#8fa3b1", 1.2, more='opacity=".75"')
+        for a, b, k, c in ((26, 128, 2, "#596873"), (100, 152, 1.9, "#4b5a65"), (170, 120, 1.7, "#5d6d78"), (520, 136, 2.3, "#4b5a65"), (600, 160, 2, "#5d6d78"), (672, 128, 2.1, "#4b5a65")): cloud(a, b, k, c)
+        path("M124 154l-15 34h13l-9 32 26-42h-14l11-24z", "#fff3b0", 1.5, SUN)
     else:
-        dot(52, 136, 32, "#ffe9a0"); dot(52, 136, 21, SUN)
-        for a, b, k in ((116, 134, 1), (540, 142, 1.25), (596, 208, .8)): path(f"M{a-24*k} {b}a{9*k} {9*k} 0 0 1 {8*k}-{15*k}a{14*k} {14*k} 0 0 1 {26*k}-{3*k}a{10*k} {10*k} 0 0 1 {12*k} {18*k}z", None, fill="#fff")
-    path(f"M0 428Q60 396 130 424T330 410T640 398V{END}H0z", None, fill="#1b2a30" if night else "#b4d3a5"); path(f"M0 454Q80 440 170 458H640V{END}H0z", None, fill="#15211f" if night else "#8fbb80")
-    rect(0, 472, W, END-472, "#101917" if night else "#79a86b", None)
-    grid(grid_on, night)
+        for a, b, k in ((118, 134, 1), (560, 142, 1.35), (640, 206, .9)): cloud(a, b, k, WHITE)
+    path(f"M0 380Q60 350 130 376T330 366T704 350V{GND}H0z", None, fill="#3c4d47" if storm else "#b4d3a5")
+    soil, deep = ("#4a3a30", "#3d2f27") if storm else ("#9a7455", "#87634a"); rect(0, GND, W, END-GND, soil, None); path(f"M0 484Q180 468 360 488T704 478V{END}H0z", None, fill=deep); rect(0, GND, W, 9, "#33473a" if storm else "#79a86b", None)
+    for a, b, c in ((30, 474, 5), (84, 508, 7), (498, 468, 6), (560, 500, 8), (640, 470, 5), (676, 516, 7), (22, 528, 6), (606, 528, 5)): path(f"M{a-c} {b}q{c*.3}-{c} {c}-{c}q{c} 0 {c} {c*.6:.1f}q-{c*.4:.1f} {c*.6:.1f}-{c} {c*.5:.1f}z", None, fill="#6b584a" if storm else "#b8967a")
+    grid(grid_on, storm)
     # walls and rooms
-    wall = "#8d99a1" if night else "#efe7d8"; room = ("#ffe48a" if night else "#fff1c4") if small else "#46545f"; bare = "#cdd6db" if small else "#8794a0"; wood = "#b98555" if small else "#39454e"
-    rect(472, 344, 158, 116, wall, sw=2.5); rect(480, 350, 142, 110, "#e3e7e4" if small else "#56646e", sw=1.6)
-    rect(156, 242, 324, 218, wall, sw=2.5); rect(164, 248, 64, 212, bare, sw=1.6); rect(232, 248, 240, 94, room, sw=1.6); rect(232, 349, 154, 111, room, sw=1.6); rect(390, 349, 82, 111, "#dcecf0" if small else "#4e5d68", sw=1.6)
-    path("M235 339.500H469M235 457.500H383", wood, 4.5); path("".join(f"M156 {b}H163M{a} {b}h7" for a, z in ((473, 344),) for b in range(254, 460, 9) if b < z or a), INK, .8); path("".join(f"M623 {b}h7" for b in range(356, 460, 9)), INK, .8)
-    rect(150, 460, 486, 12, "#8f9aa0"); path("".join(f"M{a} 460v12" for a in range(178, 634, 28)), "#6b767c", 1)
-    window(252, 268, night); living(small)
-    # wires: the small circuits straight from the inverter, the large ones through the LMS
-    wire("M172 418V304", grid_on or not over); wire("M222 268H237V255H387V296", small); wire("M182 304V397H240", small); wire("M207 304V338", small)
-    for d, on in (("H500V388", charge), ("H428V404", dry), ("H353V404", cook)): wire(f"M224 {dict(H5=356, H4=364, H3=372)[d[:2]]}"+d, on)
-    lamp(small); kitchen(small, cook); laundry(dry, small); car(charge, small)
-    rect(168, 252, 54, 54, "#fff", r=5); path("M197 257l-10 16h8l-3 13 14-19h-9l5-10z", INK, 1.4, RED if over else SUN); text(195, 300, "Inverter", 12, anchor="middle")
-    dot(158, 284, 6.5, "#fff", INK, 1.8); path("M158 284l3-3", INK, 1.4)
-    rect(168, 417, 54, 41, "#fff", r=5); rect(186, 412, 18, 5, INK, None)
-    for i in range(4): rect(174+11*i, 423, 9, 15, GREEN, None)
-    text(195, 452, "Battery", 12, anchor="middle")
-    if lms:
-        rect(188, 334, 38, 48, SUN, r=4, sw=2.2); text(207, 348, "LMS", 13, weight="bold", anchor="middle")
-        for b, on in ((356, charge), (364, dry), (372, cook)): path(f"M192 {b}H200"+("H213" if on else f"L211 {b-5.5}")+f"M213 {b}H222", INK, 2.2)
-    else: wire("M207 338V372H224", small)
-    if over: path("M228 262l11-5M229 278l12 1M226 294l10 6", RED, 4)
-    roof(466, 634, 306, 346, 22, night); chimney(); roof(142, 494, 150, 238, 48, night); dormer(262, small, night); dormer(374, small, night)
-    for i, (a, t) in enumerate(((74, "Grid"), (261, "Fridge"), (353, "Range"), (428, "Dryer"), (562, "EV charger"))):
-        text(a+(10 if steps and i > 1 else 0), 493, t, 14.5, label, anchor="middle")
-        if steps and i > 1: b = a+10-(54 if i == 4 else 34); on = big[i-2]; dot(b, 488, 9, GREEN if on else "#fff", INK, 1.6); text(b, 492.5, i-1, 12.5, "#fff" if on else INK, "bold", "middle")
-    add("</svg>"); color = RED if over else GREEN
-    text(0, 532, "Load on the inverter", 16, weight="bold"); text(W, 532, says, 16, color, "bold", "end")
-    rect(0, 542, W, 20, "#e6ebee", None); rect(0, 542, round(W*load), 20, color, None); path(f"M{W*.7:.0f} 536V568", INK, 3); text(round(W*.7), 585, "the most it can supply", 15, anchor="middle"); add("</g>")
-ON, OFF = (True,)*3, (False,)*3
-scene(15, 0, "Grid on", ("The grid powers everything.", ""), True, True, ON, .03, "Resting", True)
-scene(695, 0, "Outage, without the LMS", ("Everything runs from the inverter at once.", "It overloads, and the whole house can go dark."), False, False, OFF, 1, "Overloaded", False)
-scene(15, 640, "Outage, with the LMS", ("The LMS turns the range, dryer and EV charger off.", "The rest of the house stays on."), False, True, OFF, .36, "Fine", True)
-scene(695, 640, "Grid back", ("The LMS turns them on again, one at a time.", "Here the EV charger is still waiting for its turn."), True, True, (True, True, False), .03, "Resting", True, True)
-sky = "".join(f'<linearGradient id="{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>' for n, a, b in (("day", "#a9d8f2", "#eaf6fb"), ("night", "#131f2e", "#34495c")))
-with open(OUT, "w") as f: f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 1240" font-family="Helvetica,Arial,sans-serif"><defs>{sky}</defs><rect width="1350" height="1240" fill="#fff"/>\n'+"\n".join(o)+"\n</svg>\n")
+    wall = "#8d99a1" if storm else "#efe7d8"; warm = pick(small, "#ffe48a" if storm else "#fff1c4", "#46545f"); wood = pick(small, "#b98555", "#39454e"); wash = pick(small, "#e4def0" if not storm else "#f3dd9d", "#4b5662")
+    rect(474, 304, 216, 98, wall, sw=2.5); rect(481, 310, 202, 88, pick(small, "#e3e7e4", "#56646e"), sw=1.6)
+    rect(168, 206, 306, 200, wall, sw=2.5)
+    rect(200, 212, 126, 86, warm, sw=1.6); rect(331, 212, 136, 86, wash, sw=1.6); rect(200, 304, 120, 94, warm, sw=1.6); rect(325, 304, 142, 94, pick(small, "#dcecf0" if not storm else "#f6e6a8", "#4e5d68"), sw=1.6)
+    path("M202 296H324M333 296H465M202 396H318M327 396H465", wood, 4); path("".join(f"M467 {b}h7" for b in range(218, 304, 9))+"".join(f"M683 {b}h7" for b in range(314, 402, 9)), INK, .8)
+    rect(160, 406, 322, 110, "#a3abaf" if not storm else "#77828a", sw=2.5); rect(174, 412, 294, 88, pick(small, "#d5dadc", "#5d6870"), sw=1.6); rect(480, 400, 214, 9, "#8f9aa0", sw=1.8)
+    path("".join(f"M{a} {b}h11" for b in range(424, 500, 26) for a in range(256, 460, 40))+"".join(f"M{a+20} {b}h11" for b in range(437, 500, 26) for a in range(256, 440, 40)), "#b4bcc0" if small else "#525d65", 1.4)
+    bedrooms(small, storm); living(small)
+    # wires: grid and solar come down the left wall, the small circuits go up beside them
+    wire("M174 304V452H198", grid_on); wire("M222 190H184V432H198", small)
+    wire("M214 420V410H193V217H262V218", small); wire("M193 217H398V219", small); wire("M193 309H242V311M242 309H316V366H314M316 309H345V330", small)
+    # the large loads, through the LMS
+    wire("M242 432H254V416H286V426", small); wire("M286 416H418V438H426", small)
+    wire("M274 466V508H138V404", heat); wire("M302 446H314", water); wire("M294 466V508H387V500", heat); wire("M444 426V397", cook); wire("M462 442H490V348", charge); wire("M462 452H675V348", charge)
+    lamp(262, 217, small, 292); lamp(398, 217, small, 292); lamp(242, 309, small, 392)
+    kitchen(small, cook); outdoor(heat); basement_loads(water, heat); car(482, charge, small, "#3b82b8", False); car(682, charge, small, "#c9543d", True)
+    rect(196, 418, 48, 44, WHITE, r=5); path("M221 421l-8 13h7l-3 11 12-15h-8l4-9z", INK, 1.3, RED if over else SUN); text(220, 458, "Inverter", 11, anchor="middle")
+    rect(196, 468, 48, 31, WHITE, r=4); rect(212, 464, 16, 4, INK, None); wire("M249 484H251V446H246", small)
+    for i in range(4): rect(201+10*i, 472, 8, 11, GREEN, None)
+    text(220, 495, "Battery", 11, anchor="middle"); dot(168, 304, 6.5, WHITE, INK, 1.8); path("M168 304l3-3", INK, 1.4)
+    if lms: lms_box(268, 426, (heat, water, heat)); lms_box(426, 426, (cook, charge, charge))
+    else: wire("M286 426V446H302M274 466V440M294 466V446M426 438H462M444 426V452H462", small)
+    if over: path("M247 420l9-7M249 432l12-1M190 420l-6-6", RED, 4)
+    roof(462, 700, 266, 304, 24, storm); path("M412 132V104H436V132", INK, 2, "#9c5a48"); rect(408, 98, 32, 8, "#7d4538"); path("M412 116H436M424 106v10M418 116v10M430 116v10", "#7d4538", 1.2)
+    roof(154, 488, 132, 206, 44, storm); solar(storm); wire("M222 188H184V208", small); dot(222, 188, 3.5, WHITE, INK, 1.5)
+    for a, b, t in ((301, 229, "Bedroom"), (440, 229, "Bedroom"), (288, 327, "Living room"), (440, 317, "Kitchen"), (582, 322, "Garage"), (438, 490, "Basement")): text(a, b, t, 11, "#6b5f4c" if small else "#c3ccd2", anchor="middle")
+    # names, with the order they come back in
+    def name(a, b, t, n=0, on=True, ink=WHITE):
+        if n and steps: k = 3.4*len(t)+17; text(a+9, b, t, 14, ink, anchor="middle"); dot(a+9-k, b-5, 8.5, pick(on, GREEN, WHITE), INK, 1.5); text(a+9-k, b-.7, n, 12, pick(on, WHITE, INK), "bold", "middle")
+        else: text(a, b, t, 14, ink, anchor="middle")
+    name(40, 432, "Grid"); name(78, 462, "Heat pump", 3, heat); name(326-20*steps, 536, "Hot water", 2, water); name(412+16*steps, 536, "Air handler", 3, heat); name(582, 484, "EV chargers", 4, charge); name(414, 332, "Induction range" if not steps else "Range", 1, cook, INK if small else WHITE); text(312, 122, "Solar panels", 14, label, anchor="middle")
+    add("</svg>"); color = RED if over else GREEN; b = END+30
+    text(0, b, "Load on the inverter", 17, weight="bold"); text(W, b, says, 17, color, "bold", "end")
+    rect(0, b+10, W, 20, "#e6ebee", None); rect(0, b+10, round(W*load), 20, color, None); path(f"M{W*.7:.0f} {b+4}v32", INK, 3); text(round(W*.7), b+53, "the most it can supply", 16, anchor="middle"); add("</g>")
+ON, OFF = (True,)*4, (False,)*4
+scene(15, 0, "Grid on", ("The grid and the solar panels power everything.", ""), True, True, ON, .12, "Light", True)
+scene(751, 0, "Outage, without the LMS", ("Everything runs from the inverter at once.", "It overloads, and the whole house can go dark."), False, False, OFF, 1, "Overloaded", False)
+scene(15, 690, "Outage, with the LMS", ("The LMS turns the large loads off.", "Solar and the battery run the rest of the house."), False, True, OFF, .36, "Fine", True)
+scene(751, 690, "Grid back", ("The LMS turns the large loads on again, one at a time.", "Here the heat pump is next, then the EV chargers."), True, True, (True, True, False, False), .12, "Light", True, True)
+sky = "".join(f'<linearGradient id="{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>' for n, a, b in (("day", "#a9d8f2", "#eaf6fb"), ("storm", "#2b3945", "#64757f")))
+with open(OUT, "w") as f: f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1470 1340" font-family="Helvetica,Arial,sans-serif"><defs>{sky}</defs><rect width="1470" height="1340" fill="#fff"/>\n'+"\n".join(o)+"\n</svg>\n")

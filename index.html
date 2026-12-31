@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Load Management System</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E">
-<meta name="description" content="Turns off large appliances in a power outage so they do not overload the inverter, and meters each circuit.">
+<meta name="description" content="Turns off large loads in a power outage so they do not overload the inverter, and meters each circuit.">
 <style>
 :root{color-scheme:light;--sun:#ffc915;--ink:#17191a;--soft:#4d5458;--line:#d5d8d6;--panel:#b3b6b5}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
@@ -26,7 +26,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <section class="sun hero"><div class="two">
   <div>
     <h1>Load Management System</h1>
-    <p>Turns off large appliances in a power outage so they do not overload the inverter, and meters each circuit.</p>
+    <p>Turns off large loads in a power outage so they do not overload the inverter, and meters each circuit.</p>
     <p>Everything we build runs on 24 V DC, Class 2, and never touches line voltage.</p>
     <div class="go"><a href="docs/LMS%20PRD.html">Read the PRD</a><a href="firmware/simulator.html">Try the display</a></div>
   </div>
@@ -35,8 +35,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 
 <section>
   <h2>Why it is needed</h2>
-  <p>In a power outage, the house runs from a battery through an inverter, and the inverter can only supply so much power. With the range, the dryer, an EV charger and everything else on at once, it can overload and shut down. The LMS turns the large appliances off to ease the strain on the inverter.</p>
-  <div class="star big"><img src="docs/images/why.svg" alt="Four pictures of a house. Grid on: everything runs. Outage without the LMS: the range, dryer, EV charger and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: the range, dryer and EV charger are off, and the lights, television and fridge stay on. Grid back: the LMS turns the large appliances on again one at a time"></div>
+  <p>In a power outage, the house runs from solar panels and a battery through an inverter, and the inverter can only supply so much power. With the heat pump, hot water tank, EV chargers and induction range all on at once, it can overload and shut down. The LMS turns these large loads off to ease the strain on the inverter.</p>
+  <div class="star big"><img src="docs/images/why.svg" alt="Four cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Grid back: the LMS turns the large loads on again one at a time"></div>
 </section>
 
 <section>

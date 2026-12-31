@@ -2,11 +2,11 @@
 
 ![A two-circuit box with its door open](docs/images/front-box.jpg)
 
-In a power outage, the house runs from a battery through an inverter, and the inverter can only supply so much power. The LMS turns off large appliances such as the range, dryer and EV charger so they do not overload it. It also meters each circuit.
+In a power outage, the house runs from solar panels and a battery through an inverter, and the inverter can only supply so much power. The LMS turns off large loads such as the heat pump, hot water tank, EV chargers and induction range so they do not overload it. It also meters each circuit.
 
 A base unit reads the shed signal. Up to four remote units, each with its own cable, switch and meter up to four circuits each. Everything we build runs on 24 V DC, Class 2.
 
-![Four pictures of a house. Grid on: everything runs. Outage without the LMS: the range, dryer, EV charger and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: the range, dryer and EV charger are off, and the lights, television and fridge stay on. Grid back: the LMS turns the large appliances on again one at a time](docs/images/why.svg)
+![Four cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Grid back: the LMS turns the large loads on again one at a time](docs/images/why.svg)
 
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 
