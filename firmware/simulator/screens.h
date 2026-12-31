@@ -7,7 +7,7 @@ struct Txt2 {      // a longer text, for where a screen is found
   void add(const char *s, int max) { for (int i = 0; i < max && s[i] && n < 99; i++) b[n++] = s[i]; b[n] = 0; }
   Txt2 &next(const char *s) { add(" > ", 3); add(s, 40); return *this; }
   void press(const char *row, bool last) {      // adds the words beside the button
-    int a = 0, e = COLS; if (last) { while (e && row[e - 1] == ' ') e--; a = e; while (a && row[a - 1] != ' ') a--; } else { e = 0; while (e < COLS && !(row[e] == ' ' && (e + 1 == COLS || row[e + 1] == ' ' || row[e + 1] == '>'))) e++; if (!e) { e = COLS; while (e && row[e - 1] == ' ') e--; a = e; while (a && row[a - 1] != ' ') a--; } }
+    int a = 0, e = COLS; while (a < COLS - 1 && ((uint8_t) row[a] >= 0x80 || row[a] == ' ')) a++; const int from = a; if (last) { while (e && row[e - 1] == ' ') e--; a = e; while (a && row[a - 1] != ' ') a--; } else { e = from; while (e < COLS && !(row[e] == ' ' && (e + 1 == COLS || row[e + 1] == ' ' || row[e + 1] == ARROW))) e++; if (e == from) { e = COLS; while (e && row[e - 1] == ' ') e--; a = e; while (a && row[a - 1] != ' ') a--; } }
     if (last && e - a == 4 && row[a] == 'M') { add(" +", 2); return; }
     add(" > ", 3); add(row + a, e - a);
   }
@@ -41,6 +41,10 @@ inline void set_up(House &h, bool in_use) {
   h.box.set[K_CIRCUITS] = 4; for (int i = 0; i < CH; i++) { h.box.cset[i][C_CHECKED] = 1; h.box.cset[i][C_BREAKER] = i == 3 ? 60 : 40; }
   h.run(6000); for (int i = 0; i < CH; i++) h.base.rename(1, i, N[i]); h.base.rename(1, 4, "Garage"); h.base.accept(1); h.run(90000);
 }
+inline void busy_hour(House &h) {      // loads that come and go, for the graphs
+  static const int W[CH][10] = {{0, 0, 1800, 6200, 6200, 2400, 2400, 900, 0, 6200}, {4800, 4800, 4800, 600, 4800, 4800, 200, 0, 0, 4800}, {0, 3800, 3800, 3800, 0, 0, 0, 3800, 3800, 3800}, {7200, 7200, 7200, 7200, 7200, 5000, 3000, 1500, 7200, 7200}};
+  for (int k = 0; k < 10; k++) { for (int c = 0; c < CH; c++) h.c[c].load_w = W[c][k]; h.run(360000); }
+}
 struct Shot { Screen scr; char name[100]; uint8_t group, page; int parent; uint32_t key; };
 template<int MAX> struct Screens {
   House &h; bool every_circuit; Shot shot[MAX]; int n = 0, done = 0, part = 0; bool full = false, new_box = false, seen_page[32] = {}, seen_fault[FAULTS] = {};
@@ -59,7 +63,7 @@ template<int MAX> struct Screens {
   void tap(const char *t) { for (int p = 0; p < 9; p++) { h.ui.draw(); for (int r = 0; r < ROWS; r++) { Screen one; one.clear(); one.put(0, 0, h.ui.scr.c[r]); if (has(one, t)) { h.press(r); return; } } h.press(3); } }
   // One piece of the work at a time, so a web page stays alive. False when everything is found
   bool step() {
-    if (part == 0) { h.~House(); new (&h) House(); set_up(h, true); bytes(base_, &h); part = 1; return true; }
+    if (part == 0) { h.~House(); new (&h) House(); set_up(h, true); busy_hour(h); bytes(base_, &h); part = 1; return true; }
     if (part <= HOMES) { bytes(&h, base_); home(part - 1); part++; return true; }
     if (part <= HOMES + FAULTS) { bytes(&h, base_); fault(part - 1 - HOMES); part++; return true; }
     if (part == HOMES + FAULTS + 1) {
@@ -84,7 +88,7 @@ template<int MAX> struct Screens {
     }
     return true;
   }
-  static constexpr int HOMES = 15, CHECKS = 7;
+  static constexpr int HOMES = 16, CHECKS = 7;
   void mistake(int i) {      // one wiring mistake each, found by the wiring check
     Circuit &c = h.c[1]; if (i == 0) c.meter_dead = true; if (i == 1) c.welded = true; if (i == 2) c.coil_open = true; if (i == 3) c.volts = 120; if (i == 4) c.ct_on = 2, h.c[2].ct_on = 1; if (i == 5) c.reversed = true;
     h.menu(); tap("Set up the box"); tap("Check wiring"); tap("Dryer"); tap("Yes");
@@ -98,7 +102,7 @@ template<int MAX> struct Screens {
       case 2: h.press(0); h.press(1, 3300); h.run(900); add(Txt2("Forced off and forced on"), G_HOME, -1); break;
       case 3: h.press(0); h.press(0); h.run(500); add(Txt2("Waiting before it may turn on again"), G_HOME, -1); break;
       case 4: h.base.contact = false; h.run(2000); h.base.contact = true; h.run(66000); add(Txt2("Coming back one at a time"), G_HOME, -1); break;
-      case 5: h.reboot(); h.run(1500); add(Txt2("Just started"), G_HOME, -1); break;
+      case 5: h.reboot(); h.run(1500); add(Txt2("Starting"), G_HOME, -1); h.run(2000); add(Txt2("Just started"), G_HOME, -1); break;
       case 6: h.base.box[0].accepted = false; h.run(2500); until("Accept", 9000); add(Txt2("Not accepted yet"), G_HOME, -1); break;
       case 7: h.box.set[K_SHOW] = 1; h.run(300); add(Txt2("Showing amps"), G_HOME, -1); break;
       case 8: h.box.set[K_SHOW] = 2; h.run(300); add(Txt2("Showing volts"), G_HOME, -1); break;
@@ -106,6 +110,7 @@ template<int MAX> struct Screens {
       case 10: h.box.cset[0][C_FORCE] = 0; h.press(0, 3300); add(Txt2("Forcing on is not allowed"), G_HOME, -1); break;
       case 11: h.box.start_test(); h.run(1500); until("Testing", 9000); add(Txt2("Master switch test"), G_HOME, -1); break;
       case 12: h.box.set[K_CIRCUITS] = 2; h.fitted = 2; h.reboot(); h.run(110000); h.base.contact = false; h.run(1000); add(Txt2("Two circuits, shed"), G_HOME, -1); break;
+      case 15: h.box.set[K_CIRCUITS] = 2; h.fitted = 2; h.reboot(); h.run(120000); add(Txt2("Two circuits, on"), G_HOME, -1); break;
       case 13: h.box.set[K_CODE] = 1234; h.menu(); h.press(3); h.run(100); add(Txt2("Wrong menu code"), G_HOME, -1); break;
       case 14: h.~House(); new (&h) House(); set_up(h, false); h.fitted = 0; h.run(4000); add(Txt2("New box without modules"), G_HOME, -1); break;
     }

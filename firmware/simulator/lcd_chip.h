@@ -44,14 +44,15 @@ template<class Wire> struct LcdDriver {
     send(0x28, false); send(0x0c, false); send(0x01, false); w.wait(2000); send(0x06, false); send(0x02, false); w.wait(2000);
   }
   void update() { static const uint8_t ROW[] = {0, 2, 1, 3}; for (int i = 0; i < ROWS; i++) { if (i == 0) send(0x80, false); if (i == 2) send(0xc0, false); for (int c = 0; c < COLS; c++) send((uint8_t) s->c[ROW[i]][c], true); } }
+  void loadchar(uint8_t k, const uint8_t *d) { send((uint8_t) (0x40 | k << 3), false); for (int i = 0; i < 8; i++) send(d[i], true); }
   void backlight() { bl = 8; w.write(bl); }
   void no_backlight() { bl = 0; w.write(bl); }
 };
 // The I2C bus: two bytes with start and stop take 0.2 ms at 100 kHz. Keeps the bytes until their moment has come
 struct LcdWire {
-  struct B { uint64_t at; uint8_t v; } q[600]; int n = 0, k = 0; uint64_t clock = 0;
+  struct B { uint64_t at; uint8_t v; } q[1200]; int n = 0, k = 0; uint64_t clock = 0;
   void wait(uint32_t us) { clock += us; }
-  void write(uint8_t v) { clock += 200; if (n < 600) q[n++] = {clock, v}; }
+  void write(uint8_t v) { clock += 200; if (n < 1200) q[n++] = {clock, v}; }
 };
 // Everything between the firmware's text and the glass
 struct Door {

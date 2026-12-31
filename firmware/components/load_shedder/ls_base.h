@@ -41,4 +41,34 @@ class Base {
   void event_(int b, uint8_t c, int ch, bool on) { events.push({(uint8_t) b, c, (uint8_t) ch, on}); }
   bool started_ = false, closed_ = false, raw_ = false, ready_ = false; uint8_t count_ = 0; uint32_t closed_at_ = 0, raw_at_ = 0, sent_at_ = 0, step_at_ = 0, name_at_ = 0, waiting_at_ = 0, test_at_ = 0; int name_i_ = 0; char part_[BOXES][CH + 1][22] = {};
 };
+// The settings part of the base unit's page: pick a box, a circuit and a setting, read it, change it
+struct Editor {
+  int box = 1, circuit = 0, key = 0; bool of_box = true, known = false, refused = false, sending = false; int32_t value = 0;
+  const Def &def() const { return of_box ? BOX_DEF[key] : CIRC_DEF[key]; }
+  static bool find(const char *name, bool &of_box, int &key);                    // a setting by its name in the tables
+  static bool parse(const Def &d, const char *s, int32_t &v);                    // "30", "30 s", "19.5 V", "yes" or "none"
+  void choose(int b, int c, const char *name, Base &base);                       // also asks the box for the value
+  bool set(const char *s, Base &base);                                           // false: not a value this setting takes
+  void heard(uint8_t b, uint8_t k, uint8_t ch, bool ok, int32_t v);
+  int text(char *out, int n) const;                                              // the value and what is allowed
+};
+// The history part: ten lines at a time from the ring in flash, newest first. step() looks at a few places, so nothing waits for it
+template<class Log> struct Pages {
+  static constexpr int LINES = 10; struct Line { int32_t place = -1; uint8_t raw[64]; } line[LINES]; int n = 0; bool busy = false, energy = false, first = true, last = false;
+  void open(const Log &log, int32_t places, uint32_t newest_hour) { places_ = places; newest_ = log.last; limit_ = newest_hour; at_ = 0; first = true; start_(1); if (log.last < 0) busy = false, last = true; }
+  void older() { if (busy || last || !n) return; at_ = back_(line[n - 1].place) + 1; first = false; start_(1); }
+  void newer() { if (busy) return; if (!n) { at_ = 0; first = true; start_(1); return; } if (first) return; at_ = back_(line[0].place) - 1; start_(-1); }
+  void step(Log &log, int looks) {
+    for (; busy && looks > 0; looks--) {
+      if (at_ < 0 || at_ >= places_) { finish_(); if (dir_ > 0) last = true; else { first = true; if (n < LINES) at_ = 0, start_(1); } return; }
+      const int32_t p = (newest_ - at_ + places_) % places_; at_ += dir_; Line &l = line[n]; if (log.read(p, l.raw) < 9 || (l.raw[8] == 2) != energy || (uint32_t) get32(l.raw + 9) > limit_) continue;
+      l.place = p; if (++n == LINES) finish_();
+    }
+  }
+ private:
+  int32_t places_ = 0, newest_ = 0, at_ = 0; int dir_ = 1; uint32_t limit_ = 0;
+  int32_t back_(int32_t p) const { return (newest_ - p + places_) % places_; }      // how many places before the newest
+  void start_(int d) { dir_ = d; n = 0; busy = true; last = false; }
+  void finish_() { busy = false; if (dir_ < 0) for (int i = 0; i < n / 2; i++) { Line t = line[i]; line[i] = line[n - 1 - i]; line[n - 1 - i] = t; } }
+};
 }  // namespace ls

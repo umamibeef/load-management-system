@@ -13,10 +13,11 @@ OUT void init(int set_up_) {
 OUT void run(int ms) { h.run((uint32_t) ms); }
 OUT void button(int i, int down) { h.button[i] = down; }
 OUT void *glass() {      // what the display shows: 80 character codes, then the backlight
-  static uint8_t g[81]; for (int r = 0; r < ROWS; r++) for (int i = 0; i < COLS; i++) g[r * COLS + i] = h.door.plugged ? h.door.chip.at(r, i) : (uint8_t) ' '; g[80] = h.door.plugged && h.door.chip.light; return g;
+  static uint8_t g[145]; for (int r = 0; r < ROWS; r++) for (int i = 0; i < COLS; i++) g[r * COLS + i] = h.door.plugged ? h.door.chip.at(r, i) : (uint8_t) ' '; g[80] = h.door.plugged && h.door.chip.light; for (int i = 0; i < 64; i++) g[81 + i] = h.door.chip.cgram[i]; return g;
 }
 // Every screen, found a piece at a time. The live house is set aside meanwhile
 using Finder = Screens<260>; alignas(16) static unsigned char finder_[sizeof(Finder)], aside[sizeof(House)]; static bool begun = false; static Finder &fd = *reinterpret_cast<Finder *>(finder_);
+OUT const void *glyphs() { return GLYPH; }
 OUT int find(int steps) { if (!begun) new (finder_) Finder(h), begun = true; Finder::bytes(aside, mem); bool more = true; while (steps-- && more) more = fd.step(); Finder::bytes(mem, aside); return more; }
 OUT int found() { return begun ? fd.n : 0; }
 OUT void *shot(int i) { return fd.shot[i].scr.c; }

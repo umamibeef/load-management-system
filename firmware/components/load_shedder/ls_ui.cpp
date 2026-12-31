@@ -13,6 +13,7 @@ static Txt time(uint32_t s) { Txt t; if (s >= 86400) return t.d((int32_t) (s / 8
 static Txt age(uint32_t s) { return s >= 86400 ? Txt().d((int32_t) (s / 86400)).c('d') : s >= 3600 ? Txt().d((int32_t) (s / 3600)).c('h') : s >= 60 ? Txt().d((int32_t) (s / 60)).c('m') : Txt().d((int32_t) s).c('s'); }      // short, where room is tight
 static int32_t round_(int32_t v, int32_t by) { return (v + (v < 0 ? -by / 2 : by / 2)) / by; }
 static Txt watts(int32_t dw) { int32_t w = round_(dw, 10); Txt t; return w > 9999 || w < -999 ? t.d(round_(w, 100), 1).s("kW") : t.d(w).c('W'); }
+static Txt watts5(int32_t dw) { int32_t w = round_(dw, 10); Txt t; return w > 9999 || w < -999 ? t.d(round_(w, 100), 1).c('k') : t.d(w).c('W'); }      // at most 5 places up to 99 kW
 static Txt kwh(uint64_t e) { return Txt().d((int32_t) (e / 360000000u), 2).s(" kWh"); }
 
 void Ui::back() {
@@ -20,11 +21,11 @@ void Ui::back() {
   if (depth_) depth_--; if (!depth_) unlocked_ = false;
 }
 void Ui::tick(uint32_t now, const bool d[CH]) {
-  now_ = now; bool any = false; int n = 0;
+  now_ = now; bool any = false; int n = 0; if (now >= 2500) splash_ = false; record_();
   for (int i = 0; i < CH; i++) {      // 25 ms without a change before a press or a release counts
     if (d[i] != raw_[i]) raw_[i] = d[i], since_[i] = now;
     bool was = down_[i]; if (now - since_[i] >= 25) down_[i] = raw_[i];
-    if (down_[i] && !was) { down_at_[i] = now; done_[i] = false; if (!light) dark_press_ = true; light = true; last_ = now; rep_ = 0; }      // the first press in the dark only turns the light on
+    if (down_[i] && !was) { down_at_[i] = now; done_[i] = false; if (!light || splash_) dark_press_ = true; splash_ = false; light = true; last_ = now; rep_ = 0; }      // the first press in the dark only turns the light on
     any |= down_[i]; n += down_[i];
   }
   if (n >= 2) { if (!chord_) both_ = now; chord_ = true; }
@@ -57,7 +58,7 @@ bool Ui::list_page() const { switch (st_[depth_].p) { case P_MENU: case P_LIVE: 
 int Ui::items() const {
   const Level &l = st_[depth_];
   switch (l.p) {
-    case P_MENU: return 6; case P_LIVE: return b_.circuits() + 1; case P_FAULTS: return b_.fault_count() + 2; case P_CIRCUITS: case P_CHECK_PICK: return b_.circuits();
+    case P_MENU: return 6; case P_LIVE: return b_.circuits() ? b_.circuits() + 2 : 1; case P_FAULTS: return b_.fault_count() + 2; case P_CIRCUITS: case P_CHECK_PICK: return b_.circuits();
     case P_CIRCUIT: return 10; case P_CAL: return 3; case P_SETTINGS: return 5; case P_GROUP: return GROUPS[l.a].n; case P_SETUP: return 7; default: return 0;
   }
 }
@@ -65,13 +66,13 @@ Txt Ui::item(int i, bool &open) const {
   const Level &l = st_[depth_]; Txt t; open = true; int f, c;
   auto setting = [&](const Def &d, int32_t v) { open = false; Txt s = show_value(d, v); return t.s(d.name).pad(19 - s.n).s(s.b); };
   switch (l.p) {
-    case P_MENU: { static const char *const M[] = {"Live readings", "Faults", "Circuits", "Settings", "Set up the box", "Help"}; t.s(M[i]); if (i == 1) t.s(" (").d(b_.fault_count()).c(')'); return t; }
-    case P_LIVE: return i < b_.circuits() ? t.s(b_.name[i], 18) : t.s("The box");
+    case P_MENU: { static const char *const M[] = {"Live readings", "Faults", "Circuits", "Settings", "Set up the box", "Help"}; static const uint8_t G[] = {I_CHART, I_WARN, I_PLUG, I_GEAR, I_HOUSE, I_SMILE}; t.c(icon(G[i])).c(' ').s(M[i]); if (i == 1) t.s(" (").d(b_.fault_count()).c(')'); return t; }
+    case P_LIVE: return i < b_.circuits() ? t.s(b_.name[i], 18) : t.s(i == b_.circuits() && i ? "All circuits" : "The box");
     case P_FAULTS: if (i < b_.fault_count()) { active(i, f, c); return t.s(FAULT_TEXT[f].brief).s(FAULT_TEXT[f].ch ? " " : "").s(FAULT_TEXT[f].ch ? b_.name[c] : "", 6); } return t.s(i == b_.fault_count() ? "History" : "Clear");
-    case P_CIRCUITS: case P_CHECK_PICK: t.s(b_.name[i], 14); if (l.p == P_CHECK_PICK) t.pad(15).s(b_.cset[i][C_CHECKED] ? "ok" : "no"); return t;
+    case P_CIRCUITS: case P_CHECK_PICK: t.s(b_.name[i], 14); if (l.p == P_CHECK_PICK) t.pad(16).c(icon(b_.cset[i][C_CHECKED] ? I_CHECK : I_CROSS)); return t;
     case P_CIRCUIT: { static const uint8_t K[] = {C_MODE, 255, C_FORCE, C_VOLTS, C_SENSOR, C_BREAKER, C_REVERSE}; if (i == 0) { open = false; return t.s("Mode").pad(b_.mode[l.a] == M_AUTO ? 10 : 9).s(b_.mode[l.a] == M_AUTO ? "automatic" : b_.mode[l.a] == M_OFF ? "forced off" : " forced on"); } if (i == 1) return t.s("Name"); if (i < 7) return setting(CIRC_DEF[K[i]], b_.cset[l.a][K[i]]); static const char *const M[] = {"Check wiring", "Calibrate meter", "Zero the kWh"}; return t.s(M[i - 7]); }
     case P_CAL: { if (i == 2) return t.s("Calibrate now"); open = false; Txt v = show_value(i ? CAL_A : CAL_V, i ? cal_a_ : cal_v_); return t.s(i ? "Real amps" : "Real volts").pad(19 - v.n).s(v.b); }
-    case P_SETTINGS: return t.s(GROUPS[i].name);
+    case P_SETTINGS: { static const uint8_t G[] = {I_SCREEN, I_BUTTON, I_BOLT, I_WARN, I_MAST}; return t.c(icon(G[i])).c(' ').s(GROUPS[i].name); }
     case P_GROUP: { int k = GROUPS[l.a].key[i]; if (k == K_CODE) { open = false; return t.s("Menu code").pad(b_.set[k] ? 17 : 15).s(b_.set[k] ? "on" : "none"); } return setting(BOX_DEF[k], b_.set[k]); }
     case P_SETUP: { if (i == 0) return setting(BOX_DEF[K_CIRCUITS], b_.circuits()); static const char *const M[] = {"Check wiring", "Box name", "Test master switch", "Forget box number", "Restart", "Factory reset"}; return t.s(M[i - 1]); }
     default: return t;
@@ -84,7 +85,7 @@ void Ui::pick(int i) {
   Level &l = st_[depth_]; int f, c;
   switch (l.p) {
     case P_MENU: { static const Page P[] = {P_LIVE, P_FAULTS, P_CIRCUITS, P_SETTINGS, P_SETUP, P_HELP}; if (i == 2 && !b_.circuits()) note("No circuits yet", "See Set up the box"); else go(P[i]); break; }
-    case P_LIVE: if (i < b_.circuits()) go(P_LIVE_C, (uint8_t) i); else go(P_LIVE_BOX); break;
+    case P_LIVE: if (i < b_.circuits()) go(P_LIVE_C, (uint8_t) i); else go(i == b_.circuits() && i ? P_TOTAL : P_LIVE_BOX); break;
     case P_FAULTS: if (i < b_.fault_count()) { active(i, f, c); go(P_FAULT, (uint8_t) (f << 2 | c)); } else if (i == b_.fault_count()) go(P_LOG); else ask(A_CLEAR, "Clear the faults", "that have ended?"); break;
     case P_CIRCUITS: go(P_CIRCUIT, (uint8_t) i); break;
     case P_CHECK_PICK: act_ch_ = i; ask(A_CHECK, b_.name[i], "will turn on. Others", "turn off. OK?"); break;
@@ -136,10 +137,11 @@ void Ui::press(int k, bool held) {
     return;
   }
   switch (l.p) {
-    case P_LIVE_C: if (k == 3) { if (held) back(); else l.top = (uint8_t) ((l.top + 1) % 3); } else if (k == 0) l.a = (uint8_t) ((l.a + 1) % (b_.circuits() ? b_.circuits() : 1)); break;
+    case P_LIVE_C: if (k == 3) { if (held) back(); else l.top = (uint8_t) ((l.top + 1) % 5); } else if (k == 0) l.a = (uint8_t) ((l.a + 1) % (b_.circuits() ? b_.circuits() : 1)); break;
     case P_LIVE_BOX: if (k == 3) { if (held) back(); else l.top = (uint8_t) ((l.top + 1) % 4); } break;
+    case P_TOTAL: if (k == 3) { if (held) back(); else l.top ^= 1; } break;
     case P_LOG: if (k == 3) { if (held || !b_.logged) back(); else { int n = b_.logged > 24 ? 24 : b_.logged; l.top = (uint8_t) ((l.top + 3) >= n ? 0 : l.top + 3); } } break;
-    case P_HELP: if (k == 3) { if (held || l.top == 2) back(); else l.top++; } break;
+    case P_HELP: if (k == 3) { if (held || l.top == 3) back(); else l.top++; } break;
     case P_FAULT: case P_NOTE: if (k == 3) back(); break;
     case P_ASK: if (k == 2) act(); else if (k == 3) back(); break;
     case P_CHECK:
@@ -159,7 +161,38 @@ void Ui::press(int k, bool held) {
     default: break;
   }
 }
+void Ui::bar_(int r, int x, int cells, int32_t v, int32_t full) {
+  int px = v <= 0 || full <= 0 ? 0 : clampi((int32_t) (((int64_t) v * cells * 5 + full - 1) / full), 1, cells * 5);
+  for (int i = 0; i < cells; i++, px -= 5) { char t[2] = {px <= 0 ? '_' : icon(BAR1 + (px > 5 ? 5 : px) - 1), 0}; scr.put(r, x + i, t); }
+}
+void Ui::big_(int r, int x, const Txt &t) {
+  constexpr uint8_t _ = 254, F = 255; static constexpr uint8_t D[10][6] = {
+    {BIG_LT, BIG_T, BIG_RT, BIG_LL, BIG_B, BIG_LR}, {BIG_T, BIG_RT, _, BIG_B, F, BIG_B}, {BIG_TB, BIG_TB, BIG_RT, BIG_LL, BIG_BB, BIG_BB}, {BIG_TB, BIG_TB, BIG_RT, BIG_BB, BIG_BB, BIG_LR}, {BIG_LL, BIG_B, BIG_RT, _, _, F},
+    {F, BIG_TB, BIG_TB, BIG_BB, BIG_BB, BIG_LR}, {BIG_LT, BIG_TB, BIG_TB, BIG_LL, BIG_BB, BIG_LR}, {BIG_T, BIG_T, BIG_RT, _, _, F}, {BIG_LT, BIG_TB, BIG_RT, BIG_LL, BIG_BB, BIG_LR}, {BIG_LT, BIG_TB, BIG_RT, BIG_B, BIG_B, BIG_LR}};
+  for (const char *c = t.b; *c; c++) {
+    if (*c == '.') { scr.put(r + 1, x++, "."); continue; } if (*c == '-') { scr.put(r, x++, "_"); continue; }
+    for (int i = 0; i < 6; i++) { uint8_t g = D[*c - '0'][i]; char s[2] = {g == _ ? ' ' : g == F ? SOLID : icon(g), 0}; scr.put(r + i / 3, x + i % 3, s); } x += c[1] == '.' ? 3 : 4;
+  }
+}
+int32_t Ui::total_() const { int32_t w = 0; for (int c = 0; c < b_.circuits(); c++) if (b_.present(c)) w += b_.in.rd[c].dw; return w; }
+int32_t Ui::limit_() const { int32_t w = 0; for (int c = 0; c < b_.circuits(); c++) w += b_.cset[c][C_BREAKER] * b_.cset[c][C_VOLTS] * 10; return w; }
+void Ui::record_() {
+  if (now_ - took_at_ < 1000) return; took_at_ = now_;
+  for (int c = 0; c <= CH; c++) sum_[c] += (c == CH ? total_() : b_.present(c) ? b_.in.rd[c].dw : 0) / 100;
+  taken_++; for (int c = 0; c <= CH; c++) past_[c][PAST - 1] = (int16_t) clampi(sum_[c] / taken_, -32000, 32000);      // the last column is still filling
+  if (taken_ < PAST_S) return;
+  taken_ = 0; for (int c = 0; c <= CH; c++) { sum_[c] = 0; for (int i = 1; i < PAST; i++) past_[c][i - 1] = past_[c][i]; }
+}
+char Ui::icon_(int c) const {
+  if (b_.first_fault(c) >= 0) return icon(I_WARN);
+  switch (b_.why(c)) { case W_ON: return icon(I_BOLT); case W_FORCED_ON: case W_FORCED_OFF: return icon(I_LOCK); case W_SHED: return icon(I_SHED); case W_REST: return icon(now_ / 1000 & 1 ? I_SAND2 : I_SAND1); case W_NO_PERMIT: return b_.permit_ok() ? '?' : icon(I_MAST); case W_NOT_READY: return icon(I_GEAR); default: return icon(I_WARN); }
+}
+void Ui::splash_page_() {
+  auto middle = [&](int r, const Txt &t) { scr.put(r, (COLS - t.n) / 2, t); }; middle(0, Txt().c(icon(I_BOLT)).s(" LOAD SHEDDER ").c(icon(I_BOLT)));
+  Txt n; n.s(b_.name[CH], 16); if (b_.number) n.s(" #").d(b_.number); middle(1, n); bar_(2, 0, COLS, (int32_t) now_, 2300); middle(3, Txt().s("firmware ").s(version));
+}
 void Ui::home_() {
+  if (splash_) return splash_page_();
   const uint32_t t = now_ / 2000; const int n = b_.circuits();
   if (!n) {
     int m = 0; for (auto &r : b_.in.rd) m += r.answers;
@@ -168,71 +201,92 @@ void Ui::home_() {
   }
   for (int c = 0; c < n; c++) {
     const char *nm = b_.name[c]; int l = len(nm), off = 0; if (l > 8 && b_.set[K_SCROLL]) { int span = l - 8 + 6, p = (int) (now_ / 400) % span; off = clampi(p - 3, 0, l - 8); }
-    scr.put(c, 0, Txt().s(nm + off, 8)); int f = b_.first_fault(c);
-    if (f >= 0 && t & 1) { scr.put(c, 9, FAULT_TEXT[f].brief); continue; }
+    scr.put(c, 0, Txt().c(icon_(c)).s(nm + off, 8)); int f = b_.first_fault(c);
+    if (f >= 0 && t & 1) { scr.put(c, 10, FAULT_TEXT[f].brief); continue; }
     Why w = b_.why(c); static const char *const S[] = {"ON", "F-ON", "F-OFF", "SHED", "WAIT", "BASE?", "SETUP", "SHORT"}; bool lost = !b_.permit_ok() && w == W_NO_PERMIT;
-    scr.put(c, 9, lost ? "BASE?" : w == W_NO_PERMIT ? "NEW" : S[w]);
+    if (w == W_ON && b_.present(c)) bar_(c, 10, 4, b_.in.rd[c].ma, b_.cset[c][C_BREAKER] * 1000);      // full = the breaker's rating
+    else scr.put(c, 10, lost ? "BASE?" : w == W_NO_PERMIT ? "NEW" : S[w]);
     const Reading &r = b_.in.rd[c]; Txt v; int show = b_.set[K_SHOW]; if (show == 3) show = t >> 1 & 1;
-    if (w == W_REST) v.d(b_.rest_left(c)).c('s'); else if (!b_.present(c)) v.s("--"); else if (show == 0) v = watts(r.dw); else if (show == 1) v.d(round_(r.ma, 100), 1).c('A'); else v.d(round_(r.dv, 10)).c('V');
+    if (w == W_REST) v.d(b_.rest_left(c)).c('s'); else if (!b_.present(c)) v.s("--"); else if (show == 0) v = watts5(r.dw); else if (show == 1) v.d(round_(r.ma, 100), 1).c('A'); else v.d(round_(r.dv, 10)).c('V');
     scr.right(c, v);
   }
   Txt m; int f = -1; for (int i = 0; i < FAULTS && f < 0; i++) if (!FAULT_TEXT[i].ch && b_.active[i][0]) f = i;      // a fault of the whole box takes the bottom line one time in three, or an empty line
-  if (msg_[0]) m.s(msg_); else if (now_ < 5000) m.s(b_.name[CH], 16).s(" #").d(b_.number); else if (b_.check != CK_NONE) m.s("Wiring check running"); else if (b_.testing) m.s("Testing master sw."); else if (f >= 0) m.s(len(FAULT_TEXT[f].full) > 18 ? "!" : "! ").s(FAULT_TEXT[f].full); else if (!b_.number) m.s("! No box number yet"); else if (!b_.accepted()) m.s("! Accept box at base"); else if (n < 4) { if (b_.permit_flags & FL_SIGNAL) m.s("Shedding now"); else if (b_.permit_flags & FL_WAITING) m.s("Back on in ").d(b_.permit_wait).c('s'); }
+  if (msg_[0]) m.s(msg_); else if (now_ < 5000) m.s(b_.name[CH], 16).s(" #").d(b_.number); else if (b_.check != CK_NONE) m.s("Wiring check running"); else if (b_.testing) m.s("Testing master sw."); else if (f >= 0) m.c(icon(I_WARN)).s(len(FAULT_TEXT[f].full) > 18 ? "" : " ").s(FAULT_TEXT[f].full); else if (!b_.number) m.c(icon(I_WARN)).s(" No box number yet"); else if (!b_.accepted()) m.c(icon(I_WARN)).s(" Accept box at base"); else if (n < 4) { if (b_.permit_flags & FL_SIGNAL) m.c(icon(I_SHED)).s(" Shedding now"); else if (b_.permit_flags & FL_WAITING) m.c(icon(now_ / 1000 & 1 ? I_SAND2 : I_SAND1)).s(" Back on in ").d(b_.permit_wait).c('s'); }
   if (m.n && (n < 4 || msg_[0] || now_ < 5000 || t % 3 == 2)) scr.blank(3), scr.put(3, 0, m);
+  else if (n > 1 && n < 4) { scr.put(3, 0, Txt().c(icon(I_HOUSE)).s("Together")); bar_(3, 10, 4, total_(), limit_()); scr.right(3, watts5(total_())); }
 }
 void Ui::draw() {
   scr.clear(); const Level &l = st_[depth_]; int f, c = l.a;
   auto more = [&](const char *t = "hold: back") { scr.put(3, 0, t); scr.right(3, "More"); };
   if (list_page()) {
     int n = items(), top = l.top < n ? l.top : 0;
-    for (int i = 0; i < 3 && top + i < n; i++) { bool open; Txt t = item(top + i, open); scr.put(i, 0, t); if (open) scr.right(i, ">"); }
+    for (int i = 0; i < 3 && top + i < n; i++) { bool open; Txt t = item(top + i, open); scr.put(i, 0, t); if (open) scr.right(i, Txt().c(ARROW)); }
     if (n > 3) more(); else scr.right(3, "Back"); return;
   }
+  auto graph = [&](int k, const char *name) {      // the last hour, two lines high
+    int32_t top = 1; for (int16_t p : past_[k]) if (p > top) top = p;
+    scr.put(0, 0, Txt().s(name, 7).s(" 1h")); scr.right(0, Txt().s("max ").s(top > 99 ? Txt().d(round_(top, 10), 1).c('k').b : Txt().d(top > 1 ? top * 10 : 0).c('W').b));
+    for (int i = 0; i < PAST; i++) for (int h = past_[k][i] <= 0 ? 0 : clampi((past_[k][i] * 16 + top - 1) / top, 1, 16), r = 2; r > 0 && h > 0; r--, h -= 8) { char t[2] = {h >= 8 ? SOLID : icon(UP1 + h - 1), 0}; scr.put(r, i, t); }
+  };
   switch (l.p) {
     case P_HOME: home_(); break;
+    case P_TOTAL: {
+      more(); if (l.top) { graph(CH, "All"); break; }
+      const int32_t t = round_(total_(), 1000); scr.put(0, 0, "All circuits now"); big_(1, 2, Txt().d(clampi(t, -999, 999), 1)); scr.put(2, 16, "kW"); break;
+    }
     case P_LIVE_C: {
-      const Reading &r = b_.in.rd[c]; bool ok = b_.present(c); more(); auto val = [&](Txt t) { return ok ? t : Txt().s("--"); }; scr.put(0, 0, Txt().s(b_.name[c], 14)); if (b_.circuits() > 1) scr.right(0, "Next");
-      if (l.top == 0) { scr.put(1, 0, val(Txt().d(r.dv, 1).s(" V"))); scr.right(1, val(Txt().d(round_(r.ma, 10), 2).s(" A"))); scr.put(2, 0, val(watts(r.dw))); scr.right(2, val(Txt().s("PF ").d(round_(r.pf, 10), 2))); }
-      else if (l.top == 1) { scr.put(1, 0, Txt().s("Used ").s(kwh(b_.used[c]).b)); scr.put(2, 0, Txt().s("Sent ").s(kwh(b_.sent[c]).b)); }
-      else { Why w = b_.why(c); Txt t; t.s(WHY[w]); if (w == W_REST) t.c(' ').d(b_.rest_left(c)).c('s'); scr.put(1, 0, t); scr.put(2, 0, Txt().s("Contactor ").s(b_.contactor_on(c) ? "on" : "off")); scr.right(2, val(Txt().d(round_(r.mhz, 100), 1).s("Hz"))); }
+      const Reading &r = b_.in.rd[c]; bool ok = b_.present(c); more(); auto val = [&](Txt t) { return ok ? t : Txt().s("--"); }; 
+      if (l.top == 1) { graph(c, b_.name[c]); break; }
+      scr.put(0, 0, Txt().c(icon_(c)).s(b_.name[c], 13)); if (b_.circuits() > 1) scr.right(0, "Next");
+      if (l.top == 0) {
+        const int32_t full = b_.cset[c][C_BREAKER] * 1000; scr.put(1, 0, val(Txt().d(r.dv, 1).s(" V"))); scr.right(1, val(Txt().d(round_(r.ma, 10), 2).s(" A")));
+        if (!ok) { scr.put(2, 0, "--"); break; } bar_(2, 0, 9, r.ma, full); scr.put(2, 10, watts5(r.dw)); scr.right(2, Txt().d(clampi(r.ma / (full / 100), 0, 999)).c('%'));
+      }
+      else if (l.top == 2) { scr.put(1, 0, Txt().c(icon(I_IN)).s(" Used")); scr.right(1, kwh(b_.used[c])); scr.put(2, 0, Txt().c(icon(I_OUT)).s(" Sent")); scr.right(2, kwh(b_.sent[c])); }
+      else if (l.top == 3) { Why w = b_.why(c); Txt t; t.s(WHY[w]); if (w == W_REST) t.c(' ').d(b_.rest_left(c)).c('s'); scr.put(1, 0, t); scr.put(2, 0, "Contactor"); scr.right(2, b_.contactor_on(c) ? "on" : "off"); }
+      else { scr.put(1, 0, "Power factor"); scr.right(1, val(Txt().d(round_(r.pf, 10), 2))); scr.put(2, 0, "Frequency"); scr.right(2, val(Txt().d(round_(r.mhz, 100), 1).s(" Hz"))); }
       break;
     }
     case P_LIVE_BOX: {
       auto line = [&](int r, const char *a, const Txt &v) { scr.put(r, 0, a); scr.right(r, v); }; more(); uint8_t fl = b_.permit_flags;
-      if (l.top == 0) { line(0, "24 V supply", Txt().d(round_(b_.in.rail_mv, 100), 1).s(" V")); line(1, "Temperature", Txt().d(b_.in.temp + b_.set[K_TEMP_ADJ]).s(" C")); line(2, "Running", time(now_ / 1000)); }
+      if (l.top == 0) { const int32_t tc = b_.in.temp + b_.set[K_TEMP_ADJ]; auto lead = [&](int r, int g, const char *a) { scr.put(r, 0, Txt().c(icon(g)).c(' ').s(a)); };
+        lead(0, I_BOLT, "Supply"); bar_(0, 9, 4, b_.in.rail_mv - 18000, 7000); scr.right(0, Txt().d(round_(b_.in.rail_mv, 100), 1).s(" V")); lead(1, I_TEMP, "Inside"); bar_(1, 9, 4, tc + 30, 90); scr.right(1, Txt().d(tc).c(DEGREE).c('C')); lead(2, now_ / 1000 & 1 ? I_HEART2 : I_HEART, "Running"); scr.right(2, time(now_ / 1000)); }
       else if (l.top == 1) { line(0, "Shed signal", Txt().s(!b_.permit_ok() ? "--" : fl & FL_SIGNAL ? "shed" : fl & FL_WAITING ? "waiting" : "clear")); line(1, "Last permit", b_.permit_seen ? Txt().d((int32_t) ((now_ - b_.permit_at) / 100), 1).s(" s") : Txt().s("none")); line(2, "CAN", b_.in.bus_off ? Txt().s("fault") : Txt().d((int32_t) b_.rx_count).s(" msgs")); }
       else if (l.top == 2) { int m = 0; for (auto &r : b_.in.rd) m += r.answers; line(0, "Box number", b_.number ? Txt().d(b_.number) : Txt().s("none")); line(1, "Modules", Txt().d(m).s(" of ").d(b_.circuits())); line(2, "Accepted", Txt().s(b_.accepted() ? "yes" : "no")); }
       else { line(0, "Master test", b_.testing ? Txt().s("running") : Txt().s(b_.test_ok ? "ok " : "bad ").s(age((now_ - b_.test_at) / 1000).b)); Txt s; for (uint8_t x : b_.serial) s.hex(x, 2); line(1, "Serial", s); scr.put(2, 0, Txt().s(version).c(' ').s(b_.reset_reason, 13)); }
       break;
     }
-    case P_FAULT: f = c >> 2; c &= 3; scr.put(0, 0, FAULT_TEXT[f].full); scr.put(1, 0, FAULT_TEXT[f].ch ? b_.name[c] : "The whole box"); scr.put(2, 0, FAULT_TEXT[f].tip); scr.put(3, 0, b_.active[f][c] ? Txt().s("for ").s(time((now_ - b_.since[f][c]) / 1000).b) : Txt().s("over")); scr.right(3, "Back"); break;
+    case P_FAULT: f = c >> 2; c &= 3; scr.put(0, 0, FAULT_TEXT[f].full); scr.put(1, 0, FAULT_TEXT[f].ch ? b_.name[c] : "The whole box"); scr.put(2, 0, FAULT_TEXT[f].tip); scr.put(3, 0, b_.active[f][c] ? Txt().c(icon(I_WARN)).s(" for ").s(time((now_ - b_.since[f][c]) / 1000).b) : Txt().c(icon(I_CHECK)).s(" over")); scr.right(3, "Back"); break;
     case P_LOG: {
       int n = b_.logged > 24 ? 24 : b_.logged; if (!n) { scr.put(0, 0, "Nothing yet"); scr.right(3, "Back"); break; }
       for (int i = 0; i < 3 && l.top + i < n; i++) { const LogEntry &e = b_.log[(b_.logged - 1 - l.top - i) % 24]; scr.put(i, 0, Txt().c(e.on ? '+' : '-').s(FAULT_TEXT[e.code].brief)); if (FAULT_TEXT[e.code].ch) scr.put(i, 12, Txt().d(e.ch)); scr.right(i, time((now_ - e.at) / 1000)); } more(); break;
     }
-    case P_HELP:
+    case P_HELP: {
+      auto say = [&](int r, int g, const char *t) { scr.put(r, 0, Txt().c(icon(g)).c(' ').s(t)); };
       if (l.top == 0) { scr.put(0, 0, "Tap: auto / off"); scr.put(1, 0, Txt().s("Hold ").d(b_.set[K_HOLD]).s(" s: force on")); scr.put(2, 0, "Top+bottom: menu"); }
-      else if (l.top == 1) { scr.put(0, 0, "F-ON  forced on"); scr.put(1, 0, "F-OFF forced off"); scr.put(2, 0, "BASE? no permit"); }
-      else { scr.put(0, 0, "SHED  told to be off"); scr.put(1, 0, "WAIT  resting first"); scr.put(2, 0, "--    not measured"); scr.right(3, "Back"); break; }
+      else if (l.top == 1) { say(0, I_BOLT, "on. Bar = load,"); scr.put(1, 0, "  full = breaker"); say(2, I_LOCK, "F-ON F-OFF forced"); }
+      else if (l.top == 2) { say(0, I_SHED, "SHED told off"); say(1, I_SAND1, "WAIT resting first"); say(2, I_MAST, "BASE? no permit"); }
+      else { say(0, I_GEAR, "SETUP not ready"); say(1, I_WARN, "fault: see menu"); scr.put(2, 0, "-- not measured"); scr.right(3, "Back"); break; }
       more(); break;
+    }
     case P_NOTE: scr.put(0, 0, q_[0]); scr.put(1, 0, q_[1]); scr.right(3, "Back"); break;
     case P_ASK: scr.put(0, 0, q_[0]); scr.put(1, 0, q_[1]); scr.put(2, 0, q_[2]); scr.right(2, "Yes"); scr.right(3, "No"); break;
     case P_CHECK: {
       int k = b_.check_ch < 0 ? act_ch_ : b_.check_ch; scr.put(0, 0, b_.name[k]);
       switch (b_.check) {
-        case CK_OFF: scr.put(1, 0, "Must be off. Testing"); if (b_.rest_left(k)) scr.put(2, 0, Txt().s("Resting ").d(b_.rest_left(k)).c('s')); scr.right(3, "Stop"); break;
-        case CK_ON: scr.put(1, 0, "Turned on. Measuring"); scr.put(2, 0, Txt().s(watts(b_.in.rd[k].dw).b).s("  ").d(round_(b_.in.rd[k].dv, 10)).c('V')); scr.right(3, "Stop"); break;
+        case CK_OFF: scr.put(1, 0, "Must be off. Testing"); if (b_.rest_left(k)) scr.put(2, 0, Txt().s("Resting ").d(b_.rest_left(k)).c('s')); b_.rest_left(k) ? bar_(3, 0, 14, b_.set[K_REST] - b_.rest_left(k), b_.set[K_REST]) : bar_(3, 0, 14, (int32_t) b_.check_age(), 3000); scr.right(3, "Stop"); break;
+        case CK_ON: scr.put(1, 0, "Turned on. Measuring"); scr.put(2, 0, Txt().s(watts(b_.in.rd[k].dw).b).s("  ").d(round_(b_.in.rd[k].dv, 10)).c('V')); bar_(3, 0, 14, (int32_t) b_.check_age(), 5000); scr.right(3, "Stop"); break;
         case CK_ASK_ON: scr.put(1, 0, "Is it running now?"); scr.right(2, "Yes"); scr.right(3, "No"); break;
-        case CK_OPENING: scr.put(1, 0, "Turning off"); break;
+        case CK_OPENING: scr.put(1, 0, "Turning off"); bar_(3, 0, 14, (int32_t) b_.check_age(), 2000); break;
         case CK_ASK_OFF: scr.put(1, 0, "Did it stop?"); scr.right(2, "Yes"); scr.right(3, "No"); break;
-        case CK_DONE: scr.put(1, 0, b_.check_ok ? "Wiring check: OK" : "Wiring check: FAILED"); scr.put(2, 0, b_.check_msg); scr.right(3, "Back"); break;
+        case CK_DONE: scr.put(1, 0, b_.check_ok ? "Wiring check: OK" : "Wiring check: FAILED"); if (b_.check_ok) scr.right(1, Txt().c(icon(I_SMILE))); scr.put(2, 0, b_.check_msg); scr.right(3, "Back"); break;
         default: scr.right(3, "Back");
       }
       break;
     }
     case P_NUM: {
       const Def &d = ed_key_ == NUM_CAL_V ? CAL_V : ed_key_ == NUM_CAL_A ? CAL_A : ed_circ_ ? CIRC_DEF[ed_key_] : BOX_DEF[ed_key_];
-      scr.put(0, 0, d.name); scr.right(0, "+"); scr.put(1, 0, show_value(d, val_)); scr.right(1, "-"); if (d.hi - d.lo > 3) { Txt t; if (d.fmt == F_TENTH) t.d(d.lo, 1).s(" to ").d(d.hi, 1); else t.d(d.lo).s(" to ").d(d.hi); scr.put(2, 0, t); } scr.right(2, "Save"); scr.right(3, "Cancel"); break;
+      scr.put(0, 0, d.name); scr.right(0, "+"); scr.put(1, 0, show_value(d, val_)); if (d.hi - d.lo > 3) bar_(1, 9, 8, val_ - d.lo, d.hi - d.lo); scr.right(1, "-"); if (d.hi - d.lo > 3) { Txt t; if (d.fmt == F_TENTH) t.d(d.lo, 1).s(" to ").d(d.hi, 1); else t.d(d.lo).s(" to ").d(d.hi); scr.put(2, 0, t); } scr.right(2, "Save"); scr.right(3, "Cancel"); break;
     }
     case P_TEXT: {
       int off = pos_ > 15 ? pos_ - 15 : 0; for (int i = 0; i < 17 && off + i < tx_max_; i++) scr.c[0][i] = buf_[off + i] == ' ' && off + i == pos_ ? '_' : off + i == pos_ && now_ % 800 < 250 ? '_' : buf_[off + i];

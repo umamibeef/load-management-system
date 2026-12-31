@@ -322,6 +322,9 @@ A box must have no slot for more modules than it has circuits, and never more th
 | D4 | Keep the box's weather rating around the display and buttons |
 | D5 | Keep the buttons working at -25 C. The display may go blank below -20 C |
 | D6 | Show the right text again within 3 seconds after its cable was loose or unplugged, however short the break |
+| D7 | Show the load of each circuit as a bar, full at the rating of its breaker |
+| D8 | Give each state its own symbol, and always show words as well when a circuit is off, forced or at fault |
+| D9 | Draw the last hour of power as a graph, for each circuit and for all of them |
 
 ## Firmware requirements
 
@@ -345,13 +348,15 @@ The display must show one line per circuit, beside its button, and redraw within
 
 | Part of the line | Must show |
 | --- | --- |
+| Symbol | What the circuit is doing: on, shed, forced, resting, no permit, not set up, or at fault |
 | Name | The first 8 letters. A longer name must scroll, unless that is turned off |
-| Status | On, or the reason it is off, from the list below |
+| Status | A bar of the load while it is on in automatic, or a word from the list below |
 | Reading | Watts, amps, volts, or watts and amps in turn, as set. `--` when it is missing |
 
 | Status | Means |
 | --- | --- |
-| `ON` | On, in automatic |
+| Bar | On, in automatic. Full means the rating of the breaker |
+| `ON` | The same, when there is no reading to draw |
 | `F-ON`, `F-OFF` | Forced on, forced off |
 | `SHED` | Off because of the shed signal, or waiting for its turn to come back |
 | `WAIT` | Resting after it opened. The reading must count down the seconds |
@@ -360,7 +365,7 @@ The display must show one line per circuit, beside its button, and redraw within
 | `SETUP` | Off until the modules are right and the wiring check has passed |
 | `SHORT` | Its relay wire is shorted, and will be tried again |
 
-A fault of a circuit must alternate with its line. A fault of the whole box must take turns with the bottom line. For 5 seconds after a start, the bottom line must show the box's name and number.
+A fault of a circuit must alternate with its line. A fault of the whole box must take turns with the bottom line. For 5 seconds after a start, the display must show the box's name and number, first on a start screen and then on the bottom line.
 
 ![The main screens, drawn by the firmware itself](images/lcd-screens.png)
 

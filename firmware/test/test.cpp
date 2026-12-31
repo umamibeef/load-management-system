@@ -95,7 +95,7 @@ TEST(t25, "menu code, and the menu closes by itself") {
   NEW; ready(h); h.box.set[K_CODE] = 1200; h.menu(); CHECK(shows(h, "Enter the code")); h.press(3); CHECK(shows(h, "Wrong code")); h.menu(); h.press(0); h.press(2); h.press(0); h.press(0); h.press(3); CHECK(shows(h, "Live readings")); h.run(61000); CHECK(h.ui.home());
 }
 TEST(t26, "live readings, energy and reverse power") {
-  NEW; h.c[0].load_w = 3600; ready(h); h.menu(); pick(h, "Live"); h.press(0); CHECK(shows(h, "240.0 V") && shows(h, "15.00 A") && shows(h, "3600W") && shows(h, "PF 1.00")); uint64_t e = h.box.used[0]; h.run(3600000); int32_t wh = (int32_t) ((h.box.used[0] - e) / 36000000); CHECK(wh > 3590 && wh < 3610);
+  NEW; h.c[0].load_w = 3600; ready(h); h.menu(); pick(h, "Live"); h.press(0); CHECK(shows(h, "240.0 V") && shows(h, "15.00 A") && shows(h, "3600W") && shows(h, "37%")); uint64_t e = h.box.used[0]; h.run(3600000); int32_t wh = (int32_t) ((h.box.used[0] - e) / 36000000); CHECK(wh > 3590 && wh < 3610);
   h.box.cset[1][C_REVERSE] = 1; h.c[1].reversed = true; h.run(5000); CHECK(!h.box.active[F_REVERSED][1] && h.box.sent[1] > 0); h.c[0].reversed = true; h.run(3000); CHECK(h.box.active[F_REVERSED][0]); CHECK(h.base.box[0].m[1].w < 0 && h.base.box[0].m[0].dv == 2400);
 }
 TEST(t27, "overload, low 24 V, temperature and CAN faults") { NEW; h.c[0].load_w = 9000; h.box.cset[0][C_BREAKER] = 40; ready(h); h.run(70000); CHECK(h.box.active[F_OVERLOAD][0] && h.c[0].closed); h.trunk_mv = 19000; h.run(2500); CHECK(h.box.active[F_LOW24][0]); h.temp = 60; h.run(50); CHECK(h.box.active[F_TEMP][0]); h.box.in.bus_off = true; h.run(50); CHECK(soon(h, "CAN bus fault", 30000) || h.box.active[F_CAN][0]); }
@@ -116,7 +116,7 @@ TEST(t32, "settings survive a power cut at every byte of a save") {
   Mem f(8 * SECTOR); Store<512> s; s.begin(&f, 8 * SECTOR); uint8_t o[500]; int32_t v = 0; for (int day = 0; day < 400; day++) { for (int i = 0; i < 9; i++) { put32(o, ++v); if (!s.add(o, 4)) { while (s.make_room()) {} CHECK(s.add(o, 4)); } } if (day % 7 == 0) { Store<512> t; t.begin(&f, 8 * SECTOR); t.load(o); CHECK(get32(o) == v); s = t; } } CHECK(f.erased > 100);
 }
 TEST(t33, "no screen writes past its 20 columns, whatever is pressed") {
-  NEW; ready(h, 3); uint32_t r = 7; for (int i = 0; i < 20000; i++) { r = r * 1103515245u + 12345u; int b = r >> 16 & 3; if ((r >> 20) % 40 == 0) h.menu(); else h.press(b, (r >> 22) % 12 == 0 ? 900 : 60); if ((r >> 24) % 50 == 0) h.run(3000); h.ui.draw(); for (auto &row : h.ui.scr.c) { if (strlen(row) != 20) { CHECK(!"row length"); return; } for (int k = 0; k < 20; k++) if (row[k] < 32 || row[k] > 126) { CHECK(!"character"); return; } } CHECK(h.box.set[K_PERMIT] <= 3 && h.box.set[K_REST] >= 30); }
+  NEW; ready(h, 3); uint32_t r = 7; for (int i = 0; i < 20000; i++) { r = r * 1103515245u + 12345u; int b = r >> 16 & 3; if ((r >> 20) % 40 == 0) h.menu(); else h.press(b, (r >> 22) % 12 == 0 ? 900 : 60); if ((r >> 24) % 50 == 0) h.run(3000); h.ui.draw(); for (auto &row : h.ui.scr.c) { if (strlen(row) != 20) { CHECK(!"row length"); return; } for (int k = 0; k < 20; k++) if (!((row[k] >= 32 && row[k] <= 126) || is_glyph(row[k]) || row[k] == DEGREE || row[k] == SOLID)) { CHECK(!"character"); return; } } CHECK(h.box.set[K_PERMIT] <= 3 && h.box.set[K_REST] >= 30); }
 }
 TEST(t34, "every fault text fits the display") { for (auto &f : FAULT_TEXT) { CHECK(f.brief && strlen(f.brief) <= 11); CHECK(strlen(f.full) <= 20 && strlen(f.tip) <= 20); } for (auto &d : BOX_DEF) CHECK(strlen(d.name) <= 14); for (auto &d : CIRC_DEF) CHECK(strlen(d.name) <= 14); }
 TEST(t35, "a box that hears its own number goes silent, and its circuits go off") { NEW; ready(h); Frame f; f.id = ID_STATE + 1; f.n = 8; h.box.receive(f); h.run(6000); CHECK(h.box.active[F_CLASH][0] && !h.base.box[0].online && on(h) == 0); h.box.clear_faults(); h.run(60000); CHECK(on(h) == 4); }
@@ -127,12 +127,12 @@ TEST(t36, "the base unit's history reads as dates and sentences") {
 }
 static bool on_glass(House &h, const char *t) { char g[COLS + 1] = {}; for (int r = 0; r < ROWS; r++) { for (int i = 0; i < COLS; i++) g[i] = (char) h.door.chip.at(r, i); if (strstr(g, t)) return true; } return false; }
 TEST(t37, "the glass follows a button within half a second, light included") {
-  NEW; set_up(h, true); CHECK(on_glass(h, "Range    ON") && h.door.chip.light); h.button[0] = true; h.run(80); h.button[0] = false; int ms = 0; while (!on_glass(h, "F-OFF") && ms < 2000) h.run(10), ms += 10; CHECK(ms <= 500);
+  NEW; set_up(h, true); CHECK(on_glass(h, "Range    ") && h.door.chip.light); h.button[0] = true; h.run(80); h.button[0] = false; int ms = 0; while (!on_glass(h, "F-OFF") && ms < 2000) h.run(10), ms += 10; CHECK(ms <= 500);
   h.run(301000); CHECK(!h.door.chip.light); h.press(1); h.run(300); CHECK(h.door.chip.light && h.door.chip.early == 0);
 }
 TEST(t38, "the display comes back after its cable was out, and after static scrambled it") {
-  NEW; set_up(h, true); h.door.plug(false, h.t); h.run(2500); CHECK(h.box.active[F_DISPLAY][0] && on(h) == 4); h.door.plug(true, h.t); CHECK(!on_glass(h, "Range")); h.run(3000); CHECK(!h.box.active[F_DISPLAY][0] && on_glass(h, "Range    ON"));
-  h.door.scramble(); h.run(1000); CHECK(!on_glass(h, "Range    ON")); h.run(601000); h.press(0); h.press(0); h.run(700); CHECK(on_glass(h, "Range    F-OFF") || on_glass(h, "Range    WAIT")); h.reboot(); h.run(1500); CHECK(on_glass(h, "Garage #1"));
+  NEW; set_up(h, true); h.door.plug(false, h.t); h.run(2500); CHECK(h.box.active[F_DISPLAY][0] && on(h) == 4); h.door.plug(true, h.t); CHECK(!on_glass(h, "Range")); h.run(3000); CHECK(!h.box.active[F_DISPLAY][0] && on_glass(h, "Range    "));
+  h.door.scramble(); h.run(1000); CHECK(!on_glass(h, "Range    ")); h.run(601000); h.press(0); h.press(0); h.run(700); CHECK(on_glass(h, "Range    F-OFF") || on_glass(h, "Range    WAIT")); h.reboot(); h.run(1500); CHECK(on_glass(h, "Garage #1"));
 }
 TEST(t43, "the display comes back after a loose plug, however short") {
   for (int out : {1, 20, 100, 600, 1500, 1999, 3000}) for (int at : {0, 130, 700, 1900}) { NEW; set_up(h, true); h.menu(); pick(h, "Live readings"); pick(h, "Range"); h.run(at); while (h.door.wire.n) h.run(1); h.door.plug(false, h.t); h.run(out); h.door.plug(true, h.t); h.run(2700); CHECK(on_glass(h, "240.0 V") && h.door.chip.early == 0); }
@@ -140,13 +140,40 @@ TEST(t43, "the display comes back after a loose plug, however short") {
 TEST(t39, "every screen reaches the glass unchanged") {
   NEW; auto sp = std::make_unique<Screens<700>>(h, true); auto &s = *sp; while (s.step()) {} CHECK(!s.full); for (int f = 0; f < FAULTS; f++) { CHECK(s.seen_fault[f]); if (!s.seen_fault[f]) printf("  fault never seen: %s\n", FAULT_TEXT[f].full); }
   for (int i = 0; i < Probe::pages(); i++) { CHECK(s.seen_page[i]); if (!s.seen_page[i]) printf("  page never seen: %d\n", i); }
-  LcdChip c; LcdWire w; Screen t; LcdDriver<LcdWire> d(w, &t); t.clear(); d.setup(); w.clock += 1000;
-  for (int i = 0; i < s.n; i++) { t = s.shot[i].scr; d.update(); for (int k = 0; k < w.n; k++) c.port(w.q[k].v, w.q[k].at); w.n = 0; bool ok = true, plain = true; for (int r = 0; r < ROWS; r++) for (int x = 0; x < COLS; x++) { uint8_t v = (uint8_t) t.c[r][x]; ok &= c.at(r, x) == v; plain &= v >= 0x20 && v < 0x7e && v != 0x5c; } CHECK(ok); CHECK(plain); }
+  Door d; LcdChip &c = d.chip; uint32_t ms = 0; auto settle = [&](const Screen &x) { for (int k = 0; k < 700; k++) d.tick(++ms, x, true); }; Screen e; e.clear(); settle(e);
+  for (int i = 0; i < s.n; i++) {
+    const Screen &x = s.shot[i].scr; settle(x); bool ok = true, plain = true;
+    for (int r = 0; r < ROWS; r++) for (int k = 0; k < COLS; k++) { const uint8_t v = (uint8_t) x.c[r][k], g = c.at(r, k); if (is_glyph(x.c[r][k])) { ok &= g < 16; for (int y = 0; y < 8; y++) ok &= c.cgram[(g & 7) * 8 + y] == GLYPH[v - 0x80][y]; } else ok &= g == v, plain &= (v >= 0x20 && v < 0x7f && v != 0x5c) || v == 0xdf || v == 0xff; }
+    CHECK(ok); CHECK(plain); if (!ok) printf("  %s\n", s.shot[i].name);
+  }
   CHECK(c.early == 0 && Screen::lost == 0); if (Screen::lost) printf("  %d letters cut off or written over\n", Screen::lost); printf("      %d screens\n", s.n); if (getenv("SHOW")) for (int i = 0; i < s.n; i++) { printf("--- %s\n", s.shot[i].name); for (auto &r : s.shot[i].scr.c) printf("|%s|\n", r); }
 }
 TEST(t42, "the master test line keeps its gap after days") { NEW; set_up(h, true); h.menu(); pick(h, "Live readings"); pick(h, "The box"); for (int i = 0; i < 3; i++) h.press(3); for (uint32_t s : {5u, 700u, 90000u, 3000000u}) { h.box.test_at = h.box.now - s * 1000; int was = Screen::lost; h.ui.draw(); CHECK(Screen::lost == was && shows(h, "Master test ")); } }
 TEST(t41, "every setting's name and value fit on one line with a gap") {
   auto fits = [](const Def &d) { for (int32_t v = d.lo; v <= d.hi; v += d.step) if (len(d.name) + show_value(d, v).n + 1 > 19) { printf("  %s %s\n", d.name, show_value(d, v).b); return false; } return true; }; for (auto &d : BOX_DEF) CHECK(fits(d)); for (auto &d : CIRC_DEF) CHECK(fits(d));
+}
+TEST(t44, "the base unit's page: every setting can be read and changed by name") {
+  NEW; ready(h, 1); Editor e; auto wait = [&] { h.run(100); auto &a = h.base.answer; if (a.fresh) a.fresh = false, e.heard(a.box, a.key, a.ch, a.ok, a.value); }; char s[120];
+  for (int k = 0; k < BOX_KEYS + CIRC_KEYS; k++) {
+    const bool ob = k < BOX_KEYS; const int key = ob ? k : k - BOX_KEYS; const Def &d = ob ? BOX_DEF[key] : CIRC_DEF[key]; if (!ob && key <= C_CHECKED) continue; const int32_t was = ob ? h.box.set[key] : h.box.cset[2][key]; auto live = [&] { return ob ? h.box.set[key] : h.box.cset[2][key]; };
+    e.choose(1, 2, d.name, h.base); wait(); CHECK(e.known && e.value == was && e.of_box == ob && e.key == key);
+    for (int32_t v : {d.lo, d.hi, was}) { CHECK(e.set(show_value(d, v).b, h.base)); wait(); CHECK(live() == v && e.value == v && !e.refused && !e.sending); }
+    CHECK(!e.set("banana", h.base) && e.refused); CHECK(!e.set(Txt().d(d.hi + d.step, d.fmt == F_TENTH).b, h.base)); wait(); CHECK(live() == was); e.text(s, 120); CHECK(strlen(s) < 110);
+  }
+  int32_t v = 0; CHECK(Editor::parse(BOX_DEF[K_LOW24], "19", v) && v == 190); CHECK(Editor::parse(BOX_DEF[K_LOW24], " 19.5 v ", v) && v == 195); CHECK(Editor::parse(BOX_DEF[K_CODE], "None", v) && v == 0); CHECK(!Editor::parse(BOX_DEF[K_REST], "33", v)); CHECK(!Editor::parse(BOX_DEF[K_REST], "", v)); CHECK(!Editor::parse(BOX_DEF[K_REST], "3", v));
+  h.cable = false; e.choose(1, 0, "Rest time", h.base); wait(); e.text(s, 120); CHECK(strstr(s, "waiting"));
+  FILE *f = fopen("../base-tools.yaml", "r"); CHECK(f); if (f) { static char y[20000]; y[fread(y, 1, sizeof(y) - 1, f)] = 0; fclose(f); auto in = [&](const char *n) { char q[40]; snprintf(q, sizeof(q), "\"%s\"", n); return strstr(y, q) != nullptr; }; for (auto &d : BOX_DEF) CHECK(in(d.name)); for (int k = C_CHECKED + 1; k < CIRC_KEYS; k++) CHECK(in(CIRC_DEF[k].name)); }
+}
+TEST(t45, "the base unit's history pages: newest first, older, newer, and from a day") {
+  for (int total : {0, 7, 10, 95, 3000}) {
+    Mem f(8 * SECTOR); Store<64> log; log.begin(&f, 8 * SECTOR); const int places = 8 * SECTOR / 64; Pages<Store<64>> p; auto go = [&] { for (int i = 0; i < 40 && p.busy; i++) p.step(log, 100); CHECK(!p.busy); }; auto num = [&](int i) { return get32(p.line[i].raw + 13); };
+    for (int i = 0; i < total; i++) { uint8_t b[9] = {(uint8_t) (i % 5 == 4 ? 2 : 1)}; put32(b + 1, i / 4); put32(b + 5, i); if (!log.add(b, 9)) { log.make_room(); CHECK(log.add(b, 9)); } }
+    p.open(log, places, UINT32_MAX); go(); int want = total - 1, seen = 0, pages = 0; if (want % 5 == 4) want--;
+    if (!total) { CHECK(p.n == 0); continue; } CHECK(num(0) == want);
+    int32_t top = num(0), second = -1; for (;;) { for (int i = 0; i < p.n; i++) { CHECK(num(i) == want); want--; if (want % 5 == 4) want--; seen++; } if (++pages == 2 && p.n) second = num(0); if (p.last) break; p.older(); go(); } CHECK(total > 400 ? seen > 300 : seen == total - total / 5);
+    while (!p.first) { p.newer(); go(); } CHECK(num(0) == top && p.n == (seen < 10 ? seen : 10)); if (second >= 0) { p.older(); go(); CHECK(num(0) == second); }
+    p.energy = true; p.open(log, places, UINT32_MAX); go(); for (int i = 0; i < p.n; i++) CHECK(num(i) % 5 == 4); p.energy = false; if (total == 95) { p.open(log, places, 10); go(); CHECK(num(0) == 43); }
+  }
 }
 TEST(t40, "names the display cannot draw are made plain") {
   char t[21]; clean_name(t, "R\xc3\xa9" "chaud \xc3\x89t\xc3\xa9", 20); CHECK(!strcmp(t, "Rechaud Ete")); clean_name(t, "L\xe2\x80\x99" "\xc5\x93uf \\ ~", 20); CHECK(!strcmp(t, "L'oeuf / -")); clean_name(t, "\xf0\x9f\x94\xa5 Hot", 20); CHECK(!strcmp(t, "? Hot")); clean_name(t, "\xc3", 20); CHECK(strlen(t) == 1);

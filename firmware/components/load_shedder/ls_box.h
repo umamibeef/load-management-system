@@ -48,6 +48,7 @@ class Box {
   bool contactor_on(int ch) const { return !in.open_contact[ch]; }
   Why why(int ch) const;
   int rest_left(int ch) const;
+  uint32_t check_age() const { return now - check_at_; }
   int fault_count() const;
   int first_fault(int ch) const;                  // the worst active fault of a circuit, -1 if none
   bool modules_ok() const;

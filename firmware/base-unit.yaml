@@ -5,6 +5,7 @@
 # Switching never uses the network. With Wi-Fi down, only the web page and the reports stop.
 packages:
   common: !include common.yaml
+  tools: !include base-tools.yaml
   box1: !include { file: base-box.yaml, vars: { b: "1" } }
   box2: !include { file: base-box.yaml, vars: { b: "2" } }
   box3: !include { file: base-box.yaml, vars: { b: "3" } }
@@ -62,15 +63,15 @@ interval:
           auto t = id(clock_time).now();
           if (t.is_valid()) id(base).clock(t.hour, (uint32_t) ((t.timestamp + ESPTime::timezone_offset()) / 86400));
 binary_sensor:
-  - { platform: template, name: "Shedding", lambda: "return id(base).shedding();" }
+  - { platform: template, name: "Shedding", web_server: { sorting_group_id: g_house, sorting_weight: 1 }, lambda: "return id(base).shedding();" }
 sensor:
-  - { platform: template, name: "Seconds until circuits come back", update_interval: 1s, accuracy_decimals: 0, lambda: "return id(base).wait_left();" }
+  - { platform: template, name: "Seconds until circuits come back", web_server: { sorting_group_id: g_house, sorting_weight: 2 }, update_interval: 1s, accuracy_decimals: 0, lambda: "return id(base).wait_left();" }
 text_sensor:
-  - { platform: template, name: "Last event", update_interval: 1s, lambda: "return id(base).last_event();" }
+  - { platform: template, name: "Last event", web_server: { sorting_group_id: g_house, sorting_weight: 3 }, update_interval: 1s, lambda: "return id(base).last_event();" }
 number:
-  - { platform: template, name: "Wait after the shed signal", min_value: 60, max_value: 600, step: 10, unit_of_measurement: s, update_interval: 10s, lambda: "return id(base).get_wait();", set_action: [{ lambda: "id(base).set_wait((int) x);" }] }
-  - { platform: template, name: "Time between circuits", min_value: 5, max_value: 60, step: 1, unit_of_measurement: s, update_interval: 10s, lambda: "return id(base).get_stagger();", set_action: [{ lambda: "id(base).set_stagger((int) x);" }] }
-  - { platform: template, name: "Hour of the monthly test", min_value: 0, max_value: 23, step: 1, unit_of_measurement: h, update_interval: 10s, lambda: "return id(base).get_test_hour();", set_action: [{ lambda: "id(base).set_test_hour((int) x);" }] }
+  - { platform: template, name: "Wait after the shed signal", web_server: { sorting_group_id: g_house, sorting_weight: 4 }, min_value: 60, max_value: 600, step: 10, unit_of_measurement: s, update_interval: 10s, lambda: "return id(base).get_wait();", set_action: [{ lambda: "id(base).set_wait((int) x);" }] }
+  - { platform: template, name: "Time between circuits", web_server: { sorting_group_id: g_house, sorting_weight: 5 }, min_value: 5, max_value: 60, step: 1, unit_of_measurement: s, update_interval: 10s, lambda: "return id(base).get_stagger();", set_action: [{ lambda: "id(base).set_stagger((int) x);" }] }
+  - { platform: template, name: "Hour of the monthly test", web_server: { sorting_group_id: g_house, sorting_weight: 6 }, min_value: 0, max_value: 23, step: 1, unit_of_measurement: h, update_interval: 10s, lambda: "return id(base).get_test_hour();", set_action: [{ lambda: "id(base).set_test_hour((int) x);" }] }
 button:
-  - { platform: template, name: "Add the new box", on_press: [{ lambda: "id(base).add();" }] }
-  - { platform: template, name: "Show 30 days of history in the log", on_press: [{ lambda: "id(base).print_history(30);" }] }
+  - { platform: template, name: "Add the new box", web_server: { sorting_group_id: g_house, sorting_weight: 7 }, on_press: [{ lambda: "id(base).add();" }] }
+  - { platform: template, name: "Show 30 days of history in the log", web_server: { sorting_group_id: g_house, sorting_weight: 8 }, on_press: [{ lambda: "id(base).print_history(30);" }] }

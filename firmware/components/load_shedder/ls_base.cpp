@@ -103,4 +103,19 @@ int day_text(uint32_t day, char *out, int n) {
   }
   copy(out, t.b, n - 1); return len(out);
 }
+bool Editor::find(const char *name, bool &ob, int &k) { for (int i = 0; i < BOX_KEYS; i++) if (same(BOX_DEF[i].name, name)) return ob = true, k = i, true; for (int i = 0; i < CIRC_KEYS; i++) if (same(CIRC_DEF[i].name, name)) return ob = false, k = i, true; return false; }
+bool Editor::parse(const Def &d, const char *s, int32_t &v) {
+  while (*s == ' ') s++; int n = len(s); while (n && s[n - 1] == ' ') n--; auto is = [&](const char *t, int l) { for (int i = 0; i < l; i++) { char a = s[i], b = t[i]; if (a >= 'A' && a <= 'Z') a += 32; if (b >= 'A' && b <= 'Z') b += 32; if (a != b) return false; } return l == n; };
+  for (int32_t x = d.lo; x <= d.hi; x += d.step) { const Txt t = show_value(d, x); if (is(t.b, t.n)) return v = x, true; if (d.fmt == F_YESNO || d.fmt == F_SHOW || d.fmt == F_MODE) continue; const Txt u = Txt().d(x, d.fmt == F_TENTH); if (is(u.b, u.n) || (d.fmt == F_TENTH && x % 10 == 0 && is(u.b, u.n - 2))) return v = x, true; }
+  return false;
+}
+void Editor::choose(int b, int c, const char *name, Base &base) { box = clampi(b, 1, BOXES); circuit = clampi(c, 0, CH - 1); find(name, of_box, key); known = refused = sending = false; base.request(box, RQ_GET, (uint8_t) key, of_box ? 255 : (uint8_t) circuit); }
+bool Editor::set(const char *s, Base &base) { int32_t v; if (!parse(def(), s, v)) return refused = true, false; refused = false; sending = true; base.request(box, RQ_SET, (uint8_t) key, of_box ? 255 : (uint8_t) circuit, v); return true; }
+void Editor::heard(uint8_t b, uint8_t k, uint8_t ch, bool ok, int32_t v) { if (b != box || k != key || (of_box ? ch < CH : ch != circuit)) return; sending = false; refused = !ok; if (ok) value = v, known = true; }
+int Editor::text(char *out, int n) const {
+  const Def &d = def(); int k = 0; auto add = [&](const char *t) { while (*t && k < n - 1) out[k++] = *t++; out[k] = 0; };
+  if (refused) add("Not accepted. "); else if (sending) add("Sending. "); add(known ? show_value(d, value).b : "waiting for the box"); add("   (");
+  if (d.fmt == F_YESNO) add("yes or no"); else if (d.fmt == F_SHOW) add("watts, amps, volts or W then A"); else if (d.fmt == F_MODE) add("auto or off"); else { add(show_value(d, d.lo).b); add(d.fmt == F_VOLT ? " or " : " to "); add(show_value(d, d.hi).b); if (d.step > 1 && d.fmt != F_VOLT) { add(", in steps of "); add(Txt().d(d.step, d.fmt == F_TENTH).b); } }
+  add(")"); return k;
+}
 }  // namespace ls

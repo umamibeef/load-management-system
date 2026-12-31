@@ -150,13 +150,14 @@ It is built with [ESPHome](https://esphome.io) 2026.12, on Espressif's ESP-IDF. 
 
 **Try it:** open [firmware/simulator.html](firmware/simulator.html) in a browser. It runs the same code for the remote unit and the base unit against a pretend house, with the four buttons and faults to switch on.
 
-The display is simulated down to its controller chip. The page draws whatever that chip holds, in the size and colours of the Newhaven part: dark dots on grey with a white light, taking 150 ms to darken and 200 ms to clear. You can pull its cable or scramble it. **Every screen** shows the 149 different screens found by pressing every button on every page and causing every fault. Click one to open it and carry on from there.
+The display is simulated down to its controller chip. The page draws whatever that chip holds, in the size and colours of the Newhaven part: dark dots on grey with a white light, taking 150 ms to darken and 200 ms to clear. You can pull its cable or scramble it. **Every screen** shows all the different screens found by pressing every button on every page and causing every fault. Click one to open it and carry on from there.
 
 | File in `firmware/` | What it is |
 | --- | --- |
-| `remote-unit.yaml`, `base-unit.yaml` | What to build. `base-box.yaml` and `base-circuit.yaml` are the base unit's page, repeated for each box and circuit |
+| `remote-unit.yaml`, `base-unit.yaml` | What to build. `base-box.yaml` and `base-circuit.yaml` are the base unit's page, repeated for each box and circuit. `base-tools.yaml` is its settings and history |
 | `components/load_shedder/ls_box` | Remote unit: permits, outputs, faults, wiring check, master switch test, energy |
 | `.../ls_ui` | Every screen and menu, and what the buttons do |
+| `.../ls_glyph.h` | The symbols and the pieces of bars, graphs and big digits, as dots |
 | `.../ls_lcd.h` | When to start, check and redraw the display |
 | `.../ls_base` | Base unit: shed signal, permits, numbers, names, return order, monthly test |
 | `.../ls_can.h`, `ls_settings.h` | Every CAN message, and every setting with its limits |
@@ -179,6 +180,8 @@ The two exchange copies of the readings, the screen and the settings, held for a
 - **Calibration:** run a plain heater, measure volts and amps with a good meter, and enter both under Circuits, Calibrate meter. The chip keeps the result. It needs more than 20 percent of the sensor's rating.
 - **Sensor rating:** the chip always works as if the sensor were rated 100 A, and the controller scales. Changing the rating needs no new calibration.
 - **Display:** ESPHome's `lcd_pcf8574` driver, at address 0x27. The component reads the display board's I2C chip every 2 seconds and before each redraw. That chip starts with all pins high, and the driver always leaves two of them low, so even a short loss of power shows, and the display is started again. It is also restarted every 10 minutes, in case static scrambled it.
+- **Symbols and bars:** the display's controller holds 8 characters of our own at a time. The firmware loads the ones a screen needs, about 13 ms each, so there can be 41 in all. A home screen needs at most 7. The graph uses 7 and the big digits all 8.
+- **Graph:** 20 columns of 3 minutes each, kept in memory. It starts empty after a restart.
 - **Names:** the display has no accented letters. They become plain ones, and other characters it lacks become `?`.
 - **Saving:** settings go one after another into a 1 MB ring in flash, each with a checksum, so a cut during saving leaves the previous copy. Old space is erased at start, or one piece a second while every output is off. While erasing, no output may turn on. If the outputs are never all off, the space lasts about three months of hourly saves, and the last 32 places are kept for settings.
 - **CAN:** the ESP32's own controller, 50 kbit/s. It leaves the bus after too many errors and comes back by itself.
@@ -189,7 +192,9 @@ Every screen as a picture: [images/lcd-every-screen.png](images/lcd-every-screen
 
 ```
 Top and bottom, 2 s
- Live readings    each circuit: V A W PF / kWh used, sent / why, contactor, Hz
+ Live readings    each circuit: V A, load bar, W, % of breaker / last hour as a graph /
+                                kWh used, sent / why, contactor / power factor, Hz
+                  All circuits: kW in big digits / last hour as a graph
                   The box: 24 V, temperature, running time / shed signal, permit, CAN
                            number, modules, accepted / master test, serial, version
  Faults           each fault, History, Clear
@@ -207,7 +212,9 @@ Top and bottom, 2 s
 
 ### Changing settings from the base unit
 
-The base unit's page has the names, modes, return order, shed signal choice, box actions and its own three settings. Every other setting goes through the Home Assistant action `change_setting`, with these numbers. The box refuses a value outside its limits.
+The base unit's page has the names, modes, return order, shed signal choice, box actions and its own three settings. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the door shows it, such as `19.5 V`, `yes` or `none`.
+
+The Home Assistant action `change_setting` does the same with these numbers. The box refuses a value outside its limits.
 
 | Whose | Setting numbers |
 | --- | --- |
@@ -218,7 +225,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 43 tests against the pretend house in about 10 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 45 tests against the pretend house in about 10 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -227,6 +234,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 - the wiring check, with six kinds of mistake
 - every setting changed from its menu to both limits, names from both ends, the menu code
 - the display: every screen reaches the glass unchanged and no text is cut off or written over, it follows a button within half a second, and it comes back after a loose plug or static
+- the base unit's page: every setting read and changed by name, and the history pages in both directions
 - a new box, a replacement, the monthly test, and requests over CAN
 - a power cut at each of the 512 bytes of a save
 
@@ -242,7 +250,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 ### Still open in the firmware
 
 - The base unit's board and pins are not designed. Its file is for a bench board.
-- The base unit keeps faults, switching and hourly energy in 2 MB of flash, enough for over a year at up to about 40 events a day. A button on its web page writes the last 30 days to the log, as dates and sentences. There is no history page yet. Home Assistant keeps its own history.
+- The base unit keeps faults, switching and hourly energy in 2 MB of flash, enough for over a year at up to about 40 events a day. Its web page shows that history ten lines at a time, newest first or from a chosen day. A button writes the last 30 days to the log. Home Assistant keeps its own history.
 - The firmware cannot tell when two modules' wires are swapped. A person has to find that, by switching each circuit when the box is set up.
 
 ## Firmware behaviour in detail

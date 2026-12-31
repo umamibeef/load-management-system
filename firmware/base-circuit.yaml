@@ -1,17 +1,17 @@
 # One circuit on the base unit's page. b = box 1 to 4, c = circuit 0 to 3
 binary_sensor:
-  - { platform: template, name: "Box ${b} circuit ${c} on", lambda: "return id(base).is_on(${b}, ${c});" }
+  - { platform: template, name: "Box ${b} circuit ${c} on", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}01" }, lambda: "return id(base).is_on(${b}, ${c});" }
 sensor:
-  - { platform: template, name: "Box ${b} circuit ${c} power", unit_of_measurement: W, device_class: power, state_class: measurement, accuracy_decimals: 0, update_interval: 2s, lambda: "return id(base).watts(${b}, ${c});" }
-  - { platform: template, name: "Box ${b} circuit ${c} voltage", unit_of_measurement: V, device_class: voltage, state_class: measurement, accuracy_decimals: 1, update_interval: 5s, lambda: "return id(base).volts(${b}, ${c});" }
-  - { platform: template, name: "Box ${b} circuit ${c} current", unit_of_measurement: A, device_class: current, state_class: measurement, accuracy_decimals: 2, update_interval: 5s, lambda: "return id(base).amps(${b}, ${c});" }
-  - { platform: template, name: "Box ${b} circuit ${c} energy used", unit_of_measurement: kWh, device_class: energy, state_class: total_increasing, accuracy_decimals: 2, update_interval: 60s, lambda: "return id(base).used(${b}, ${c});" }
-  - { platform: template, name: "Box ${b} circuit ${c} energy sent back", unit_of_measurement: kWh, device_class: energy, state_class: total_increasing, accuracy_decimals: 2, update_interval: 60s, lambda: "return id(base).sent(${b}, ${c});" }
+  - { platform: template, name: "Box ${b} circuit ${c} power", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}02" }, unit_of_measurement: W, device_class: power, state_class: measurement, accuracy_decimals: 0, update_interval: 2s, lambda: "return id(base).watts(${b}, ${c});" }
+  - { platform: template, name: "Box ${b} circuit ${c} voltage", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}03" }, unit_of_measurement: V, device_class: voltage, state_class: measurement, accuracy_decimals: 1, update_interval: 5s, lambda: "return id(base).volts(${b}, ${c});" }
+  - { platform: template, name: "Box ${b} circuit ${c} current", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}04" }, unit_of_measurement: A, device_class: current, state_class: measurement, accuracy_decimals: 2, update_interval: 5s, lambda: "return id(base).amps(${b}, ${c});" }
+  - { platform: template, name: "Box ${b} circuit ${c} energy used", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}05" }, unit_of_measurement: kWh, device_class: energy, state_class: total_increasing, accuracy_decimals: 2, update_interval: 60s, lambda: "return id(base).used(${b}, ${c});" }
+  - { platform: template, name: "Box ${b} circuit ${c} energy sent back", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}06" }, unit_of_measurement: kWh, device_class: energy, state_class: total_increasing, accuracy_decimals: 2, update_interval: 60s, lambda: "return id(base).sent(${b}, ${c});" }
 text:
-  - { platform: template, name: "Box ${b} circuit ${c} name", mode: text, min_length: 1, max_length: 20, update_interval: 10s, lambda: "return id(base).name(${b}, ${c});", set_action: [{ lambda: "id(base).set_name(${b}, ${c}, x);" }] }
+  - { platform: template, name: "Box ${b} circuit ${c} name", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}07" }, mode: text, min_length: 1, max_length: 20, update_interval: 10s, lambda: "return id(base).name(${b}, ${c});", set_action: [{ lambda: "id(base).set_name(${b}, ${c}, x);" }] }
 select:
-  - { platform: template, name: "Box ${b} circuit ${c} mode", options: ["automatic", "forced off", "forced on"], update_interval: 2s, lambda: "return id(base).mode(${b}, ${c});", set_action: [{ lambda: "id(base).set_mode(${b}, ${c}, x);" }] }
+  - { platform: template, name: "Box ${b} circuit ${c} mode", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}08" }, options: ["automatic", "forced off", "forced on"], update_interval: 2s, lambda: "return id(base).mode(${b}, ${c});", set_action: [{ lambda: "id(base).set_mode(${b}, ${c}, x);" }] }
 switch:
-  - { platform: template, name: "Box ${b} circuit ${c} follows the shed signal", restore_mode: DISABLED, lambda: "return id(base).follows(${b}, ${c});", turn_on_action: [{ lambda: "id(base).set_follow(${b}, ${c}, true);" }], turn_off_action: [{ lambda: "id(base).set_follow(${b}, ${c}, false);" }] }
+  - { platform: template, name: "Box ${b} circuit ${c} follows the shed signal", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}09" }, restore_mode: DISABLED, lambda: "return id(base).follows(${b}, ${c});", turn_on_action: [{ lambda: "id(base).set_follow(${b}, ${c}, true);" }], turn_off_action: [{ lambda: "id(base).set_follow(${b}, ${c}, false);" }] }
 number:
-  - { platform: template, name: "Box ${b} circuit ${c} place in the return order", min_value: 0, max_value: 15, step: 1, update_interval: 10s, lambda: "return id(base).order(${b}, ${c});", set_action: [{ lambda: "id(base).set_order(${b}, ${c}, (int) x);" }] }
+  - { platform: template, name: "Box ${b} circuit ${c} place in the return order", web_server: { sorting_group_id: "g_box${b}", sorting_weight: "1${c}10" }, min_value: 0, max_value: 15, step: 1, update_interval: 10s, lambda: "return id(base).order(${b}, ${c});", set_action: [{ lambda: "id(base).set_order(${b}, ${c}, (int) x);" }] }
