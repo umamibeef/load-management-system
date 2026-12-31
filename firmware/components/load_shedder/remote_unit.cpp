@@ -16,7 +16,7 @@ static const char *reason() { switch (esp_reset_reason()) { case ESP_RST_POWERON
 void RemoteUnit::setup() {
   uint64_t outs = 1ull << BEAT, ins = 0; for (auto p : CMD) outs |= 1ull << p, gpio_set_level(p, 0); for (auto p : FB) ins |= 1ull << p; for (auto p : BTN) ins |= 1ull << p;
   gpio_config_t o = {}; o.pin_bit_mask = outs; o.mode = GPIO_MODE_OUTPUT; gpio_config(&o); gpio_config_t i = {}; i.pin_bit_mask = ins; i.mode = GPIO_MODE_INPUT; i.pull_up_en = GPIO_PULLUP_ENABLE; gpio_config(&i);
-  ledc_timer_config_t lt = {}; lt.speed_mode = LEDC_LOW_SPEED_MODE; lt.duty_resolution = LEDC_TIMER_10_BIT; lt.timer_num = LEDC_TIMER_0; lt.freq_hz = 5000; lt.clk_cfg = LEDC_AUTO_CLK; esp_err_t le = ledc_timer_config(&lt);      // the chip's own dimmer
+  ledc_timer_config_t lt = {}; lt.speed_mode = LEDC_LOW_SPEED_MODE; lt.duty_resolution = LEDC_TIMER_12_BIT; lt.timer_num = LEDC_TIMER_0; lt.freq_hz = 5000; lt.clk_cfg = LEDC_AUTO_CLK; esp_err_t le = ledc_timer_config(&lt);      // the chip's own dimmer
   for (int n = 0; n < 3; n++) { ledc_channel_config_t lc = {}; lc.gpio_num = RGB[n]; lc.speed_mode = LEDC_LOW_SPEED_MODE; lc.channel = (ledc_channel_t) n; lc.timer_sel = LEDC_TIMER_0; if (le == ESP_OK) le = ledc_channel_config(&lc); }
   if (le != ESP_OK) ESP_LOGW(TAG, "No status light: %s", esp_err_to_name(le));
   adc_oneshot_unit_init_cfg_t u = {}; u.unit_id = ADC_UNIT_1; adc_oneshot_chan_cfg_t c = {}; c.atten = ADC_ATTEN_DB_12; c.bitwidth = ADC_BITWIDTH_DEFAULT; adc_cali_curve_fitting_config_t k = {}; k.unit_id = ADC_UNIT_1; k.chan = RAIL; k.atten = ADC_ATTEN_DB_12; k.bitwidth = ADC_BITWIDTH_DEFAULT;
@@ -41,7 +41,7 @@ void RemoteUnit::control() {
   ui_.tick(now, in.button); in.hold = erase_;
   box_.tick(now);
   for (int i = 0; i < ls::CH; i++) gpio_set_level(CMD[i], box_.out.cmd[i]);
-  gpio_set_level(BEAT, box_.out.beat); const uint8_t c[3] = {box_.out.r, box_.out.g, box_.out.b}; for (int i = 0; i < 3; i++) if (c[i] != lit_[i]) lit_[i] = c[i], ledc_set_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t) i, c[i] * 1023 / 255), ledc_update_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t) i);
+  gpio_set_level(BEAT, box_.out.beat); const uint16_t c[3] = {box_.out.r, box_.out.g, box_.out.b}; for (int i = 0; i < 3; i++) if (c[i] != lit_[i]) lit_[i] = c[i], ledc_set_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t) i, c[i]), ledc_update_duty(LEDC_LOW_SPEED_MODE, (ledc_channel_t) i);
   for (int i = 0; i < 2 && box_.tx.pop(f); i++) can_.send(f);
   bool idle = true; for (bool on : box_.out.cmd) idle &= !on; idle_ = idle && !box_.testing; bus_off_ = can_.bus_off; granted_ = in.hold && idle_;
   if (now - hour_ >= 3600000) hour_ = now, box_.dirty |= spare_;      // energy, once an hour

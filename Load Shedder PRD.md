@@ -513,7 +513,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 9. **Master switch test:** with all circuits off, the firmware must stop its proof of life and see the master switch open within 100 ms. If it does not, every output must stay off and the fault must be reported. After 35 days without a passed test, the box must report it.
 10. **Shorted output:** an output shorted for 1 second must be switched off and reported, and tried again once a minute.
 11. **Lost metering or display:** switching must carry on, and the loss must be reported. Missing readings must show as missing, never as zero.
-12. **Status light:** flashing red for a fault, blue for no permit, yellow for a forced circuit, and green when all is well. Blue, yellow and green must throb slowly. The throbbing must stop when the firmware does, so a light that stands still or stays off means a stopped box.
+12. **Status light:** flashing red for a fault, blue for no permit, yellow for a forced circuit, and green when all is well. Blue, yellow and green must breathe slowly. The breathing must stop when the firmware does, so a light that stands still or stays off means a stopped box.
 13. **Temperature:** the box must warn when its estimated temperature leaves -25 to +55 C.
 14. **Restarts:** the reason for every restart must be reported.
 

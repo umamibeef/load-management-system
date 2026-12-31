@@ -193,11 +193,15 @@ void Box::tick(uint32_t ms) {
   out.beat = tick_; (void) dt;
   light(); report();
 }
+// One breath of the RGB LED: half a bell curve, from its top out to 3.1 sigma
+static const uint16_t BELL[33] = {4095, 4076, 4019, 3926, 3799, 3642, 3459, 3254, 3033, 2800, 2561, 2321, 2084, 1853, 1632, 1425, 1232, 1055, 895, 753, 627, 517, 423, 342, 274, 218, 172, 134, 103, 79, 60, 45, 34};
 void Box::light() {
   bool bad = false; for (int f = 0; f < FAULTS; f++) if (f != F_PERMIT) for (bool b : active[f]) bad |= b;
   bool forced = false; for (int c = 0; c < circuits(); c++) forced |= mode[c] != M_AUTO;
-  // Throbs once every 3 s. Worked out here and not by a timer or the dimmer's own fade, so the throbbing stops when this loop does
-  const uint32_t p = now % 3000, t = (p < 1500 ? p : 3000 - p) * 255 / 1500, top = (uint32_t) set[K_RGB] * 255 / 100; const uint8_t v = (uint8_t) top, soft = (uint8_t) (top * (26 + 229 * t * t / 65025) / 255); out.r = out.g = out.b = 0;      // squared, because the eye sees low light better
+  // It breathes once in 5 s: 2 s in, 3 s out, resting where the curve is flat. After Avital Pekker's measurements of a MacBook's light.
+  // Worked out here and not by a timer or the dimmer's own fade, so the breathing stops when this loop does
+  const uint32_t p = now % 5000, x = p < 2000 ? (2000 - p) * 1024 / 2000 : (p - 2000) * 1024 / 3000, i = x / 32, part = x % 32, bell = i > 31 ? BELL[32] : (BELL[i] * (32 - part) + BELL[i + 1] * part) / 32;
+  const uint32_t top = (uint32_t) set[K_RGB] * 4095 / 100; const uint16_t v = (uint16_t) top, soft = (uint16_t) (top * (82 + bell * 4013 / 4095) / 4095); out.r = out.g = out.b = 0;      // never under 2 %
   if (bad) out.r = now % 500 < 250 ? v : 0; else if (!accepted()) out.b = soft; else out.g = soft, out.r = forced ? soft : 0;
 }
 void Box::report() {

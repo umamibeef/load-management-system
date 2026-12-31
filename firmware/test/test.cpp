@@ -56,7 +56,7 @@ TEST(t10, "bounce, a stuck button and a button held at the start") {
 TEST(t11, "the first press in the dark only turns the light on") { NEW; ready(h); h.run(301000); CHECK(!h.ui.light); h.press(0); CHECK(h.ui.light && h.box.mode[0] == M_AUTO); h.press(0); CHECK(h.box.mode[0] == M_OFF); }
 TEST(t12, "forced off survives a restart, forced on does not") { NEW; ready(h); h.press(0); h.press(1, 3200); h.reboot(); h.run(1000); CHECK(h.box.mode[0] == M_OFF && h.box.mode[1] == M_AUTO); h.run(120000); CHECK(!h.c[0].closed && h.c[1].closed); }
 TEST(t13, "welded contactor and dead coil are told apart") {
-  NEW; ready(h); h.c[1].welded = true; h.c[2].coil_open = true; h.run(1500); CHECK(h.box.active[F_STAYS_OFF][2]); CHECK(soon(h, "STAYS OFF")); h.base.contact = false; h.run(1500); CHECK(h.box.active[F_STUCK_ON][1]); CHECK(soon(h, "STUCK ON")); CHECK(h.box.out.r == 0 || h.box.out.r > 200);
+  NEW; ready(h); h.c[1].welded = true; h.c[2].coil_open = true; h.run(1500); CHECK(h.box.active[F_STAYS_OFF][2]); CHECK(soon(h, "STAYS OFF")); h.base.contact = false; h.run(1500); CHECK(h.box.active[F_STUCK_ON][1]); CHECK(soon(h, "STUCK ON")); CHECK(h.box.out.r == 0 || h.box.out.r > 4000);
   h.c[1].welded = h.c[2].coil_open = false; h.run(1000); CHECK(h.box.active[F_STUCK_ON][1]); h.menu(); pick(h, "Faults"); pick(h, "Clear"); h.press(2); h.run(500); CHECK(!h.box.active[F_STUCK_ON][1]);
 }
 TEST(t14, "a dead meter shows as missing and its circuit keeps switching") { NEW; ready(h); h.c[3].meter_dead = true; h.run(7000); CHECK(h.box.active[F_METER][3]); CHECK(h.c[3].closed); bool dash = false; for (int i = 0; i < 40; i++) h.run(200), h.ui.draw(), dash |= strstr(h.ui.scr.c[3], "--") != nullptr; CHECK(dash); h.base.contact = false; h.run(300); CHECK(!h.c[3].closed); CHECK(!h.base.box[0].m[3].ok); }
@@ -179,12 +179,20 @@ TEST(t47, "one circuit without word from the base says so, and never asks to be 
   NEW; h.box.set[K_CIRCUITS] = 1; h.fitted = 1; for (auto &c : h.box.cset) c[C_CHECKED] = 1; h.run(6000); h.base.accept(1); h.run(120000); CHECK(on(h) == 1);
   h.cable = false; h.run(4000); CHECK(soon(h, "No word from base")); CHECK(!soon(h, "Accept box")); CHECK(on(h) == 0);
 }
-TEST(t48, "the light throbs smoothly in the right colour, is never dark") {
+TEST(t48, "the light breathes smoothly in the right colour: 2 s in, 3 s out, never dark") {
   NEW; ready(h);
-  auto throbs = [&](bool r, bool g, bool b, int top) { int lo = 255, hi = 0, step = 0, was = -1; bool pure = true; for (int i = 0; i < 700; i++) { h.run(10); auto &o = h.box.out; int v = r ? o.r : g ? o.g : o.b; pure &= (o.r == (r ? v : 0)) && (o.g == (g ? v : 0)) && (o.b == (b ? v : 0)); if (was >= 0) step = std::max(step, abs(v - was)); was = v; lo = std::min(lo, v); hi = std::max(hi, v); } CHECK(pure); CHECK(lo > 0 && lo <= top / 8 + 1); CHECK(hi >= top - 2 && hi <= top); CHECK(step <= 5); };
-  throbs(false, true, false, 255); h.press(0); throbs(true, true, false, 255); h.press(0); h.box.set[K_RGB] = 10; throbs(false, true, false, 25); h.box.set[K_RGB] = 100;
-  h.cable = false; h.run(5000); throbs(false, false, true, 255); h.cable = true; h.run(40000);
-  h.c[1].coil_open = true; h.run(60000); int lit = 0; for (int i = 0; i < 400; i++) { h.run(10); CHECK(!h.box.out.g && !h.box.out.b); lit += h.box.out.r > 0; } CHECK(lit > 180 && lit < 220);
+  auto breathes = [&](bool r, bool g, bool b, int top) {
+    int lo = 9999, hi = 0, step = 0, was = -1, up = 0, down = 0, still = 0, longest = 0; bool pure = true;
+    for (int i = 0; i < 1000; i++) {
+      h.run(10); auto &o = h.box.out; const int v = r ? o.r : g ? o.g : o.b; pure &= o.r == (r ? v : 0) && o.g == (g ? v : 0) && o.b == (b ? v : 0);
+      if (was >= 0) { step = std::max(step, abs(v - was)); up += v > was; down += v < was; still = v == was ? still + 1 : 0; longest = std::max(longest, still); }
+      was = v; lo = std::min(lo, v); hi = std::max(hi, v);
+    }
+    CHECK(pure); CHECK(lo > 0 && lo <= top * 4 / 100 + 1); CHECK(hi >= top - top / 50 - 1 && hi <= top); CHECK(step <= top / 60 + 2); CHECK(longest < 60); if (top > 4000) CHECK(down > up * 13 / 10 && down < up * 17 / 10);
+  };
+  breathes(false, true, false, 4095); h.press(0); breathes(true, true, false, 4095); h.press(0); h.box.set[K_RGB] = 10; breathes(false, true, false, 409); h.box.set[K_RGB] = 100;
+  h.cable = false; h.run(5000); breathes(false, false, true, 4095); h.cable = true; h.run(40000);
+  h.c[1].coil_open = true; h.run(60000); int lit = 0; for (int i = 0; i < 400; i++) { h.run(10); CHECK(!h.box.out.g && !h.box.out.b); lit += h.box.out.r == 4095; } CHECK(lit > 180 && lit < 220);
 }
 TEST(t46, "home takes turns with the big total and the graph, and a press never switches unseen") {
   for (int n = 1; n <= 4; n++) for (int k = 0; k < 4; k++) {
