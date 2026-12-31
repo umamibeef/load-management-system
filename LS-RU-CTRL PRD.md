@@ -385,7 +385,7 @@ What happens if a wire goes to the wrong place or something is set wrong. The mo
 | Fewer modules than circuits set up, or a gap between them | A gap breaks the numbering, so two modules can take the same number | The firmware counts the modules at start-up and keeps every output off until the count and numbers are right |
 | Two modules swapped, each place keeping its own wires | Nothing changes. The number belongs to the place on the rail | Nothing to find |
 | Two modules' wires swapped, or a module moved together with its wires | The wrong circuit is shed. Metering, feedback and output all move together, so the firmware cannot tell | A person: at commissioning, switch each circuit and confirm that the right load goes off. Label each module with its circuit |
-| More than four modules | The fifth takes number 0 again and follows channel 0 | Not found by the firmware. Never fit more than four |
+| A fifth module | It has no slot. The rail connectors for four circuits have four slots, and a module gets its power, command and number only through one. If someone added another connector, the fifth would take number 0 again and follow channel 0 | Prevented by the parts fitted. The firmware could not tell |
 | A module or the controller pulled out or clipped in with the power on | Phoenix's data sheet does not say that this is allowed. Taking the controller out turns every output off | Turn off the 24 V first |
 | Module clipped in upside down | It should not plug in, because its pins are off-centre. Check on a real case | The case does not seat |
 | A second unit without its echo absorber, or two bus speeds | CAN errors | The base unit reports the error count |
@@ -417,7 +417,7 @@ The CAN chip's standby and shutdown pins are tied low.
 ## Mechanical
 
 - **Case:** Phoenix Contact BC 71,6. It is 71.6 mm along the rail, 89.7 mm across it and 62.2 mm deep. The base is black, the upper part is light grey with vents, and a clear lid over the middle hinges open. The STATUS light shows through the lid. The PWR and CAN lights are under the grey part, so take that off to see them.
-- **Rail:** upright, with the controller at the top and the circuit modules below it, touching each other. An end bracket at each end stops them sliding.
+- **Rail:** upright, with the controller at the top and the circuit modules below it, touching each other. An end bracket at each end stops them sliding. **Fit only as many module slots as the box has circuits, up to four, and cut the rail to length:** 97 mm plus 17.8 mm for each module. That leaves no slot, and no room beside the end bracket, for a fifth module.
 - **Board:** 86.4 x 67.7 mm, 1.6 mm thick, two layers, black solder mask with white printing. The notches at the sides are for the case. No screws.
 - **Plugs:** the case has an open strip at each end, 11 mm wide. TRUNK is in the lower half of the left strip. BUTTONS and DISPLAY are in the lower half of the right one. Snap-in filler plugs close the upper halves. USB and the test header are behind the right-hand filler plug.
 - **Antenna:** the radio is off, and nothing depends on it. The processor's antenna is at the top edge, so wireless can be used later. The case is plastic, but its range inside this box, beside a steel plate, has not been checked.

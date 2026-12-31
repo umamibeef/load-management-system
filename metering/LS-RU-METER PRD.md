@@ -69,7 +69,7 @@ Contacts 15 and 16 of the rail connector do not run straight through. Each slot'
 - One inverter, U5, makes the next number from this one.
 - The same two wires set the converter's address and tell the selector, U4, which command and feedback wires to use.
 - R12 and R13 pull both wires to GND, so a loose contact reads as 0. `sim/numbering.py` tried every gap, missing module, loose contact and short. Every gap, missing module and loose contact either changes nothing or is caught by the firmware's count. An earlier version pulled N1 up, and there a loose contact could shift all four numbers unnoticed.
-- A fifth module would take number 0 again, so never fit more than four.
+- **No fifth module:** the two number wires only count to four, so a fifth would take number 0 again. It cannot connect, because the rail connectors fitted have at most four slots and the rail is cut to length. See Mechanical in the controller PRD.
 
 ## Circuit
 

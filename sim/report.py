@@ -147,7 +147,7 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 <details><summary>Every case</summary><pre style="overflow-x:auto;font-size:12px">{esc(m.stdout)}</pre></details>
 <h2>How the modules number themselves</h2>
 <p>Every gap, missing module, loose contact and short on the two numbering wires was tried. The firmware refuses to switch anything unless exactly modules 0 to n-1 answer. <b>{ns.capitalize()}.</b></p>
-<p>Not caught: the first of four modules with a numbering contact shorted to 3.3 V, which moves every number by one or more, and a fifth module, which repeats number 0. Never fit more than four, and confirm each circuit by switching it at commissioning.</p>
+<p>Not caught: the first of four modules with a numbering contact shorted to 3.3 V, which moves every number by one or more, and a fifth module, which repeats number 0. The box prevents the fifth one: its rail connectors have only four slots. Confirm each circuit by switching it at commissioning.</p>
 <details><summary>All {len(NR)} cases</summary>{table(("Case", "Where", "Circuits set up", "Number each module takes", "Result"), [(a.capitalize(), b_, c_, d_, NW[e_]) for a, b_, c_, d_, e_ in NR])}</details>
 <h2>CAN with a cable to each box</h2>
 <p>The boxes sit where the appliance cables are, so each one gets its own cable from the base unit. Echoes come back from the ends of such cables. In every box, R1 and C32 absorb them. The table shows how long the line takes to settle after each bit, for the worst sender. At 50 kbit/s about 15 µs are available.</p>
