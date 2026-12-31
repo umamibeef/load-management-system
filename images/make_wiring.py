@@ -49,6 +49,6 @@ def draw(v240, ntr=False):
     box(1190, 345, 1460, 565, "#e8f5e9"); t(1325, 370, "Metering module, right end", 16, "middle", w="bold")
     for y, s in ((400, "COIL: OUT"), (430, "COIL: GND"), (510, "FEEDBACK: COM"), (540, "FEEDBACK: FB")): t(1200, y+5, s, 14)
     dot(-20, -20, RED)
-    t(1020, 745 if ntr else 695, "Current sensor + and −: follow the markings on the CT.", 14); t(1020, 832 if ntr else 795, "The two ends are the same metering module.", 14); t(1020, 767 if ntr else 720, "Dot = joined, always at a terminal. No dot = not joined.", 14); t(1020, 789 if ntr else 745, "Fuse sizes and wiring method: confirm with the electrician.", 14); t(1020, 811 if ntr else 770, "Ground wire not shown. It runs straight through and is bonded.", 14)
+    t(1020, 745 if ntr else 695, "Current sensor + and −: follow the markings on the sensor.", 14); t(1020, 832 if ntr else 795, "The two ends are the same metering module.", 14); t(1020, 767 if ntr else 720, "Dot = joined, always at a terminal. No dot = not joined.", 14); t(1020, 789 if ntr else 745, "Fuse sizes and wiring method: confirm with the electrician.", 14); t(1020, 811 if ntr else 770, "Ground wire not shown. It runs straight through and is bonded.", 14)
     n = f"wiring-{240 if v240 else 120}v{'-neutral' if ntr else ''}.svg"; open(n, "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 860" width="1500" height="860" font-family="Helvetica, Arial, sans-serif">'+"\n".join(o)+"</svg>\n")
 for v in ((True,), (True, True), (False,)): draw(*v)

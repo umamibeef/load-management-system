@@ -93,7 +93,7 @@
 <text x="1200" y="515" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">FEEDBACK: COM</text>
 <text x="1200" y="545" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">FEEDBACK: FB</text>
 <circle cx="-20" cy="-20" r="6" fill="#c62828"/>
-<text x="1020" y="695" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Current sensor + and −: follow the markings on the CT.</text>
+<text x="1020" y="695" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Current sensor + and −: follow the markings on the sensor.</text>
 <text x="1020" y="795" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">The two ends are the same metering module.</text>
 <text x="1020" y="720" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Dot = joined, always at a terminal. No dot = not joined.</text>
 <text x="1020" y="745" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Fuse sizes and wiring method: confirm with the electrician.</text>
