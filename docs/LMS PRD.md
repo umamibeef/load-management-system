@@ -6,7 +6,7 @@ This document says what the Load Management System (LMS) must do and why. How it
 
 ## Purpose
 
-When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with solar panels, a battery and a SolarEdge inverter. In an outage the inverter powers the whole house, and it can only supply so much. A heat pump, a hot water tank, EV chargers and an induction range running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.
+When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with solar panels, a battery and an inverter. In an outage the inverter powers the whole house, and it can only supply so much. A heat pump, a hot water tank, EV chargers and an induction range running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.
 
 ![Five cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Cooking in an outage: the range is on, and the other large loads stay off. Grid back: the LMS turns the large loads on again one at a time](images/why.jpg)
 
@@ -20,7 +20,7 @@ What each part does when the grid fails and when it returns:
 
 | Element | Purpose |
 | --- | --- |
-| Shed signal | A dry contact from other equipment that says when to shed. Here, a SolarEdge Home Load Controller |
+| Shed signal | A dry contact from other equipment that says when to shed |
 | Base unit, LMS-B | Passes the shed signal on to the circuits, powers the remote units, keeps names and history |
 | 24 V supply | Powers everything on the low-voltage side |
 | Trunk cables | One to each remote unit, with 24 V and CAN |
@@ -143,11 +143,11 @@ The base unit does not decide when to shed. Other equipment decides, and tells i
 | G1 | The base unit must take its shed signal from a dry contact. Closed means that the circuits may be on, and open means shed | Any equipment with a relay can drive it. A broken wire then sheds, and so does a relay that lets go when it loses power |
 | G2 | The base unit must feed the contact from its own 24 V, with at least 10 mA, through an isolated input | Relay contacts need some current to stay clean. A wiring fault must not reach the processor |
 | G3 | When the contact opens, every circuit that follows the signal must be told to open within 0.2 seconds | The inverter carries those loads until they are off |
-| G4 | The contact must have been closed for 60 seconds without a break before any circuit is turned back on. The same wait applies after the base unit starts | Power can come and go when an outage begins or ends. The SolarEdge radio link can take up to a minute to connect |
+| G4 | The contact must have been closed for 60 seconds without a break before any circuit is turned back on. The same wait applies after the base unit starts | Power can come and go when an outage begins or ends. The equipment that drives the contact may also need time to start |
 | G5 | The state of the signal, and every change of it, must be shown and recorded | It tells a shed apart from a fault |
 | G6 | The wires to the contact must have line-rated insulation wherever they share an enclosure with line voltage | The source is powered from the line |
 
-**With a SolarEdge Home Load Controller** (SEM-DCS-N08-00, [data sheet](https://knowledge-center.solaredge.com/sites/kc/files/se-home-load-controller-datasheet-nam.pdf)):
+**Example: a SolarEdge Home Load Controller** (SEM-DCS-N08-00, [data sheet](https://knowledge-center.solaredge.com/sites/kc/files/se-home-load-controller-datasheet-nam.pdf)):
 
 - **Contact:** wire the signal to NO and COM of one of its two outputs. The contacts are potential-free and rated 8 A at 30 V DC.
 - **Set it as Nonessential,** which is SolarEdge's default. It then [switches off for the whole outage](https://knowledge-center.solaredge.com/sites/kc/files/se-smart-energy-configurations-and-operations-application-note-nam.pdf) and returns to its earlier state when the grid is back.
