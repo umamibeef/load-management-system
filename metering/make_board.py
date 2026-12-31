@@ -55,10 +55,10 @@ def rect(x, y, w, h, layer, line=0, fill=True): b = pcbnew.PCB_SHAPE(bd, pcbnew.
 def word(t, x, y, size=.9, rot=0, left=False, layer=pcbnew.F_SilkS):
     o = pcbnew.PCB_TEXT(bd); o.SetText(t); o.SetLayer(layer); o.SetTextSize(V(size, size)); o.SetTextThickness(mm(max(.15, size*.15)) if size > .8 else mm(.13)); o.SetTextAngleDegrees(rot); o.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
     o.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_CENTER); o.SetPosition(V(x, y)); o.SetMirrored(layer == pcbnew.B_SilkS); bd.Add(o)
-FX, FY, FW, FH = 37.1, 1.4, 16.4, 9.6      # the label is on the back, where there are no parts
+FX, FY, FW, FH = 37.7, 1.4, 15.8, 9      # the label is on the back, where there are no parts
 for x, y, w, h in ((FX-.2, FY-.2, FW+.4, .4), (FX-.2, FY+FH-.2, FW+.4, .4), (FX-.2, FY-.2, .4, FH+.4), (FX+FW-.2, FY-.2, .4, FH+.4)): b = rect(x, y, w, h, pcbnew.B_Cu); b.SetHasSolderMask(True); b.SetNet(bd.FindNet("GND"))
 bw = lambda t, x, y, z: word(t, FX+FW-x, y, z, left=True, layer=pcbnew.B_SilkS)
-bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("METERING MODULE", 1, FY+3.7, 1); bw("REV D  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.8, FW-2, 1.8, pcbnew.B_SilkS)
+bw("LOAD SHEDDER", 1, FY+1.8, 1); bw("METERING MODULE", 1, FY+3.7, 1); bw("REV D  CLASS 2", 1, FY+5.5, .9); [word(t, 26+9*k-(.6 if k == 2 else 0), 4.5, .9) for k, t in enumerate(("ON", "OUT", "FB"))]; rect(FX+1, FY+6.5, FW-2, 1.6, pcbnew.B_SilkS)
 # ---- tracks and the GND areas, which fill both sides
 NET = lambda n: next(k for k in (str(q) for q in bd.GetNetsByName()) if k.split("/")[-1] == n)
 # drawn by hand: the output transistor's cooling area on both sides, the two 24 V feeds, and the feedback wire
@@ -132,8 +132,11 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z.SetLocalClearance(mm(.25)); z.SetMinThickness(mm(.25)); z.SetThermalReliefGap(mm(.3)); z.SetThermalReliefSpokeWidth(mm(.4)); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); bd.Add(z)
 print(f"{len(taken)} of {len(F)} parts placed")
 pcbnew.SaveBoard(OUT, bd); bd = pcbnew.LoadBoard(OUT); isl = lambda m: [z.SetIslandRemovalMode(m) for z in bd.Zones() if not z.GetIsRuleArea()]; isl(pcbnew.ISLAND_REMOVAL_MODE_NEVER); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones())
-if "bare" not in sys.argv: sys.path.insert(0, "../hardware"); import join_ground; join_ground.join(bd)
+if "bare" not in sys.argv: sys.path.insert(0, "../hardware"); import join_ground; join_ground.join(bd, [pcbnew.BOX2I(V(FX-.3, FY-.3), V(FW+.6, FH+.6))])
 isl(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); pcbnew.ZONE_FILLER(bd).Fill(bd.Zones()); pcbnew.SaveBoard(OUT, bd)
+# KiCad gives bare copper shapes the net of whatever they touch, so its rule check cannot see a label frame that sits on a signal. This does
+frame = {d.GetNetname() for d in pcbnew.LoadBoard(OUT).GetDrawings() if d.IsOnCopperLayer()}
+if frame != {"GND"}: raise SystemExit(f"the label frame touches {frame-{'GND'}}")
 # black solder mask, white printing: the same layer stack as the controller, but 1.2 mm thick: the BC 17,8 case takes boards up to 1.5 mm
 s = open("../hardware/LS-RU-CTRL.kicad_pcb").read(); a = s.index("\t\t(stackup\n"); stack = s[a:s.index("\n\t\t)\n", a)+5].replace("(thickness 1.51)", "(thickness 1.11)")
 t = open(OUT).read(); open(OUT, "w").write(t.replace("\n\t(setup\n", "\n\t(setup\n" + stack, 1).replace("(thickness 1.6)", "(thickness 1.2)", 1) if "(stackup" not in t else t)
