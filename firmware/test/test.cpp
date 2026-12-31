@@ -741,6 +741,20 @@ TEST(t30, "requests over CAN read and change settings") {
   h.base.request(1, RQ_MODE, 0, 0, M_OFF);
   h.run(200);
   CHECK(!h.c[0].closed);
+  // Nothing sent over CAN may force a circuit on: not as a mode, and not as a setting
+  h.base.request(1, RQ_MODE, 0, 0, M_ON);
+  h.run(200);
+  CHECK(!h.base.answer.ok && h.box.mode[0] == M_OFF);
+  h.base.request(1, RQ_SET, C_MODE, 0, M_ON);
+  h.run(200);
+  CHECK(!h.base.answer.ok && h.box.mode[0] == M_OFF);
+  h.run(40000);
+  CHECK(!h.c[0].closed);
+  h.base.request(1, RQ_MODE, 0, 0, M_AUTO);
+  h.run(30000);
+  CHECK(h.box.mode[0] == M_AUTO && !h.c[0].closed);  // still in the rest time of 120 s set above
+  h.run(60000);
+  CHECK(h.c[0].closed);
 }
 
 TEST(t31, "metering chip frames match the data sheet") {

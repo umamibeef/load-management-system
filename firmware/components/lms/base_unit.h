@@ -40,7 +40,8 @@ class BaseUnit : public Component {
   std::string state(int b);
   std::string last_event();
   void set_name(int b, int c, const std::string &s);
-  void set_mode(int b, int c, const std::string &m);
+  bool kept_off(int b, int c);
+  void keep_off(int b, int c, bool off);
   void set_follow(int b, int c, bool f);
   bool follows(int b, int c);
   // 1 comes first. Sizes and the limit in watts, 0 = not entered

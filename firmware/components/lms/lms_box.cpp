@@ -344,7 +344,7 @@ void Box::hear_request_(const Frame &f) {
       clear_faults();
       break;
     case RQ_MODE:
-      ok = a < circuits() && v >= 0 && v <= 2;
+      ok = a < circuits() && (v == M_AUTO || v == M_OFF);  // only a person at the box may force a circuit on
       if (ok) {
         set_mode(a, (Mode) v);
       }

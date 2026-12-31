@@ -357,12 +357,14 @@ void BaseUnit::set_name(int b, int c, const std::string &s) {
   base_.rename(b, c, s.c_str());
 }
 
-void BaseUnit::set_mode(int b, int c, const std::string &m) {
+bool BaseUnit::kept_off(int b, int c) {
   GUARD;
-  base_.request(b, ls::RQ_MODE, (uint8_t) c, 0,
-                m == "automatic"    ? ls::M_AUTO
-                : m == "forced off" ? ls::M_OFF
-                                    : ls::M_ON);
+  return (BOX.modes >> (2 * at_(c)) & 3) == ls::M_OFF;
+}
+
+void BaseUnit::keep_off(int b, int c, bool off) {
+  GUARD;
+  base_.request(b, ls::RQ_MODE, (uint8_t) c, 0, off ? ls::M_OFF : ls::M_AUTO);
 }
 
 void BaseUnit::set_follow(int b, int c, bool f) {

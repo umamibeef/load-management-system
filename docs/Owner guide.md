@@ -69,7 +69,7 @@ If a breaker trips again after you reset it, leave it off and call the electrici
 
 ## The base unit's page
 
-The base unit has a page on your home network, `http://lms-base-unit.local`. Your installer gives you the name and password. It shows every circuit, and lets you change names, priorities, sizes, the outage limit and the time of the monthly test. Switching does not need the network: if Wi-Fi is down, only the page stops.
+The base unit has a page on your home network, `http://lms-base-unit.local`. Your installer gives you the name and password. It shows every circuit, and lets you change names, priorities, sizes, the outage limit and the time of the monthly test. It can keep a circuit off, but you can only force one on at the box. Switching does not need the network: if Wi-Fi is down, only the page stops.
 
 ## Once a month
 
@@ -142,7 +142,7 @@ Si un disjoncteur se déclenche encore après avoir été réarmé, laissez-le c
 
 ## La page de l'unité de base
 
-L'unité de base a une page sur votre réseau domestique, `http://lms-base-unit.local`. Votre installateur vous donne le nom d'utilisateur et le mot de passe. Elle montre chaque circuit et permet de changer les noms, les priorités, les puissances, la limite en cas de panne et l'heure du test mensuel. La commande des circuits ne dépend pas du réseau : sans Wi-Fi, seule la page s'arrête.
+L'unité de base a une page sur votre réseau domestique, `http://lms-base-unit.local`. Votre installateur vous donne le nom d'utilisateur et le mot de passe. Elle montre chaque circuit et permet de changer les noms, les priorités, les puissances, la limite en cas de panne et l'heure du test mensuel. Elle peut garder un circuit éteint, mais on ne peut en forcer un en marche qu'au boîtier. La commande des circuits ne dépend pas du réseau : sans Wi-Fi, seule la page s'arrête.
 
 ## Une fois par mois
 

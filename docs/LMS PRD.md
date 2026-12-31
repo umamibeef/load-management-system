@@ -185,6 +185,7 @@ SolarEdge does not say how quickly the contact opens after the grid fails, what 
 | B14 | Take back the permit of a circuit in automatic that has gone off by itself, and return it like the others: after 30 seconds, one at a time, by priority | After a power dip, circuits in different boxes would otherwise start together |
 | B15 | Sit in its own approved box, indoors, in air from 0 to 40 C, with its line-voltage parts apart from the 24 V side | It takes its power from the house wiring |
 | B16 | Take its power from a breaker that stays on in an outage, with a way to disconnect it and a ground connection | P4 needs it. Someone must be able to work on it safely |
+| B17 | Serve a page on the home network, behind a password, to set up the system and to see every circuit. Neither the page nor any other network command may force a circuit on | It has no screen of its own. A person who forces a load on must be at its box |
 
 ## Priority requirements
 
@@ -486,7 +487,7 @@ Every setting must be changeable at the remote unit and from the base unit, and 
 
 | Setting of each circuit | Range | At first | Notes |
 | --- | --- | --- | --- |
-| Mode | automatic, forced off, forced on | automatic | Forced on is never saved |
+| Mode | automatic, forced off, forced on | automatic | Forced on is never saved, and can only be chosen at the box |
 | Name | up to 20 characters | Circuit 0 to 15 | Kept by the base unit too |
 | Voltage | 120 or 240 V | 240 V | A change calls for a new wiring check |
 | Sensor rating | 5 to 200 A | 50 A | The same |

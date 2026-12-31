@@ -428,7 +428,7 @@ stateDiagram-v2
   ForcedOn --> Auto: tap, time limit or restart
 ```
 
-Forced off is saved and survives a restart. The base unit can also set any of the three. A passed wiring check puts the circuit back to automatic. Holding does nothing when "May force on" is set to no.
+Forced off is saved and survives a restart. The base unit can also set automatic or forced off. The box refuses forced on from it. A passed wiring check puts the circuit back to automatic. Holding does nothing when "May force on" is set to no.
 
 ### Wiring check of one circuit
 
