@@ -1,7 +1,7 @@
 # The base unit: shed signal in, permits out, web page and Home Assistant.
 #   cp secrets.example.yaml secrets.yaml   (fill it in)
 #   esphome run base-unit.yaml
-# The base unit's board is not designed yet. The three pins below are for a bench board.
+# Board: Waveshare ESP32-S3-POE-ETH-8DI-8DO. The shed contact goes to its input DI1.
 # Switching never uses the network. With Wi-Fi down, only the web page and the reports stop.
 packages:
   common: !include common.yaml
@@ -26,15 +26,17 @@ packages:
   b4c1: !include { file: base-circuit.yaml, vars: { b: "4", c: "1" } }
   b4c2: !include { file: base-circuit.yaml, vars: { b: "4", c: "2" } }
   b4c3: !include { file: base-circuit.yaml, vars: { b: "4", c: "3" } }
+esp32:
+  flash_size: 16MB
 esphome:
   name: ls-base-unit
   project: { name: load_shedder.base_unit, version: "0.1.0" }
 load_shedder:
   role: base_unit
   id: base
-  tx_pin: GPIO12
-  rx_pin: GPIO13
-  shed_pin: GPIO10   # low = contact closed = circuits may be on
+  tx_pin: GPIO2
+  rx_pin: GPIO3
+  shed_pin: GPIO4    # DI1. Low = contact closed = circuits may be on
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password

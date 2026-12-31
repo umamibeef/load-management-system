@@ -79,7 +79,7 @@ TEST(t22, "the wiring check finds each mistake") {
 }
 TEST(t23, "every setting changes from the menu, keeps to its limits, and is saved") {
   NEW; ready(h); const char *G[] = {"Display", "Buttons", "Switching", "Warnings", "Network"}; int seen = 0;
-  static const uint8_t K[5][8] = {{K_SHOW, K_LIGHT, K_HOME, K_SCROLL, K_RGB}, {K_HOLD, K_FORCE_MAX}, {K_PERMIT, K_REST, K_CONTACT, K_TEST_DAYS}, {K_LOW24, K_COLD, K_HOT, K_TEMP_ADJ}, {K_REPORT}}; const int N[] = {5, 2, 4, 4, 1};
+  static const uint8_t K[5][8] = {{K_SHOW, K_CYCLE, K_CYCLE_S, K_LIGHT, K_HOME, K_SCROLL, K_RGB}, {K_HOLD, K_FORCE_MAX}, {K_PERMIT, K_REST, K_CONTACT, K_TEST_DAYS}, {K_LOW24, K_COLD, K_HOT, K_TEMP_ADJ}, {K_REPORT}}; const int N[] = {7, 2, 4, 4, 1};
   for (int g = 0; g < 5; g++) for (int i = 0; i < N[g]; i++) {
     int k = K[g][i]; const Def &d = BOX_DEF[k]; for (int dir = 0; dir < 2; dir++) { h.menu(); pick(h, "Settings"); pick(h, G[g]); pick(h, d.name); h.press(dir, 25000); h.press(2); int32_t want = dir ? d.lo : d.hi; if (h.box.set[k] != want) printf("  %s: %d, expected %d\n", d.name, h.box.set[k], want); CHECK(h.box.set[k] == want); for (int b = 0; b < 4 && !h.ui.home(); b++) h.press(3, 900); if (k == K_HOME) h.box.set[k] = 60; if (k == K_LIGHT) h.box.set[k] = 0; }
     h.box.set[k] = d.def; seen++;
@@ -173,6 +173,14 @@ TEST(t45, "the base unit's history pages: newest first, older, newer, and from a
     int32_t top = num(0), second = -1; for (;;) { for (int i = 0; i < p.n; i++) { CHECK(num(i) == want); want--; if (want % 5 == 4) want--; seen++; } if (++pages == 2 && p.n) second = num(0); if (p.last) break; p.older(); go(); } CHECK(total > 400 ? seen > 300 : seen == total - total / 5);
     while (!p.first) { p.newer(); go(); } CHECK(num(0) == top && p.n == (seen < 10 ? seen : 10)); if (second >= 0) { p.older(); go(); CHECK(num(0) == second); }
     p.energy = true; p.open(log, places, UINT32_MAX); go(); for (int i = 0; i < p.n; i++) CHECK(num(i) % 5 == 4); p.energy = false; if (total == 95) { p.open(log, places, 10); go(); CHECK(num(0) == 43); }
+  }
+}
+TEST(t46, "home takes turns with the big total and the graph, and a press never switches unseen") {
+  for (int n = 1; n <= 4; n++) for (int k = 0; k < 4; k++) {
+    NEW; h.box.set[K_CIRCUITS] = n; h.fitted = n; for (auto &c : h.box.cset) c[C_CHECKED] = 1; h.box.set[K_CYCLE] = k; h.box.set[K_CYCLE_S] = 5; h.run(6000); h.base.accept(1); h.run(120000); CHECK(on(h) == n);
+    bool seen[3] = {}; for (int i = 0; i < 400; i++) h.run(50), h.ui.draw(), seen[Probe::view(h.ui)] = true; CHECK(seen[0] && seen[1] == !!(k & 1) && seen[2] == !!(k & 2));
+    if (k) { for (int i = 0; i < 400 && !Probe::view(h.ui); i++) h.run(50); h.press(0); CHECK(on(h) == n && h.box.mode[0] == M_AUTO && !Probe::view(h.ui)); h.press(0); CHECK(on(h) == n - 1); h.press(0); h.run(2000); for (int i = 0; i < 100; i++) h.run(100), CHECK(!Probe::view(h.ui)); }
+    if (k == 3) { h.run(60000); h.c[0].welded = true; h.base.contact = false; h.run(3000); for (int i = 0; i < 300; i++) h.run(100), CHECK(!Probe::view(h.ui)); CHECK(soon(h, "STUCK ON") || soon(h, "On, should be off")); }
   }
 }
 TEST(t40, "names the display cannot draw are made plain") {

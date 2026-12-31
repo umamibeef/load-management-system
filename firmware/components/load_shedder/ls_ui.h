@@ -32,6 +32,10 @@ class Ui {
   void finish_text();
   void home_();
   void splash_page_();
+  int view_() const;                                               // what home shows now: 0 the circuits, 1 the big total, 2 the graph
+  void one_(); void graph_(int k, const char *name);
+  void wide_bar_(int row, int32_t v, int32_t full);                // a bar and percent, the whole line
+  void line_(int c);
   char icon_(int c) const;                                         // the symbol for what circuit c is doing
   void bar_(int row, int x, int cells, int32_t v, int32_t full);
   void big_(int row, int x, const Txt &t);                         // digits two lines high
@@ -44,7 +48,7 @@ class Ui {
   bool ed_circ_ = false; int ed_ch_ = 0, ed_key_ = 0; int32_t val_ = 0;
   uint8_t tx_what_ = 0; int tx_ch_ = 0, tx_max_ = 20, pos_ = 0; bool digits_ = false; char buf_[NAME + 1] = {0};
   static constexpr int PAST = 20, PAST_S = 180;      // the graph: 20 columns of 3 minutes
-  int16_t past_[CH + 1][PAST] = {}; int32_t sum_[CH + 1] = {}; int taken_ = 0; uint32_t took_at_ = 0; bool splash_ = true;      // tens of watts. Row 4: all circuits
+  int16_t past_[CH + 1][PAST] = {}; int32_t sum_[CH + 1] = {}; int taken_ = 0; bool calm_ = false; uint32_t calm_at_ = 0; uint32_t took_at_ = 0; bool splash_ = true;      // tens of watts. Row 4: all circuits
   Act act_ = A_NONE; int act_ch_ = 0; char q_[3][21] = {}; int32_t cal_v_ = 0, cal_a_ = 0; char msg_[21] = {};
 };
 }  // namespace ls

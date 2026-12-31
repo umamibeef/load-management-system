@@ -167,7 +167,7 @@ void Box::tick(uint32_t ms) {
   if (!all_off || !run) idle_ = now;
   else if (now - idle_ > 60000 && now - tested_ > 86400000u) tested_ = now, start_test();      // all off anyway: once a day at most
   if (now - test_at > (uint32_t) set[K_TEST_DAYS] * 86400000u) overdue_ = true;
-  fault(F_TEST, 0, stage_ == S_RUN && overdue_);
+  fault(F_OVERDUE, 0, stage_ == S_RUN && overdue_);
   // ---- wiring check
   if (check != CK_NONE && check != CK_DONE) {
     int c = check_ch; uint32_t t = now - check_at_; auto bad = [&](const char *m) { check_msg = m; check_ok = false; check = CK_DONE; fault(F_CHECK, c, true); };
@@ -218,7 +218,7 @@ void Box::report() {
 }
 }  // namespace ls
 namespace ls {
-static constexpr uint8_t LAYOUT = 1;      // raise it when the list below changes. An older layout reads as lost settings
+static constexpr uint8_t LAYOUT = 2;      // raise it when the list below changes. An older layout reads as lost settings
 int Box::save(uint8_t *d) const {
   int n = 0; auto w = [&](int32_t v) { put32(d + n, v); n += 4; };
   d[n++] = LAYOUT; d[n++] = number;

@@ -8,7 +8,7 @@ using namespace ls;
 alignas(16) static unsigned char mem[sizeof(House)]; static House &h = *reinterpret_cast<House *>(mem); static char text[21];
 #define OUT extern "C" __attribute__((visibility("default")))
 OUT void init(int set_up_) {
-  new (mem) House(); set_up(h, set_up_);
+  new (mem) House(); set_up(h, set_up_); if (set_up_ && set_up_ < 4) { h.box.set[K_CIRCUITS] = h.fitted = set_up_; h.reboot(); h.run(120000); }
 }
 OUT void run(int ms) { h.run((uint32_t) ms); }
 OUT void button(int i, int down) { h.button[i] = down; }
@@ -29,7 +29,7 @@ OUT int get(int what, int i) {
     case 0: return h.ui.light; case 1: return h.box.out.r << 16 | h.box.out.g << 8 | h.box.out.b; case 2: return h.c[i].closed; case 3: return h.box.out.cmd[i]; case 4: return h.rail; case 5: return h.base.shed; case 6: return h.base.shed ? -1 : h.base.wait_left();
     case 7: return h.base.box[0].accepted; case 8: return h.base.box[0].known; case 9: return h.box.fault_count(); case 10: return h.base.permits >> i & 1; case 11: return h.c[i].load_w; case 12: return h.base.box[0].m[i].ok ? h.base.box[0].m[i].w : -99999; case 13: return (int) (h.t / 1000); case 14: return h.box.locked; case 15: return h.base.box[0].online; case 16: return (int) ((h.t - h.base_t0) % 4000);
   }
-  if (what == 17) return h.base.contact; if (what == 18) return h.cable; if (what == 19) return h.door.plugged; if (what == 20) return h.stalled; if (what == 21) return h.trunk_mv; if (what == 22) return h.temp; if (what == 23) { const Circuit &c = h.c[i]; return c.welded ? 1 : c.coil_open ? 2 : c.relay_short ? 3 : c.meter_dead ? 4 : c.reversed ? 5 : c.output_stuck ? 6 : c.load_off ? 7 : 0; }
+  if (what == 17) return h.base.contact; if (what == 18) return h.cable; if (what == 19) return h.door.plugged; if (what == 20) return h.stalled; if (what == 21) return h.trunk_mv; if (what == 22) return h.temp; if (what == 24) return h.box.circuits(); if (what == 23) { const Circuit &c = h.c[i]; return c.welded ? 1 : c.coil_open ? 2 : c.relay_short ? 3 : c.meter_dead ? 4 : c.reversed ? 5 : c.output_stuck ? 6 : c.load_off ? 7 : 0; }
   return 0;
 }
 OUT void set(int what, int i, int v) {

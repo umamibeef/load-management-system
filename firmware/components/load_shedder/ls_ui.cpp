@@ -5,7 +5,7 @@ static constexpr Def CAL_V = {"Volts on meter", "V", 1000, 2600, 1, 2400, F_TENT
 // Settings by group. The groups are what the menu shows
 struct Group { const char *name; int n; uint8_t key[8]; };
 static constexpr Group GROUPS[] = {
-  {"Display", 5, {K_SHOW, K_LIGHT, K_HOME, K_SCROLL, K_RGB}}, {"Buttons", 3, {K_HOLD, K_FORCE_MAX, K_CODE}},
+  {"Display", 7, {K_SHOW, K_CYCLE, K_CYCLE_S, K_LIGHT, K_HOME, K_SCROLL, K_RGB}}, {"Buttons", 3, {K_HOLD, K_FORCE_MAX, K_CODE}},
   {"Switching", 4, {K_PERMIT, K_REST, K_CONTACT, K_TEST_DAYS}}, {"Warnings", 4, {K_LOW24, K_COLD, K_HOT, K_TEMP_ADJ}}, {"Network", 1, {K_REPORT}},
 };
 static const char *const WHY[] = {"On", "Forced on", "Forced off", "Shed", "Waiting", "No permit", "Not set up", "Shorted, retrying"};
@@ -14,6 +14,7 @@ static Txt age(uint32_t s) { return s >= 86400 ? Txt().d((int32_t) (s / 86400)).
 static int32_t round_(int32_t v, int32_t by) { return (v + (v < 0 ? -by / 2 : by / 2)) / by; }
 static Txt watts(int32_t dw) { int32_t w = round_(dw, 10); Txt t; return w > 9999 || w < -999 ? t.d(round_(w, 100), 1).s("kW") : t.d(w).c('W'); }
 static Txt watts5(int32_t dw) { int32_t w = round_(dw, 10); Txt t; return w > 9999 || w < -999 ? t.d(round_(w, 100), 1).c('k') : t.d(w).c('W'); }      // at most 5 places up to 99 kW
+static Txt big_kw(int32_t dw) { return dw > -100000 && dw < 99950 ? Txt().d(round_(dw, 100), 2) : Txt().d(clampi(round_(dw, 1000), -999, 999), 1); }
 static Txt kwh(uint64_t e) { return Txt().d((int32_t) (e / 360000000u), 2).s(" kWh"); }
 
 void Ui::back() {
@@ -25,7 +26,7 @@ void Ui::tick(uint32_t now, const bool d[CH]) {
   for (int i = 0; i < CH; i++) {      // 25 ms without a change before a press or a release counts
     if (d[i] != raw_[i]) raw_[i] = d[i], since_[i] = now;
     bool was = down_[i]; if (now - since_[i] >= 25) down_[i] = raw_[i];
-    if (down_[i] && !was) { down_at_[i] = now; done_[i] = false; if (!light || splash_) dark_press_ = true; splash_ = false; light = true; last_ = now; rep_ = 0; }      // the first press in the dark only turns the light on
+    if (down_[i] && !was) { down_at_[i] = now; done_[i] = false; if (!light || splash_ || (depth_ == 0 && view_())) dark_press_ = true; splash_ = false; light = true; last_ = now; rep_ = 0; }      // the first press in the dark only turns the light on, and with another view on the glass it only brings the circuits back
     any |= down_[i]; n += down_[i];
   }
   if (n >= 2) { if (!chord_) both_ = now; chord_ = true; }
@@ -47,6 +48,9 @@ void Ui::tick(uint32_t now, const bool d[CH]) {
   if (depth_ && st_[depth_].p != P_CHECK && now - last_ > (uint32_t) b_.set[K_HOME] * 1000) depth_ = 0, unlocked_ = false;
   if (b_.set[K_LIGHT] && now - last_ > (uint32_t) b_.set[K_LIGHT] * 60000 && b_.check == CK_NONE) light = false;
   if (msg_[0] && now - msg_at_ > 2500) msg_[0] = 0;
+  bool calm = depth_ == 0 && !any && now - last_ > 5000 && now > 8000 && !msg_[0] && b_.check == CK_NONE && !b_.testing && b_.accepted() && !b_.fault_count();      // a fault, a message or a finger keeps the circuits on the glass
+  for (int c = 0; calm && c < b_.circuits(); c++) { const Why w = b_.why(c); calm = w == W_ON || w == W_FORCED_ON || w == W_FORCED_OFF || w == W_SHED; }
+  if (calm && !calm_) calm_at_ = now; calm_ = calm;
 }
 void Ui::hold(int k) {
   if (k >= b_.circuits()) return;
@@ -58,7 +62,7 @@ bool Ui::list_page() const { switch (st_[depth_].p) { case P_MENU: case P_LIVE: 
 int Ui::items() const {
   const Level &l = st_[depth_];
   switch (l.p) {
-    case P_MENU: return 6; case P_LIVE: return b_.circuits() ? b_.circuits() + 2 : 1; case P_FAULTS: return b_.fault_count() + 2; case P_CIRCUITS: case P_CHECK_PICK: return b_.circuits();
+    case P_MENU: return 6; case P_LIVE: return b_.circuits() + (b_.circuits() > 1 ? 2 : 1); case P_FAULTS: return b_.fault_count() + 2; case P_CIRCUITS: case P_CHECK_PICK: return b_.circuits();
     case P_CIRCUIT: return 10; case P_CAL: return 3; case P_SETTINGS: return 5; case P_GROUP: return GROUPS[l.a].n; case P_SETUP: return 7; default: return 0;
   }
 }
@@ -67,7 +71,7 @@ Txt Ui::item(int i, bool &open) const {
   auto setting = [&](const Def &d, int32_t v) { open = false; Txt s = show_value(d, v); return t.s(d.name).pad(19 - s.n).s(s.b); };
   switch (l.p) {
     case P_MENU: { static const char *const M[] = {"Live readings", "Faults", "Circuits", "Settings", "Set up the box", "Help"}; static const uint8_t G[] = {I_CHART, I_WARN, I_PLUG, I_GEAR, I_HOUSE, I_SMILE}; t.c(icon(G[i])).c(' ').s(M[i]); if (i == 1) t.s(" (").d(b_.fault_count()).c(')'); return t; }
-    case P_LIVE: return i < b_.circuits() ? t.s(b_.name[i], 18) : t.s(i == b_.circuits() && i ? "All circuits" : "The box");
+    case P_LIVE: return i < b_.circuits() ? t.s(b_.name[i], 18) : t.s(i == b_.circuits() && i > 1 ? "All circuits" : "The box");
     case P_FAULTS: if (i < b_.fault_count()) { active(i, f, c); return t.s(FAULT_TEXT[f].brief).s(FAULT_TEXT[f].ch ? " " : "").s(FAULT_TEXT[f].ch ? b_.name[c] : "", 6); } return t.s(i == b_.fault_count() ? "History" : "Clear");
     case P_CIRCUITS: case P_CHECK_PICK: t.s(b_.name[i], 14); if (l.p == P_CHECK_PICK) t.pad(16).c(icon(b_.cset[i][C_CHECKED] ? I_CHECK : I_CROSS)); return t;
     case P_CIRCUIT: { static const uint8_t K[] = {C_MODE, 255, C_FORCE, C_VOLTS, C_SENSOR, C_BREAKER, C_REVERSE}; if (i == 0) { open = false; return t.s("Mode").pad(b_.mode[l.a] == M_AUTO ? 10 : 9).s(b_.mode[l.a] == M_AUTO ? "automatic" : b_.mode[l.a] == M_OFF ? "forced off" : " forced on"); } if (i == 1) return t.s("Name"); if (i < 7) return setting(CIRC_DEF[K[i]], b_.cset[l.a][K[i]]); static const char *const M[] = {"Check wiring", "Calibrate meter", "Zero the kWh"}; return t.s(M[i - 7]); }
@@ -85,7 +89,7 @@ void Ui::pick(int i) {
   Level &l = st_[depth_]; int f, c;
   switch (l.p) {
     case P_MENU: { static const Page P[] = {P_LIVE, P_FAULTS, P_CIRCUITS, P_SETTINGS, P_SETUP, P_HELP}; if (i == 2 && !b_.circuits()) note("No circuits yet", "See Set up the box"); else go(P[i]); break; }
-    case P_LIVE: if (i < b_.circuits()) go(P_LIVE_C, (uint8_t) i); else go(i == b_.circuits() && i ? P_TOTAL : P_LIVE_BOX); break;
+    case P_LIVE: if (i < b_.circuits()) go(P_LIVE_C, (uint8_t) i); else go(i == b_.circuits() && i > 1 ? P_TOTAL : P_LIVE_BOX); break;
     case P_FAULTS: if (i < b_.fault_count()) { active(i, f, c); go(P_FAULT, (uint8_t) (f << 2 | c)); } else if (i == b_.fault_count()) go(P_LOG); else ask(A_CLEAR, "Clear the faults", "that have ended?"); break;
     case P_CIRCUITS: go(P_CIRCUIT, (uint8_t) i); break;
     case P_CHECK_PICK: act_ch_ = i; ask(A_CHECK, b_.name[i], "will turn on. Others", "turn off. OK?"); break;
@@ -166,9 +170,7 @@ void Ui::bar_(int r, int x, int cells, int32_t v, int32_t full) {
   for (int i = 0; i < cells; i++, px -= 5) { char t[2] = {px <= 0 ? '_' : icon(BAR1 + (px > 5 ? 5 : px) - 1), 0}; scr.put(r, x + i, t); }
 }
 void Ui::big_(int r, int x, const Txt &t) {
-  constexpr uint8_t _ = 254, F = 255; static constexpr uint8_t D[10][6] = {
-    {BIG_LT, BIG_T, BIG_RT, BIG_LL, BIG_B, BIG_LR}, {BIG_T, BIG_RT, _, BIG_B, F, BIG_B}, {BIG_TB, BIG_TB, BIG_RT, BIG_LL, BIG_BB, BIG_BB}, {BIG_TB, BIG_TB, BIG_RT, BIG_BB, BIG_BB, BIG_LR}, {BIG_LL, BIG_B, BIG_RT, _, _, F},
-    {F, BIG_TB, BIG_TB, BIG_BB, BIG_BB, BIG_LR}, {BIG_LT, BIG_TB, BIG_TB, BIG_LL, BIG_BB, BIG_LR}, {BIG_T, BIG_T, BIG_RT, _, _, F}, {BIG_LT, BIG_TB, BIG_RT, BIG_LL, BIG_BB, BIG_LR}, {BIG_LT, BIG_TB, BIG_RT, BIG_B, BIG_B, BIG_LR}};
+  constexpr uint8_t _ = 254, F = 255, T = BIG_T, B = BIG_B, M = BIG_TB; static constexpr uint8_t D[10][6] = {{F, T, F, F, B, F}, {T, F, _, B, F, B}, {M, M, F, F, B, B}, {M, M, F, B, B, F}, {F, B, F, _, _, F}, {F, M, M, B, B, F}, {F, M, M, F, B, F}, {T, T, F, _, _, F}, {F, M, F, F, B, F}, {F, M, F, B, B, F}};
   for (const char *c = t.b; *c; c++) {
     if (*c == '.') { scr.put(r + 1, x++, "."); continue; } if (*c == '-') { scr.put(r, x++, "_"); continue; }
     for (int i = 0; i < 6; i++) { uint8_t g = D[*c - '0'][i]; char s[2] = {g == _ ? ' ' : g == F ? SOLID : icon(g), 0}; scr.put(r + i / 3, x + i % 3, s); } x += c[1] == '.' ? 3 : 4;
@@ -191,6 +193,43 @@ void Ui::splash_page_() {
   auto middle = [&](int r, const Txt &t) { scr.put(r, (COLS - t.n) / 2, t); }; middle(0, Txt().c(icon(I_BOLT)).s(" LOAD SHEDDER ").c(icon(I_BOLT)));
   Txt n; n.s(b_.name[CH], 16); if (b_.number) n.s(" #").d(b_.number); middle(1, n); bar_(2, 0, COLS, (int32_t) now_, 2300); middle(3, Txt().s("firmware ").s(version));
 }
+void Ui::graph_(int k, const char *name) {      // the last hour, two lines high
+  int32_t top = 1; for (int16_t p : past_[k]) if (p > top) top = p;
+  scr.put(0, 0, Txt().s(name, 7).s(" 1h")); scr.right(0, Txt().s("max ").s(top > 99 ? Txt().d(round_(top, 10), 1).c('k').b : Txt().d(top > 1 ? top * 10 : 0).c('W').b));
+  for (int i = 0; i < PAST; i++) for (int h = past_[k][i] <= 0 ? 0 : clampi((past_[k][i] * 16 + top - 1) / top, 1, 16), r = 2; r > 0 && h > 0; r--, h -= 8) { char t[2] = {h >= 8 ? SOLID : icon(UP1 + h - 1), 0}; scr.put(r, i, t); }
+}
+void Ui::line_(int c) {      // one circuit on its own line
+  const uint32_t t = now_ / 2000;
+  const char *nm = b_.name[c]; int l = len(nm), off = 0; if (l > 8 && b_.set[K_SCROLL]) { int span = l - 8 + 6, p = (int) (now_ / 400) % span; off = clampi(p - 3, 0, l - 8); }
+  scr.put(c, 0, Txt().c(icon_(c)).s(nm + off, 8)); int f = b_.first_fault(c);
+  if (f >= 0 && t & 1) { scr.put(c, 10, FAULT_TEXT[f].brief); return; }
+  Why w = b_.why(c); static const char *const S[] = {"ON", "F-ON", "F-OFF", "SHED", "WAIT", "BASE?", "SETUP", "SHORT"}; bool lost = !b_.permit_ok() && w == W_NO_PERMIT;
+  if (w == W_ON && b_.present(c)) bar_(c, 10, 4, b_.in.rd[c].ma, b_.cset[c][C_BREAKER] * 1000);      // full = the breaker's rating
+  else scr.put(c, 10, lost ? "BASE?" : w == W_NO_PERMIT ? "NEW" : S[w]);
+  const Reading &r = b_.in.rd[c]; Txt v; int show = b_.set[K_SHOW]; if (show == 3) show = t >> 1 & 1;
+  if (w == W_REST) v.d(b_.rest_left(c)).c('s'); else if (!b_.present(c)) v.s("--"); else if (show == 0) v = watts5(r.dw); else if (show == 1) v.d(round_(r.ma, 100), 1).c('A'); else v.d(round_(r.dv, 10)).c('V');
+  if (v.n > 4 && scr.c[c][14] != ' ' && scr.c[c][10] != '_' && !is_glyph(scr.c[c][10])) v = show == 0 ? Txt().d(round_(r.dw, 1000), 1).c('k') : Txt();      // a five-letter word leaves four places
+  scr.right(c, v);
+}
+void Ui::wide_bar_(int r, int32_t v, int32_t full) { bar_(r, 0, 15, v, full); scr.right(r, Txt().d(full > 0 ? clampi((int32_t) ((int64_t) v * 100 / full), 0, 999) : 0).c('%')); }
+int Ui::view_() const {
+  const int k = b_.set[K_CYCLE]; if (!k || !calm_ || !b_.circuits() || splash_) return 0;
+  const uint32_t turn = (now_ - calm_at_) / ((uint32_t) b_.set[K_CYCLE_S] * 1000); return k == 3 ? (int) (turn % 3) : turn & 1 ? k : 0;
+}
+void Ui::one_() {      // a box with one circuit gives it the whole screen
+  const Reading &r = b_.in.rd[0]; const Why w = b_.why(0); const bool lost = !b_.permit_ok() && w == W_NO_PERMIT, ok = b_.present(0); const int f = b_.first_fault(0); const uint32_t t = now_ / 2000;
+  static const char *const S[] = {"ON", "F-ON", "F-OFF", "SHED", "WAIT", "BASE?", "SETUP", "SHORT"};
+  static const char *const SAY[][2] = {{"", ""}, {"", ""}, {"Forced off here", "Tap for automatic"}, {"Off to save power", "Comes back by itself"}, {"", ""}, {"No word from base", "Check trunk cable"}, {"Not set up yet", "See menu: wiring"}, {"Relay wire shorted", "Retries each minute"}, {"Waits for a yes", "at the base unit"}, {"No reading, but the", "circuit still works"}};
+  const char *st = lost ? "BASE?" : w == W_NO_PERMIT ? "NEW" : S[w]; scr.put(0, 0, Txt().c(icon_(0)).c(' ').s(b_.name[0], 17 - len(st))); scr.right(0, st);
+  const bool on = w == W_ON || w == W_FORCED_ON;
+  if (f >= 0 && t & 1) { scr.put(1, 0, FAULT_TEXT[f].full); scr.put(2, 0, FAULT_TEXT[f].tip); }
+  else if (w == W_REST) { big_(1, 1, Txt().d(b_.rest_left(0))); scr.right(1, "seconds"); scr.right(2, "until on"); }
+  else if (on && ok) {
+    int show = b_.set[K_SHOW]; if (show == 3) show = t >> 1 & 1; const Txt a = Txt().d(round_(r.ma, 100), 1).c('A'), v = Txt().d(round_(r.dv, 10)).c('V');
+    big_(1, 0, show == 0 ? big_kw(r.dw) : show == 1 ? Txt().d(round_(r.ma, 100), 1) : Txt().d(round_(r.dv, 10))); scr.put(2, 12, show == 0 ? "kW" : show == 1 ? "A" : "V"); scr.right(1, show == 2 ? watts5(r.dw) : v); scr.right(2, show == 1 ? watts5(r.dw) : a);
+  } else { const auto &q = SAY[on ? 9 : lost ? W_NO_PERMIT : w == W_NO_PERMIT ? 8 : w]; scr.put(1, 0, q[0]); scr.put(2, 0, q[1]); }
+  if (w == W_REST) wide_bar_(3, b_.set[K_REST] - b_.rest_left(0), b_.set[K_REST]); else if (ok) wide_bar_(3, r.ma, b_.cset[0][C_BREAKER] * 1000);
+}
 void Ui::home_() {
   if (splash_) return splash_page_();
   const uint32_t t = now_ / 2000; const int n = b_.circuits();
@@ -199,21 +238,17 @@ void Ui::home_() {
     scr.put(0, 0, "New box, not set up"); scr.put(1, 0, Txt().s("Modules found: ").d(m)); for (int i = 0; i < FAULTS; i++) if (i != F_MODULES && !FAULT_TEXT[i].ch && b_.active[i][0]) { scr.put(2, 0, FAULT_TEXT[i].full); break; }
     if (m && b_.in.scanned) scr.right(3, "Set up"); else scr.put(3, 0, "Clip in the modules"); return;
   }
-  for (int c = 0; c < n; c++) {
-    const char *nm = b_.name[c]; int l = len(nm), off = 0; if (l > 8 && b_.set[K_SCROLL]) { int span = l - 8 + 6, p = (int) (now_ / 400) % span; off = clampi(p - 3, 0, l - 8); }
-    scr.put(c, 0, Txt().c(icon_(c)).s(nm + off, 8)); int f = b_.first_fault(c);
-    if (f >= 0 && t & 1) { scr.put(c, 10, FAULT_TEXT[f].brief); continue; }
-    Why w = b_.why(c); static const char *const S[] = {"ON", "F-ON", "F-OFF", "SHED", "WAIT", "BASE?", "SETUP", "SHORT"}; bool lost = !b_.permit_ok() && w == W_NO_PERMIT;
-    if (w == W_ON && b_.present(c)) bar_(c, 10, 4, b_.in.rd[c].ma, b_.cset[c][C_BREAKER] * 1000);      // full = the breaker's rating
-    else scr.put(c, 10, lost ? "BASE?" : w == W_NO_PERMIT ? "NEW" : S[w]);
-    const Reading &r = b_.in.rd[c]; Txt v; int show = b_.set[K_SHOW]; if (show == 3) show = t >> 1 & 1;
-    if (w == W_REST) v.d(b_.rest_left(c)).c('s'); else if (!b_.present(c)) v.s("--"); else if (show == 0) v = watts5(r.dw); else if (show == 1) v.d(round_(r.ma, 100), 1).c('A'); else v.d(round_(r.dv, 10)).c('V');
-    scr.right(c, v);
+  if (const int view = view_()) {
+    if (view == 2) { graph_(CH, n > 1 ? "All" : b_.name[0]); scr.put(3, 0, "1h ago"); scr.right(3, Txt().s("now ").s(watts5(total_()).b)); return; }
+    scr.put(0, 0, Txt().c(icon(I_HOUSE)).c(' ').s(n > 1 ? "All circuits" : b_.name[0], 16)); big_(1, 2, big_kw(total_())); scr.put(2, 16, "kW"); wide_bar_(3, total_() / 10, limit_() / 10); return;
   }
+  if (n == 1) one_(); else for (int c = 0; c < n; c++) line_(c);
   Txt m; int f = -1; for (int i = 0; i < FAULTS && f < 0; i++) if (!FAULT_TEXT[i].ch && b_.active[i][0]) f = i;      // a fault of the whole box takes the bottom line one time in three, or an empty line
-  if (msg_[0]) m.s(msg_); else if (now_ < 5000) m.s(b_.name[CH], 16).s(" #").d(b_.number); else if (b_.check != CK_NONE) m.s("Wiring check running"); else if (b_.testing) m.s("Testing master sw."); else if (f >= 0) m.c(icon(I_WARN)).s(len(FAULT_TEXT[f].full) > 18 ? "" : " ").s(FAULT_TEXT[f].full); else if (!b_.number) m.c(icon(I_WARN)).s(" No box number yet"); else if (!b_.accepted()) m.c(icon(I_WARN)).s(" Accept box at base"); else if (n < 4) { if (b_.permit_flags & FL_SIGNAL) m.c(icon(I_SHED)).s(" Shedding now"); else if (b_.permit_flags & FL_WAITING) m.c(icon(now_ / 1000 & 1 ? I_SAND2 : I_SAND1)).s(" Back on in ").d(b_.permit_wait).c('s'); }
+  if (n == 1 && f == F_PERMIT) f = -1;      // one circuit: its own lines say this already
+  if (msg_[0]) m.s(msg_); else if (now_ < 5000) m.s(b_.name[CH], 16).s(" #").d(b_.number); else if (b_.check != CK_NONE) m.s("Wiring check running"); else if (b_.testing) m.s("Testing master sw."); else if (f >= 0) m.c(icon(I_WARN)).s(len(FAULT_TEXT[f].full) > 18 ? "" : " ").s(FAULT_TEXT[f].full); else if (!b_.number) m.c(icon(I_WARN)).s(" No box number yet"); else if (!b_.accepted()) m.c(icon(I_WARN)).s(" Accept box at base"); else if (n < 4) { if (b_.permit_flags & FL_SIGNAL && n > 1) m.c(icon(I_SHED)).s(" Shedding now"); else if (b_.permit_flags & FL_WAITING) m.c(icon(now_ / 1000 & 1 ? I_SAND2 : I_SAND1)).s(" Back on in ").d(b_.permit_wait).c('s'); }
   if (m.n && (n < 4 || msg_[0] || now_ < 5000 || t % 3 == 2)) scr.blank(3), scr.put(3, 0, m);
-  else if (n > 1 && n < 4) { scr.put(3, 0, Txt().c(icon(I_HOUSE)).s("Together")); bar_(3, 10, 4, total_(), limit_()); scr.right(3, watts5(total_())); }
+  else if (n == 2) { big_(2, 0, big_kw(total_())); scr.right(2, "together"); scr.put(3, 13, "kW"); scr.right(3, Txt().d(limit_() > 0 ? clampi((int32_t) ((int64_t) total_() * 100 / limit_()), 0, 999) : 0).c('%')); }
+  if (n == 3 || (n == 2 && m.n)) if (const int r = n == 3 ? 3 : 2; r == 2 || !m.n) { scr.put(r, 0, Txt().c(icon(I_HOUSE)).s("Together")); bar_(r, 10, 4, total_() / 10, limit_() / 10); scr.right(r, watts5(total_())); }
 }
 void Ui::draw() {
   scr.clear(); const Level &l = st_[depth_]; int f, c = l.a;
@@ -223,20 +258,15 @@ void Ui::draw() {
     for (int i = 0; i < 3 && top + i < n; i++) { bool open; Txt t = item(top + i, open); scr.put(i, 0, t); if (open) scr.right(i, Txt().c(ARROW)); }
     if (n > 3) more(); else scr.right(3, "Back"); return;
   }
-  auto graph = [&](int k, const char *name) {      // the last hour, two lines high
-    int32_t top = 1; for (int16_t p : past_[k]) if (p > top) top = p;
-    scr.put(0, 0, Txt().s(name, 7).s(" 1h")); scr.right(0, Txt().s("max ").s(top > 99 ? Txt().d(round_(top, 10), 1).c('k').b : Txt().d(top > 1 ? top * 10 : 0).c('W').b));
-    for (int i = 0; i < PAST; i++) for (int h = past_[k][i] <= 0 ? 0 : clampi((past_[k][i] * 16 + top - 1) / top, 1, 16), r = 2; r > 0 && h > 0; r--, h -= 8) { char t[2] = {h >= 8 ? SOLID : icon(UP1 + h - 1), 0}; scr.put(r, i, t); }
-  };
   switch (l.p) {
     case P_HOME: home_(); break;
     case P_TOTAL: {
-      more(); if (l.top) { graph(CH, "All"); break; }
-      const int32_t t = round_(total_(), 1000); scr.put(0, 0, "All circuits now"); big_(1, 2, Txt().d(clampi(t, -999, 999), 1)); scr.put(2, 16, "kW"); break;
+      more(); if (l.top) { graph_(CH, "All"); break; }
+      scr.put(0, 0, "All circuits now"); big_(1, 2, big_kw(total_())); scr.put(2, 16, "kW"); break;
     }
     case P_LIVE_C: {
       const Reading &r = b_.in.rd[c]; bool ok = b_.present(c); more(); auto val = [&](Txt t) { return ok ? t : Txt().s("--"); }; 
-      if (l.top == 1) { graph(c, b_.name[c]); break; }
+      if (l.top == 1) { graph_(c, b_.name[c]); break; }
       scr.put(0, 0, Txt().c(icon_(c)).s(b_.name[c], 13)); if (b_.circuits() > 1) scr.right(0, "Next");
       if (l.top == 0) {
         const int32_t full = b_.cset[c][C_BREAKER] * 1000; scr.put(1, 0, val(Txt().d(r.dv, 1).s(" V"))); scr.right(1, val(Txt().d(round_(r.ma, 10), 2).s(" A")));

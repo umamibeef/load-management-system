@@ -50,3 +50,4 @@ Rail bus,1,Phoenix 2896296 HBUS 71.6-16P-1S BK connector for the controller,In t
 Rail bus,1 or 2,Phoenix 2896319 HBUS 35.6-16P-2S BK connector for modules,In the rail,,3 A per contact,2896322 HBUS 53.6-16P-3S for three,One for one or two circuits; two for four
 Rail bus,1,Phoenix 2278173 HBUS-B SET BK cover caps,In the rail,,,,Smallest pack not checked
 Metering module,1 to 4,LS-RU-METER with its own case,See metering/parts.csv,Clips on the rail,,,One for each circuit
+Base unit,1,Waveshare ESP32-S3-POE-ETH-8DI-8DO,DIN rail case 175 x 90 mm,Screw terminals,7 to 36 V; isolated CAN and 8 isolated inputs,,Chosen. Sockets and fuses not picked

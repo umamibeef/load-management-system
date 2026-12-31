@@ -325,6 +325,8 @@ A box must have no slot for more modules than it has circuits, and never more th
 | D7 | Show the load of each circuit as a bar, full at the rating of its breaker |
 | D8 | Give each state its own symbol, and always show words as well when a circuit is off, forced or at fault |
 | D9 | Draw the last hour of power as a graph, for each circuit and for all of them |
+| D10 | Use the whole home screen in a box with one or two circuits, because most boxes will have no more. One circuit must fill it, with its power in large digits. Two must share it, with their total in large digits |
+| D11 | Offer to take turns between the circuits, the total in large digits, and the graph. A fault or a press must bring the circuits back, and that press must not switch anything |
 
 ## Firmware requirements
 
@@ -410,6 +412,8 @@ Every setting must be changeable at the door and from the base unit, and each mu
 | Forced for | none, or up to 24 h | none | Ends a forced-on circuit by itself |
 | Menu code | none, or 4 digits | none | |
 | Home shows | watts, amps, volts, both | watts | |
+| Also show | nothing, total, graph, both | nothing | What the home screen takes turns with |
+| Turns of | 5 to 60 s | 10 s | How long each stays |
 | Light off | never, or 1 to 60 min | 5 min | |
 | Home after | 15 to 300 s | 60 s | |
 | Scroll names | yes, no | yes | |
@@ -525,7 +529,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 Decisions that change the requirements:
 
 1. **One shed signal for the whole system, or several?** One is assumed. A SolarEdge site can have up to ten load controllers, so circuits could be shed in groups.
-2. **Base unit hardware and screen:** a bought controller or our own board, and a screen on it, a web page on the home network, or both?
+2. **Base unit:** its controller is chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO, with a web page. Still open: the four trunk sockets with their fuses, the box, and whether it also needs a screen.
 3. **One CAN bus or one port for each remote unit?** Separate ports keep a damaged cable from stopping every box.
 4. **Province:** it decides who may install this and how the box is approved.
 5. **Values to confirm:** the 60 second wait (G4), the 5 seconds between restarts (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2's 200 mA, and the CAN message list.

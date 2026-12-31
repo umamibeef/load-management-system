@@ -8,7 +8,7 @@ namespace ls {
 struct Reading { bool answers = false, valid = false, out_on = false; int32_t dv = 0, ma = 0, dw = 0, mhz = 0, pf = 0; uint32_t at = 0; };   // 0.1 V, mA, 0.1 W signed, mHz, 0.001
 struct BoxIn { bool open_contact[CH] = {}, button[CH] = {}; int32_t rail_mv = 0; int temp = 20; Reading rd[CH]; bool scanned = false, bus_off = false, no_display = false, store_full = false, hold = false; };
 struct BoxOut { bool cmd[CH] = {}, beat = false; uint8_t r = 0, g = 0, b = 0; };
-enum Fault : uint8_t { F_MASTER, F_OUTPUT, F_STUCK_ON, F_STAYS_OFF, F_SHORT, F_MODULES, F_PERMIT, F_CAN, F_CLASH, F_LOW24, F_TEMP, F_TEST, F_METER, F_OVERLOAD, F_REVERSED, F_CHECK, F_SETTINGS, F_DISPLAY, F_FULL, FAULTS };
+enum Fault : uint8_t { F_MASTER, F_OUTPUT, F_STUCK_ON, F_STAYS_OFF, F_SHORT, F_MODULES, F_PERMIT, F_CAN, F_CLASH, F_LOW24, F_TEMP, F_OVERDUE, F_METER, F_OVERLOAD, F_REVERSED, F_CHECK, F_SETTINGS, F_DISPLAY, F_FULL, FAULTS };
 struct FaultText { const char *brief, *full, *tip; bool latch, ch; };
 extern const FaultText FAULT_TEXT[FAULTS];      // brief: 11 letters, full and tip: 20
 enum Why : uint8_t { W_ON, W_FORCED_ON, W_FORCED_OFF, W_SHED, W_REST, W_NO_PERMIT, W_NOT_READY, W_FAULT };

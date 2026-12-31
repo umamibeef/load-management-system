@@ -1,6 +1,7 @@
 """ESPHome component for the Load Shedder. One component, two roles: remote_unit and base_unit."""
 import esphome.codegen as cg
-from esphome.components import i2c, lcd_pcf8574
+from esphome.components import i2c
+from esphome.components.lcd_pcf8574.display import PCF8574LCDDisplay
 from esphome.components.esp32 import add_partition, include_builtin_idf_component, only_on_variant
 from esphome.components.esp32.const import VARIANT_ESP32S3
 import esphome.config_validation as cv
@@ -19,7 +20,7 @@ CONFIG_SCHEMA = cv.All(
             "remote_unit": cv.Schema(
                 {
                     cv.GenerateID(): cv.declare_id(RemoteUnit),
-                    cv.Required(CONF_DISPLAY_ID): cv.use_id(lcd_pcf8574.PCF8574LCDDisplay),
+                    cv.Required(CONF_DISPLAY_ID): cv.use_id(PCF8574LCDDisplay),
                 }
             ).extend(cv.COMPONENT_SCHEMA).extend(i2c.i2c_device_schema(0x74)),
             "base_unit": cv.Schema(

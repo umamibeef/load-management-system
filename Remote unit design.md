@@ -9,9 +9,10 @@ How the remote unit is built, what has been checked and what is still open. What
 | Controller and metering module | Boards laid out, rule checks pass, not built |
 | Boxes | Drawn in 3D in nine versions, no parts collide. Heat not calculated |
 | CAN and power cabling | Simulated and calculated, not measured |
-| Display board, base unit | Not designed |
+| Display board | Not designed |
+| Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Sockets, fuses and box not designed |
 | 24 V supply, trunk cable, door buttons | Exact parts not picked |
-| Firmware | Written. 35 tests pass on a computer. Not compiled for the ESP32 or run on a board |
+| Firmware | Written, and compiles for both units. 46 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -144,7 +145,7 @@ At 95 m on 22 AWG and full load, GND at the box sits about 1.4 V above GND at th
 
 ## Firmware
 
-The firmware is written and passes its tests on a computer. It has not been compiled for the ESP32 or run on a board.
+The firmware is written and passes its tests on a computer. Both units compile for the ESP32-S3 with ESPHome 2026.12.3 and ESP-IDF 6.1.1. It has not run on a board.
 
 It is built with [ESPHome](https://esphome.io) 2026.12, on Espressif's ESP-IDF. ESPHome supplies the build, the display driver, I2C, logging, network, web page, Home Assistant link and updates. The switching is our own code in one ESPHome component, because ESPHome's loop can pause for a tenth of a second while it draws the display. A pause of 20 ms can drop every output.
 
@@ -180,7 +181,7 @@ The two exchange copies of the readings, the screen and the settings, held for a
 - **Calibration:** run a plain heater, measure volts and amps with a good meter, and enter both under Circuits, Calibrate meter. The chip keeps the result. It needs more than 20 percent of the sensor's rating.
 - **Sensor rating:** the chip always works as if the sensor were rated 100 A, and the controller scales. Changing the rating needs no new calibration.
 - **Display:** ESPHome's `lcd_pcf8574` driver, at address 0x27. The component reads the display board's I2C chip every 2 seconds and before each redraw. That chip starts with all pins high, and the driver always leaves two of them low, so even a short loss of power shows, and the display is started again. It is also restarted every 10 minutes, in case static scrambled it.
-- **Symbols and bars:** the display's controller holds 8 characters of our own at a time. The firmware loads the ones a screen needs, about 13 ms each, so there can be 41 in all. A home screen needs at most 7. The graph uses 7 and the big digits all 8.
+- **Symbols and bars:** the display's controller holds 8 characters of our own at a time. The firmware loads the ones a screen needs, about 13 ms each, so there can be 36 in all. A screen never needs more than 8: the big digits take 3, and the graph 7.
 - **Graph:** 20 columns of 3 minutes each, kept in memory. It starts empty after a restart.
 - **Names:** the display has no accented letters. They become plain ones, and other characters it lacks become `?`.
 - **Saving:** settings go one after another into a 1 MB ring in flash, each with a checksum, so a cut during saving leaves the previous copy. Old space is erased at start, or one piece a second while every output is off. While erasing, no output may turn on. If the outputs are never all off, the space lasts about three months of hourly saves, and the last 32 places are kept for settings.
@@ -200,7 +201,7 @@ Top and bottom, 2 s
  Faults           each fault, History, Clear
  Circuits         each circuit: Mode, Name, May force on, Voltage, Sensor rating, Breaker,
                                 May send back, Check wiring, Calibrate meter, Zero the kWh
- Settings         Display:   Home shows, Light off, Home after, Scroll names, Status light
+ Settings         Display:   Home shows, Also show, Turns of, Light off, Home after, Scroll names, Status light
                   Buttons:   Hold to force, Forced for, Menu code
                   Switching: Permit limit, Rest time, Contactor, Test every
                   Warnings:  Low 24 V, Too cold, Too hot, Temp. adjust
@@ -218,14 +219,14 @@ The Home Assistant action `change_setting` does the same with these numbers. The
 
 | Whose | Setting numbers |
 | --- | --- |
-| The box, circuit 4 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every |
+| The box, circuit 4 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every, 18 Also show, 19 Turns of |
 | A circuit, 0 to 3 | 0 Mode, 1 Wiring checked, 2 Voltage, 3 Sensor rating, 4 Breaker, 5 May force on, 6 May send back |
 
 Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring check.
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 45 tests against the pretend house in about 10 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 46 tests against the pretend house in about 10 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -238,7 +239,23 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 - a new box, a replacement, the monthly test, and requests over CAN
 - a power cut at each of the 512 bytes of a save
 
-**Not covered:** the ESP32 files. They were only read by a compiler with stand-in headers, which finds typing mistakes and wrong calls between our own files. The ESP-IDF calls were compared by hand with the 6.1.1 source. Timing, the CAN controller, the real metering chip, the display and flash need a board.
+**Not covered:** the files that touch the ESP32. They compile, but the tests do not run them. Timing, the CAN controller, the real metering chip, the display and flash need a board.
+
+### Base unit controller
+
+A Waveshare ESP32-S3-POE-ETH-8DI-8DO, from 7 to 36 V, in a DIN rail case. The pins are from Waveshare's page.
+
+| Signal | On the board | Pin |
+| --- | --- | --- |
+| Shed contact | Input DI1, isolated. Low when the contact is closed | GPIO4 |
+| CAN to the four trunk sockets | Isolated CAN terminals | GPIO2 sends, GPIO3 receives |
+
+Check these on the board before relying on it:
+
+- **Which terminals a dry contact goes between,** and that closing it lights DI1. Waveshare's text does not say, only its picture. If it were the wrong way round, an open contact would allow the circuits on.
+- **The current through the contact.** Requirement G2 asks for at least 10 mA.
+- **The CAN resistor.** The board has one 120 ohm resistor behind a jumper, which is off when new. The bus needs two at this end, so fit the jumper and add one across the terminals.
+- **CAN ground.** The CAN side is isolated from the supply. Find out whether it has a ground terminal to join to the trunk's GND.
 
 ### Loading it
 
@@ -249,7 +266,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### Still open in the firmware
 
-- The base unit's board and pins are not designed. Its file is for a bench board.
+- The base unit's controller has not been tried. See [its wiring](#base-unit-controller) for what to check first.
 - The base unit keeps faults, switching and hourly energy in 2 MB of flash, enough for over a year at up to about 40 events a day. Its web page shows that history ten lines at a time, newest first or from a chosen day. A button writes the last 30 days to the log. Home Assistant keeps its own history.
 - The firmware cannot tell when two modules' wires are swapped. A person has to find that, by switching each circuit when the box is set up.
 

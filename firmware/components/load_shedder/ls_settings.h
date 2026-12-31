@@ -2,9 +2,9 @@
 // Every setting of a remote unit: one table feeds the menus, CAN, the limits and the saved copy.
 #include "ls_util.h"
 namespace ls {
-enum Fmt : uint8_t { F_NUM, F_TENTH, F_YESNO, F_SHOW, F_MODE, F_NEVER0, F_ALWAYS0, F_VOLT };
+enum Fmt : uint8_t { F_NUM, F_TENTH, F_YESNO, F_SHOW, F_MODE, F_NEVER0, F_ALWAYS0, F_VOLT, F_CYCLE };
 struct Def { const char *name; const char *unit; int32_t lo, hi, step, def; Fmt fmt; };
-enum BoxKey : uint8_t { K_CIRCUITS, K_PERMIT, K_REST, K_HOLD, K_FORCE_MAX, K_CONTACT, K_LOW24, K_COLD, K_HOT, K_TEMP_ADJ, K_TEST_DAYS, K_SHOW, K_LIGHT, K_HOME, K_SCROLL, K_RGB, K_CODE, K_REPORT, BOX_KEYS };
+enum BoxKey : uint8_t { K_CIRCUITS, K_PERMIT, K_REST, K_HOLD, K_FORCE_MAX, K_CONTACT, K_LOW24, K_COLD, K_HOT, K_TEMP_ADJ, K_TEST_DAYS, K_SHOW, K_LIGHT, K_HOME, K_SCROLL, K_RGB, K_CODE, K_REPORT, K_CYCLE, K_CYCLE_S, BOX_KEYS };
 constexpr Def BOX_DEF[BOX_KEYS] = {
   {"Circuits", "", 0, 4, 1, 0, F_NUM},            // confirmed by a person
   {"Permit limit", "s", 1, 3, 1, 3, F_NUM},       // may only be made stricter than 3 s
@@ -24,6 +24,8 @@ constexpr Def BOX_DEF[BOX_KEYS] = {
   {"Status light", "%", 10, 100, 10, 100, F_NUM},
   {"Menu code", "", 0, 9999, 1, 0, F_NEVER0},     // 0 = no code
   {"Report every", "s", 1, 5, 1, 1, F_NUM},
+  {"Also show", "", 0, 3, 1, 0, F_CYCLE},          // what the home screen takes turns with
+  {"Turns of", "s", 5, 60, 5, 10, F_NUM},
 };
 enum CircKey : uint8_t { C_MODE, C_CHECKED, C_VOLTS, C_SENSOR, C_BREAKER, C_FORCE, C_REVERSE, CIRC_KEYS };
 constexpr Def CIRC_DEF[CIRC_KEYS] = {
@@ -41,6 +43,7 @@ inline Txt show_value(const Def &d, int32_t v) {
   switch (d.fmt) {
     case F_YESNO: return t.s(v ? "yes" : "no");
     case F_SHOW: return t.s(SHOW[v & 3]);
+    case F_CYCLE: { static const char *const C[] = {"nothing", "total", "graph", "both"}; return t.s(C[v & 3]); }
     case F_MODE: return t.s(v == 0 ? "auto" : v == 1 ? "off" : "on");
     case F_NEVER0: if (!v) return t.s("none"); break;
     case F_ALWAYS0: if (!v) return t.s("never"); break;

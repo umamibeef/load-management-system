@@ -15,6 +15,7 @@ struct Txt2 {      // a longer text, for where a screen is found
 enum Group : uint8_t { G_HOME, G_FAULT, G_NEW, G_MENU, G_CODE, G_CHECK };
 struct Probe {      // sees where the menu is, not what the values are, so that a changing number is not a new screen
   static int page(const Ui &u) { return u.st_[u.depth_].p; }
+  static int view(const Ui &u) { return u.view_(); }
   static int pages() { return Ui::P_HELP + 1; }
   static bool asking(const Ui &u) { return page(u) == Ui::P_ASK || (checking(u) && (u.b_.check == CK_ASK_ON || u.b_.check == CK_ASK_OFF)); }
   static bool checking(const Ui &u) { return page(u) == Ui::P_CHECK; }
@@ -88,7 +89,7 @@ template<int MAX> struct Screens {
     }
     return true;
   }
-  static constexpr int HOMES = 16, CHECKS = 7;
+  static constexpr int HOMES = 28, CHECKS = 7;
   void mistake(int i) {      // one wiring mistake each, found by the wiring check
     Circuit &c = h.c[1]; if (i == 0) c.meter_dead = true; if (i == 1) c.welded = true; if (i == 2) c.coil_open = true; if (i == 3) c.volts = 120; if (i == 4) c.ct_on = 2, h.c[2].ct_on = 1; if (i == 5) c.reversed = true;
     h.menu(); tap("Set up the box"); tap("Check wiring"); tap("Dryer"); tap("Yes");
@@ -111,9 +112,19 @@ template<int MAX> struct Screens {
       case 11: h.box.start_test(); h.run(1500); until("Testing", 9000); add(Txt2("Master switch test"), G_HOME, -1); break;
       case 12: h.box.set[K_CIRCUITS] = 2; h.fitted = 2; h.reboot(); h.run(110000); h.base.contact = false; h.run(1000); add(Txt2("Two circuits, shed"), G_HOME, -1); break;
       case 15: h.box.set[K_CIRCUITS] = 2; h.fitted = 2; h.reboot(); h.run(120000); add(Txt2("Two circuits, on"), G_HOME, -1); break;
+      case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: alone(i - 16); break;
+      case 24: h.box.set[K_CYCLE] = 1; h.box.set[K_CYCLE_S] = 5; h.run(9000); { static const char *const N = "Taking turns: the big total"; for (int k = 0; k < 400 && !Probe::view(h.ui); k++) h.run(50); add(Txt2(N), G_HOME, -1); } break;
+      case 25: h.box.set[K_CYCLE] = 2; h.box.set[K_CYCLE_S] = 5; h.run(9000); for (int k = 0; k < 400 && !Probe::view(h.ui); k++) h.run(50); add(Txt2("Taking turns: the graph"), G_HOME, -1); break;
+      case 26: h.box.set[K_CIRCUITS] = 2; h.fitted = 2; h.reboot(); h.run(120000); h.press(0); add(Txt2("Two circuits, one forced off"), G_HOME, -1); break;
+      case 27: h.box.set[K_CIRCUITS] = 3; h.fitted = 3; h.reboot(); h.run(120000); add(Txt2("Three circuits, on"), G_HOME, -1); break;
       case 13: h.box.set[K_CODE] = 1234; h.menu(); h.press(3); h.run(100); add(Txt2("Wrong menu code"), G_HOME, -1); break;
       case 14: h.~House(); new (&h) House(); set_up(h, false); h.fitted = 0; h.run(4000); add(Txt2("New box without modules"), G_HOME, -1); break;
     }
+  }
+  void alone(int i) {      // a box with one circuit
+    static const char *const N[] = {"on", "shown in amps", "shed", "waiting", "forced off", "forced on", "no word from base", "off, should be on"}; h.box.set[K_CIRCUITS] = 1; h.fitted = 1; h.reboot(); h.run(120000);
+    if (i == 1) h.box.set[K_SHOW] = 1; if (i == 2) h.base.contact = false; if (i == 3) h.press(0), h.press(0); if (i == 4) h.press(0); if (i == 5) h.press(0, 3300); if (i == 6) h.cable = false, h.run(4000); if (i == 7) h.c[0].coil_open = true; h.run(1000); if (i == 7) until("Coil fuse", 9000);
+    char t[40] = "One circuit, "; copy(t + 13, N[i], 26); add(Txt2(t), G_HOME, -1);
   }
   void cause(int f) {
     switch (f) {
@@ -122,7 +133,7 @@ template<int MAX> struct Screens {
       case F_SHORT: h.c[1].relay_short = true; h.run(3000); break; case F_MODULES: h.fitted = 3; h.reboot(); h.run(6000); break;
       case F_PERMIT: h.cable = false; h.run(5000); break; case F_CAN: h.box.in.bus_off = true; h.run(1000); break;
       case F_CLASH: { Frame x; x.id = ID_STATE + 1; x.n = 8; h.box.receive(x); h.run(8000); break; } case F_LOW24: h.trunk_mv = 19200; h.run(3000); break;
-      case F_TEMP: h.temp = -28; h.run(3000); break; case F_TEST: h.box.test_at -= 86400000u * 36; h.run(1000); break;
+      case F_TEMP: h.temp = -28; h.run(3000); break; case F_OVERDUE: h.box.test_at -= 86400000u * 36; h.run(1000); break;
       case F_METER: h.c[1].meter_dead = true; h.run(7000); break; case F_OVERLOAD: h.c[1].load_w = 9000; h.run(65000); break; case F_REVERSED: h.c[1].reversed = true; h.run(3000); break;
       case F_CHECK: h.c[1].load_off = true; h.box.start_check(1); for (int i = 0; i < 1800 && h.box.check != CK_DONE; i++) { h.run(50); if (h.box.check == CK_ASK_ON) h.box.answer_check(false); } h.box.answer_check(true); h.run(1000); break;
       case F_SETTINGS: h.reboot(); h.box.defaults(); h.box.settings_bad = true; h.run(6000); break; case F_DISPLAY: h.door.plug(false, h.t); h.run(4000); break; case F_FULL: h.box.in.store_full = true; h.run(500); break;
