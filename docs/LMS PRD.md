@@ -6,9 +6,9 @@ This document says what the Load Management System (LMS) must do and why. How it
 
 ## Purpose
 
-When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with a SolarEdge battery inverter. In an outage the inverter powers the whole house, and it can only supply so much. A range, a dryer and other large loads running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.
+When a signal says so, the LMS must turn off chosen circuits, and it must turn them back on when the signal ends. The first use is a home with a SolarEdge battery inverter. In an outage the inverter powers the whole house, and it can only supply so much. A range, a dryer, an EV charger and other large loads running together can overload it, and if it shuts down, the house loses all its power. Turning the large loads off eases the strain on the inverter and keeps the rest of the house running. The LMS must do this without anyone touching a breaker, and it must fail towards off.
 
-![Three houses. With the grid on, everything runs. In an outage without the LMS, all the appliances load the inverter at once, it overloads and the house goes dark. In an outage with the LMS, the range and dryer are off, and the lights, television and fridge stay on](images/why.svg)
+![Four pictures of a house. Grid on: everything runs. Outage without the LMS: the range, dryer, EV charger and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: the range, dryer and EV charger are off, and the lights, television and fridge stay on. Grid back: the LMS turns the large appliances on again one at a time](images/why.svg)
 
 ## The system
 
