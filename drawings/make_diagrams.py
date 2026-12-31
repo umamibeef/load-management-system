@@ -79,7 +79,7 @@ def draw(key, d):
     box(2, 48, 18, 56, dash=True); t(19, 49.3, "Load / Charge", 17, **B_); t(19, 50.5, d["en"]); t(19, 51.7, d["fr"])
     a, b = L2 if v240 else N, L1; m = (a+b)//2 if v240 else 13; low = dict(heat=(52, 52), motor=(52, 52), ev=(51, 51), plain=(51, 51), range=(52, 52))[d["load"]][0]
     p(GRN, (G, 49), (G, 52)); g.ground(G, 52, GRN); p(RED, (b, 49), (b, low)); p(C2, (a, 49), (a, low))
-    zig = lambda: g.mark(INK, (a, 52), *[(a+(b-a)/8*(i+.5), 52+(-.45 if i % 2 else .45)) for i in range(8)], (b, 52))
+    zig = lambda: g.mark(INK, (a, 52), (a+.4, 52), *[(a+.4+(b-a-.8)/12*(i+.5), 52+(.5 if i % 2 else -.5)) for i in range(12)], (b-.4, 52), (b, 52), w=2)  # heating element: a lead at each end, six peaks up and six down
     if d["load"] == "heat": zig(); t(m, 54, "elements", 15, "middle")
     if d["load"] == "motor": p(INK, (a, 52), (b, 52)); g.coil(m, 52, "M", 24); t(m, 54.4, "compressor or fan", 15, "middle")
     if d["load"] == "ev": box(a-1, 51, b+1, 53); t(m, 52.3, "charger", 16, "middle"); t(m, 54.4, "to the car", 15, "middle")

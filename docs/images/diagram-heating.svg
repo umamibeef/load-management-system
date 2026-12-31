@@ -191,7 +191,7 @@
 <polyline points="96,1052 104,1052" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
 <polyline points="320,980 320,1040" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="240,980 240,1040" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="miter"/>
-<polyline points="240,1040 245,1049 255,1031 265,1049 275,1031 285,1049 295,1031 305,1049 315,1031 320,1040" fill="none" stroke="#1f2933" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="240,1040 248,1040 250.667,1030 256,1050 261.333,1030 266.667,1050 272,1030 277.333,1050 282.667,1030 288,1050 293.333,1030 298.667,1050 304,1030 309.333,1050 312,1040 320,1040" fill="none" stroke="#1f2933" stroke-width="2" stroke-linejoin="miter"/>
 <text x="280" y="1080" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="normal">elements</text>
 <circle cx="100" cy="980" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="240" cy="980" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
