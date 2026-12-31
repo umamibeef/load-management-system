@@ -26,7 +26,7 @@ class Box {
   bool active[FAULTS][CH] = {}; uint32_t since[FAULTS][CH] = {}; Queue<Frame, 48> tx; LogEntry log[24]; int logged = 0;
   bool permit_seen = false; uint8_t permit_count = 0, permit_flags = 0, permit_bits = 0, permit_wait = 0; uint32_t permit_at = 0, rx_count = 0;
   Check check = CK_NONE; int check_ch = -1; const char *check_msg = ""; bool check_amps = false, check_ok = false;
-  bool testing = false, test_ok = true, restart = false; uint32_t test_at = 0; const char *reset_reason = "power on"; uint8_t cal_ch = 255; int32_t cal_dv = 0, cal_ma = 0;
+  bool testing = false, test_ok = true, restart = false, loading = true; uint32_t test_at = 0; const char *reset_reason = "power on"; uint8_t cal_ch = 255; int32_t cal_dv = 0, cal_ma = 0;
   Box() { defaults(); }
   void defaults();
   int save(uint8_t *d) const;                     // settings, names, number, forced off and energy, as bytes
@@ -51,7 +51,7 @@ class Box {
   uint32_t check_age() const { return now - check_at_; }
   int fault_count() const;
   int first_fault(int ch) const;                  // the worst active fault of a circuit, -1 if none
-  bool modules_ok() const;
+  bool modules_ok() const; bool restart_now() const { return restart && restart_at_ && now - restart_at_ >= 800; }      // time to open the contactors and to put "Restarting" on the display, which stays there while the chip starts
   bool present(int ch) const { return in.rd[ch].valid && now - in.rd[ch].at < 5000; }
  protected:
   void fault(Fault f, int ch, bool on);
@@ -59,7 +59,7 @@ class Box {
   void report();
   void light();
   enum { S_BOOT, S_PROVE_OFF, S_PROVE_ON, S_RUN } stage_ = S_BOOT;
-  uint32_t stage_at_ = 0, changed_[CH] = {}, opened_[CH] = {}, wrong_[CH] = {}, short_[CH] = {}, retry_[CH] = {}, forced_at_[CH] = {}, last_rd_[CH] = {}, low_ = 0, rail_off_ = 0, report_at_ = 0, new_at_ = 0, alarm_at_ = 0, check_at_ = 0, test_step_ = 0, idle_ = 0, over_[CH] = {}, tested_ = 0, sent_state_ = 0;
+  uint32_t stage_at_ = 0, changed_[CH] = {}, opened_[CH] = {}, wrong_[CH] = {}, short_[CH] = {}, retry_[CH] = {}, forced_at_[CH] = {}, last_rd_[CH] = {}, low_ = 0, rail_off_ = 0, report_at_ = 0, new_at_ = 0, alarm_at_ = 0, check_at_ = 0, test_step_ = 0, restart_at_ = 0, idle_ = 0, over_[CH] = {}, tested_ = 0, sent_state_ = 0;
   bool beating_ = false, tick_ = false, test_level_ = false, on_[CH] = {}; int32_t base_ma_[CH] = {}; uint8_t state_count_ = 0; int slot_ = 0, flicker_ = 0; bool overdue_ = false; char part_[CH + 4][22] = {};
 };
 }  // namespace ls

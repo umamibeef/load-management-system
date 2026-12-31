@@ -12,7 +12,7 @@ How the remote unit is built, what has been checked and what is still open. What
 | Display board | Not designed |
 | Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Sockets, fuses and box not designed |
 | 24 V supply, trunk cable, door buttons | Exact parts not picked |
-| Firmware | Written, and compiles for both units. 48 tests pass on a computer. Not run on a board |
+| Firmware | Written, and compiles for both units. 49 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -226,7 +226,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 48 tests against the pretend house in about 10 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 49 tests against the pretend house in about 10 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -287,7 +287,7 @@ How the firmware meets the PRD's required behaviours with this hardware.
    - **Channels:** Each metering module answers on I2C at an address that comes from its number: 0x74, 0x75, 0x77 and 0x76 for channels 0 to 3. When the box is confirmed, a person confirms how many circuits it has, and that is stored. At every start, exactly the modules 0 to n-1 must answer. If not, every output stays off, and the display and the base unit say which are missing. If a module stops answering while running, that is reported and its readings are marked missing, but its circuit keeps following commands, because those have their own wire. The wiring check below has to pass before a channel is accepted.
 7. **Temperature:** The box temperature is estimated from the processor’s built-in sensor and reported on CAN, with warning thresholds at or inside the box’s design limits of -25 and +55 C. The chip runs warmer than the air, so the difference is measured once on the bench and subtracted. This is a warning only, not a precise reading.
 8. **Display:** A blank, missing or faulty display, or a stuck display bus, never delays or changes the switching of a circuit. The display recovers by itself when it warms up.
-9. **RGB status LED:** Flashing red is a fault, blue is no permit from the base unit, yellow is a circuit forced on or off, and green is all circuits in automatic with no fault. The first that applies wins. Blue, yellow and green breathe once every 5 seconds, 2 in and 3 out, along a bell curve. The shape and pace follow [Avital Pekker's measurements of a MacBook's light](https://avital.ca/notes/a-closer-look-at-apples-breathing-light). The chip's dimmer (LEDC) makes the brightness in 4,096 steps, and the control loop works out each one. A light that stands still or stays off means the firmware is not running. The control loop drives it, so it also shows that the loop is alive.
+9. **RGB status LED:** Steady purple is starting or restarting, for about 3 seconds. After that, flashing red is a fault, blue is no permit from the base unit, yellow is a circuit forced on or off, and white is all circuits in automatic with no fault. White is the normal state because it lights all three colours alike, so they wear evenly. The first that applies wins. Blue, yellow and white breathe once every 5 seconds, 2 in and 3 out, along a bell curve. The shape and pace follow [Avital Pekker's measurements of a MacBook's light](https://avital.ca/notes/a-closer-look-at-apples-breathing-light). The chip's dimmer (LEDC) makes the brightness in 4,096 steps, and the control loop works out each one. Any other colour that stands still, purple that lasts, or no light means the firmware is not running. The control loop drives it, so it also shows that the loop is alive.
 10. **Master switch test:** With every output commanded off, the firmware stops the heartbeat, confirms the master rail drops within 100 ms, then resumes. It leaves the pin high on one test and low on the next. If it does not drop, the firmware reports the fault and keeps every output off. The time since the last passed test is reported on CAN. Once a month the base unit sends a test request. The board then opens every circuit, including any forced on, runs the test, and closes them again after the usual 30 second wait. The base unit chooses the time and tests one box at a time. A board that has gone 35 days without a passed test reports it as a fault, but keeps its circuits running.
 11. **Resets:** The task watchdog and brown-out detector are enabled, and the reset reason is reported after every restart.
 12. **Shorted output:** An output that reads as shorted for 1 second is switched off and reported. The firmware tries it again once a minute. The hardware limits the current on its own, so this only keeps the transistor cool.

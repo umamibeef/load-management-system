@@ -35,7 +35,7 @@ OUT int get(int what, int i) {
 OUT void set(int what, int i, int v) {
   Circuit &c = h.c[i];
   switch (what) {
-    case 0: h.base.contact = v; break; case 1: h.cable = v; break; case 2: h.base.accept(1); break; case 3: c.load_w = v; break; case 5: h.stalled = v; break; case 6: h.trunk_mv = v; break; case 7: h.temp = v; break; case 8: h.fitted = v; break; case 9: h.reboot(); break; case 10: h.door.plug(v, h.t); break; case 11: h.door.scramble(); break;
+    case 0: h.base.contact = v; break; case 1: h.cable = v; break; case 2: h.base.accept(1); break; case 3: c.load_w = v; break; case 5: h.stalled = v; break; case 6: h.trunk_mv = v; break; case 7: h.temp = v; break; case 8: h.fitted = v; break; case 9: if (h.stalled) { h.reboot(); break; } h.box.restart = true; h.ui.light = true; break; case 10: h.door.plug(v, h.t); break; case 11: h.door.scramble(); break;
     case 4: c.welded = v == 1; c.coil_open = v == 2; c.relay_short = v == 3; c.meter_dead = v == 4; c.reversed = v == 5; c.output_stuck = v == 6; c.load_off = v == 7; break;
   }
 }

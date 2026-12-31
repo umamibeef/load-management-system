@@ -32,8 +32,8 @@ struct House {
     base.day = t / 86400000u; if (base_power) base.tick(t);
     Frame f; while (box.tx.pop(f)) if (cable && base_power) base.receive(f), box_frames++;
     while (base.tx.pop(f)) if (cable && base_power) box.receive(f), base_frames++;
-    if (box.restart) box.restart = false, reboot();
-    if (ui.forget_all) { ui.forget_all = false; box.defaults(); reboot(); }
+    if (box.restart_now()) reboot();
+    if (ui.forget_all) { ui.forget_all = false; box.defaults(); box.restart = true; }
   }
   void run(uint32_t ms) { while (ms--) step(); }
   void press(int b, uint32_t ms = 80) { button[b] = true; run(ms); button[b] = false; run(120); }

@@ -122,6 +122,7 @@ void Box::receive(const Frame &f) {
 void Box::tick(uint32_t ms) {
   uint32_t dt = started ? ms - now : 0; now = ms;
   if (!started) { started = true; stage_at_ = now; tested_ = now; for (int c = 0; c < CH; c++) { opened_[c] = changed_[c] = now; mode[c] = cset[c][C_MODE] ? M_OFF : M_AUTO; } if (settings_bad) for (int c = 0; c < CH; c++) mode[c] = M_OFF; }
+  if (now >= 2500) loading = false; if (restart && !restart_at_) restart_at_ = mark(now);
   const bool rail = in.rail_mv > 5000; const int n = circuits();
   if (settings_bad) fault(F_SETTINGS, 0, true), settings_bad = false;
   // ---- start: the master switch must be off without a heartbeat, and on with one, before any output may turn on
@@ -130,7 +131,7 @@ void Box::tick(uint32_t ms) {
   if (stage_ == S_PROVE_ON) { beating_ = !locked; if (now - stage_at_ >= 200) stage_ = S_RUN, test_at = now, tested_ = now; }
   if (permit_seen && !permit_ok()) permit_seen = false, permit_bits = 0;      // a lost permit stays lost, also when the clock wraps after 49 days
   // ---- buttons and permits set the wish. The rules below decide
-  bool run = stage_ == S_RUN && !locked && modules_ok(), acc = accepted(), all_off = true;
+  bool run = stage_ == S_RUN && !locked && !restart && modules_ok(), acc = accepted(), all_off = true;
   for (int c = 0; c < CH; c++) {
     if (mode[c] == M_ON && set[K_FORCE_MAX] && now - forced_at_[c] > (uint32_t) set[K_FORCE_MAX] * 60000) set_mode(c, M_AUTO);
     bool want = run && c < n && acc && cset[c][C_CHECKED] && !testing && check == CK_NONE && (mode[c] == M_ON || (mode[c] == M_AUTO && (permit_bits >> c & 1)));
@@ -203,7 +204,7 @@ void Box::light() {
   // Worked out here and not by a timer or the dimmer's own fade, so the breathing stops when this loop does
   const uint32_t p = now % 5000, x = p < 2000 ? (2000 - p) * 1024 / 2000 : (p - 2000) * 1024 / 3000, i = x / 32, part = x % 32, bell = i > 31 ? BELL[32] : (BELL[i] * (32 - part) + BELL[i + 1] * part) / 32;
   const uint32_t top = (uint32_t) set[K_RGB] * 4095 / 100; const uint16_t v = (uint16_t) top, soft = (uint16_t) (top * (82 + bell * 4013 / 4095) / 4095); out.r = out.g = out.b = 0;      // never under 2 %
-  if (bad) out.r = now % 500 < 250 ? v : 0; else if (!accepted()) out.b = soft; else out.g = soft, out.r = forced ? soft : 0;
+  if (loading || restart) out.r = out.b = v; else if (bad) out.r = now % 500 < 250 ? v : 0; else if (!accepted()) out.b = soft; else out.r = out.g = soft, out.b = forced ? 0 : soft;      // all well is white, so that the three colours wear evenly
 }
 void Box::report() {
   if (!number) { if (now - new_at_ > 2000 + (serial[5] * 7u + now / 1000 * 13u) % 2000) { new_at_ = now; send(ID_NEW | (uint32_t) serial[3] << 16 | (uint32_t) serial[4] << 8 | serial[5], serial, 6); } return; }

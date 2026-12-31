@@ -55,7 +55,7 @@ template<int MAX> struct Screens {
   void load(int i) { bytes(&h, snap[i]); }      // always back to the same address, because the house points into itself
   void add(const Txt2 &name, Group g, int parent) {
     const uint32_t k = Probe::key(h.ui, h.box); const int p = Probe::page(h.ui); seen_page[p] = true;
-    if (g == G_MENU || g == G_NEW || g == G_CODE) { if (h.ui.home()) return; for (int i = 0; i < n; i++) if (shot[i].key == k && shot[i].group > G_FAULT) return; }
+    if (g == G_MENU || g == G_NEW || g == G_CODE) { if (h.ui.home() || h.box.restart) return; for (int i = 0; i < n; i++) if (shot[i].key == k && shot[i].group > G_FAULT) return; }
     if (n == MAX) { full = true; return; }
     h.ui.draw(); Shot &s = shot[n]; s.scr = h.ui.scr; copy(s.name, name.b, 99); s.group = g; s.page = (uint8_t) p; s.parent = parent; s.key = k; bytes(snap[n], &h); n++;
   }
@@ -89,7 +89,7 @@ template<int MAX> struct Screens {
     }
     return true;
   }
-  static constexpr int HOMES = 28, CHECKS = 7;
+  static constexpr int HOMES = 29, CHECKS = 7;
   void mistake(int i) {      // one wiring mistake each, found by the wiring check
     Circuit &c = h.c[1]; if (i == 0) c.meter_dead = true; if (i == 1) c.welded = true; if (i == 2) c.coil_open = true; if (i == 3) c.volts = 120; if (i == 4) c.ct_on = 2, h.c[2].ct_on = 1; if (i == 5) c.reversed = true;
     h.menu(); tap("Set up the box"); tap("Check wiring"); tap("Dryer"); tap("Yes");
@@ -117,6 +117,7 @@ template<int MAX> struct Screens {
       case 25: h.box.set[K_CYCLE] = 2; h.box.set[K_CYCLE_S] = 5; h.run(9000); for (int k = 0; k < 400 && !Probe::view(h.ui); k++) h.run(50); add(Txt2("Taking turns: the graph"), G_HOME, -1); break;
       case 26: h.box.set[K_CIRCUITS] = 2; h.fitted = 2; h.reboot(); h.run(120000); h.press(0); add(Txt2("Two circuits, one forced off"), G_HOME, -1); break;
       case 27: h.box.set[K_CIRCUITS] = 3; h.fitted = 3; h.reboot(); h.run(120000); add(Txt2("Three circuits, on"), G_HOME, -1); break;
+      case 28: h.box.restart = true; h.run(400); add(Txt2("Restarting"), G_HOME, -1); break;
       case 13: h.box.set[K_CODE] = 1234; h.menu(); h.press(3); h.run(100); add(Txt2("Wrong menu code"), G_HOME, -1); break;
       case 14: h.~House(); new (&h) House(); set_up(h, false); h.fitted = 0; h.run(4000); add(Txt2("New box without modules"), G_HOME, -1); break;
     }

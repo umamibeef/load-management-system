@@ -190,9 +190,17 @@ TEST(t48, "the light breathes smoothly in the right colour: 2 s in, 3 s out, nev
     }
     CHECK(pure); CHECK(lo > 0 && lo <= top * 4 / 100 + 1); CHECK(hi >= top - top / 50 - 1 && hi <= top); CHECK(step <= top / 60 + 2); CHECK(longest < 60); if (top > 4000) CHECK(down > up * 13 / 10 && down < up * 17 / 10);
   };
-  breathes(false, true, false, 4095); h.press(0); breathes(true, true, false, 4095); h.press(0); h.box.set[K_RGB] = 10; breathes(false, true, false, 409); h.box.set[K_RGB] = 100;
+  breathes(true, true, true, 4095); h.press(0); breathes(true, true, false, 4095); h.press(0); h.box.set[K_RGB] = 10; breathes(true, true, true, 409); h.box.set[K_RGB] = 100;
   h.cable = false; h.run(5000); breathes(false, false, true, 4095); h.cable = true; h.run(40000);
   h.c[1].coil_open = true; h.run(60000); int lit = 0; for (int i = 0; i < 400; i++) { h.run(10); CHECK(!h.box.out.g && !h.box.out.b); lit += h.box.out.r == 4095; } CHECK(lit > 180 && lit < 220);
+}
+TEST(t49, "restarting and loading are purple and never show the last fault") {
+  NEW; ready(h); h.c[0].coil_open = true; h.run(3000); CHECK(h.box.active[F_STAYS_OFF][0]); h.c[0].coil_open = false; h.box.restart = true; h.run(5); h.button[1] = true;
+  auto purple = [&] { auto &o = h.box.out; return o.r == 4095 && !o.g && o.b == 4095; };
+  auto glass = [&](const char *w) { char t[81]; for (int k = 0; k < 80; k++) { uint8_t q = h.door.chip.at(k / 20, k % 20); t[k] = q < 32 || q > 126 ? ' ' : (char) q; } t[80] = 0; return strstr(t, w) != nullptr; };
+  bool said = false; for (int i = 0; i < 780; i++) { h.run(1); if (i == 300) h.button[1] = false; CHECK(purple()); said |= glass("Restarting"); } CHECK(said); CHECK(on(h) == 0); CHECK(h.box.mode[1] == M_AUTO);
+  int dark = 0; for (int i = 0; i < 2400; i++) { h.run(1); dark += !purple(); CHECK(!glass("STAYS") && !glass("Coil fuse")); } CHECK(dark < 5); CHECK(!strcmp(h.box.reset_reason, "restart")); CHECK(glass("LOAD SHEDDER"));
+  h.run(2000); CHECK(h.box.out.r && h.box.out.r == h.box.out.g && h.box.out.g == h.box.out.b); h.run(120000); CHECK(on(h) == 4 && h.box.fault_count() == 0);
 }
 TEST(t46, "home takes turns with the big total and the graph, and a press never switches unseen") {
   for (int n = 1; n <= 4; n++) for (int k = 0; k < 4; k++) {

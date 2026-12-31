@@ -22,7 +22,8 @@ void Ui::back() {
   if (depth_) depth_--; if (!depth_) unlocked_ = false;
 }
 void Ui::tick(uint32_t now, const bool d[CH]) {
-  now_ = now; bool any = false; int n = 0; if (now >= 2500) splash_ = false; record_();
+  now_ = now; bool any = false; int n = 0; if (!b_.loading) splash_ = false; record_();
+  if (b_.restart) return;      // on its way out: buttons do nothing
   for (int i = 0; i < CH; i++) {      // 25 ms without a change before a press or a release counts
     if (d[i] != raw_[i]) raw_[i] = d[i], since_[i] = now;
     bool was = down_[i]; if (now - since_[i] >= 25) down_[i] = raw_[i];
@@ -252,6 +253,7 @@ void Ui::home_() {
 }
 void Ui::draw() {
   scr.clear(); const Level &l = st_[depth_]; int f, c = l.a;
+  if (b_.restart) { scr.put(1, 3, Txt().c(icon(I_SAND1)).s(" Restarting").b); return; }
   auto more = [&](const char *t = "hold: back") { scr.put(3, 0, t); scr.right(3, "More"); };
   if (list_page()) {
     int n = items(), top = l.top < n ? l.top : 0;

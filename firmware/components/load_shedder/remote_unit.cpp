@@ -48,7 +48,7 @@ void RemoteUnit::control() {
   if (ui_.forget_all) { ui_.forget_all = false; box_.defaults(); box_.dirty = box_.restart = true; }
   if (box_.dirty) { static uint8_t d[500]; int n = box_.save(d); bool taken = false; portENTER_CRITICAL(&lock_); if (!blob_n_) { memcpy(blob_, d, n); blob_n_ = n; taken = true; } portEXIT_CRITICAL(&lock_); if (taken) box_.dirty = false; }
   if (box_.cal_ch < ls::CH) { portENTER_CRITICAL(&lock_); cal_ch_ = box_.cal_ch; cal_dv_ = box_.cal_dv; cal_ma_ = box_.cal_ma; portEXIT_CRITICAL(&lock_); box_.cal_ch = 255; }
-  if (box_.restart && !box_.dirty) restart_ = true;
+  if (box_.restart_now() && !box_.dirty) restart_ = true;
   if (now - drawn_ >= 100) { drawn_ = now; ui_.draw(); portENTER_CRITICAL(&lock_); scr_ = ui_.scr; light_ = ui_.light; portEXIT_CRITICAL(&lock_); }
 }
 
