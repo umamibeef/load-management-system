@@ -1,0 +1,16 @@
+# The same style as ESPHome: Google's, with 120 columns
+BasedOnStyle: Google
+ColumnLimit: 120
+SortIncludes: Never
+InsertBraces: true
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortLambdasOnASingleLine: Inline
+AllowShortCaseLabelsOnASingleLine: false
+DerivePointerAlignment: false
+PointerAlignment: Right
+SpaceAfterCStyleCast: true
+AccessModifierOffset: -1
+SeparateDefinitionBlocks: Always

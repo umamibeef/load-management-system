@@ -153,11 +153,21 @@ It is built with [ESPHome](https://esphome.io) 2026.12, on Espressif's ESP-IDF. 
 
 The display is simulated down to its controller chip. The page draws whatever that chip holds, in the size and colours of the Newhaven part: dark dots on grey with a white light, taking 150 ms to darken and 200 ms to clear. You can pull its cable or scramble it. **Every screen** shows all the different screens found by pressing every button on every page and causing every fault. Click one to open it and carry on from there.
 
+The remote unit and the base unit run **two different programs**:
+
+| Program | Runs on | What it does |
+| --- | --- | --- |
+| `remote-unit.yaml` | Our controller board, the same file in every remote unit | Contactors, metering, display, buttons |
+| `base-unit.yaml` | The Waveshare board, one per system | Shed signal, permits, web page, history |
+
+Both are built from one source folder, so the CAN messages, the settings and the flash storage are written once. Each program contains only its own half of the rest.
+
 | File in `firmware/` | What it is |
 | --- | --- |
-| `remote-unit.yaml`, `base-unit.yaml` | What to build. `base-box.yaml` and `base-circuit.yaml` are the base unit's page, repeated for each box and circuit. `base-tools.yaml` is its settings and history |
+| `base-box.yaml`, `base-circuit.yaml`, `base-tools.yaml` | Parts of the base unit's page: one box, one circuit, and the settings and history. `common.yaml` is what both programs share |
 | `components/load_shedder/ls_box` | Remote unit: permits, outputs, faults, wiring check, master switch test, energy |
-| `.../ls_ui` | Every screen and menu, and what the buttons do |
+| `.../ls_ui.cpp` | The menus, and what each button does on each page |
+| `.../ls_ui_draw.cpp` | What each page shows |
 | `.../ls_glyph.h` | The symbols and the pieces of bars, graphs and big digits, as dots |
 | `.../ls_lcd.h` | When to start, check and redraw the display |
 | `.../ls_base` | Base unit: shed signal, permits, numbers, names, return order, monthly test |
@@ -166,6 +176,7 @@ The display is simulated down to its controller chip. The page draws whatever th
 | `.../remote_unit`, `base_unit`, `ls_port.h` | The only files that touch the ESP32: pins, CAN controller, analog input, tasks |
 | `test/` | The pretend house and the tests. Run `test/test.sh`. `test/lcd_esphome.sh` compares the simulated display driver with ESPHome's |
 | `simulator/` | Source of the page, the simulated display chip and the search for every screen. Run `simulator/build.py` |
+| `.clang-format` | The code style, which is ESPHome's |
 
 ### Who does what on the chip
 

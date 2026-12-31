@@ -4,36 +4,124 @@
 #include <string>
 #include "ls_base.h"
 #include "ls_port.h"
+
 namespace esphome::load_shedder {
 class BaseUnit : public Component {
  public:
-  void set_pins(int tx, int rx, int shed) { tx_ = tx; rx_ = rx; shed_ = shed; }
+  void set_pins(int tx, int rx, int shed) {
+    tx_ = tx;
+    rx_ = rx;
+    shed_ = shed;
+  }
+
   void setup() override;
   void loop() override;
   void dump_config() override;
+
   float get_setup_priority() const override { return setup_priority::DATA; }
+
   void control();
   // For the YAML. Boxes are 1 to 4, circuits 0 to 3
-  float watts(int b, int c); float volts(int b, int c); float amps(int b, int c); float used(int b, int c); float sent(int b, int c);
-  bool is_on(int b, int c); bool online(int b); bool shedding(); float supply(int b); float temperature(int b); int faults(int b); int wait_left();
-  std::string name(int b, int c); std::string mode(int b, int c); std::string state(int b); std::string last_event();      // circuit 4 is the box itself
-  void set_name(int b, int c, const std::string &s); void set_mode(int b, int c, const std::string &m); void set_follow(int b, int c, bool f); bool follows(int b, int c); void set_order(int b, int c, int o); int order(int b, int c);
-  void accept(int b); void add(); void replace(int b); void forget(int b); void test(int b); void check(int b, int c); void restart(int b); void clear(int b); void set_wait(int s); void set_stagger(int s); void set_test_hour(int h); int get_wait(); int get_stagger(); int get_test_hour();
-  void set_setting(int b, int c, int key, int value); void get_setting(int b, int c, int key);      // circuit 4 = a setting of the box
+  float watts(int b, int c);
+  float volts(int b, int c);
+  float amps(int b, int c);
+  float used(int b, int c);
+  float sent(int b, int c);
+  bool is_on(int b, int c);
+  bool online(int b);
+  bool shedding();
+  float supply(int b);
+  float temperature(int b);
+  int faults(int b);
+  int wait_left();
+  // Circuit 4 is the box itself
+  std::string name(int b, int c);
+  std::string mode(int b, int c);
+  std::string state(int b);
+  std::string last_event();
+  void set_name(int b, int c, const std::string &s);
+  void set_mode(int b, int c, const std::string &m);
+  void set_follow(int b, int c, bool f);
+  bool follows(int b, int c);
+  void set_order(int b, int c, int o);
+  int order(int b, int c);
+  void accept(int b);
+  void add();
+  void replace(int b);
+  void forget(int b);
+  void test(int b);
+  void check(int b, int c);
+  void restart(int b);
+  void clear(int b);
+  void set_wait(int s);
+  void set_stagger(int s);
+  void set_test_hour(int h);
+  int get_wait();
+  int get_stagger();
+  int get_test_hour();
+  // Circuit 4 = a setting of the box
+  void set_setting(int b, int c, int key, int value);
+  void get_setting(int b, int c, int key);
   // The page's settings part. The text the page shows and the text it sends
-  std::string edit_box(); std::string edit_circuit(); std::string edit_setting(); std::string edit_value();
-  void edit_box(const std::string &s); void edit_circuit(const std::string &s); void edit_setting(const std::string &s); void edit_set(const std::string &s);
+  std::string edit_box();
+  std::string edit_circuit();
+  std::string edit_setting();
+  std::string edit_value();
+  void edit_box(const std::string &s);
+  void edit_circuit(const std::string &s);
+  void edit_setting(const std::string &s);
+  void edit_set(const std::string &s);
   // The page's history part
-  void history_open(int days_ago); void history_older() { pages_.older(); } void history_newer() { pages_.newer(); } void history_energy(bool e) { pages_.energy = e; history_open(days_ago_); }
-  bool history_energy() { return pages_.energy; } int history_days() { return days_ago_; } std::string history_line(int i);
-  void clock(int hour, uint32_t day); void print_history(int days);
+  void history_open(int days_ago);
+
+  void history_older() { pages_.older(); }
+
+  void history_newer() { pages_.newer(); }
+
+  void history_energy(bool e) {
+    pages_.energy = e;
+    history_open(days_ago_);
+  }
+
+  bool history_energy() { return pages_.energy; }
+
+  int history_days() { return days_ago_; }
+
+  std::string history_line(int i);
+  void clock(int hour, uint32_t day);
+  void print_history(int days);
+
  protected:
-  struct Lock { SemaphoreHandle_t s; explicit Lock(SemaphoreHandle_t m) : s(m) { xSemaphoreTake(s, portMAX_DELAY); } ~Lock() { xSemaphoreGive(s); } };
+  struct Lock {
+    SemaphoreHandle_t s;
+
+    explicit Lock(SemaphoreHandle_t m) : s(m) { xSemaphoreTake(s, portMAX_DELAY); }
+
+    ~Lock() { xSemaphoreGive(s); }
+  };
+
   const ls::Unit::Meter &m_(int b, int c) { return base_.box[(b - 1) & 3].m[c & 3]; }
-  std::string describe_(const ls::Event &e); std::string record_text_(const uint8_t *b); void history_step_(); void edit_ask_();
+
+  std::string describe_(const ls::Event &e);
+  std::string record_text_(const uint8_t *b);
+  void history_step_();
+  void edit_ask_();
   void record_(uint8_t kind, const uint8_t *d, int n);
-  SemaphoreHandle_t mutex_ = nullptr; ls::Base base_; CanPort can_; int tx_ = 12, rx_ = 13, shed_ = 10; std::string last_ = "Started"; bool clock_ = false;
-  Partition flash_, log_flash_; ls::Store<512> store_; ls::Store<64> log_; ls::Editor edit_; ls::Pages<ls::Store<64>> pages_; int days_ago_ = 0; bool asked_ = false; uint32_t hour_ = 0, hist_from_ = 0; int32_t hist_start_ = 0, hist_k_ = 0;
+  SemaphoreHandle_t mutex_ = nullptr;
+  ls::Base base_;
+  CanPort can_;
+  int tx_ = 12, rx_ = 13, shed_ = 10;
+  std::string last_ = "Started";
+  bool clock_ = false;
+  Partition flash_, log_flash_;
+  ls::Store<512> store_;
+  ls::Store<64> log_;
+  ls::Editor edit_;
+  ls::Pages<ls::Store<64>> pages_;
+  int days_ago_ = 0;
+  bool asked_ = false;
+  uint32_t hour_ = 0, hist_from_ = 0;
+  int32_t hist_start_ = 0, hist_k_ = 0;
 };
 }  // namespace esphome::load_shedder
 #endif
