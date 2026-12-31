@@ -240,17 +240,17 @@
 </g>
 <g class="item" data-n="LMS" transform="translate(0 0)">
 <rect x="338" y="500" width="36" height="42" rx="4" fill="#ffc915" stroke="#17191a" stroke-width="2.2"/>
-<text data-n="LMS" x="356" y="513" font-size="12.5" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
-<path d="M342 521.0h8h12M362 521.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M342 528.5h8h12M362 528.5h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M342 536.0h8h12M362 536.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<text data-n="LMS" x="356" y="515" font-size="13" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
+<path d="M347 531H365" fill="none" stroke="#17191a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="347" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
+<circle cx="365" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
 </g>
 <g class="item" data-n="LMS" transform="translate(0 0)">
 <rect x="561" y="500" width="36" height="42" rx="4" fill="#ffc915" stroke="#17191a" stroke-width="2.2"/>
-<text data-n="LMS" x="579" y="513" font-size="12.5" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
-<path d="M565 521.0h8h12M585 521.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M565 528.5h8h12M585 528.5h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M565 536.0h8h12M585 536.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<text data-n="LMS" x="579" y="515" font-size="13" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
+<path d="M570 531H588" fill="none" stroke="#17191a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="570" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
+<circle cx="588" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
 </g>
 <path d="M628 364L652 322H852L876 364z" fill="#6d7d89" />
 <path d="M646.0 332.5H858.0M640.0 343.0H864.0M634.0 353.5H870.0" fill="none" stroke="#5a6975" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
@@ -860,17 +860,17 @@
 </g>
 <g class="item" data-n="LMS" transform="translate(0 0)">
 <rect x="338" y="500" width="36" height="42" rx="4" fill="#ffc915" stroke="#17191a" stroke-width="2.2"/>
-<text data-n="LMS" x="356" y="513" font-size="12.5" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
-<path d="M342 521.0h8l11-5M362 521.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M342 528.5h8l11-5M362 528.5h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M342 536.0h8l11-5M362 536.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<text data-n="LMS" x="356" y="515" font-size="13" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
+<path d="M347 531L363 521" fill="none" stroke="#17191a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="347" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
+<circle cx="365" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
 </g>
 <g class="item" data-n="LMS" transform="translate(0 0)">
 <rect x="561" y="500" width="36" height="42" rx="4" fill="#ffc915" stroke="#17191a" stroke-width="2.2"/>
-<text data-n="LMS" x="579" y="513" font-size="12.5" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
-<path d="M565 521.0h8l11-5M585 521.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M565 528.5h8l11-5M585 528.5h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M565 536.0h8l11-5M585 536.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<text data-n="LMS" x="579" y="515" font-size="13" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
+<path d="M570 531L586 521" fill="none" stroke="#17191a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="570" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
+<circle cx="588" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
 </g>
 <path d="M628 364L652 322H852L876 364z" fill="#53626e" />
 <path d="M646.0 332.5H858.0M640.0 343.0H864.0M634.0 353.5H870.0" fill="none" stroke="#434f59" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
@@ -932,7 +932,7 @@
 <g class="scene" transform="translate(955 830)">
 <text class="item" data-n="Grid back" x="0" y="34" font-size="32" font-weight="bold" fill="#17191a" text-anchor="start">Grid back</text>
 <text class="item" data-n="The LMS turns the large loads on again, one at a time." x="0" y="70" font-size="23" font-weight="normal" fill="#17191a" text-anchor="start">The LMS turns the large loads on again, one at a time.</text>
-<text class="item" data-n="Here the heat pump is next, then the EV chargers." x="0" y="100" font-size="23" font-weight="normal" fill="#17191a" text-anchor="start">Here the heat pump is next, then the EV chargers.</text>
+<text class="item" data-n="Here the range is next, then the EV chargers." x="0" y="100" font-size="23" font-weight="normal" fill="#17191a" text-anchor="start">Here the range is next, then the EV chargers.</text>
 <svg x="0" y="112" width="890" height="548" viewBox="0 112 890 548">
 <rect x="0" y="112" width="890" height="548" rx="0" fill="url(#day)"/>
 <circle cx="56" cy="180" r="34" fill="#ffe9a0"/>
@@ -983,20 +983,19 @@
 <rect x="212" y="478" width="414" height="142" rx="0" fill="#a3abaf" stroke="#17191a" stroke-width="2.5"/>
 <rect x="240" y="484" width="372" height="114" rx="0" fill="#d5dadc" stroke="#17191a" stroke-width="1.6"/>
 <rect x="614" y="468" width="268" height="10" rx="0" fill="#8f9aa0" stroke="#17191a" stroke-width="1.8"/>
-<path class="wire" d="M348 542V610H200V468" fill="none" stroke="#2f383d" stroke-width="6.6" stroke-linejoin="round"/>
-<path class="wire" d="M364 542V610H503V598" fill="none" stroke="#2f383d" stroke-width="6.6" stroke-linejoin="round"/>
+<path class="wire" d="M579 500V458" fill="none" stroke="#2f383d" stroke-width="6.6" stroke-linejoin="round"/>
 <path class="wire" d="M595 516H645V411" fill="none" stroke="#2f383d" stroke-width="6.6" stroke-linejoin="round"/>
 <path class="wire" d="M595 532H849V411" fill="none" stroke="#2f383d" stroke-width="6.6" stroke-linejoin="round"/>
-<path class="wire" d="M348 542V610H200V468" fill="none" stroke="#96a2a9" stroke-width="3.4" stroke-linejoin="round"/>
-<path class="wire" d="M364 542V610H503V598" fill="none" stroke="#96a2a9" stroke-width="3.4" stroke-linejoin="round"/>
+<path class="wire" d="M579 500V458" fill="none" stroke="#96a2a9" stroke-width="3.4" stroke-linejoin="round"/>
 <path class="wire" d="M595 516H645V411" fill="none" stroke="#96a2a9" stroke-width="3.4" stroke-linejoin="round"/>
 <path class="wire" d="M595 532H849V411" fill="none" stroke="#96a2a9" stroke-width="3.4" stroke-linejoin="round"/>
 <path class="wire" d="M223 362H229V518H246" fill="none" stroke="#f08a00" stroke-width="4.5" stroke-linejoin="round"/>
 <path class="wire" d="M252 214V492" fill="none" stroke="#f08a00" stroke-width="4.5" stroke-linejoin="round"/>
 <path class="wire" d="M310 504H324V474M545 474H266V226H543V235M377 226V235M266 346H377V352M377 346H471V352M397 474V458M471 474V458M356 474V500M544 474H545V518H563" fill="none" stroke="#f08a00" stroke-width="4.5" stroke-linejoin="round"/>
 <path class="wire" d="M278 544V558" fill="none" stroke="#f08a00" stroke-width="4.5" stroke-linejoin="round"/>
+<path class="wire" d="M348 542V610H200V468" fill="none" stroke="#f08a00" stroke-width="4.5" stroke-linejoin="round"/>
 <path class="wire" d="M374 530H384V562H394" fill="none" stroke="#f08a00" stroke-width="4.5" stroke-linejoin="round"/>
-<path class="wire" d="M579 500V458" fill="none" stroke="#f08a00" stroke-width="4.5" stroke-linejoin="round"/>
+<path class="wire" d="M364 542V610H503V598" fill="none" stroke="#f08a00" stroke-width="4.5" stroke-linejoin="round"/>
 <g class="item" data-n="lamp" transform="translate(0 0)">
 <path d="M377 234v7M363 256q1-15 14-15q13 0 14 15z" fill="#ffc915" stroke="#17191a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 </g>
@@ -1081,24 +1080,23 @@
 <path d="M378 361v-9q0-4 4-4q4 0 4 5" fill="none" stroke="#17191a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
 </g>
 <g class="item" data-n="range" transform="translate(146 62)">
-<rect x="410" y="361" width="46" height="35" rx="2" fill="#fff" stroke="#17191a" stroke-width="2"/>
+<rect x="410" y="361" width="46" height="35" rx="2" fill="#8b979f" stroke="#17191a" stroke-width="2"/>
 <rect x="408" y="357" width="50" height="5" rx="1.5" fill="#1b2126" stroke="#17191a" stroke-width="2"/>
-<rect x="415" y="374" width="36" height="17" rx="2" fill="#ff8a3c" stroke="#17191a" stroke-width="2"/>
+<rect x="415" y="374" width="36" height="17" rx="2" fill="#4e5b64" stroke="#17191a" stroke-width="2"/>
 <path d="M417 369.500H449" fill="none" stroke="#17191a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M419 355.500h14M438 355.500h12" fill="none" stroke="#ff4fa0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-<rect x="417" y="345" width="18" height="9" rx="2" fill="#b9c3c9" stroke="#17191a" stroke-width="2"/>
+<rect x="417" y="345" width="18" height="9" rx="2" fill="#6f7c85" stroke="#17191a" stroke-width="2"/>
 <path d="M413 348h4M435 348h4M416 345h20" fill="none" stroke="#17191a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M422 341q-3-4 0-8M430 341q-3-4 0-8" fill="none" stroke="#7b8790" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
 </g>
 <g class="item" data-n="outdoor unit" transform="translate(50 65)">
 <rect x="106" y="398" width="48" height="5" rx="0" fill="#a7b0b5" stroke="#17191a" stroke-width="2"/>
-<rect x="108" y="358" width="44" height="40" rx="3" fill="#8b979f" stroke="#17191a" stroke-width="2"/>
-<circle cx="126" cy="378" r="15.5" fill="#69767e" stroke="#17191a" stroke-width="1.8"/>
+<rect x="108" y="358" width="44" height="40" rx="3" fill="#f2f4f4" stroke="#17191a" stroke-width="2"/>
+<circle cx="126" cy="378" r="15.5" fill="#cfd8dc" stroke="#17191a" stroke-width="1.8"/>
 <path d="M146 364v28M149 364v28M143.500 364v28" fill="none" stroke="#17191a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M126 378q3-9 0-13q9 1 7 9z" fill="#4e5b64" stroke="#17191a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" transform="rotate(0 126 378)"/>
-<path d="M126 378q3-9 0-13q9 1 7 9z" fill="#4e5b64" stroke="#17191a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" transform="rotate(120 126 378)"/>
-<path d="M126 378q3-9 0-13q9 1 7 9z" fill="#4e5b64" stroke="#17191a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" transform="rotate(240 126 378)"/>
+<path d="M126 378q3-9 0-13q9 1 7 9z" fill="#4b7f9c" stroke="#17191a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" transform="rotate(0 126 378)"/>
+<path d="M126 378q3-9 0-13q9 1 7 9z" fill="#4b7f9c" stroke="#17191a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" transform="rotate(120 126 378)"/>
+<path d="M126 378q3-9 0-13q9 1 7 9z" fill="#4b7f9c" stroke="#17191a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" transform="rotate(240 126 378)"/>
 <circle cx="126" cy="378" r="2.6" fill="#17191a"/>
+<path d="M104 368h-8M104 378h-12M104 388h-8" fill="none" stroke="#4b9cc4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
 </g>
 <g class="item" data-n="hot water tank" transform="translate(82 98)">
 <rect x="312" y="434" width="34" height="66" rx="8" fill="#eef1f2" stroke="#17191a" stroke-width="2"/>
@@ -1110,10 +1108,10 @@
 <rect x="322" y="490" width="14" height="6" rx="0" fill="#ffc915" stroke="#17191a" stroke-width="1.2"/>
 </g>
 <g class="item" data-n="air handler" transform="translate(116 98)">
-<rect x="366" y="430" width="42" height="70" rx="2" fill="#8b979f" stroke="#17191a" stroke-width="2"/>
+<rect x="366" y="430" width="42" height="70" rx="2" fill="#e6ebee" stroke="#17191a" stroke-width="2"/>
 <path d="M366 452H408M366 478H408" fill="none" stroke="#17191a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M371 474l8-18 8 18 8-18 8 18" fill="none" stroke="#4e5b64" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
-<circle cx="387" cy="441" r="8" fill="#69767e" stroke="#17191a" stroke-width="1.6"/>
+<path d="M371 474l8-18 8 18 8-18 8 18" fill="none" stroke="#e0643c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="387" cy="441" r="8" fill="#cfd8dc" stroke="#17191a" stroke-width="1.6"/>
 <path d="M387 441l5-5M387 441l-7 1M387 441l2 7" fill="none" stroke="#17191a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M372 484h30M372 489h30M372 494h30" fill="none" stroke="#17191a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 </g>
@@ -1171,17 +1169,17 @@
 </g>
 <g class="item" data-n="LMS" transform="translate(0 0)">
 <rect x="338" y="500" width="36" height="42" rx="4" fill="#ffc915" stroke="#17191a" stroke-width="2.2"/>
-<text data-n="LMS" x="356" y="513" font-size="12.5" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
-<path d="M342 521.0h8l11-5M362 521.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M342 528.5h8h12M362 528.5h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M342 536.0h8l11-5M362 536.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<text data-n="LMS" x="356" y="515" font-size="13" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
+<path d="M347 531H365" fill="none" stroke="#17191a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="347" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
+<circle cx="365" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
 </g>
 <g class="item" data-n="LMS" transform="translate(0 0)">
 <rect x="561" y="500" width="36" height="42" rx="4" fill="#ffc915" stroke="#17191a" stroke-width="2.2"/>
-<text data-n="LMS" x="579" y="513" font-size="12.5" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
-<path d="M565 521.0h8h12M585 521.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M565 528.5h8l11-5M585 528.5h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-<path d="M565 536.0h8l11-5M585 536.0h8" fill="none" stroke="#17191a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
+<text data-n="LMS" x="579" y="515" font-size="13" font-weight="bold" fill="#17191a" text-anchor="middle">LMS</text>
+<path d="M570 531L586 521" fill="none" stroke="#17191a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="570" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
+<circle cx="588" cy="531" r="3" fill="#fff" stroke="#17191a" stroke-width="1.8"/>
 </g>
 <path d="M628 364L652 322H852L876 364z" fill="#6d7d89" />
 <path d="M646.0 332.5H858.0M640.0 343.0H864.0M634.0 353.5H870.0" fill="none" stroke="#5a6975" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
@@ -1240,19 +1238,19 @@
 </g>
 <text class="item" data-n="Grid" x="92" y="502" font-size="18" font-weight="normal" fill="#fff" text-anchor="middle">Grid</text>
 <text class="item" data-n="Heat pump" x="148" y="534" font-size="18" font-weight="normal" fill="#fff" text-anchor="middle">Heat pump</text>
-<g class="item" data-n="number 3" transform="translate(0 0)">
-<circle cx="88.0" cy="528" r="10" fill="#fff" stroke="#17191a" stroke-width="1.5"/>
-<text data-n="3" x="88.0" y="533" font-size="14" font-weight="bold" fill="#17191a" text-anchor="middle">3</text>
+<g class="item" data-n="number 2" transform="translate(0 0)">
+<circle cx="88.0" cy="528" r="10" fill="#2e8b57" stroke="#17191a" stroke-width="1.5"/>
+<text data-n="2" x="88.0" y="533" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
 </g>
 <text class="item" data-n="Hot water" x="409" y="645" font-size="18" font-weight="normal" fill="#fff" text-anchor="middle">Hot water</text>
-<g class="item" data-n="number 2" transform="translate(0 0)">
+<g class="item" data-n="number 1" transform="translate(0 0)">
 <circle cx="354.0" cy="639" r="10" fill="#2e8b57" stroke="#17191a" stroke-width="1.5"/>
-<text data-n="2" x="354.0" y="644" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text data-n="1" x="354.0" y="644" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
 </g>
 <text class="item" data-n="Air handler" x="531" y="645" font-size="18" font-weight="normal" fill="#fff" text-anchor="middle">Air handler</text>
-<g class="item" data-n="number 3" transform="translate(0 0)">
-<circle cx="470.0" cy="639" r="10" fill="#fff" stroke="#17191a" stroke-width="1.5"/>
-<text data-n="3" x="470.0" y="644" font-size="14" font-weight="bold" fill="#17191a" text-anchor="middle">3</text>
+<g class="item" data-n="number 2" transform="translate(0 0)">
+<circle cx="470.0" cy="639" r="10" fill="#2e8b57" stroke="#17191a" stroke-width="1.5"/>
+<text data-n="2" x="470.0" y="644" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
 </g>
 <text class="item" data-n="EV chargers" x="760" y="562" font-size="18" font-weight="normal" fill="#fff" text-anchor="middle">EV chargers</text>
 <g class="item" data-n="number 4" transform="translate(0 0)">
@@ -1260,9 +1258,9 @@
 <text data-n="4" x="694.0" y="561" font-size="14" font-weight="bold" fill="#17191a" text-anchor="middle">4</text>
 </g>
 <text class="item" data-n="Range" x="578" y="384" font-size="18" font-weight="normal" fill="#17191a" text-anchor="middle">Range</text>
-<g class="item" data-n="number 1" transform="translate(0 0)">
-<circle cx="536.0" cy="378" r="10" fill="#2e8b57" stroke="#17191a" stroke-width="1.5"/>
-<text data-n="1" x="536.0" y="383" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<g class="item" data-n="number 3" transform="translate(0 0)">
+<circle cx="536.0" cy="378" r="10" fill="#fff" stroke="#17191a" stroke-width="1.5"/>
+<text data-n="3" x="536.0" y="383" font-size="14" font-weight="bold" fill="#17191a" text-anchor="middle">3</text>
 </g>
 </svg>
 <text class="item" data-n="Load on the inverter" x="0" y="696" font-size="22" font-weight="bold" fill="#17191a" text-anchor="start">Load on the inverter</text>

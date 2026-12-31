@@ -123,9 +123,11 @@ def car(x, on, small, paint, flip):
     rect(42, 326, 36, 15, pick(small, WHITE, GREY), r=3); rect(78, 330, 3.5, 7, INK, None); rect(44.5, 328.5, 22 if on else 9, 10, pick(on, GREEN, "#7f8b93"), None)
     if on: path("M61 326.500l-6 8h5l-2 6 8-9h-5z", INK, 1.1, SUN)
     add("</g>")
-def lms_box(x, y, states):
-    item("LMS"); rect(x, y, 36, 42, SUN, r=4, sw=2.2); plain(x+18, y+13, "LMS", 12.5, weight="bold", anchor="middle")
-    for k, on in enumerate(states): b = y+21+7.5*k; path(f"M{x+4} {b}h8"+("h12" if on else "l11-5")+f"M{x+24} {b}h8", INK, 2.1)
+def lms_box(x, y, on):
+    """on: whether its loads have power, shown as one closed or open switch."""
+    item("LMS"); rect(x, y, 36, 42, SUN, r=4, sw=2.2); plain(x+18, y+15, "LMS", 13, weight="bold", anchor="middle")
+    path(f"M{x+9} {y+31}"+("H" if on else "L")+(f"{x+27}" if on else f"{x+25} {y+21}"), INK, 2.6)
+    for a in (9, 27): dot(x+a, y+31, 3, WHITE, INK, 1.8)
     done()
 def scene(x, y, title, lines, grid_on, small, big, load, says, lms, steps=False):
     """One house. small: the ordinary circuits have power. big: the same for range, hot water, heat pump and EV chargers. load: how full the bar is, where .7 is the most the inverter can supply."""
@@ -165,7 +167,7 @@ def scene(x, y, title, lines, grid_on, small, big, load, says, lms, steps=False)
     for i in range(4): rect(252+13.5*i, 566, 11, 12, GREEN, None)
     plain(278, 593, "Battery", 14, anchor="middle"); done()
     item("meter"); dot(218, 362, 7.5, WHITE, INK, 1.8); path("M218 362l3.5-3.5", INK, 1.5); done()
-    if lms: lms_box(338, 500, (heat, water, heat)); lms_box(561, 500, (cook, charge, charge))
+    if lms: lms_box(338, 500, heat and water); lms_box(561, 500, cook and charge)
     if over: path("M316 515l10-4M316 525h11M316 535l10 4", RED, 4)
     roof(628, 876, 322, 364, 24, storm); roof(204, 634, 138, 218, 48, storm); chimney(540, 118, 178, storm); wire("M334 193H252V216", small); lay(); item("solar panels"); solar(storm); done()
     # names, with the order they come back in
@@ -173,8 +175,8 @@ def scene(x, y, title, lines, grid_on, small, big, load, says, lms, steps=False)
         """wide: how wide the words are, for placing the number in front of them."""
         if not (n and steps): text(a, b, t, 18, ink, anchor="middle"); return
         text(a+13, b, t, 18, ink, anchor="middle"); item(f"number {n}"); dot(a+13-wide/2-16, b-6, 10, pick(on, GREEN, WHITE), INK, 1.5); plain(a+13-wide/2-16, b-1, n, 14, pick(on, WHITE, INK), "bold", "middle"); done()
-    name(92, 502, "Grid", 36); name(148-13*steps, 534, "Heat pump", 88, 3, heat); name(396, 645, "Hot water", 78, 2, water); name(518, 645, "Air handler", 90, 3, heat); name(747, 562, "EV chargers", 100, 4, charge)
-    if steps: name(565, 384, "Range", 52, 1, cook, INK if small else WHITE)
+    name(92, 502, "Grid", 36); name(148-13*steps, 534, "Heat pump", 88, 2, heat); name(396, 645, "Hot water", 78, 1, water); name(518, 645, "Air handler", 90, 2, heat); name(747, 562, "EV chargers", 100, 4, charge)
+    if steps: name(565, 384, "Range", 52, 3, cook, INK if small else WHITE)
     else: text(604, 384, "Induction range", 16, INK if small else WHITE, anchor="end")
     add("</svg>"); color = RED if over else GREEN; b = END+36
     text(0, b, "Load on the inverter", 22, weight="bold"); text(W, b, says, 22, color, "bold", "end")
@@ -183,6 +185,6 @@ ON, OFF = (True,)*4, (False,)*4
 scene(15, 0, "Grid on", ("The grid and the solar panels power everything.", ""), True, True, ON, .12, "Light", True)
 scene(955, 0, "Outage, without the LMS", ("Everything runs from the inverter at once.", "It overloads, and the whole house can go dark."), False, False, OFF, 1, "Overloaded", False)
 scene(15, 830, "Outage, with the LMS", ("The LMS turns the large loads off.", "Solar and the battery run the rest of the house."), False, True, OFF, .36, "Fine", True)
-scene(955, 830, "Grid back", ("The LMS turns the large loads on again, one at a time.", "Here the heat pump is next, then the EV chargers."), True, True, (True, True, False, False), .12, "Light", True, True)
+scene(955, 830, "Grid back", ("The LMS turns the large loads on again, one at a time.", "Here the range is next, then the EV chargers."), True, True, (False, True, True, False), .12, "Light", True, True)
 sky = "".join(f'<linearGradient id="{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>' for n, a, b in (("day", "#a9d8f2", "#eaf6fb"), ("storm", "#2b3945", "#64757f")))
 with open(OUT, "w") as f: f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1860 1610" font-family="Helvetica,Arial,sans-serif"><defs>{sky}</defs><rect width="1860" height="1610" fill="#fff"/>\n'+"\n".join(o)+"\n</svg>\n")
