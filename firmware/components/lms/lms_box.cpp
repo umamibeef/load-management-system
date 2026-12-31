@@ -22,6 +22,7 @@ const FaultText FAULT_TEXT[FAULTS] = {
     {"SETTINGS", "Settings were lost", "Set the box up again", true, false},
     {"NO DISPLAY", "Display is missing", "Check its cable", false, false},
     {"SAVE FULL", "Cannot save now", "Saves when all off", false, false},
+    {"DROPPED", "Contactor let go", "Power dip? Breaker?", false, true},
 };
 
 // A time that is never 0, because 0 means "not running"
@@ -463,6 +464,7 @@ bool Box::switch_circuits_(bool run, bool acc) {
       changed_[c] = now;
       short_[c] = wrong_[c] = 0;
       sent_state_ = 0;
+      held_[c] = false;
       if (want) {
         last_on_ = mark(now);
       } else {
@@ -473,6 +475,15 @@ bool Box::switch_circuits_(bool run, bool acc) {
     all_off &= !on_[c];
   }
   return all_off;
+}
+
+// Off by itself, not because of a command. pause: how long until the next try, 0 = only the rest time
+void Box::turn_off_(int c, uint32_t pause) {
+  retry_[c] = pause ? mark(now) : 0;
+  retry_for_[c] = pause;
+  on_[c] = out.cmd[c] = held_[c] = false;
+  changed_[c] = opened_[c] = now;
+  sent_state_ = 0;
 }
 
 // What comes back from the relay and the contactor must match what went out
@@ -488,6 +499,20 @@ void Box::compare_(int c) {
       wrong_[c] = 0;
     } else if (++wrong_[c] > (on_[c] ? 500u : 50u)) {
       fault(on_[c] ? F_STAYS_OFF : F_STUCK_ON, c, true);
+      if (on_[c]) {  // no power for its coil. Left on, it would close whenever the power is back, with all the others
+        fault(F_DROPPED, c, false);
+        failed_[c] = (uint8_t) (failed_[c] + (failed_[c] < 3));
+        turn_off_(c, failed_[c] < 3 ? RETRY_MS : RETRY_SLOW_MS);
+      }
+    }
+    // Its coil feeds from its own circuit, so it lets go when the power dips. It rests like any other that opened
+    if (on_[c] && contactor_on(c)) {
+      held_[c] = true;
+      failed_[c] = 0;
+      fault(F_DROPPED, c, false);
+    } else if (on_[c] && held_[c] && got) {
+      fault(F_DROPPED, c, true);
+      turn_off_(c, 0);
     }
   }
   stuck_[c] = (uint8_t) (fresh && !on_[c] && got ? stuck_[c] + (stuck_[c] < 200) : 0);
@@ -501,15 +526,13 @@ void Box::compare_(int c) {
     }
     if (now - short_[c] > SHORT_MS) {
       fault(F_SHORT, c, true);
-      retry_[c] = mark(now);
-      on_[c] = out.cmd[c] = false;
-      changed_[c] = opened_[c] = now;
+      turn_off_(c, RETRY_MS);
     }
   } else if (fresh && on_[c] && got) {
     short_[c] = 0;
     fault(F_SHORT, c, false);
   }
-  if (retry_[c] && now - retry_[c] > RETRY_MS) {
+  if (retry_[c] && now - retry_[c] > retry_for_[c]) {
     retry_[c] = 0;
   }
 }

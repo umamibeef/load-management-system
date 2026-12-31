@@ -252,7 +252,16 @@ void Base::hear_switch_(int n, const Frame &f) {
       event_(n + 1, EV_MODE, c, (modes >> (2 * c) & 3) != M_AUTO);
     }
   }
-  u.cmd = (uint16_t) get16(f.d);
+  const uint16_t cmd = (uint16_t) get16(f.d);
+  // Off by itself: a power dip, a lost cable or a test. It lines up again, so that boxes do not return together
+  for (int c = 0; c < CH; c++) {
+    if (u.cmd >> c & 1 && !(cmd >> c & 1) && (modes >> (2 * c) & 3) == M_AUTO && permits >> (CH * n + c) & 1) {
+      permits &= ~(1ull << (CH * n + c));
+      u.back = now;
+      change_ = true;
+    }
+  }
+  u.cmd = cmd;
   u.on = on;
   u.modes = modes;
 }
@@ -328,14 +337,41 @@ int32_t Base::counted() const {
   return sum;
 }
 
-// Which circuits may be on together in an outage: by priority, as long as their sizes fit under the limit. A smaller
-// one further down may still fit where a larger one does not
-uint64_t Base::fits_() const {
+int32_t Base::counted_leg(int leg) const {
+  Load l;
+  for (int i = 0; i < BOXES * CH; i++) {
+    if (box[i / CH].online && box[i / CH].on >> (i % CH) & 1) {
+      l.add(box[i / CH], i % CH);
+    }
+  }
+  return (l.sum[leg] + 1) / 2;
+}
+
+void Base::Load::add(const Unit &u, int c) {
+  const int32_t s = u.size[c], m = u.start[c] > s ? u.start[c] - s : 0;
+  const int32_t part[3] = {1, u.leg[c] == LEG_2 ? 0 : u.leg[c] == LEG_BOTH ? 1 : 2, u.leg[c] == LEG_1 ? 0 : u.leg[c] == LEG_BOTH ? 1 : 2};
+  for (int k = 0; k < 3; k++) {
+    sum[k] += part[k] * s;
+    more[k] = part[k] * m > more[k] ? part[k] * m : more[k];
+  }
+}
+
+// Under the limits all together and on each leg, also while the largest motor starts: a thermostat can start it at any time
+bool Base::fits_(const Load &l) const {
+  const int32_t peak = start_limit > limit ? start_limit : limit, leg = leg_limit ? 2 * leg_limit : limit,
+                leg_peak = (int32_t) ((int64_t) leg * peak / limit);
+  return l.sum[0] <= limit && l.sum[0] + l.more[0] <= peak && l.sum[1] <= leg && l.sum[2] <= leg &&
+         l.sum[1] + l.more[1] <= leg_peak && l.sum[2] + l.more[2] <= leg_peak;
+}
+
+// Which circuits may be on together in an outage: by priority, as long as they fit under the limits. A smaller one
+// further down may still fit where a larger one does not
+uint64_t Base::choose_() const {
   if (!limit) {
     return 0;
   }
   uint64_t todo = 0, yes = 0;
-  int32_t left = limit;
+  Load sum;
   for (int i = 0; i < BOXES * CH; i++) {
     const Unit &u = box[i / CH];
     const int c = i % CH, m = u.modes >> (2 * c) & 3;
@@ -346,7 +382,7 @@ uint64_t Base::fits_() const {
       return 0;  // forced on by a person, and nobody said how large it is: no room for others
     }
     if (m == M_ON || !(u.follow >> c & 1)) {
-      left -= u.size[c];  // on whatever happens
+      sum.add(u, c);  // on whatever happens
     } else if (u.size[c]) {
       todo |= 1ull << i;
     }
@@ -359,8 +395,10 @@ uint64_t Base::fits_() const {
       }
     }
     todo &= ~(1ull << best);
-    if (box[best / CH].size[best % CH] <= left) {
-      left -= box[best / CH].size[best % CH];
+    Load with = sum;
+    with.add(box[best / CH], best % CH);
+    if (fits_(with)) {
+      sum = with;
       yes |= 1ull << best;
     }
   }
@@ -372,7 +410,7 @@ void Base::make_room_() {
   if (!shed && !wait_left()) {
     return;
   }
-  room_ = fits_();
+  room_ = choose_();
   for (int i = 0; i < BOXES * CH; i++) {
     const int n = i / CH, c = i % CH;
     if (box[n].follow >> c & 1 && permits >> i & 1 && !(room_ >> i & 1)) {
@@ -495,12 +533,14 @@ void Base::tick(uint32_t ms) {
 
 int Base::save(uint8_t *d) const {
   int n = 0;
-  d[n++] = 3;
+  d[n++] = 4;
   d[n++] = (uint8_t) test_hour;
   put16(d + n, wait_s);
   put16(d + n + 2, stagger_s);
   put16(d + n + 4, limit);
-  n += 6;
+  put16(d + n + 6, leg_limit);
+  put16(d + n + 8, start_limit);
+  n += 10;
   for (auto &u : box) {
     for (uint8_t s : u.serial) {
       d[n++] = s;
@@ -511,8 +551,10 @@ int Base::save(uint8_t *d) const {
     for (int c = 0; c < CH; c++) {
       d[n + c] = u.priority[c];
       d[n + CH + c] = u.size[c];
+      d[n + 2 * CH + c] = u.leg[c];
+      put16(d + n + 3 * CH + 2 * c, u.start[c]);
     }
-    n += 2 * CH;
+    n += 5 * CH;
     put32(d + n, (int32_t) u.test_day);
     n += 4;
     for (auto &t : u.name) {
@@ -525,14 +567,16 @@ int Base::save(uint8_t *d) const {
 }
 
 bool Base::load(const uint8_t *d, int len_) {
-  if (len_ != SAVE_MAX || d[0] != 3) {
+  if (len_ != SAVE_MAX || d[0] != 4) {
     return false;
   }
-  int n = 8;
+  int n = 12;
   test_hour = clampi(d[1], 0, 23);
   wait_s = clampi(get16(d + 2), 60, 600);
   stagger_s = clampi(get16(d + 4), 5, 60);
   limit = clampi(get16(d + 6), 0, 500);
+  leg_limit = clampi(get16(d + 8), 0, 500);
+  start_limit = clampi(get16(d + 10), 0, 1000);
   for (auto &u : box) {
     for (uint8_t &s : u.serial) {
       s = d[n++];
@@ -544,8 +588,10 @@ bool Base::load(const uint8_t *d, int len_) {
     for (int c = 0; c < CH; c++) {
       u.priority[c] = d[n + c];
       u.size[c] = d[n + CH + c];
+      u.leg[c] = d[n + 2 * CH + c] & 3;
+      u.start[c] = (uint16_t) get16(d + n + 3 * CH + 2 * c);
     }
-    n += 2 * CH;
+    n += 5 * CH;
     u.test_day = (uint32_t) get32(d + n);
     n += 4;
     for (auto &t : u.name) {

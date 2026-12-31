@@ -281,6 +281,12 @@ OUT void set(int what, int i, int v) {
       break;
     case 14:
       h.base.box[0].size[i] = (uint8_t) (v / 100);
+      h.base.box[0].leg[i] = LEG_BOTH;  // the page has no choice of leg
+      break;
+    case 15:  // a power dip: the contactors let go, and the 24 V stays on
+      for (auto &c : h.c) {
+        c.coil_open = v;
+      }
       break;
   }
 }

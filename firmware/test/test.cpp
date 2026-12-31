@@ -319,6 +319,8 @@ TEST(t13, "welded contactor and dead coil are told apart") {
   h.c[1].welded = true;
   h.c[2].coil_open = true;
   h.run(1500);
+  CHECK(h.box.active[F_DROPPED][2] && !h.box.active[F_STAYS_OFF][2] && !h.box.out.cmd[2]);
+  h.run(33000);
   CHECK(h.box.active[F_STAYS_OFF][2]);
   CHECK(soon(h, "STAYS OFF"));
   h.base.contact = false;
@@ -1335,7 +1337,7 @@ TEST(t49, "restarting and loading are purple and never show the last fault") {
   NEW;
   ready(h);
   h.c[0].coil_open = true;
-  h.run(3000);
+  h.run(35000);
   CHECK(h.box.active[F_STAYS_OFF][0]);
   h.c[0].coil_open = false;
   h.box.restart = true;
@@ -1520,7 +1522,7 @@ TEST(t50, "the state diagrams in the design document are what the firmware does"
       for (int c = 0; c < 2; c++) {
         step(circ, c0[c],
              Peek::on(b, c)        ? "On"
-             : Peek::shorted(b, c) ? "Shorted"
+             : Peek::shorted(b, c) ? (b.active[F_SHORT][c] ? "Shorted" : "Dead")
              : b.why(c) == W_REST  ? "Waiting"
                                    : "Off");
       }
@@ -1693,6 +1695,7 @@ static void sized(House &h, int32_t limit, int a, int b, int c, int d) {
   const int s[] = {a, b, c, d};
   for (int i = 0; i < 4; i++) {
     h.base.box[0].size[i] = (uint8_t) s[i];
+    h.base.box[0].leg[i] = LEG_BOTH;
   }
   h.base.limit = limit;
 }
@@ -2062,6 +2065,7 @@ TEST(sixteen_priority, "priority works across 16 circuits in an outage") {
   h.base.limit = 60;
   for (int i = 0; i < 16; i++) {
     h.base.box[0].size[i] = 30;
+    h.base.box[0].leg[i] = LEG_BOTH;
     h.base.box[0].priority[i] = (uint8_t) (15 - i);
   }
   h.base.contact = false;
@@ -2231,6 +2235,144 @@ TEST(one_at_a_time, "after a cut, a blink or a hang the circuits come back one a
       CHECK(least >= 4900);
     }
   }
+}
+
+TEST(dip, "contactors that let go in a power dip rest, then return one at a time") {
+  for (int ms : {40, 150, 2000, 45000, 400000}) {
+    NEW;
+    ready(h, 6);
+    for (auto &c : h.c) {
+      c.coil_open = true;
+    }
+    h.run(ms);
+    for (auto &c : h.c) {
+      c.coil_open = false;
+    }
+    h.run(60);
+    CHECK(on(h) <= 1);
+    int n;
+    const int was = on(h), least = apart(h, 420000, n);
+    CHECK(n + was == 6 && on(h) == 6);
+    CHECK(least >= 4900);
+    CHECK(!h.box.active[F_DROPPED][0]);
+  }
+}
+
+TEST(no_coil_power, "a circuit whose breaker is off is tried for a second, then less and less often") {
+  NEW;
+  ready(h);
+  h.c[1].coil_open = true;
+  int tries = 0, busy = 0;
+  bool was = true;
+  for (int i = 0; i < 3600000; i++) {
+    h.step();
+    tries += h.box.out.cmd[1] && !was;
+    was = h.box.out.cmd[1];
+    busy += was;
+  }
+  CHECK(tries >= 12 && tries <= 15 && busy < 20000);
+  CHECK(on(h) == 3);
+  h.c[1].coil_open = false;
+  h.run(310000);
+  CHECK(on(h) == 4);
+}
+
+// A box as the base unit hears it, for tests with more than one
+static void say(Base &b, int n, int circuits, uint16_t cmd) {
+  Frame f;
+  f.id = ID_STATE + n + 1;
+  f.n = 8;
+  f.d[4] = 1;
+  f.d[6] = (uint8_t) circuits;
+  b.receive(f);
+  Frame g;
+  g.id = ID_SWITCH + n + 1;
+  g.n = 8;
+  put16(g.d, cmd);
+  put16(g.d + 2, cmd);
+  b.receive(g);
+}
+
+TEST(boxes_apart, "after a dip or lost messages, circuits on different boxes do not return together") {
+  Base b;
+  b.contact = true;
+  uint16_t cmd[BOXES] = {};
+  for (auto &u : b.box) {
+    u.known = u.accepted = true;
+  }
+  uint32_t t = 1;
+  uint64_t was = 0;
+  auto go = [&](uint32_t ms, bool deaf) {
+    uint32_t last = 0, least = 1u << 30;
+    for (uint32_t i = 0; i < ms; i++, t++) {
+      b.tick(t);
+      Frame f;
+      while (b.tx.pop(f)) {
+      }
+      if (b.permits & ~was) {
+        least = last ? std::min(least, t - last) : least;
+        last = t;
+        CHECK(__builtin_popcountll(b.permits & ~was) == 1);
+      }
+      was = b.permits;
+      for (int n = 0; n < BOXES; n++) {
+        cmd[n] = deaf ? 0 : (uint16_t) (b.permits >> (CH * n)) & 3;
+        if (!deaf && i % 1000 == 7) {
+          say(b, n, 2, cmd[n]);
+        }
+      }
+    }
+    return least;
+  };
+  go(120000, false);
+  CHECK(__builtin_popcountll(b.permits) == 8);
+  go(4000, true);  // too short for the base unit to miss anyone
+  for (int n = 0; n < BOXES; n++) {
+    say(b, n, 2, 0);
+  }
+  CHECK(!b.permits);
+  was = 0;
+  CHECK(go(120000, false) >= 5000 && __builtin_popcountll(b.permits) == 8);
+}
+
+TEST(legs, "each leg has its own limit, and an unknown leg counts in full on both") {
+  NEW;
+  sized(h, 80, 30, 20, 20, 20);
+  auto &u = h.base.box[0];
+  u.leg[0] = u.leg[1] = u.leg[2] = LEG_1;
+  u.leg[3] = LEG_2;
+  h.base.contact = false;
+  h.run(100000);
+  CHECK(who(h) == "1001");  // 40 on each leg: 30 + 20 is too much for L1
+  CHECK(h.base.counted() == 50 && h.base.counted_leg(1) == 30 && h.base.counted_leg(2) == 20);
+  h.base.leg_limit = 50;
+  h.run(60000);
+  CHECK(who(h) == "1101");
+  u.leg[3] = LEG_UNKNOWN;
+  h.run(60000);
+  CHECK(who(h) == "1100");
+  u.leg[3] = LEG_BOTH;  // 10 on L1, which is full
+  h.run(60000);
+  CHECK(who(h) == "1100");
+  u.leg[1] = LEG_2;
+  h.run(60000);
+  CHECK(who(h) == "1110" && h.base.counted_leg(1) == 50 && h.base.counted_leg(2) == 20);  // 20 more is over 80 together
+}
+
+TEST(motor_start, "room is kept for the largest motor to start, and the settings are saved") {
+  NEW;
+  sized(h, 90, 30, 30, 20, 10);
+  auto &u = h.base.box[0];
+  u.start[0] = 150;
+  h.base.contact = false;
+  h.run(100000);
+  CHECK(who(h) == "0111");  // the start alone is over the limit
+  h.base.start_limit = 180;
+  h.run(100000);
+  CHECK(who(h) == "1100");  // the start adds 120 to what is on, so 60 may be on
+  static uint8_t d[Base::SAVE_MAX];
+  Base b;
+  CHECK(b.load(d, h.base.save(d)) && b.start_limit == 180 && b.box[0].start[0] == 150 && b.box[0].leg[0] == LEG_BOTH);
 }
 
 // "2 8" runs every eighth test from the third on

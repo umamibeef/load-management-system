@@ -399,6 +399,61 @@ int BaseUnit::size(int b, int c) {
   return BOX.size[at_(c)] * 100;
 }
 
+void BaseUnit::set_start(int b, int c, int watts) {
+  GUARD;
+  BOX.start[at_(c)] = (uint16_t) ((ls::clampi(watts, 0, 60000) + 99) / 100);
+  base_.dirty = true;
+}
+
+int BaseUnit::start(int b, int c) {
+  GUARD;
+  return BOX.start[at_(c)] * 100;
+}
+
+static const char *const LEGS[] = {"not set", "L1", "L2", "L1 and L2"};
+
+void BaseUnit::set_leg(int b, int c, const std::string &which) {
+  GUARD;
+  for (uint8_t i = 0; i < 4; i++) {
+    if (which == LEGS[i]) {
+      BOX.leg[at_(c)] = i;
+      base_.dirty = true;
+    }
+  }
+}
+
+std::string BaseUnit::leg(int b, int c) {
+  GUARD;
+  return LEGS[BOX.leg[at_(c)] & 3];
+}
+
+void BaseUnit::set_leg_limit(int watts) {
+  GUARD;
+  base_.leg_limit = ls::clampi(watts, 0, 50000) / 100;
+  base_.dirty = true;
+}
+
+int BaseUnit::get_leg_limit() {
+  GUARD;
+  return base_.leg_limit * 100;
+}
+
+void BaseUnit::set_start_limit(int watts) {
+  GUARD;
+  base_.start_limit = ls::clampi(watts, 0, 100000) / 100;
+  base_.dirty = true;
+}
+
+int BaseUnit::get_start_limit() {
+  GUARD;
+  return base_.start_limit * 100;
+}
+
+int BaseUnit::counted_leg(int leg) {
+  GUARD;
+  return base_.counted_leg(leg) * 100;
+}
+
 void BaseUnit::set_limit(int watts) {
   GUARD;
   base_.limit = ls::clampi(watts, 0, 50000) / 100;

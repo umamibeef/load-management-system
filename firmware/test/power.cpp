@@ -170,7 +170,7 @@ int main() {
     r.power = false;
     r.run(150);
     r.power = true;
-    r.run(3000);
+    r.run(50000);
   }
   {
     Run r("data");  // only the data wires cut
@@ -198,7 +198,7 @@ int main() {
     r.breaker[0] = false;
     r.run(10000);
     r.breaker[0] = true;
-    r.run(10000);
+    r.run(50000);
   }
   {
     Run r("module");  // the module of circuit 1 fails or is pulled out, then put back, then a restart

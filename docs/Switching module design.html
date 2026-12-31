@@ -354,9 +354,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tbody></table></div>
 <p>The sensor rows and the wire orders were simulated. The others were worked out from the circuit, not tested.</p>
 <h2 id="wiring-one-circuit">Wiring one circuit</h2>
-<p><img src="images/wiring-240v.png" loading="lazy" width="1500" height="860" alt="Wiring of a 240 V circuit"></p>
-<p><img src="images/wiring-240v-neutral.png" loading="lazy" width="1500" height="860" alt="Wiring of a 240 V range or dryer circuit"></p>
-<p><img src="images/wiring-120v.png" loading="lazy" width="1500" height="860" alt="Wiring of a 120 V circuit"></p>
+<p><img src="images/diagram-motor.png" loading="lazy" width="2000" height="1400" alt="Wiring diagram of a 240 V circuit"></p>
+<p><img src="images/diagram-range.png" loading="lazy" width="2000" height="1400" alt="Wiring diagram of a 240 V range or dryer circuit"></p>
+<p><img src="images/diagram-120v.png" loading="lazy" width="2000" height="1400" alt="Wiring diagram of a 120 V circuit"></p>
 <ul>
 <li><strong>Tap before the contactor:</strong> the coil and the voltage sensor connect on the breaker side, so volts still read while the circuit is shed.</li>
 <li><strong>240 V:</strong> both hot wires are live, so each tap has a fuse. On a 120 V circuit only the hot tap has one. Never fuse the neutral.</li>
@@ -380,7 +380,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li><strong>Low-voltage wires on the line side:</strong> the sensor outputs and the feedback pair start there. They go into a lidded steel duct that passes through the partition. Voltage and current pairs share the duct but are never joined. Only the two current sensors of one 240 V circuit are joined, in their own connectors.</li>
 <li><strong>Polarity:</strong> if the watts read negative, swap the two CURRENT wires.</li>
 </ul>
-<p>The drawings show the connections. Wire sizes, fuse sizes and the method are for the electrician. <code>drawings/make_wiring.py</code> draws them.</p>
+<p>The drawings show the connections. Wire sizes, fuse sizes and the method are for the electrician. <code>drawings/make_diagrams.py</code> draws them, and two more: heating loads and electric vehicle charging, in the <a href="Remote%20unit%20design.html#wiring-diagrams-for-the-inside-of-the-box">remote unit design</a>.</p>
 <h2 id="sensors">Sensors</h2>
 <div class="t"><table>
 <thead>

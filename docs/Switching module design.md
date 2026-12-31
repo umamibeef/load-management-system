@@ -196,11 +196,11 @@ The sensor rows and the wire orders were simulated. The others were worked out f
 
 ## Wiring one circuit
 
-![Wiring of a 240 V circuit](images/wiring-240v.png)
+![Wiring diagram of a 240 V circuit](images/diagram-motor.png)
 
-![Wiring of a 240 V range or dryer circuit](images/wiring-240v-neutral.png)
+![Wiring diagram of a 240 V range or dryer circuit](images/diagram-range.png)
 
-![Wiring of a 120 V circuit](images/wiring-120v.png)
+![Wiring diagram of a 120 V circuit](images/diagram-120v.png)
 
 - **Tap before the contactor:** the coil and the voltage sensor connect on the breaker side, so volts still read while the circuit is shed.
 - **240 V:** both hot wires are live, so each tap has a fuse. On a 120 V circuit only the hot tap has one. Never fuse the neutral.
@@ -217,7 +217,7 @@ The sensor rows and the wire orders were simulated. The others were worked out f
 - **Low-voltage wires on the line side:** the sensor outputs and the feedback pair start there. They go into a lidded steel duct that passes through the partition. Voltage and current pairs share the duct but are never joined. Only the two current sensors of one 240 V circuit are joined, in their own connectors.
 - **Polarity:** if the watts read negative, swap the two CURRENT wires.
 
-The drawings show the connections. Wire sizes, fuse sizes and the method are for the electrician. `drawings/make_wiring.py` draws them.
+The drawings show the connections. Wire sizes, fuse sizes and the method are for the electrician. `drawings/make_diagrams.py` draws them, and two more: heating loads and electric vehicle charging, in the [remote unit design](Remote%20unit%20design.md#wiring-diagrams-for-the-inside-of-the-box).
 
 ## Sensors
 

@@ -50,6 +50,7 @@ enum Fault : uint8_t {
   F_SETTINGS,
   F_DISPLAY,
   F_FULL,
+  F_DROPPED,
   FAULTS
 };
 
@@ -69,6 +70,7 @@ constexpr uint32_t PROVE_MS = 200;       // the start: each half of the master s
 constexpr uint32_t SHORT_MS = 1000;      // no 24 V at a relay for this long: its wire is shorted
 constexpr uint32_t APART_MS = 5000;      // between two circuits that turn on by themselves
 constexpr uint32_t RETRY_MS = 60000;     // then off for this long
+constexpr uint32_t RETRY_SLOW_MS = 300000;  // and for this long once a contactor has failed to close three times
 constexpr uint32_t OVERLOAD_MS = 60000;  // over 80 % of the breaker for this long is a fault
 // A sensor is there once it reads this much: 20 V, 0.3 A. An empty terminal reads about nothing
 constexpr int32_t SEEN_DV = 200, SEEN_MA = 300;
@@ -179,6 +181,7 @@ class Box {
   void prove_master_();
   bool switch_circuits_(bool run, bool acc);
   void compare_(int c);
+  void turn_off_(int c, uint32_t pause);
   void add_energy_(int c);
   void notice_sensors_(int c);
   void check_reading_(int c);
@@ -198,9 +201,10 @@ class Box {
 
   uint32_t stage_at_ = 0, changed_[CH] = {}, opened_[CH] = {}, wrong_[CH] = {}, short_[CH] = {}, retry_[CH] = {},
            forced_at_[CH] = {}, last_rd_[CH] = {}, low_ = 0, rail_off_ = 0, last_on_ = 0, report_at_ = 0, new_at_ = 0, alarm_at_ = 0,
-           check_at_ = 0, test_step_ = 0, restart_at_ = 0, idle_ = 0, over_[CH] = {}, contact_at_[CH] = {}, tested_ = 0, sent_state_ = 0;
+           check_at_ = 0, test_step_ = 0, restart_at_ = 0, idle_ = 0, retry_for_[CH] = {}, over_[CH] = {}, contact_at_[CH] = {}, tested_ = 0, sent_state_ = 0;
   bool beating_ = false, tick_ = false, test_level_ = false, on_[CH] = {}, closed_[CH] = {};
-  uint8_t stuck_[CH] = {};
+  bool held_[CH] = {};  // the contactor has closed since its command
+  uint8_t stuck_[CH] = {}, failed_[CH] = {};
   int32_t base_ma_[CH] = {};
   uint8_t state_count_ = 0;
   int slot_ = 0, flicker_ = 0;

@@ -7,12 +7,12 @@ How the remote unit is built, what has been checked and what is still open. What
 | Element | State |
 | --- | --- |
 | Controller and switching module | Boards laid out, rule checks pass, not built |
-| Boxes | Drawn in 3D in nine versions, for one, two and four circuits. No parts collide. Heat not calculated. Nothing drawn for more than four circuits |
+| Boxes | Drawn in 3D in nine versions, for one, two and four circuits. No parts collide. Heat calculated from estimates: it may be too warm on a hot day. Nothing drawn for more than four circuits |
 | CAN and power cabling | Simulated and calculated, not measured |
 | Display board | Not designed |
-| Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Sockets, fuses and box not designed |
+| Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Supply and trunk protection proposed. Sockets and box not designed |
 | 24 V supply, trunk cable, buttons | Exact parts not picked |
-| Firmware | Written, and compiles for both units. 72 tests pass on a computer. Not run on a board |
+| Firmware | Written, and compiles for both units. 77 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -39,7 +39,7 @@ The box switches ordinary household branch circuits: single-phase, 120 V or 240 
 | Circuit | Typical breaker | Contactor | Coil voltage |
 | --- | --- | --- | --- |
 | 120 V, one hot switched, neutral passes through | 15 or 20 A | ABB DP30C3P-1, 30 A | 110 to 120 V |
-| 240 V, both hots switched | 30 or 40 A | ABB DP40C3P-2, 40 A | 230 to 240 V |
+| 240 V, both hots switched | 15 to 40 A | ABB DP40C3P-2, 40 A | 230 to 240 V |
 | 240 V, both hots switched | 50 or 60 A | ABB DP60C3P-2, 60 A | 230 to 240 V |
 | 240 V range or dryer, both hots switched, neutral passes through | 30 to 60 A | DP40C3P-2 up to 40 A, DP60C3P-2 above | 230 to 240 V |
 
@@ -47,6 +47,9 @@ One controller handles up to 16 of these circuits, in any mix. The boxes drawn s
 
 - The contactor’s coil is fed from the circuit it switches, so the coil voltage follows the circuit voltage.
 - These are definite-purpose contactors. The currents are ABB’s full-load motor ratings. For heating-type loads they are rated 40, 50 and 75 A.
+- **Motors:** ABB's [2020 catalogue](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf) allows 180, 240 and 360 A of locked-rotor current at 240 V, and up to 5, 7.5 and 10 hp. At 120 V the DP30 is listed for 2 hp. Compare these with the motor's nameplate.
+- **Wire and torque:** the DP30's screws take 16 to 8 AWG, the DP40's lugs 14 to 4 and the DP60's 14 to 2, copper. ABB's own sheets disagree on the torque of the DP30 and DP40, so use the figure marked on the contactor.
+- **Short circuits:** 5 kA as standard. ABB also lists 100 kA, with fuses or breakers it does not name, in an enclosure held at four points.
 - Every power terminal has two 0.250 inch push-on tabs as well as the main connection. The thin wire to the coil fuses pushes onto a tab, so it never shares a screw with the full-size wire. The DP60 lug takes one 14 to 2 AWG wire. All three have three poles, because ABB offers the feedback contact block only on 3- and 4-pole models. The middle pole is not used.
 - The interface relay’s contact, which switches the coil, is rated 250 V AC and 6 A. That covers every coil in the table.
 - The last digit of the part number is the coil: 1 is 120 V and 2 is 208 to 240 V.
@@ -238,7 +241,7 @@ Top and bottom, 2 s
 
 ### Changing settings from the base unit
 
-The base unit's page has the names, modes, priorities, sizes, shed signal choice, box actions and its own four settings, the outage limit among them. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`.
+The base unit's page has the names, modes, priorities, sizes, legs, starting sizes, shed signal choice, box actions and its own settings, the three outage limits among them. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`.
 
 The Home Assistant action `change_setting` does the same with these numbers. The box refuses a value outside its limits.
 
@@ -251,7 +254,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 72 tests against the pretend house in about 20 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 77 tests against the pretend house in about 20 seconds. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -261,13 +264,14 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 - a dead meter, reverse power, overload, low 24 V
 - the wiring check, with six kinds of mistake
 - circuits with both sensors, one or none, a sensor plugged in later, and one that is lost
-- priorities in an outage: what fits, making room for a forced circuit, missing sizes, and 400 random presses that never leave the limit exceeded for 0.1 second
+- priorities in an outage: what fits in total and on each leg, room for a motor to start, making room for a forced circuit, missing sizes, and 400 random presses that never leave the limit exceeded for 0.1 second
 - every setting changed from its menu to both limits, names from both ends, the menu code
 - the display: every screen reaches the glass unchanged and no text is cut off or written over, it follows a button within half a second, and it comes back after a loose plug or static
 - the base unit's page: every setting read and changed by name, and the history pages in both directions
 - a new box, a replacement, the monthly test, and requests over CAN
 - a power cut at each of the 512 bytes of a save
-- circuits that return 5 seconds apart after a power cut, lost messages or a hang
+- circuits that return 5 seconds apart after a power cut, lost messages or a hang, also when they are on four different boxes
+- contactors that let go for 40 ms to 400 seconds, and a circuit whose breaker stays off for an hour
 
 **Not covered:** the files that touch the ESP32. They compile, but the tests do not run them. Timing, the CAN controller, the real metering chip, the display and flash need a board.
 
@@ -286,6 +290,17 @@ Check these on the board before relying on it:
 - **The current through the contact.** Requirement G2 asks for at least 10 mA.
 - **The CAN resistor.** The board has one 120 ohm resistor behind a jumper, which is off when new. The bus needs two at this end, so fit the jumper and add one across the terminals.
 - **CAN ground.** The CAN side is isolated from the supply. Find out whether it has a ground terminal to join to the trunk's GND.
+
+**Supply, trunk protection and box.** These are proposals. None is bought or tested.
+
+| Part | Proposed | Why |
+| --- | --- | --- |
+| 24 V supply | [PULS ML60.242](https://www.digikey.ca/en/products/detail/puls-lp/ML60-242/6580582), 60 W, Class 2, 45 mm wide | PULS rates it from -40 C, with full power up to +60 C. It keeps running for 24 ms without input. DigiKey lists -10 C, so confirm it, and ask PULS whether the negative may be earthed |
+| Protection for each trunk | [E-T-A ESX10-TB, 1 A](https://global.e-t-a.com/fileadmin/user_upload/Ordnerstruktur/pdf-Data/Products/Elek_Ueberstromschutz/DC/2_en/D_ESX10-T_DC24V_en.pdf), an electronic breaker, 12.5 mm wide each | A short at the end of a 95 m, 22 AWG cable draws only about 2.3 A. A slow 1 A fuse could take long to open, and a 2 A one may never. This one limits the current to about 1.8 A and opens within about 3 seconds, so the supply should stay up for the other boxes. Certified from 0 to 50 C |
+| Mains feed | Its own 15 A breaker on the side that stays on in an outage, a ground wire, and a surge protector in the panel | PRD B16 and L13 |
+| Box | Indoors, with a partition between the mains terminals and the rest | Not chosen |
+
+Waveshare gives no temperature range for its controller, so B15 needs an answer from them.
 
 ### Loading it
 
@@ -368,6 +383,7 @@ stateDiagram-v2
   state "Waiting: allowed, but not yet" as Waiting
   state "On" as On
   state "Relay wire shorted: off for 60 s" as Shorted
+  state "Contactor will not close: off for 1 or 5 min" as Dead
   [*] --> Off
   Off --> On: allowed, rested
   Off --> Waiting: allowed, not rested
@@ -376,6 +392,10 @@ stateDiagram-v2
   On --> Off: not allowed
   On --> Waiting: for a test
   On --> Shorted: no 24 V at its relay for 1 s
+  On --> Waiting: contactor let go by itself
+  On --> Dead: still open after 1 s
+  Dead --> Waiting: time over, allowed
+  Dead --> Off: time over, not allowed
   Shorted --> Waiting: 60 s over, allowed
   Shorted --> Off: 60 s over, not allowed
   Shorted --> On: its wiring check
@@ -390,7 +410,7 @@ A circuit is **allowed** when all of these are true:
 
 **Rested** means off for at least 30 seconds, or the rest time that is set. In automatic, 5 seconds must also have passed since another circuit of the box turned on.
 
-A contactor that does not follow its command is reported, but does not change the state.
+**A contactor that lets go by itself** has lost the power of its own circuit, usually in a power dip. The box turns the output off within 50 ms, so the contactor cannot chatter or close with all the others when power is back. **A contactor that does not close** is reported, and its output turns off. The box tries again after a minute, and after three tries every 5 minutes. **A contactor that stays closed** is reported, and nothing else changes.
 
 ### What the button does
 
@@ -474,7 +494,10 @@ stateDiagram-v2
 
 - Circuits that do not follow the shed signal keep their permits in all three states.
 - With an outage limit set, some circuits get permits while shedding, after 60 seconds, one every 5 seconds. Those that are on when the contact closes stay on through the wait.
-- **What fits:** the base unit starts with the limit and takes off the sizes of circuits that are forced on or do not follow the signal. It then goes down the list by priority and takes each circuit that still fits. A smaller one further down may fit where a larger one did not.
+- **What fits:** the base unit starts with the circuits that are forced on or do not follow the signal. It then goes down the list by priority and adds each circuit that still fits. A smaller one further down may fit where a larger one did not.
+- **Four checks for "fits":** the sizes together stay under the outage limit, and the sizes on each leg under the leg's limit. With the largest motor start added, both must also stay under the starting limit. A 240 V circuit counts half on each leg, and a circuit without a leg counts in full on both.
+- **An example:** with a limit of 8 kW, each leg has 4 kW. Two 120 V circuits of 3 kW and 2 kW on L1 do not fit together, although 5 kW is under the total.
+- **A circuit that went off by itself** loses its permit. It gets one again after 30 seconds, when its turn comes. The base unit does this for all boxes, so circuits on different boxes do not return together after a power dip or lost messages.
 - **Making room:** it works this out again on every pass, once a millisecond. A circuit that no longer fits loses its permit at once. A forced circuit turns on at its own box first, and the message about it reaches the base unit a few milliseconds later.
 - A box that is silent for 5 seconds loses its permits. When it is back, the base unit waits 30 seconds, and its circuits then return one at a time.
 
@@ -534,18 +557,15 @@ The pretend house leaves out the time the hardware takes to start: the 3.3 V sup
 | --- | --- | --- |
 | Nothing: the inverter takes over at once | The shed signal, within 0.1 second | 60 seconds after the contact closes, one every 5 seconds |
 | The whole house | The contactors, because their coils have no supply | 60 seconds after the contact closes, one every 5 seconds |
-| The whole house, for a moment, while the 24 V supply stays on | The contactors, because their coils have no supply | At once, all together |
+| The whole house, for a moment, while the 24 V supply stays on | The contactors, because their coils have no supply | After 30 seconds, one every 5 seconds |
 | The 24 V supply | The box, because its outputs have no supply | 60 seconds after the base unit starts, one every 5 seconds |
 | One trunk cable | That box, because its outputs have no supply | After 30 seconds, one every 5 seconds |
 | Only the data wires | The box, 3 seconds after the last permit | After 30 seconds, one every 5 seconds |
 | The controller, because its program hangs | The watchdog, within 0.1 second | 30 seconds after it restarts, one every 5 seconds |
-| One circuit, at its breaker | Its contactor, because its coil has no supply | At once |
+| One circuit, at its breaker | Its contactor, because its coil has no supply | After 30 seconds, or at the next try, at most 5 minutes later |
 | One switching module | The box, which locks | 30 seconds after someone restarts it, one every 5 seconds |
 
-**Two limits:**
-
-- When the house power drops out for a moment and the 24 V supply stays on, the outputs never turn off, so all contactors close together when power is back.
-- Each box spaces its own circuits, and the base unit spaces circuits on different boxes. If every box loses its messages for more than 3 but less than 5 seconds, the base unit does not notice. Circuits on different boxes can then return together.
+**One limit:** the box does not notice a dip that is too short or too shallow to open a contactor. The load gets the dip as it would without the LMS. ABB gives 20 to 70 V as the drop-out voltage of the 120 V coil and 40 to 140 V for the 240 V coils.
 
 ### Power-up
 
@@ -559,9 +579,9 @@ The pretend house leaves out the time the hardware takes to start: the 3.3 V sup
 
 ![Timing chart of an outage where the whole house goes dark, then runs on the inverter, then gets the grid back](images/power-loss-dark.svg)
 
-![Timing chart of the house power gone for a moment while the 24 V stays on: both circuits open and close again together](images/power-loss-flicker.svg)
+![Timing chart of the house power gone for a moment while the 24 V stays on: both circuits open, rest for 30 seconds and return one at a time](images/power-loss-flicker.svg)
 
-![Timing chart of one breaker turned off and on: only its own circuit goes off and returns](images/power-loss-breaker.svg)
+![Timing chart of one breaker turned off and on: only its own circuit goes off, and it returns 30 seconds later](images/power-loss-breaker.svg)
 
 ### The box loses power or messages
 
@@ -682,13 +702,15 @@ None of these is our own design. They sit on the line-voltage side of the partit
 | --- | --- | --- | --- |
 | Contactor | Switches the circuit | ABB DP30C3P-1, DP40C3P-2 or DP60C3P-2, by circuit | |
 | Feedback contact | Shows that the contactor opened. Clips onto its side | ABB CADP40-11, normally closed side | Its smallest load, and its size |
-| Interface relay | Lets 24 V switch the contactor's coil. 4 kV between its sides | Phoenix PLC-RSC-24DC/21 | |
+| Interface relay | Lets 24 V switch the contactor's coil. 4 kV between its sides, 6 kV for surges | Phoenix PLC-RSC-24DC/21 | |
 | Fuses | Protect the thin wires to the coil and voltage sensor. One for each hot wire, none in the neutral | Edison EHCC2DU for 240 V, EHCC1DU for 120 V | Fuse sizes; two wires in one terminal |
 | Override switch | Turns the contactor on by hand if the electronics fail. It bypasses the relay | ABB E211-16-10 | Its approval mark |
-| Voltage sensor | A small transformer: line voltage in, 0.333 V out | Magnelab SPT-0375-300 | Temperature rating, Class 2 status |
-| Current sensor | A ring around the hot wire, 0.333 V out. Two for a range or dryer | Continental CTML-0350 | -25 C, supply |
+| Voltage sensor | A small transformer: line voltage in, 0.333 V out | Magnelab SPT-0375-300. A reseller lists a 2500 V test between its sides | Temperature rating, Class 2 status |
+| Current sensor | A ring around the hot wire, 0.333 V out. Two for a range or dryer | Continental CTML-0350, 600 V, category III | Rated for -20 to +55 C only, so 5 C short of the PRD |
 | Terminals | Join the neutral and ground of each circuit | Konnect-It KN-T4, KN-P4-2-2 and KN-G4 | CSA acceptance |
-| Box, plate, partition and duct | Hold it all and keep line voltage apart | Bud NBF box and steel plate, flame-rated sheet, steel duct | Heat |
+| Box, plate, partition and duct | Hold it all and keep line voltage apart | Bud NBF box and steel plate, flame-rated sheet, steel duct | Heat on a hot day |
+
+**Insulation of the feedback contact:** ABB publishes no test voltage for the CADP40-11. Its 2200 V figure is for the contactor. PRD requirement L12 therefore needs a test, or an answer from ABB.
 
 **The override switch defeats shedding.** While it is on, the load stays on without the base unit's permission. The feedback check reports it at once.
 
@@ -741,7 +763,7 @@ ABB calls its own contactor drawings approximate, and some depths were scaled of
 ![Inside the box with a 120 V circuit](images/box-120v.png)
 
 - **Box:** Bud NBF-32422, 350 x 250 x 150 mm outside and about 326 x 226 x 135 mm inside, with Bud's steel back plate NBX-32924, 324 x 223 mm. It is the outdoor version, UV-stabilized with a clear door, rated -40 to +75 C, NEMA 4X, UL 508. Bud's NBF-322xx boxes are for indoor use only. The next size down, about 280 x 178 mm inside, is too small. The NBF-32424 is the same box 30 mm deeper, if the display needs the room. The ground terminal's metal foot joins the plate through its rail, so put lock washers under that rail's screws and check the joint with a meter. The door hinges along the bottom edge and latches at the top. Everything fixes to the plate, so the only holes in the box are for the cable glands, the M12 socket, and the display and buttons in the door.
-- **Heat:** not calculated for this box. The contactor's coil alone gives off heat whenever the circuit is on, so check the inside temperature at full load before relying on the +55 C limit.
+- **Heat:** about 14 to 28 C warmer inside than outside at 48 A. See [Heat](#heat).
 - **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, about 226 mm of it crosses the inside of the box. L1 needs up to 220 mm of that, L2 155 mm, ground up to 201 mm and a neutral up to 194 mm, so trim each wire to its own length. L1 in the 120 V box has only about 5 mm to spare. `drawings/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 226 mm, and are not counted.
 - **Top entry:** outdoors, the top gland must be rated for the same weather as the box, because rain runs down the cable onto it.
 - **Contactor:** 70 x 96 mm, screwed to the plate by its own base, not on a rail. It has about 50 mm above it, and 62 mm to the opening of its lug, for bending the full-size wires; the electrician confirms that is enough for the largest wire. Its terminals are live and exposed, so a clear cover goes over them. ABB's catalogue lists a cover only for the small 2-pole models, so this one is cut to size (see Covers and labels).
@@ -784,7 +806,7 @@ One 240 V circuit and one 120 V circuit:
 - **Cables:** each is cut once and runs straight through, in at the top and out at the bottom. About 319 mm of cable crosses the box. The tightest wire is L2 of the second 240 V circuit, which needs 312 mm. In the other two versions it is ground or L2 of the first circuit, at 291 and 303 mm.
 - **Neutrals:** each circuit has its own neutral terminal. Never join them, because each neutral must return on its own cable. The grounds are joined to each other and to the plate through the rail.
 - **Wiring duct:** the same 17 mm steel channel as in the single-circuit box, running the width of the box. Sensor signals from the two circuits share the duct but are never joined.
-- **Heat:** not calculated. Two contactors and two loads give off more heat than one, so check the inside temperature with both circuits at full load.
+- **Heat:** about 17 to 32 C warmer inside than outside with both circuits at 48 A. See [Heat](#heat).
 
 ### Inside the four-circuit box
 
@@ -804,12 +826,24 @@ One 240 V circuit and one 120 V circuit:
 - **Wiring duct:** all low-voltage wires run in a 26 mm wide, 25 mm deep steel channel with a lid, made like the one in the single-circuit box, straight through the partition. Mains wires cross over the lid and never share the duct.
 - **Boards:** one controller and four switching modules below it on the upright rail, channels 0 to 3.
 - **Neutrals:** four separate terminals, never joined.
-- **Heat:** not calculated. This is the hottest version, with four contactors and four loads.
+- **Heat:** about 18 to 32 C warmer inside than outside with all four circuits at 48 A. See [Heat](#heat).
 - **Three circuits:** use this box, leave the last column empty and fit three modules, with no gap between them.
 
 ### More than four circuits
 
 No box has been drawn for more than four circuits. The rail and the boards are ready for them. The contactors decide the size: 16 of them side by side, each with its own column of parts, would be about 1.9 m wide, so they would need several rows. The heat of that many contactors has to be calculated before a box is chosen. Two smaller boxes may be the better answer, because each box sits where its cables run.
+
+### Heat
+
+`python3 sim/heat.py` adds up the heat of the coils, contacts, wires, sensors and boards, and spreads it over the outside of the box at 3.5 W per square metre and degree, the figure in [AutomationDirect's enclosure guide](https://cdn.automationdirect.com/static/specs/enclheatingselection.pdf) for plastic. ABB does not publish the coil's watts or the contact resistance, so there is a high and a likely guess. All circuits carry 48 A, the most a 60 A breaker allows for hours.
+
+| Box | Heat | Warmer than outside | Outside limit for +55 C inside |
+| --- | --- | --- | --- |
+| One circuit | 14 to 28 W | 14 to 28 C | 27 to 41 C |
+| Two circuits | 27 to 50 W | 17 to 32 C | 23 to 38 C |
+| Four circuits | 53 to 96 W | 18 to 32 C | 23 to 37 C |
+
+The contactor coils give off the most heat, up to 13 W each while on. By the high guess, every box passes +55 C on a hot day. Measure a contactor's coil and contacts first, because those two figures decide it. If the box is too warm, use the next larger one. Vents would end its weather rating.
 
 ### Covers and labels
 
@@ -823,6 +857,22 @@ No box has been drawn for more than four circuits. The rail and the boards are r
 - **Labels:** the warning label names every breaker that feeds the box and says a contactor is not a disconnect. Every line on the warning label and nameplate is in English and French. The short-circuit rating and approval on the nameplate stay blank until the evaluator sets them. The French terms come from [TERMIUM Plus](https://www.btb.termiumplus.gc.ca/), the Government of Canada's term bank, where it has them. It has no entry for "remote unit". Have a French speaker check the text before printing.
 
 `drawings/make_labels.py` draws both.
+
+### Wiring diagrams for the inside of the box
+
+Each circuit gets its diagram inside the door, as on a furnace or a heat pump. There is one for each type of load. The left half shows every wire from terminal to terminal, the upper right the same circuit as a schematic, and the table the settings to fill in at installation. Dashed parts are only there with metering. The four circuits of a large box each get their own sheet.
+
+![Wiring diagram for a 120 V load: one hot wire switched, neutral straight through](images/diagram-120v.png)
+
+![Wiring diagram for a 240 V heating load such as a water heater](images/diagram-heating.png)
+
+![Wiring diagram for a 240 V motor load such as a heat pump](images/diagram-motor.png)
+
+![Wiring diagram for an electric vehicle charging station](images/diagram-ev.png)
+
+![Wiring diagram for a range or dryer: both hot wires switched, neutral straight through, two current sensors](images/diagram-range.png)
+
+The three 240 V diagrams without a neutral have the same wiring. The contactor, the largest load and the settings differ. `drawings/make_diagrams.py` draws all five on a grid, and stops if any text touches a wire or a part. The French terms are from TERMIUM Plus where it has them. "Commutateur de commande manuelle" and "tension du secteur" are not in it.
 
 ### Check against the Canadian Electrical Code
 
@@ -840,10 +890,10 @@ Done from public sources: safety authorities, trade articles and quoted rules. T
 | Neutral | 4-024, 14-016 | Fits: never switched or fused, one terminal per circuit. The neutral wire is white, also in the drawings. |
 | Switching 240 V | 14-416 | Fits: the contactor opens both hot wires. |
 | Live parts | 2-202 | **Cover designed.** It protects from the front only. The evaluator decides whether open edges are acceptable behind a door. |
-| Bonding | 10-612, 10-616 | Fits in principle: all grounds and the steel plate are joined. No text found for a plate inside a plastic box. |
-| Nameplate | 2-100 | **Drawn.** The short-circuit rating and approval are still to come from the evaluator. |
+| Bonding | 10-612, 10-616 | Fits in principle: all grounds, the steel plate and the duct are joined, and the PRD asks for 0.1 ohm or less (X7). No text found for a plate inside a plastic box. |
+| Nameplate | 2-100 | **Drawn.** The short-circuit rating and approval are still to come from the evaluator. ABB rates the contactors 5 kA as standard. |
 | Wire temperature | 4-006 | Terminals with no marked temperature are treated as 60 C. Size the full-size wires for that. |
-| Continuous load | 8-104 | Electrician to check: with most breakers, a continuous load is limited to 80 %. |
+| Continuous load | 8-104 | Now a requirement (L11): with most breakers, a load that runs for three hours or more is limited to 80 %. The box warns above it. |
 | Credit for shedding loads | 8-106 | Outside Ontario, the rule found covers electric vehicle charging only. Do not count on a smaller service because of this system. |
 
 Who may do the work also depends on the province. Ontario and BC let many homeowners do their own wiring with a notification or permit. Quebec requires a licensed contractor. Calgary does not let homeowners install load-management systems.
@@ -901,6 +951,7 @@ The boards stay certifiable by never touching line voltage. The two sides meet o
 | The watchdog’s timing values are wrong | Nuisance drop-outs, or an output that stays on after a hang | The worst case is calculated in `sim/watchdog.py`. Test both stuck states on the first board and check across part tolerances. |
 | The master switch fails shorted while a circuit is on for weeks | The board still opens on command, but a processor hang would no longer open that circuit | The master switch test finds it. The test needs every output off, so the base unit asks for one once a month, and a fault can go unnoticed for about that long at most. |
 | The trunk voltage at the far box falls below the relay’s 18.5 V | The contactor drops under load | Size the wire from the PRD's trunk cable requirements. The firmware reports the master rail voltage and warns below 19.0 V. |
+| The inside of the box passes +55 C on a hot day | Parts age faster, and the current sensor is above its rating | The box warns at +55 C. Measure the first box at full load, then choose its size |
 | CAN echoes are worse on the real cables than in the simulation | Lost messages, and boxes that open their circuits | 50 kbit/s leaves about five times the time needed. If errors still show, 20 kbit/s is the next step |
 | A surge exceeds the output switch’s rating | Dead output | The output transistors are rated 80 V and the clamp holds surges to 45.4 V |
 | The first boards have an error | Weeks lost to a second order | Order spares, bring up against the verification column, keep bought modules as the fallback |
@@ -927,7 +978,8 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [ ] **Feedback contact:** Use the normally closed side of ABB’s CADP40-11 block, rated 600 V, so a broken wire shows as a fault. It fits the DP60: ABB’s [2020 catalogue](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf), its 2020 control catalogue and its 2011 brochure all list it for the DP20 to DP60 3- and 4-pole contactors. The documents that disagree are from 2007 and 2009. They list a CADP60-11 for this size, or none, and the later ones no longer mention that part. Some shops still describe the CADP40-11 as for 20 to 40 A only. Still to get from ABB: its size, and its minimum load, because R8 gives it only about 24 V and 5 mA and a contact made for heavier loads may not switch that reliably. ABB does not call it a mirror contact, so weld detection is likely but not guaranteed. No safety function depends on it.
 - [x] **Derating rule:** 80 percent for operating voltage, 60 percent for current and power.
 - [x] **Lowest trunk voltage:** At least 20 V at the box. The longest cable depends on the number of circuits: see the table in the PRD.
-- [ ] **Heat in the boxes:** Not calculated for any size.
+- [ ] **Heat in the boxes:** Calculated with two guesses. A measurement of the coil and contacts decides.
+- [ ] **Surges on the trunk:** 1 kV through 42 ohm (R26) pushes about 23 A into the SMBJ28CA, which then clamps at about 54 V by the slope in its data sheet. That is under the 65 V of the parts behind it. The two CAN wires are not calculated, and nothing is tested.
 - [x] **Display supply and logic levels:** The Newhaven NHD-0420AZ-FSW-GBW-33V3 runs on 3.3 V and has an ordinary 2.54 mm pin row, so there is no ribbon and no level shifter. A small adapter board solders to its pins and turns its parallel interface into I2C.
 - [x] **Display temperature rating:** The display is an LCD, not an OLED. The 20 x 4 LCDs checked are rated to operate from -20 to +70 C and to be stored from -30 to +80 C, so they fall 5 C short of the box’s -25 C. Accepted: the display may be slow, unreadable or blank below -20 C. Chosen: Newhaven NHD-0420AZ-FSW-GBW-33V3.
 - [x] **Buttons:** Four buttons, one per line. Tap for automatic or forced off, hold 3 seconds for forced on.

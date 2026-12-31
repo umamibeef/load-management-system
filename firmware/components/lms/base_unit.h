@@ -48,8 +48,19 @@ class BaseUnit : public Component {
   int priority(int b, int c);
   void set_size(int b, int c, int watts);
   int size(int b, int c);
+  // What a motor draws while it starts, 0 = no motor
+  void set_start(int b, int c, int watts);
+  int start(int b, int c);
+  // "not set", "L1", "L2" or "L1 and L2"
+  void set_leg(int b, int c, const std::string &which);
+  std::string leg(int b, int c);
   void set_limit(int watts);
   int get_limit();
+  void set_leg_limit(int watts);
+  int get_leg_limit();
+  void set_start_limit(int watts);
+  int get_start_limit();
+  int counted_leg(int leg);
   int counted();
   void accept(int b);
   void add();

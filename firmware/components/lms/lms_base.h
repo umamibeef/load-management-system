@@ -5,6 +5,9 @@
 #include "lms_store.h"
 
 namespace ls {
+// A 120 V circuit loads one leg of the house, a 240 V circuit half on each. Unknown counts in full on both
+enum Leg : uint8_t { LEG_UNKNOWN, LEG_1, LEG_2, LEG_BOTH };
+
 struct Unit {
   // Saved
   uint8_t serial[6] = {0};
@@ -13,6 +16,8 @@ struct Unit {
   uint16_t follow = 0xFFFF;    // the circuits that follow the shed signal, a bit each
   uint8_t priority[CH] = {0};  // 0 comes first
   uint8_t size[CH] = {0};      // in 100 W, entered by a person. 0 = not entered
+  uint16_t start[CH] = {0};    // in 100 W, what its motor draws while it starts. 0 = no motor
+  uint8_t leg[CH] = {0};       // which half of the 240 V it loads: LEG_UNKNOWN to LEG_BOTH
   bool online = false;
   uint32_t at = 0, back = 0;  // last heard, and when it was first heard after a silence
   uint16_t cmd = 0, on = 0;
@@ -63,6 +68,8 @@ class Base {
   Unit box[BOXES];
   int32_t wait_s = 60, stagger_s = 5, test_hour = 10;
   int32_t limit = 0;  // in 100 W: what our circuits may use together in an outage. 0 = they all stay off
+  int32_t leg_limit = 0;    // the same for each leg. 0 = half of the limit
+  int32_t start_limit = 0;  // for the moment a motor starts. 0 = the limit itself
   bool dirty = false;
   // live
   // Contact: closed = circuits may be on. Hour and day come from a clock, or from the time since the start
@@ -95,7 +102,8 @@ class Base {
 
   // The sizes of the circuits that are on, in 100 W
   int32_t counted() const;
-  static constexpr int SAVE_MAX = 8 + BOXES * (13 + 2 * CH + (CH + 1) * NAME);
+  int32_t counted_leg(int leg) const;  // 1 or 2
+  static constexpr int SAVE_MAX = 12 + BOXES * (13 + 5 * CH + (CH + 1) * NAME);
   int save(uint8_t *d) const;
   bool load(const uint8_t *d, int n);
 
@@ -113,7 +121,14 @@ class Base {
   // The steps of tick(), in order
   void read_signal_();
   void drop_silent_();
-  uint64_t fits_() const;
+  // What a set of circuits uses: together, and on each leg in 50 W. more: what the largest motor start adds
+  struct Load {
+    int32_t sum[3] = {}, more[3] = {};
+    void add(const Unit &u, int c);
+  };
+
+  bool fits_(const Load &l) const;
+  uint64_t choose_() const;
   void take_box_(int n) { permits &= ~(0xFFFFull << (CH * n)); }
   void make_room_();
   void return_one_();

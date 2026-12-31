@@ -246,7 +246,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li>Every part must run well inside its ratings, surges included.</li>
 <li>Every fault must be visible: on CAN, on the display and on a light.</li>
 <li>A nuisance trip is acceptable and a failure to open is not. When in doubt, the circuit must open.</li>
-<li>Forcing a circuit on must be a deliberate act by a person at the box. It may override a shed, but never a lost trunk or a detected fault.</li>
+<li>Forcing a circuit on must be a deliberate act by a person at the box. It may override a shed, but never a lost trunk or a detected fault. The override switch (L5) is the one exception. It bypasses the electronics, for use when they have failed, and its use must show as a fault.</li>
 <li>The box must not be relied on as a disconnect. The breaker is the means of isolation for anyone working on a circuit.</li>
 <li>A contactor that has welded shut must be reported. Nothing in this system can open it: the breaker is the only remedy.</li>
 <li>The design must be reviewed for failure modes before boards are ordered, and the first boards tested by inserting faults.</li>
@@ -268,7 +268,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>240 V</td>
-<td>30 to 60 A</td>
+<td>15 to 60 A</td>
 <td>Both hots</td>
 </tr>
 <tr>
@@ -282,6 +282,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li>One system must take up to four remote units, so up to 64 circuits.</li>
 <li>Most boxes will switch one or two circuits. A small box must not cost more, or be larger, because a large one is possible.</li>
 <li>Our boards must never carry the circuit&#39;s current.</li>
+<li>Each of these loads must have its own wiring diagram: a 120 V load, a 240 V heating load, a 240 V motor, an electric vehicle charging station, and a range or dryer with a neutral.</li>
 <li>The installer must be able to cut the existing cable once, exactly where the box goes, with the supply side entering at the top and the load side leaving at the bottom, and no added cable.</li>
 </ul>
 <p><strong>Not in scope</strong></p>
@@ -438,8 +439,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>B7</td>
-<td>Fuse the 24 V of each socket separately</td>
-<td>A damaged cable must take down one remote unit, not all</td>
+<td>Protect the 24 V of each socket separately, at about 1 A. It must open for a short at the far end of the longest cable, and a short must not stop the other sockets</td>
+<td>A damaged cable must take down one remote unit, not all. The cable itself limits a far short to about 2.3 A, which a 2 A fuse may carry for a long time</td>
 </tr>
 <tr>
 <td>B8</td>
@@ -471,6 +472,21 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Show and keep every fault, mode change, switching and energy reading for at least a year</td>
 <td>Faults have to reach a person</td>
 </tr>
+<tr>
+<td>B14</td>
+<td>Take back the permit of a circuit in automatic that has gone off by itself, and return it like the others: after 30 seconds, one at a time, by priority</td>
+<td>After a power dip, circuits in different boxes would otherwise start together</td>
+</tr>
+<tr>
+<td>B15</td>
+<td>Sit in its own approved box, indoors, in air from 0 to 40 C, with its line-voltage parts apart from the 24 V side</td>
+<td>It takes its power from the house wiring</td>
+</tr>
+<tr>
+<td>B16</td>
+<td>Take its power from a breaker that stays on in an outage, with a way to disconnect it and a ground connection</td>
+<td>P4 needs it. Someone must be able to work on it safely</td>
+</tr>
 </tbody></table></div>
 <h2 id="priority-requirements">Priority requirements</h2>
 <p>In an outage the inverter may have room for some of the large loads, but not for all of them at once. Priorities decide which ones run. They must work without any sensors.</p>
@@ -484,12 +500,12 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>O1</td>
-<td>A person must be able to give each circuit a priority and a size, and set one outage limit for all LMS circuits together</td>
+<td>A person must be able to give each circuit a priority, a size, a size while its motor starts and the leg it is on, and set one outage limit for all LMS circuits together</td>
 <td>The size of a load and the room to leave for the rest of the house differ from house to house</td>
 </tr>
 <tr>
 <td>O2</td>
-<td>When the shed signal opens, every circuit that follows it must still go off at once. After 60 seconds, circuits may come back one at a time, by priority, as long as their sizes add up to no more than the outage limit</td>
+<td>When the shed signal opens, every circuit that follows it must still go off at once. After 60 seconds, circuits may come back one at a time, by priority, as long as they fit under the limits in O1, O9 and O10</td>
 <td>The inverter gets time to settle first</td>
 </tr>
 <tr>
@@ -522,9 +538,20 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Every circuit turned off to make room must be recorded</td>
 <td>It tells this apart from a fault</td>
 </tr>
+<tr>
+<td>O9</td>
+<td>Each leg of the 240 V supply must have its own limit, half of the outage limit unless a person sets it. A 240 V circuit counts half on each leg. A circuit whose leg is not set must count in full on both</td>
+<td>Two 120 V loads on the same leg can overload it while the total still fits</td>
+</tr>
+<tr>
+<td>O10</td>
+<td>There must be room for the largest motor to start while every other permitted circuit runs, in total and on each leg. A person may set a higher limit for that moment</td>
+<td>A motor draws several times its running power for a second or so, and a thermostat can start it at any time</td>
+</tr>
 </tbody></table></div>
 <ul>
 <li><strong>The limit depends on the sizes being right.</strong> It counts what a person entered, not what is measured.</li>
+<li><strong>One motor at a time.</strong> The room kept is for the largest start alone. The LMS cannot stop two motors that are already permitted from starting in the same second.</li>
 <li><strong>The LMS does not see the rest of the house.</strong> The limit must leave room for the lights, the fridge and everything else that is not on an LMS circuit.</li>
 <li><strong>Forcing on more than the limit is possible.</strong> The person at the box has the last word, as in the safety principles.</li>
 </ul>
@@ -561,6 +588,11 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>P5</td>
 <td>Allow its negative to be connected to earth</td>
 <td>B9 needs it</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Keep the 24 V up when one trunk cable is shorted, until that cable&#39;s protection opens</td>
+<td>Otherwise one damaged cable restarts every box</td>
 </tr>
 </tbody></table></div>
 <h2 id="trunk-cable-requirements">Trunk cable requirements</h2>
@@ -858,7 +890,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>CAN comes back</td>
 <td>Waits for permits, and for 30 seconds since each circuit opened. Then turns circuits on 5 seconds apart</td>
-<td>If the unit was missing, waits 30 seconds, then permits its circuits one at a time</td>
+<td>Takes back the permits of circuits that went off, waits 30 seconds, then permits them one at a time</td>
 </tr>
 </tbody></table></div>
 <p><strong>Verification:</strong> on the real cables, measure the signal at the far end of the longest and shortest cable with an oscilloscope, then run for 24 hours with all four boxes connected and their contactors switching. No message may be lost.</p>
@@ -875,9 +907,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>R1</td>
-<td>Run from 10 to 28 V DC, survive reversed polarity, and clamp surges on the trunk to below 48 V</td>
+<td>Run from 10 to 28 V DC, survive reversed polarity, and clamp surges on the trunk to below 60 V</td>
 <td>Must</td>
-<td>Supply swept from 10 to 28 V with all outputs on. Leads reversed for one minute. Surge by analysis</td>
+<td>Supply swept from 10 to 28 V with all outputs on. Leads reversed for one minute. Surge by analysis, then R26</td>
 </tr>
 <tr>
 <td>R2</td>
@@ -1022,6 +1054,24 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Be able to turn every module off with one wire of its own. A break in that wire must turn them off too</td>
 <td>Must</td>
 <td>The wire opened, then shorted to GND and to 3.3 V, with outputs on</td>
+</tr>
+<tr>
+<td>R26</td>
+<td>Survive a surge of 1 kV through 42 ohm on each trunk wire, and static of 4 kV by contact and 8 kV through air on every plug, button and door part. An output may drop out, but none may turn on</td>
+<td>Must</td>
+<td>Both tests on a prototype, by the methods of IEC 61000-4-5 and 61000-4-2</td>
+</tr>
+<tr>
+<td>R27</td>
+<td>Stay within the radio noise limits of ICES-003, class B, with its cables connected</td>
+<td>Must</td>
+<td>Measured on a prototype</td>
+</tr>
+<tr>
+<td>R28</td>
+<td>Open a circuit&#39;s output when its contactor lets go by itself, and rest it like any other circuit that opened</td>
+<td>Must</td>
+<td>House power interrupted for 40 ms, 150 ms, 2 s and 45 s with the 24 V on</td>
 </tr>
 </tbody></table></div>
 <h2 id="switching-module-requirements">Switching module requirements</h2>
@@ -1343,7 +1393,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Rest time</td>
 <td>30 to 600 s</td>
 <td>30 s</td>
-<td>Never shorter</td>
+<td>Never shorter. Set 300 s for a compressor that has no delay of its own</td>
 </tr>
 <tr>
 <td>Contactor</td>
@@ -1533,9 +1583,29 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>none</td>
 </tr>
 <tr>
+<td>For each circuit: size while its motor starts</td>
+<td>none, or up to 60 kW</td>
+<td>none: no motor</td>
+</tr>
+<tr>
+<td>For each circuit: leg</td>
+<td>L1, L2, both, or not set</td>
+<td>not set: counts in full on both</td>
+</tr>
+<tr>
 <td>Outage limit</td>
 <td>none, or up to 50 kW</td>
 <td>none: every circuit stays off</td>
+</tr>
+<tr>
+<td>Outage limit on each leg</td>
+<td>half, or up to 50 kW</td>
+<td>half of the outage limit</td>
+</tr>
+<tr>
+<td>Outage limit while a motor starts</td>
+<td>no more, or up to 100 kW</td>
+<td>no more than the outage limit</td>
 </tr>
 </tbody></table></div>
 <h3 id="faults">Faults</h3>
@@ -1569,8 +1639,13 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Off, should be on</td>
-<td>The same</td>
-<td>The same</td>
+<td>The contactor does not close</td>
+<td>Off, tried again after a minute. After three tries, every 5 minutes</td>
+</tr>
+<tr>
+<td>Contactor let go</td>
+<td>A contactor opens by itself while commanded on</td>
+<td>Off, then back on after its rest time. Clears itself</td>
 </tr>
 <tr>
 <td>Relay wire shorted</td>
@@ -1660,7 +1735,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>L1</td>
-<td>Each circuit must have its own contactor, rated for its breaker and for -25 to +55 C, that opens when its coil loses power</td>
+<td>Each circuit must have its own contactor, rated for its breaker and for -25 to +55 C, that opens when its coil loses power. For a motor, its full-load and locked-rotor ratings must also cover the motor&#39;s nameplate</td>
 </tr>
 <tr>
 <td>L2</td>
@@ -1689,6 +1764,26 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>L8</td>
 <td>Neutrals of different circuits must never be joined</td>
+</tr>
+<tr>
+<td>L9</td>
+<td>The circuit wires must be copper, sized for the breaker at the temperature rating of the terminals, or at 60 C where none is marked. Every screw must be tightened to the torque marked on the part</td>
+</tr>
+<tr>
+<td>L10</td>
+<td>The thin wires from the contactor to the coil fuses must be sized so that the circuit&#39;s breaker protects them</td>
+</tr>
+<tr>
+<td>L11</td>
+<td>A load that runs for three hours or more must draw no more than 80 percent of its breaker, unless the breaker and box are marked for 100 percent</td>
+</tr>
+<tr>
+<td>L12</td>
+<td>The voltage sensors, current sensors and feedback contacts must be insulated from the 24 V side for at least 300 V, and withstand a test of 1500 V for one minute. A maker&#39;s figure or a test must show it</td>
+</tr>
+<tr>
+<td>L13</td>
+<td>The parts connected to the line must be rated for overvoltage category III, or sit behind a surge protector in the panel</td>
 </tr>
 </tbody></table></div>
 <h2 id="box-requirements">Box requirements</h2>
@@ -1723,6 +1818,22 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>X6</td>
 <td>Meet the Canadian Electrical Code, and be fit for a field evaluation to SPE-1000</td>
 </tr>
+<tr>
+<td>X7</td>
+<td>Carry each circuit&#39;s ground wire through without a break, on a terminal bonded to the steel plate and the steel duct. No more than 0.1 ohm may lie between the incoming ground wire and any metal part</td>
+</tr>
+<tr>
+<td>X8</td>
+<td>Have a heat calculation for every size, confirmed by measuring a loaded box</td>
+</tr>
+<tr>
+<td>X9</td>
+<td>Have a short-circuit rating at least as high as the current available at its panel, marked on the nameplate</td>
+</tr>
+<tr>
+<td>X10</td>
+<td>Carry the wiring diagram of each of its circuits inside the door, in English and French</td>
+</tr>
 </tbody></table></div>
 <h2 id="safety-and-certification-requirements">Safety and certification requirements</h2>
 <ul>
@@ -1734,7 +1845,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <h2 id="required-behaviours">Required behaviours</h2>
 <ol>
 <li><strong>Start:</strong> every output must stay off until the self-test has passed, the right number of modules has answered, the modules have been seen to obey ALL OFF, and a valid permit has arrived.</li>
-<li><strong>Permit:</strong> after 3 seconds without a permit whose counter has moved, every output must drop, forced-on circuits included. A circuit that has opened must wait at least 30 seconds before it closes, and circuits in automatic must close 5 seconds apart.</li>
+<li><strong>Permit:</strong> after 3 seconds without a permit whose counter has moved, every output must drop, forced-on circuits included. A circuit that has opened must wait at least 30 seconds before it closes, and circuits in automatic must close 5 seconds apart. The wait also applies when the contactor let go by itself in a power dip.</li>
 <li><strong>Proof of life:</strong> the signal that keeps the outputs on must come from the main control loop, only while its own checks pass, and never from a timer that could outlive a crash.</li>
 <li><strong>Feedback:</strong> each circuit&#39;s feedback must be compared with its command. A circuit that is on when it should be off, or off when it should be on, must be reported on CAN and the display.</li>
 <li><strong>Buttons:</strong> a tap must switch between automatic and forced off, and holding for 3 seconds must force the circuit on. Forced on overrides a shed, but never a missing permit or a fault, and must end at a restart. Forced off must survive a restart.</li>
@@ -1767,6 +1878,10 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li><strong>One CAN bus or one port for each remote unit?</strong> Separate ports keep a damaged cable from stopping every box.</li>
 <li><strong>Province:</strong> it decides who may install this and how the box is approved.</li>
 <li><strong>Turning loads off by what is measured?</strong> With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.</li>
-<li><strong>Values to confirm:</strong> the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2&#39;s currents, and the CAN message list.</li>
+<li><strong>Highest outdoor temperature.</strong> The air inside must stay under +55 C at full load (X2). By calculation it gets 14 to 32 C warmer than outside, so the box may be too warm on a hot day. A measurement decides between a larger box, a lower load and shade.</li>
+<li><strong>Short-circuit current at the panel (X9).</strong> The electrician or the utility gives it. ABB&#39;s contactors are rated 5 kA as standard, and 100 kA with fuses or breakers that it does not name.</li>
+<li><strong>Each motor&#39;s nameplate:</strong> full-load and locked-rotor amps, and whether it has a restart delay of its own. They set the contactor, the size while starting and the rest time.</li>
+<li><strong>Coil fuse ratings, wire sizes and the surge protector:</strong> for the electrician.</li>
+<li><strong>Values to confirm:</strong> the surge, static and radio figures (R26, R27), the insulation test (L12), the 0.1 ohm (X7), the base unit&#39;s 0 to 40 C (B15), the 1 A for each trunk (B7), the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 60 W supply (P2), the 30 day trial, R2&#39;s currents, and the CAN message list.</li>
 </ol>
 </main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>

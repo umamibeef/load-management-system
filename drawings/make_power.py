@@ -39,9 +39,10 @@ CHARTS = {
     (0, "The box does not store enough charge to keep running. The contactors open and the program stops."),
     (100, "The 24 V is back. The box starts from the beginning, with every check."),
     (30101, "After the 30 second rest, the circuits return one at a time.")]),
- "power-loss-flicker": ("flicker", "House power drops out for a moment, and the 24 V stays on", 2001, "house trunk out0 out1 load0 load1", [(-100, 600, 820, 100)], [
-    (0, "The contactors open, because their coils are fed by the circuits they switch. The boxes keep running."),
-    (150, "Power is back, and all contactors close together, as the loads would without the LMS. The outputs were never off, so there is no rest.")]),
+ "power-loss-flicker": ("flicker", "House power drops out for a moment, and the 24 V stays on", 2001, "house trunk out0 out1 load0 load1", [(-100, 300, 400, 100), (28000, 40000, 420, 5000)], [
+    (0, "The contactors open, because their coils are fed by the circuits they switch. The box notices within 0.05 second and turns its outputs off."),
+    (150, "Power is back. The contactors stay open, so the loads do not all start together."),
+    (30041, "After the 30 second rest, the circuits return one at a time, by priority, across all boxes.")]),
  "power-loss-data": ("data", "Data wires cut, and the 24 V stays", 2001, "trunk master heard permit0 permit1 load0 load1", [(-1000, 5000, 330, 1000), (9000, 11500, 110, 1000), (38000, 47000, 380, 5000)], [
     (0, "No more messages arrive. The last permit still counts."),
     (2021, "Three seconds after the last permit, the box opens its circuits, forced on ones too. The same happens when the base unit's program stops."),
@@ -52,9 +53,10 @@ CHARTS = {
     (60, "The watchdog chip opens the master switch, 92 ms after the last beat at the latest. The contactors open."),
     (5000, "The processor restarts itself and makes every check again."),
     (35001, "After the 30 second rest, the circuits return one at a time.")]),
- "power-loss-breaker": ("breaker", "The breaker of one circuit turned off", 2001, "trunk out0 out1 load0 load1", [(-2000, 14000, 820, 2000)], [
-    (0, "Circuit 0 has no power, and its contactor opens, because its coil is fed by the same breaker. The box reports it. Circuit 1 carries on."),
-    (10000, "The breaker is back on. The contactor closes at once, without the 30 second rest, because the output was never off.")]),
+ "power-loss-breaker": ("breaker", "The breaker of one circuit turned off", 2001, "trunk out0 out1 load0 load1", [(-2000, 14000, 420, 2000), (28000, 36000, 400, 2000)], [
+    (0, "Circuit 0 has no power, and its contactor opens, because its coil is fed by the same breaker. The box reports it and turns the output off. Circuit 1 carries on."),
+    (10000, "The breaker is back on. The circuit rests."),
+    (30041, "The output turns on and the contactor closes. If the breaker were still off, the box would try again after 1 minute, and after three tries every 5 minutes.")]),
  "power-loss-module": ("module", "One switching module fails or is pulled out", 2001, "trunk allow master out0 out1 load0 load1", [(-100, 300, 240, 100), (7000, 9000, 90, 1000), (15000, 18500, 190, 1000), (45000, 54000, 290, 5000)], [
     (0, "The module of circuit 1 stops answering. The box turns everything off, circuit 0 too, and locks."),
     (8000, "The module is back. The box stays locked, because it cannot know what was wrong."),

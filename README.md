@@ -47,7 +47,9 @@ The repository is the website: GitHub Pages serves its files as they are, with n
 | --- | --- |
 | A document or `index.html` | `python3 docs/make_html.py`. Add a folder name to get single files to send, with their pictures inside |
 | The firmware | `firmware/test/test.sh`, then `python3 firmware/simulator/build.py` and `python3 drawings/make_power.py` for the timing charts |
+| A wiring diagram | `python3 drawings/make_diagrams.py`, then make the PNG next to each SVG again |
 | A box or its wiring | `make_box.py`, `make_box2.py`, `make_box4.py` and `make_box_3d.py` in `drawings/`, then `check_fit.py` and `make_pictures.sh` |
+| Heat in a box | `python3 sim/heat.py` |
 | A circuit | `python3 sim/report.py`, with the makers' files below |
 | A board | See [Schematic](docs/Remote%20unit%20design.md#schematic). The scripts overwrite edits made by hand |
 

@@ -145,6 +145,7 @@ inline void set_up(House &h, bool in_use) {
     h.box.cset[i][C_CHECKED] = 1;
     h.box.cset[i][C_BREAKER] = i == 3 ? 60 : 40;
     h.base.box[0].size[i] = (uint8_t) (W[i] / 100);
+    h.base.box[0].leg[i] = LEG_BOTH;
   }
   h.run(6000);
   for (int i = 0; i < 4; i++) {
@@ -164,6 +165,7 @@ inline void many_circuits(House &h, int n) {
     h.box.cset[i][C_BREAKER] = 30;
     h.base.rename(1, i, N[i - 4]);
     h.base.box[0].size[i] = (uint8_t) (10 + i);
+    h.base.box[0].leg[i] = LEG_BOTH;
     h.c[i].load_w = 1000 + 100 * i;
   }
   h.reboot();
@@ -583,7 +585,7 @@ struct Screens {
           h.run(100);
           add(Txt2("Sixteen circuits, the second page"), G_HOME, -1);
           h.c[10].coil_open = true;
-          h.run(14000);
+          h.run(50000);
           until("Coil", 100);
           add(Txt2("Sixteen circuits, one with a fault"), G_HOME, -1);
         }
@@ -635,6 +637,7 @@ struct Screens {
     }
     if (i == 7) {
       h.c[0].coil_open = true;
+      h.run(35000);
     }
     h.run(1000);
     if (i == 7) {
@@ -664,7 +667,11 @@ struct Screens {
         break;
       case F_STAYS_OFF:
         h.c[1].coil_open = true;
-        h.run(2000);
+        h.run(35000);
+        break;
+      case F_DROPPED:
+        h.c[1].coil_open = true;
+        h.run(1000);
         break;
       case F_SHORT:
         h.c[1].relay_short = true;
