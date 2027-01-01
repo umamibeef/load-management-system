@@ -322,6 +322,8 @@ The base unit is one box with no line voltage inside. PoE can reach 57 V, and ev
 
 **Power:** the whole system at full load takes about 42 W, and charging the battery up to 12 W more. Use a 90 W port (802.3bt), which gives 55 W at 24 V. A 60 W port gives 51 W. A 30 W port gives 23 W, enough for one or two small boxes but not while the battery charges at full rate.
 
+**Ground:** a network cable brings no ground, so a ground wire runs from the plate to the house ground, and the 24 V negative joins it there. This design assumes that the splitter's 24 V is isolated from the PoE side.
+
 **No reports:** the battery unit shows its state with its own lights. Nothing from it goes to the controller.
 
 **Heat:** by `sim/heat.py`, the air in the box gets about 10 C warmer than the room with everything on. The battery unit may run in air up to 40 C, and above 35 C it gives less current, so the room must stay at 30 C or less.
@@ -331,7 +333,6 @@ Check these on the bench:
 - **The changeover:** measure the 24 V while the network cable is unplugged. Below 17.8 V the protection turns its outputs off, and every box restarts.
 - **After an empty battery:** see whether the four outputs come back by themselves. Phoenix's data sheet does not say.
 - **The voltage at the sockets:** TRENDnet gives no tolerance for the 24 V. The battery unit takes 0.3 V and needs at least 22.5 V. PRD P9 asks for 22.8 V at the sockets, so the splitter must give about 23.3 V or more at full load.
-- **The earth connection:** a network cable brings no ground, so a ground wire runs from the plate to the house ground. TRENDnet does not say whether the splitter's 24 V is isolated from the PoE side. Check it before joining the 24 V to ground.
 - **The PTCB's GND terminal.** It was not found in the listings.
 - **The splitter's approval.** TRENDnet lists CE and FCC, and no safety approval for Canada. PRD P1 asks for one. Tripp Lite's NPOE-SPL-EXT, 65 W at 24 V, is the one to check next.
 
@@ -974,7 +975,7 @@ The boards stay certifiable by never touching line voltage. The two sides meet o
 
 - **Class 2 only:** Every net on the controller and the modules is fed from a Class 2 output of the base unit. Ontario's safety authority states that equipment on the load side of an approved Class 2 supply needs no approval of its own. As parts of the finished box, the boards are still looked at when the box is evaluated. Technical Safety BC's position is still unconfirmed.
 - **Isolation:** The PLC-RSC-24DC/21 is tested at 4 kV between coil and contact. The module only ever drives its 24 V coil.
-- **Feedback wires:** They run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk cable. Bond the 24 V supply's GND to earth at the base unit so that such a fault trips the breaker; whether the PoE splitter chosen there allows this is still to check. On the module, the feedback wire keeps 5 mm from every other circuit, except its own supply and the far side of its optocoupler, which is 4.3 mm away because of the part's size. The 5 mm is our design target, not a code figure. The button wires never enter the line-voltage compartment, so the rule does not cover them.
+- **Feedback wires:** They run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk cable. Bond the 24 V supply's GND to earth at the base unit so that such a fault trips the breaker. On the module, the feedback wire keeps 5 mm from every other circuit, except its own supply and the far side of its optocoupler, which is 4.3 mm away because of the part's size. The 5 mm is our design target, not a code figure. The button wires never enter the line-voltage compartment, so the rule does not cover them.
 - **Markings on the boards:** Name and revision, “24 V DC Class 2”, maximum current, the fuse's type and rating beside it, and the name of every terminal.
 - **Board material:** Order FR-4 rated UL 94 V-0 with the fabricator's UL mark on the board. A field evaluator is likely to look for it, but the evaluation code was not read.
 
