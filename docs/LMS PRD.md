@@ -82,6 +82,7 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Priority | A circuit's place in the order in which circuits may be on. 1 comes first |  |
 | Size | How many watts a circuit counts for in an outage. A person enters it, for example from the nameplate |  |
 | Outage limit | How much the LMS circuits may use together in an outage. A person sets it for the house |  |
+| Inverter limit | How much the inverter may supply to the whole house in an outage before circuits go off. Optional |  |
 
 - “Box” means only the enclosure.
 - Order codes and files use the short code and the revision, for example `LMS-C rev A`. Serial numbers add three digits: `LMS-C-A-001`.
@@ -208,8 +209,31 @@ In an outage the inverter may have room for some of the large loads, but not for
 
 - **The limit depends on the sizes being right.** It counts what a person entered, not what is measured.
 - **One motor at a time.** The room kept is for the largest start alone. The LMS cannot stop two motors that are already permitted from starting in the same second.
-- **The LMS does not see the rest of the house.** The limit must leave room for the lights, the fridge and everything else that is not on an LMS circuit.
+- **The LMS does not see the rest of the house,** unless it [reads the inverter](#inverter-reading-requirements). The limit must leave room for the lights, the fridge and everything else that is not on an LMS circuit.
 - **Forcing on more than the limit is possible.** The person at the box has the last word, as in the safety principles.
+
+## Inverter reading requirements
+
+In an outage the inverter supplies the whole house, so its power shows what the sizes cannot: the loads that are not on an LMS circuit, and sizes that are wrong. Reading it is optional, and the LMS must work without it. The first inverter to support is a SolarEdge, over Modbus TCP.
+
+| ID | Requirement | Why |
+| --- | --- | --- |
+| I1 | The base unit must be able to read the inverter's power, the charge of the house battery and the grid's state over the home network, and show them on its page | One place shows why circuits are off |
+| I2 | Readings may only turn circuits off or delay their return. They must never replace the shed signal or allow a circuit that the other requirements keep off | The network is not reliable enough to switch loads on |
+| I3 | A person must be able to set an inverter limit. When two readings in a row are over it in an outage, the circuit with the lowest priority must go off, then the next one every few seconds until the readings are under it. One that its sensors show to be idle goes last | The entered sizes may be too low, and the rest of the house changes |
+| I4 | After I3 has turned a circuit off, none may come back for 15 minutes after the last reading over the limit. A circuit must not come back in an outage if its size and the last reading together are over the limit | Otherwise a circuit would come back, overload the inverter and go off again, over and over |
+| I5 | A person must be able to set a charge to keep. Below it in an outage, every circuit that follows the shed signal must go off, until the charge is 10 points higher or the outage ends | It saves the battery for the lights and the fridge |
+| I6 | A circuit that a person has forced on must stay on | Only the person at the box knows what has to run |
+| I7 | Without a reading for 10 seconds, the other requirements apply as if there were no inverter. A circuit that I3 has turned off stays off for its 15 minutes, and one that I5 has turned off stays off until the outage ends or a reading shows enough charge | A lost network must not turn loads on |
+| I8 | The base unit must only read from the inverter and never change a setting in it. A slow or broken network must not delay the shed signal | G3 |
+
+**What is known about a SolarEdge,** from its maker's [technical note](https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf) unless another source is named:
+
+- Modbus TCP is off until an installer turns it on. It works over the network cable and not over Wi-Fi.
+- The inverter takes one connection at a time, so nothing else may read it this way. Home Assistant can take the same readings from the base unit.
+- The note does not say how often the values change. It does not list the battery's charge or the grid's state. The registers for those two come from [an open-source project](https://github.com/WillCodeForCats/solaredge-modbus-multi), and some inverters refuse them.
+
+With more than one inverter, only the one at the address entered is read, and its power is then not the whole house's.
 
 ## 24 V supply requirements
 
@@ -621,7 +645,7 @@ Decisions that change the requirements:
 2. **Base unit:** its controller is chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO, with a web page. Still open: a PoE splitter with an approval for Canada, and whether it also needs a screen.
 3. **One CAN bus or one port for each remote unit?** Separate ports keep a damaged cable from stopping every box.
 4. **Province:** it decides who may install this and how the box is approved.
-5. **Turning loads off by what is measured?** With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.
+5. **Turning loads off by what is measured?** With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two. I3 does part of this with the inverter's own readings, which are slower.
 6. **Highest outdoor temperature.** The air inside must stay under +55 C at full load (X2). By calculation it gets 14 to 32 C warmer than outside, so the box may be too warm on a hot day. A measurement decides between a larger box, a lower load and shade.
 7. **Short-circuit current at the panel (X9).** The electrician or the utility gives it. ABB's contactors are rated 5 kA as standard, and 100 kA with fuses or breakers that it does not name.
 8. **Each motor's nameplate:** full-load and locked-rotor amps, and whether it has a restart delay of its own. They set the contactor, the size while starting and the rest time.

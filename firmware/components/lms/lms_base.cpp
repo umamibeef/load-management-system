@@ -437,6 +437,75 @@ void Base::make_room_() {
   }
 }
 
+void Base::hear_house(int32_t watts, int charge) {
+  house_ok_ = true;
+  house_w_ = watts;
+  charge_ = charge;
+  house_at_ = now;
+  over_ = house_limit && watts > house_limit * 100 ? over_ + 1 : 0;
+  if (over_) {
+    over_at_ = now;
+  }
+}
+
+// Whether the inverter's readings let a circuit come back in an outage. Without readings, they have no say
+bool Base::house_allows_(int n, int c) const {
+  return !low_ && !held_ &&
+         !(house_limit && house_known() && house_w_ + box[n].size[c] * 100 > house_limit * 100);
+}
+
+// In an outage the inverter carries the whole house, so its power shows what the sizes cannot. This only takes permits
+// away. A circuit that a person has forced on stays on
+void Base::watch_house_() {
+  if (!shed) {
+    held_ = low_ = false;
+    over_ = 0;
+    return;
+  }
+  if (!reserve) {
+    low_ = false;
+  } else if (house_known() && charge_ >= 0) {  // without readings, it stays as it was
+    const bool was = low_;
+    low_ = charge_ < reserve || (low_ && charge_ < clampi(reserve + 10, 0, 100));
+    if (low_ != was) {
+      event_(0, EV_LOW, 0, low_);
+    }
+  }
+  if (held_ && now - over_at_ >= HOLD) {
+    held_ = false;
+  }
+  // Two readings in a row, then one circuit at a time, with time in between to see what it did
+  const bool over = over_ >= 2 && house_known() && now - cut_at_ >= 6000;
+  int worst = -1, rank = -1;
+  for (int i = 0; i < BOXES * CH; i++) {
+    const Unit &u = box[i / CH];
+    const int c = i % CH;
+    if (!(permits >> i & 1) || !(u.follow >> c & 1) || (u.modes >> (2 * c) & 3) != M_AUTO) {
+      continue;
+    }
+    if (low_) {
+      permits &= ~(1ull << i);
+      change_ = true;
+      continue;
+    }
+    // One that its meter shows to be idle comes last: turning it off would not help now
+    const Unit::Meter &m = u.m[c];
+    const int r = u.priority[c] + (m.ok && m.has_v && m.has_a && m.w < 100 ? 0 : 256);
+    if (over && r > rank) {
+      rank = r;
+      worst = i;
+    }
+  }
+  if (worst >= 0 && !low_) {
+    permits &= ~(1ull << worst);
+    held_ = true;
+    cut_at_ = now;
+    over_ = 0;
+    change_ = true;
+    event_(worst / CH + 1, EV_HOUSE, worst % CH, false);
+  }
+}
+
 // Its circuits lose their permits, so they also come back one at a time
 void Base::drop_silent_() {
   for (int n = 0; n < BOXES; n++) {
@@ -463,7 +532,7 @@ void Base::return_one_() {
         const Unit &u = box[n];
         const int i = CH * n + c;
         if (permits >> i & 1 || !u.accepted || !u.online || now - u.back < 30000 || c >= u.circuits ||
-            (u.follow >> c & 1 && outage && !(shed && settled && room_ >> i & 1))) {
+            (u.follow >> c & 1 && outage && !(shed && settled && room_ >> i & 1 && house_allows_(n, c)))) {
           continue;
         }
         if (u.priority[c] < rank) {
@@ -533,6 +602,7 @@ void Base::tick(uint32_t ms) {
   read_signal_();
   drop_silent_();
   make_room_();
+  watch_house_();
   return_one_();
   if (change_ || now - sent_at_ >= 1000) {
     permit_();
@@ -547,14 +617,18 @@ void Base::tick(uint32_t ms) {
 
 int Base::save(uint8_t *d) const {
   int n = 0;
-  d[n++] = 4;
+  d[n++] = 5;
   d[n++] = (uint8_t) test_hour;
   put16(d + n, wait_s);
   put16(d + n + 2, stagger_s);
   put16(d + n + 4, limit);
   put16(d + n + 6, leg_limit);
   put16(d + n + 8, start_limit);
-  n += 10;
+  put32(d + n + 10, (int32_t) inverter_ip);
+  put16(d + n + 14, inverter_port);
+  put16(d + n + 16, house_limit);
+  put16(d + n + 18, reserve);
+  n += 20;
   for (auto &u : box) {
     for (uint8_t s : u.serial) {
       d[n++] = s;
@@ -581,16 +655,20 @@ int Base::save(uint8_t *d) const {
 }
 
 bool Base::load(const uint8_t *d, int len_) {
-  if (len_ != SAVE_MAX || d[0] != 4) {
+  if (len_ != SAVE_MAX || d[0] != 5) {
     return false;
   }
-  int n = 12;
+  int n = 22;
   test_hour = clampi(d[1], 0, 23);
   wait_s = clampi(get16(d + 2), 60, 600);
   stagger_s = clampi(get16(d + 4), 5, 60);
   limit = clampi(get16(d + 6), 0, 500);
   leg_limit = clampi(get16(d + 8), 0, 500);
   start_limit = clampi(get16(d + 10), 0, 1000);
+  inverter_ip = (uint32_t) get32(d + 12);
+  inverter_port = (uint16_t) get16(d + 16);
+  house_limit = clampi(get16(d + 18), 0, 500);
+  reserve = clampi(get16(d + 20), 0, 90);
   for (auto &u : box) {
     for (uint8_t &s : u.serial) {
       s = d[n++];
@@ -619,7 +697,7 @@ bool Base::load(const uint8_t *d, int len_) {
 }
 
 bool event_has_circuit(const Event &e) {
-  return e.ch < CH && (e.code < FAULTS || e.code == EV_SWITCH || e.code == EV_MODE || e.code == EV_RESTORED || e.code == EV_ROOM);
+  return e.ch < CH && (e.code < FAULTS || e.code == EV_SWITCH || e.code == EV_MODE || e.code == EV_RESTORED || e.code == EV_ROOM || e.code == EV_HOUSE);
 }
 
 int event_text(const Event &e, char *out, int n) {
@@ -634,16 +712,19 @@ int event_text(const Event &e, char *out, int n) {
                                   "Contactor",
                                   "Mode",
                                   "Master switch test",
-                                  "Off to make room"};
+                                  "Off to make room",
+                                  "Off, the inverter is over its limit",
+                                  "House battery"};
   Txt t;
   if (e.code < FAULTS) {
     t.s(FAULT_TEXT[e.code].full).s(e.on ? "" : ": over");
-  } else if (e.code < EV_SHED || e.code > EV_ROOM) {
+  } else if (e.code < EV_SHED || e.code > EV_LOW) {
     t.s("Unknown event ").d(e.code);
   } else {
     t.s(T[e.code - EV_SHED])
         .s(e.code == EV_SWITCH ? (e.on ? " on" : " off")
            : e.code == EV_MODE ? (e.on ? ": forced" : ": automatic")
+           : e.code == EV_LOW  ? (e.on ? " low: circuits off" : " has charge again")
            : e.code == EV_TEST ? (e.on ? ": passed" : ": FAILED")
                                : "");
   }

@@ -12,7 +12,7 @@ How the remote unit is built, what has been checked and what is still open. What
 | Display board | Not designed |
 | Base unit | Parts chosen: PoE splitter, backup battery, protection, controller and box. Laid out and wired on paper. Nothing bought |
 | Trunk cable, buttons | Exact parts not picked |
-| Firmware | Written, and compiles for both units. 78 tests pass on a computer. Not run on a board |
+| Firmware | Written. 85 tests pass on a computer. Both units compiled before the inverter reading was added, and the base unit has to be compiled again. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -191,10 +191,11 @@ Both are built from one source folder, so the CAN messages, the settings and the
 | `.../lms_glyph.h` | The symbols and the pieces of bars, graphs and big digits, as dots |
 | `.../lms_lcd.h` | When to start, check and redraw the display |
 | `.../lms_base` | Base unit: shed signal, permits, priorities, numbers, names, monthly test |
+| `.../lms_inverter.h`, `lms_tcp.h` | Base unit: the Modbus messages to the inverter, and the connection that carries them |
 | `.../lms_can.h`, `lms_settings.h` | Every CAN message, and every setting with its limits |
 | `.../lms_meter.h`, `lms_store.h` | The metering chip's messages, and saving in flash |
 | `.../remote_unit`, `base_unit`, `lms_port.h` | The only files that touch the ESP32: pins, CAN controller, analog input, tasks |
-| `test/` | The pretend house and the tests. Run `test/test.sh`. `test/lcd_esphome.sh` compares the simulated display driver with ESPHome's |
+| `test/` | The pretend house and the tests. Run `test/test.sh`. `test/inverter.sh` runs the real connection against a pretend inverter. `test/lcd_esphome.sh` compares the simulated display driver with ESPHome's |
 | `simulator/` | Source of the page, the simulated display chip and the search for every screen. Run `simulator/build.py` |
 | `.clang-format` | The code style, which is ESPHome's |
 
@@ -245,7 +246,7 @@ Top and bottom, 2 s
 
 ### Changing settings from the base unit
 
-The base unit's page has the names, a switch that keeps a circuit off, priorities, sizes, legs, starting sizes, shed signal choice, box actions and its own settings, the three outage limits among them. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`. The page lists circuits 0 to 3 of each box. For a larger box, add a line for each further circuit in `base-unit.yaml`.
+The base unit's page has the names, a switch that keeps a circuit off, priorities, sizes, legs, starting sizes, shed signal choice, box actions and its own settings, the three outage limits and the inverter among them. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`. The page lists circuits 0 to 3 of each box. For a larger box, add a line for each further circuit in `base-unit.yaml`.
 
 The Home Assistant action `change_setting` does the same with these numbers. The box refuses a value outside its limits.
 
@@ -260,7 +261,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 78 tests against the pretend house in about half a minute. All pass. They cover:
+`firmware/test/test.sh` runs 85 tests against the pretend house in about half a minute. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -274,6 +275,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 - every setting changed from its menu to both limits, names from both ends, the menu code
 - the display: every screen reaches the glass unchanged and no text is cut off or written over, it follows a button within half a second, and it comes back after a loose plug or static
 - the base unit's page: every setting read and changed by name, and the history pages in both directions
+- the inverter's answers, whole, in pieces and wrong, its limit, the charge to keep, a forced circuit, lost readings, and 1,800 random readings that never let a circuit on too soon or over the outage limit
 - a new box, a replacement, the monthly test, and requests over CAN, forcing a circuit on among them, which the box refuses
 - a power cut at each of the 512 bytes of a save
 - circuits that return 5 seconds apart after a power cut, lost messages or a hang, also when they are on four different boxes
@@ -373,6 +375,7 @@ Waveshare gives no temperature range for its controller, so B15 needs an answer 
 
 ### Still open in the firmware
 
+- The inverter reading has not been compiled with ESPHome or tried on an inverter.
 - The base unit's controller has not been tried. See [its wiring](#base-unit-controller) for what to check first.
 - The firmware cannot tell when two modules' wires are swapped. A person has to find that, by switching each circuit when the box is set up.
 
@@ -538,6 +541,26 @@ stateDiagram-v2
 ```
 
 It is not clear when a known box is missing, because the new one may replace it, or when all four numbers are taken. A person then chooses, and also accepts the box, on the base unit's page. Both ends save the number. A box that the base unit already knows gets its old number back at once.
+
+### Base unit: reading the inverter
+
+Optional. Enter the inverter's address on the base unit's page. The [PRD](LMS%20PRD.md#inverter-reading-requirements) has the rules.
+
+| On the page | What it does |
+| --- | --- |
+| Inverter address, empty is none | Where to read, such as `192.168.1.20`. Give the inverter a fixed address in the router |
+| Inverter port | 1502, SolarEdge's default |
+| Inverter limit in an outage, 0 is not used | Over this, circuits go off one at a time, lowest priority first |
+| House battery to keep in an outage, 0 is not used | Below this charge, every circuit that follows the shed signal goes off |
+| Inverter, Inverter supplies, House battery | The grid's state or what is wrong with the connection, the power in watts, and the charge. Home Assistant gets them too |
+
+- **What it asks:** every 2 seconds, one question at a time, always function 3, read. Registers 40069 to 40108 hold the power, 40113 the grid's state and 57732 the battery's charge. It asks for the charge only when there is a charge to keep, because some inverters refuse those registers.
+- **A refusal:** if the inverter has no such register, the base unit shows that value as not known and does not ask again until the next connection.
+- **A bad connection:** no answer for 5 seconds or a wrong answer closes it. The base unit tries again after 10 seconds.
+- **Where it runs:** in ESPHome's loop, not in the task that reads the shed contact. A network that hangs cannot delay a shed.
+- **How fast:** at least 2 seconds to notice an overload, then 6 seconds or more for each circuit. The inverter may trip sooner, so the outage limit stays the main protection.
+
+Check these on the inverter: how often its readings change, whether register 40113 changes in an outage, whether it gives the battery's charge, and that the power it reports in an outage is the load of the whole house.
 
 ### Base unit: the shed signal
 

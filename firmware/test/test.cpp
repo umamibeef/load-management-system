@@ -1,4 +1,5 @@
 // Runs the real firmware against the pretend house. Build and run with ./test.sh
+#include "../components/lms/lms_inverter.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -2421,6 +2422,211 @@ TEST(motor_start, "room is kept for the largest motor to start, and the settings
   static uint8_t d[Base::SAVE_MAX];
   Base b;
   CHECK(b.load(d, h.base.save(d)) && b.start_limit == 180 && b.box[0].start[0] == 150 && b.box[0].leg[0] == LEG_BOTH);
+}
+
+// ---- the inverter
+// The pretend inverter carries the circuits that are on and the rest of the house, and is read every 2 seconds
+static void with_inverter(House &h, uint32_t ms, int32_t rest, int charge = -1) {
+  for (uint32_t t = 0; t < ms; t += 2000) {
+    int32_t w = rest;
+    for (auto &c : h.c) {
+      w += c.closed && !c.load_off ? c.load_w : 0;
+    }
+    h.base.hear_house(w, charge);
+    h.run(2000);
+  }
+}
+
+TEST(inverter_words, "the inverter's answers are understood, whole or in pieces, and nothing else is") {
+  auto answer = [](const uint8_t *q, std::vector<uint16_t> r) {
+    std::vector<uint8_t> a = {q[0], q[1], 0, 0, 0, (uint8_t) (3 + 2 * r.size()), 1, 3, (uint8_t) (2 * r.size())};
+    for (uint16_t v : r) {
+      a.push_back((uint8_t) (v >> 8));
+      a.push_back((uint8_t) v);
+    }
+    return a;
+  };
+  auto power = [](int kind, int w, int scale) {
+    std::vector<uint16_t> r(40, 0);
+    r[0] = (uint16_t) kind;
+    r[14] = (uint16_t) w;
+    r[15] = (uint16_t) scale;
+    return r;
+  };
+  Inverter v;
+  uint8_t q[12];
+  uint32_t t = 1000;
+  v.want_charge = true;
+  v.connected(t);
+  CHECK(v.ask(t, q) == 12 && q[7] == 3 && (q[8] << 8 | q[9]) == 40069 && q[11] == 40);
+  CHECK(!v.ask(t, q));  // one question at a time
+  auto a = answer(q, power(102, 7512, 0));
+  for (uint8_t b : a) {
+    CHECK(v.hear(&b, 1));
+  }
+  CHECK(v.watts == 7512 && v.readings == 1);
+  CHECK(v.ask(t, q) == 12 && (q[8] << 8 | q[9]) == 40113);
+  a = answer(q, {1, 0});
+  CHECK(v.hear(a.data(), (int) a.size()) && v.grid == 0);
+  CHECK(v.ask(t, q) == 12 && (q[8] << 8 | q[9]) == 57732);
+  a = answer(q, {0x0000, 0x42AF});  // 87.5
+  CHECK(v.hear(a.data(), (int) a.size()) && v.charge == 88);
+  CHECK(!v.ask(t + 1999, q) && v.ask(t + 2000, q) == 12);
+  // Scales, a negative value, and values that mean "not known"
+  struct {
+    int kind, w, scale, want;
+  } P[] = {{101, 751, 1, 7510}, {103, 7512, -1, 751}, {102, -40, 0, -40}, {102, 0x8000, 0, -40}, {7, 99, 0, -40}, {102, 99, 0x8000, -40}};
+  for (auto &p : P) {
+    v.connected(t);
+    v.ask(t, q);
+    a = answer(q, power(p.kind, p.w, p.scale));
+    CHECK(v.hear(a.data(), (int) a.size()) && v.watts == p.want);
+  }
+  // A refused part is not asked for again until the next connection
+  v.connected(t);
+  for (int round = 0; round < 3; round++) {
+    t += 2000;
+    CHECK(v.ask(t, q) == 12);
+    a = answer(q, power(102, 100, 0));
+    v.hear(a.data(), (int) a.size());
+    for (int i = 0; i < 2 && !round; i++) {
+      CHECK(v.ask(t, q) == 12);
+      const uint8_t no[9] = {q[0], q[1], 0, 0, 0, 3, 1, 0x83, 2};
+      CHECK(v.hear(no, 9));
+    }
+    CHECK(!v.ask(t, q) && v.grid == -1 && v.charge == -1);
+  }
+  // Every wrong byte in the head of an answer closes the connection
+  for (int i : {0, 1, 2, 3, 4, 5, 6, 7, 8}) {
+    v.connected(t);
+    v.ask(t, q);
+    a = answer(q, power(102, 5000, 0));
+    a[i] ^= 0x10;
+    CHECK(!v.hear(a.data(), (int) a.size()) && v.watts == 100);
+  }
+  v.connected(t);
+  CHECK(!v.hear(a.data(), 1));  // an answer to nothing
+  v.ask(t, q);
+  CHECK(!v.stuck(t + 4999) && v.stuck(t + 5000));
+  CHECK(address("192.168.1.20") == 0xC0A80114 && !address("") && !address("192.168.1") && !address("192.168.1.256") &&
+        !address("192.168.1.20 ") && !address("inverter") && !address("1.2.3.4.5"));
+}
+
+TEST(inverter_over, "over the inverter's limit, the lowest priority goes off, and it comes back 15 minutes later") {
+  NEW;
+  sized(h, 120, 30, 30, 30, 30);
+  h.base.house_limit = 120;
+  h.base.contact = false;
+  with_inverter(h, 120000, 2000);
+  CHECK(who(h) == "1110");  // 9 kW and the 2 kW it does not see: the fourth would make 14
+  with_inverter(h, 20000, 5000);
+  CHECK(who(h) == "1100");
+  with_inverter(h, 60000, 8000);
+  CHECK(who(h) == "1000");
+  with_inverter(h, 60000, 20000);
+  CHECK(who(h) == "0000");
+  with_inverter(h, 14 * 60000, 1000);
+  CHECK(who(h) == "0000");
+  with_inverter(h, 3 * 60000, 1000);
+  CHECK(who(h) == "1110");
+  h.base.contact = true;
+  with_inverter(h, 120000, 20000);
+  CHECK(who(h) == "1111");  // with the grid on, readings change nothing
+}
+
+TEST(inverter_once, "one high reading turns nothing off, and an idle circuit is not the one to go") {
+  NEW;
+  sized(h, 120, 30, 30, 30, 30);
+  h.base.house_limit = 120;
+  h.base.contact = false;
+  with_inverter(h, 120000, 1000);
+  CHECK(who(h) == "1110");
+  h.base.hear_house(15000, -1);
+  h.run(2000);
+  with_inverter(h, 10000, 1000);
+  CHECK(who(h) == "1110");
+  h.c[2].load_off = true;  // its thermostat is satisfied
+  with_inverter(h, 10000, 5000);
+  CHECK(who(h) == "1110");
+  with_inverter(h, 10000, 7000);
+  CHECK(who(h) == "1010");
+}
+
+TEST(inverter_forced, "a circuit that a person holds on stays on, whatever the inverter says") {
+  NEW;
+  sized(h, 120, 30, 30, 30, 30);
+  h.base.house_limit = 120;
+  h.base.reserve = 30;
+  h.base.contact = false;
+  with_inverter(h, 120000, 1000, 80);
+  h.press(3, 3300);
+  with_inverter(h, 60000, 20000, 80);
+  CHECK(who(h) == "0001");
+  with_inverter(h, 60000, 1000, 5);
+  CHECK(who(h) == "0001");
+}
+
+TEST(inverter_reserve, "below the charge to keep, everything goes off until there is 10 % more") {
+  NEW;
+  sized(h, 120, 30, 30, 30, 30);
+  h.base.reserve = 30;
+  h.base.contact = false;
+  with_inverter(h, 120000, 1000, 31);
+  CHECK(who(h) == "1111");
+  with_inverter(h, 4000, 1000, 29);
+  CHECK(who(h) == "0000");
+  with_inverter(h, 120000, 1000, 39);
+  CHECK(who(h) == "0000");
+  h.run(600000);  // no more readings: it stays as it was
+  CHECK(who(h) == "0000");
+  with_inverter(h, 60000, 1000, 40);
+  CHECK(who(h) == "1111");
+  with_inverter(h, 4000, 1000, 10);
+  CHECK(who(h) == "0000");
+  h.base.contact = true;
+  with_inverter(h, 120000, 1000, 10);
+  CHECK(who(h) == "1111");
+}
+
+TEST(inverter_gone, "without readings, an outage runs as it does without an inverter") {
+  NEW;
+  sized(h, 90, 60, 40, 30, 20);
+  h.base.house_limit = 100;
+  h.base.reserve = 30;
+  h.base.contact = false;
+  h.run(120000);
+  CHECK(who(h) == "1010");
+  with_inverter(h, 10000, 8000);
+  CHECK(who(h) != "1010");
+  h.run(20 * 60000);
+  CHECK(who(h) == "1010");
+}
+
+TEST(inverter_any, "whatever the inverter says, no circuit gets more than without it") {
+  for (int k = 0; k < 3; k++) {
+    NEW;
+    sized(h, k ? 90 : 0, 60, 40, 30, 20);
+    h.base.house_limit = 100;
+    h.base.reserve = 30;
+    h.base.contact = false;
+    h.run(200);
+    uint32_t r = 12345 + (uint32_t) k, from = h.t;
+    for (int i = 0; i < 600; i++) {
+      r = r * 1103515245 + 12345;
+      h.base.hear_house((int32_t) (r >> 8 & 0xFFFF) - 20000, (int) (r >> 24) % 103 - 1);
+      h.run(1000);
+      CHECK(h.t - from > 59000 || !on(h));
+      CHECK(h.base.counted() <= h.base.limit);
+    }
+  }
+  NEW;
+  h.base.inverter_ip = 0xC0A80114;
+  h.base.inverter_port = 60000;
+  h.base.house_limit = 95;
+  h.base.reserve = 25;
+  static uint8_t d[Base::SAVE_MAX];
+  Base b;
+  CHECK(b.load(d, h.base.save(d)) && b.inverter_ip == 0xC0A80114 && b.inverter_port == 60000 && b.house_limit == 95 && b.reserve == 25);
 }
 
 // "2 8" runs every eighth test from the third on

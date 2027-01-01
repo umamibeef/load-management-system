@@ -4,6 +4,7 @@
 #include <string>
 #include "lms_base.h"
 #include "lms_port.h"
+#include "lms_tcp.h"
 
 namespace esphome::lms {
 class BaseUnit : public Component {
@@ -61,6 +62,19 @@ class BaseUnit : public Component {
   int get_leg_limit();
   void set_start_limit(int watts);
   int get_start_limit();
+  // The inverter on the network. Address "192.168.1.20", or nothing for none
+  void set_inverter(const std::string &s);
+  std::string get_inverter();
+  void set_inverter_port(int p);
+  int get_inverter_port();
+  void set_house_limit(int watts);
+  int get_house_limit();
+  void set_reserve(int percent);
+  int get_reserve();
+  // NAN = not known
+  float house_watts();
+  float house_charge();
+  std::string house_state();
   int counted_leg(int leg);
   int counted();
   void accept(int b);
@@ -126,10 +140,13 @@ class BaseUnit : public Component {
   std::string record_text_(const uint8_t *b);
   void history_step_();
   void edit_ask_();
+  void read_inverter_();
   void record_(uint8_t kind, const uint8_t *d, int n);
   SemaphoreHandle_t mutex_ = nullptr;
   ls::Base base_;
   CanPort can_;
+  ls::Link link_;
+  uint32_t readings_ = 0, read_at_ = 0;
   int tx_ = 12, rx_ = 13, shed_ = 10;
   std::string last_ = "Started";
   bool clock_ = false;

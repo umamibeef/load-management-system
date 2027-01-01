@@ -57,7 +57,9 @@ enum BaseEvent : uint8_t {
   EV_SWITCH,
   EV_MODE,
   EV_TEST,
-  EV_ROOM
+  EV_ROOM,
+  EV_HOUSE,
+  EV_LOW
 };
 
 // The event in words, without the names of box and circuit
@@ -74,6 +76,11 @@ class Base {
   int32_t limit = 0;  // in 100 W: what our circuits may use together in an outage. 0 = they all stay off
   int32_t leg_limit = 0;    // the same for each leg. 0 = half of the limit
   int32_t start_limit = 0;  // for the moment a motor starts. 0 = the limit itself
+  // The inverter, read over the network. Optional, and it can only turn circuits off. 0 = not used
+  uint32_t inverter_ip = 0;
+  int32_t inverter_port = 1502;
+  int32_t house_limit = 0;  // in 100 W: what the inverter may supply to the whole house in an outage
+  int32_t reserve = 0;      // in %: below this charge our circuits go off in an outage
   bool dirty = false;
   // live
   // Contact: closed = circuits may be on. Hour and day come from a clock, or from the time since the start
@@ -88,6 +95,9 @@ class Base {
   bool has_waiting = false;
   uint32_t now = 0;
   Base();
+  // A reading from the inverter. charge: -1 = not known
+  void hear_house(int32_t watts, int charge);
+  bool house_known() const { return house_ok_ && now - house_at_ < 10000; }
   void tick(uint32_t ms);
   void receive(const Frame &f);
   bool accept(int n);   // a person says yes to box n
@@ -107,7 +117,7 @@ class Base {
   // The sizes of the circuits that are on, in 100 W
   int32_t counted() const;
   int32_t counted_leg(int leg) const;  // 1 or 2
-  static constexpr int SAVE_MAX = 12 + BOXES * (13 + 5 * CH + (CH + 1) * NAME);
+  static constexpr int SAVE_MAX = 22 + BOXES * (13 + 5 * CH + (CH + 1) * NAME);
   int save(uint8_t *d) const;
   bool load(const uint8_t *d, int n);
 
@@ -135,6 +145,8 @@ class Base {
   uint64_t choose_() const;
   void take_box_(int n) { permits &= ~(0xFFFFull << (CH * n)); }
   void make_room_();
+  void watch_house_();
+  bool house_allows_(int n, int c) const;
   void return_one_();
   void repeat_name_();
   void test_monthly_();
@@ -150,6 +162,12 @@ class Base {
   bool started_ = false, closed_ = false, raw_ = false, ready_ = false,
        change_ = false;  // change_: the permits must go out now
   uint64_t room_ = 0;  // in an outage: the circuits that fit under the limit
+  // What the inverter says. held_: it has turned a circuit off, so none come back for HOLD after the last overload
+  static constexpr uint32_t HOLD = 15 * 60000;
+  bool house_ok_ = false, low_ = false, held_ = false;
+  int32_t house_w_ = 0;
+  int charge_ = -1, over_ = 0;
+  uint32_t house_at_ = 0, cut_at_ = 0, over_at_ = 0;
   uint8_t count_ = 0;
   uint32_t closed_at_ = 0, raw_at_ = 0, sent_at_ = 0, step_at_ = 0, name_at_ = 0, say_at_ = 0, waiting_at_ = 0, test_at_ = 0;
   int name_i_ = 0;
