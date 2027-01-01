@@ -6,37 +6,37 @@ from grid import Page
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE + "/../docs/images")
 RED, NEU, GRN, LOW, GND, INK, SOFT = "#c62828", "#7a7a7a", "#2e7d32", "#1565c0", "#37474f", "#1f2933", "#5b6770"
 B_ = dict(w="bold")
-PARTS = [("T1", "plug-in supply, Mean Well GST120A24-P1M", "bloc d'alimentation"), ("G1", "backup battery, Phoenix STEP-UPS 1081430", "batterie de secours"),
+PARTS = [("T1", "PoE splitter, TRENDnet TI-SG104, set to 24 V", "séparateur PoE, réglé à 24 V"), ("G1", "backup battery, Phoenix STEP-UPS 1081430", "batterie de secours"),
     ("F1", "protection of the four cables, Phoenix CBMC E4 2906031", "protection des quatre câbles"), ("F2", "protection of the controller, Phoenix PTCB E1 1135751", "protection du contrôleur"),
     ("A1", "controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO", "contrôleur"), ("X1", "terminals, Phoenix PT 2,5-QUATTRO", "bornes"),
-    ("XS0", "socket for the supply's plug", "prise de l'alimentation"), ("XS1–XS4", "M12 sockets, one for each remote unit", "prises M12, une par unité")]
+    ("PoE", "network cable from a 90 W PoE switch port", "câble réseau, port PoE de 90 W"), ("XS1–XS4", "M12 sockets, one for each remote unit", "prises M12, une par unité")]
 
 def layout():
     g = Page(91, 54); t, box = g.text, g.box
     def part(x, y, X, Y, n, f, size=()): box(x, y, X, Y, f); t((x+X)/2, (y+Y)/2+(0 if size else .3), n, 17, "middle", **B_); [t((x+X)/2, (y+Y)/2+1+i, s, 13, "middle") for i, s in enumerate(size)]
     rail = lambda x, X, y: box(x, y-1.5, X, y+2, "#cfd8dc", "#90a4ae", 1)
     t(3, 3, "The base unit", 26, **B_); t(3, 4.7, "Front view with the door open. To scale: one square of the grid is 10 mm. Sizes in mm.", 16, c=SOFT)
-    t(3, 7.7, "Box, 450 wide, 350 high, 160 deep", 19, **B_); t(3, 8.6, "Nothing inside is above 30 V", 14, c=SOFT)
+    t(3, 7.7, "Box, 450 wide, 350 high, 160 deep", 19, **B_); t(3, 8.6, "Nothing inside is above 60 V", 14, c=SOFT)
     box(3, 9.5, 48, 44.5, "#eceff1", w=3); box(4.5, 11, 46.5, 43, "#fff", "#90a4ae")
-    rail(5, 46, 25); part(7, 20.5, 24.5, 29.5, "A1", "#e3f2fd", ("controller, 175 x 90",)); part(24.5, 20.5, 35.5, 29.5, "G1", "#fff3e0", ("backup battery", "108 x 90")); part(35.5, 20.5, 39, 29.5, "F1", "#bbdefb"); box(39, 19.5, 39.5, 30, "#bbdefb"); t(39.3, 18.7, "F2", 15, "middle", **B_); part(39.5, 21.5, 44, 28.5, "X1", "#eceff1", ("terminals",))
-    for x in (6, 44): box(x, 23, x+1, 27.5, "#b0bec5")
-    box(7, 34, 44, 37, "#f5f5f5", "#90a4ae"); t(25.5, 35.8, "wire duct", 14, "middle", SOFT)
+    part(32, 11.5, 42.5, 19.5, "T1", "#fffde7", ("PoE splitter, 104 x 82", "flat on the plate"))
+    rail(5, 46, 27.5); part(7, 23, 24.5, 32, "A1", "#e3f2fd", ("controller, 175 x 90",)); part(24.5, 23, 35.5, 32, "G1", "#fff3e0", ("backup battery", "108 x 90")); part(35.5, 23, 39, 32, "F1", "#bbdefb"); box(39, 22, 39.5, 32.5, "#bbdefb"); t(39.3, 21.2, "F2", 15, "middle", **B_); part(39.5, 24, 44, 31, "X1", "#eceff1", ("terminals",))
+    for x in (6, 44): box(x, 25.5, x+1, 30, "#b0bec5")
+    box(7, 36, 44, 39, "#f5f5f5", "#90a4ae"); t(25.5, 37.8, "wire duct", 14, "middle", SOFT)
     for x, n in ((9, "XS1"), (16, "XS2"), (23, "XS3"), (30, "XS4")): box(x-1, 44.5, x+1, 46.5, "#546e7a"); t(x, 47.7, n, 15, "middle", **B_)
-    box(36, 44.5, 38, 46, "#cfd8dc"); t(37, 47.7, "signal", 14, "middle"); box(42, 44.5, 44, 46, "#90a4ae"); t(43, 47.7, "XS0", 15, "middle", **B_)
-    t(3, 50, "XS1 to XS4: one cable to each remote unit. Signal: the shed contact. XS0: 24 V from the plug-in supply", 15)
-    # the plug-in supply
-    t(54, 7.7, "At a wall socket nearby", 19, **B_); t(54, 8.6, "One that stays powered in an outage", 14, c=SOFT)
-    box(55, 12, 62, 20, "#fff", w=2.5); [box(x, 14, x+.5, 16, INK) for x in (57, 59.5)]; g.raw(f'<path d="M{58.1*20} {17.9*20}a10 10 0 1 1 20 0v8h-20z" fill="{INK}"/>')
-    g.wire(INK, (62, 16), (66, 16), w=6); part(66, 12.5, 82.5, 19.5, "T1", "#fffde7", ("supply, 167 x 67", "120 V in, 24 V out")); g.wire(INK, (82.5, 16), (86, 16), (86, 23), (51, 23), (51, 45.5), (44, 45.5), w=3)
+    box(36, 44.5, 38, 46, "#cfd8dc"); t(37, 47.7, "signal", 14, "middle")
+    t(3, 50, "XS1 to XS4: one cable to each remote unit. Signal: the shed contact", 15)
+    # the network cable
+    t(54, 7.7, "At the network switch", 19, **B_); t(54, 8.6, "Switch and router stay powered in an outage", 14, c=SOFT)
+    part(58, 12, 80, 19, "PoE switch", "#eceff1", ("port with 90 W PoE",)); box(48, 14.5, 49, 16.5, "#90a4ae"); g.wire(INK, (58, 15.5), (49, 15.5), w=3); g.wire(INK, (48, 15.5), (42.5, 15.5), w=3); t(53.5, 14.8, "PoE", 15, "middle", **B_)
     box(54, 27, 89, 43.5, "#f7f9fa", "#b0bec5"); t(55, 28.7, "PARTS", 16, **B_)
     for i, (n, e, _) in enumerate(PARTS): t(55, 30.6+i*1.6, n, 15, **B_); t(59.5, 30.6+i*1.6, e[0].upper()+e[1:], 15)
     return g
 
 def wiring():
-    g = Page(112, 71); t, p, box, term = g.text, g.wire, g.box, g.term
-    box(1, 1, 111, 70, w=3); box(1, 1, 111, 5, "#eef2f4", w=3)
-    t(2, 2.7, "WIRING DIAGRAM / SCHÉMA DE CÂBLAGE", 26, **B_); t(2, 4.2, "LMS-B", 17); t(110, 2.7, "Base unit / Unité de base", 26, "end", **B_); t(110, 4.2, "24 V DC, 5 A", 17, "end")
-    box(9, 9, 94, 52.5, "#f7fafd", INK, 2.5); t(9, 8, "Inside the box / Dans le boîtier", 18, **B_)
+    g = Page(126, 72); t, p, box, term = g.text, g.wire, g.box, g.term
+    box(1, 1, 125, 71, w=3); box(1, 1, 125, 5, "#eef2f4", w=3)
+    t(2, 2.7, "WIRING DIAGRAM / SCHÉMA DE CÂBLAGE", 26, **B_); t(2, 4.2, "LMS-B", 17); t(124, 2.7, "Base unit / Unité de base", 26, "end", **B_); t(124, 4.2, "24 V DC, 2.3 A", 17, "end")
+    box(9, 9, 112, 53.5, "#f7fafd", INK, 2.5); t(9, 8, "Inside the box / Dans le boîtier", 18, **B_)
     # shed signal
     p(RED, (4, 11), (41, 11), (41, 15), (44, 15)); p(LOW, (4, 18), (14, 18)); g.contact(4, 14.5, LOW, True, g=.55, h=.95); p(LOW, (4, 11), (4, 14)); p(LOW, (4, 15), (4, 18)); term(4, 11); term(4, 18)
     t(2, 21, "Shed signal", 15, **B_); t(2, 22, "Signal de", 13, c=SOFT); t(2, 22.9, "délestage", 13, c=SOFT); t(2, 24.5, "closed: may run", 12); t(2, 25.3, "fermé : marche", 12, c=SOFT); t(2, 26.6, "open: shed", 12); t(2, 27.4, "ouvert : délestage", 12, c=SOFT)
@@ -47,11 +47,11 @@ def wiring():
     # GND
     for y in (29, 31, 33): p(GND, (34, y), (44, y))
     p(GND, (68, 31), (69, 31), (69, 35.5), (57, 35.5), (57, 29), (48, 29)); p(GND, (68, 16), (70.5, 16), (70.5, 37), (56, 37), (56, 31), (48, 31)); p(GND, (76, 34), (72, 34), (72, 38.5), (55, 38.5), (55, 33), (48, 33)); p(GND, (90, 24), (99, 24), w=4)
-    p(GRN, (48, 39), (50, 39), (50, 39.5), w=3); g.ground(50, 39.5, GRN); t(51, 40.5, "plate / plaque", 13)
+    p(GRN, (48, 39), (50, 39), (50, 39.5), w=3); g.ground(50, 39.5, GRN); t(51, 40.4, "plate and house ground", 12); t(51, 41.3, "plaque et terre de la maison", 12, c=SOFT)
     # CAN
     p(LOW, (34, 35), (39, 35), (39, 42), (44, 42)); p(LOW, (34, 37), (37, 37), (37, 48), (44, 48)); p(LOW, (44, 44), (42, 44), (42, 46), (44, 46)); box(41.5, 44.5, 42.5, 45.5); t(41, 45.3, "120 Ω", 14, "end")
     # A1
-    box(14, 13, 34, 38, "#fffdf2", w=2.5); t(23, 21.5, "A1", 18, "middle", **B_); t(23, 22.8, "controller / contrôleur", 15, "middle"); t(23, 25.5, "No powered Ethernet (PoE)", 14, "middle", RED); t(23, 26.4, "Pas d'alimentation par Ethernet", 14, "middle", RED)
+    box(14, 13, 34, 38, "#fffdf2", w=2.5); t(23, 21.5, "A1", 18, "middle", **B_); t(23, 22.8, "controller / contrôleur", 15, "middle"); term(18, 38); t(18, 37.2, "Ethernet", 13, "middle")
     for y, s in ((17, "24 V +"), (29, "24 V −"), (31, "COM"), (33, "CAN GND"), (35, "CANH"), (37, "CANL")): term(34, y); t(33.4, y+.3, s, 13, "end")
     term(14, 18); t(14.6, 18.3, "DI1", 13)
     # X1
@@ -68,20 +68,22 @@ def wiring():
     p(LOW, (80, 12), (80, 14), (86, 14), (86, 12)); term(80, 12); term(86, 12); t(80, 11.3, "R1", 13, "middle"); t(86, 11.3, "R2", 13, "middle"); t(83, 15.2, "link stays in / garder le pont", 12, "middle", SOFT)
     for y, s in ((14, "+"), (21, "+"), (34, "−")): term(76, y); t(76.6, y+.3, s, 15)
     t(76.6, 19.5, "OUT", 13); t(89.4, 18.5, "IN", 13, "end")
-    for y, s in ((20, "+"), (24, "−")): term(90, y); t(89.4, y+.3, s, 15, "end"); term(94, y)
-    t(93.4, 18.9, "XS0", 14, "end", **B_)
-    # supply and wall socket
-    box(99, 16, 110, 28, "#fffde7", w=2.5); t(104.8, 19, "T1", 18, "middle", **B_); t(104.8, 21.5, "supply, 24 V", 14, "middle"); t(104.8, 22.5, "alimentation", 13, "middle"); t(104.8, 25, "− joined to ground", 12, "middle", SOFT); t(104.8, 25.9, "− relié à la terre", 12, "middle", SOFT); [(term(99, y), t(99.6, y+.3, s, 15)) for y, s in ((20, "+"), (24, "−"))]
-    p(INK, (104.5, 28), (104.5, 34), w=6); box(99, 34, 110, 41, "#fff", w=2.5); t(104.5, 35.8, "120 V wall socket", 14, "middle", **B_); t(104.5, 36.8, "with ground", 14, "middle", **B_); t(104.5, 38.4, "Prise murale de 120 V", 13, "middle", SOFT); t(104.5, 39.3, "avec terre", 13, "middle", SOFT)
+    for y, s in ((20, "+"), (24, "−")): term(90, y); t(89.4, y+.3, s, 15, "end")
+    # PoE splitter and switch
+    box(99, 12, 110, 32, "#fffde7", w=2.5); t(104.5, 15, "T1", 18, "middle", **B_); t(104.5, 16.3, "PoE splitter", 15, "middle"); t(104.5, 17.3, "séparateur PoE", 14, "middle", SOFT); t(104.8, 26.5, "DIP 1 down, DIP 2 up", 12, "middle"); t(104.8, 27.4, "DIP 1 en bas, DIP 2 en haut", 12, "middle", SOFT)
+    for y, s in ((20, "24 V +"), (24, "24 V −")): term(99, y); t(99.6, y+.3, s, 14)
+    term(110, 22); t(109.4, 22.3, "PoE IN", 13, "end"); term(104, 32); t(104, 31.2, "DATA", 13, "middle")
+    p(INK, (110, 22), (115, 22), w=5); box(115, 17, 124, 27, "#fff", w=2.5); t(119.5, 20, "PoE switch", 15, "middle", **B_); t(119.5, 21, "90 W port", 14, "middle"); t(119.5, 23, "Commutateur", 13, "middle", SOFT); t(119.5, 23.9, "port PoE de 90 W", 13, "middle", SOFT)
+    p(INK, (104, 32), (104, 52), (18, 52), (18, 38), w=4); t(91, 51.3, "network data / données réseau", 13, "middle")
     # sockets
-    box(57, 41, 78, 50, "#fff", SOFT); t(57.8, 42.5, "XS1–XS4, M12, pins / broches", 15, **B_)
-    for i, s in enumerate(("1 shield / blindage", "2 &#160;+24 V", "3 GND", "4 CANH", "5 CANL")): t(57.8, 44+i*1.2, s, 14)
+    box(62, 41.5, 83, 50.5, "#fff", SOFT); t(62.8, 43, "XS1–XS4, M12, pins / broches", 15, **B_)
+    for i, s in enumerate(("1 shield / blindage", "2 &#160;+24 V", "3 GND", "4 CANH", "5 CANL")): t(62.8, 44.5+i*1.2, s, 14)
     # key and warning
-    box(2, 54.5, 110, 56.5, "#eef2f4"); t(2.6, 55.8, "PARTS / PIÈCES", 16, **B_)
-    for i, (n, e, f) in enumerate(PARTS): x = 2.6+i//4*56; t(x, 57.9+i % 4*1.3, n, 15, **B_); t(x+5, 57.9+i % 4*1.3, f"{e} / {f}", 14)
-    box(2, 63.5, 110, 68.5, "#fff", "#d98200", 3); t(2.8, 64.8, "⚠ WARNING / AVERTISSEMENT", 18, **B_)
-    t(2.8, 66.2, "The battery keeps the 24 V on when the supply is unplugged. To turn everything off: turn the dial of G1 to Service, then unplug T1.", 15.5)
-    t(2.8, 67.5, "La batterie maintient le 24 V quand l'alimentation est débranchée. Pour tout couper : tournez le sélecteur de G1 à Service, puis débranchez T1.", 15.5)
+    box(2, 55, 124, 57, "#eef2f4"); t(2.6, 56.3, "PARTS / PIÈCES", 16, **B_)
+    for i, (n, e, f) in enumerate(PARTS): x = 2.6+i//4*63; t(x, 58.4+i % 4*1.3, n, 15, **B_); t(x+5, 58.4+i % 4*1.3, f"{e} / {f}", 14)
+    box(2, 64, 124, 69, "#fff", "#d98200", 3); t(2.8, 65.3, "⚠ WARNING / AVERTISSEMENT", 18, **B_)
+    t(2.8, 66.7, "The battery keeps the 24 V on when the network cable is unplugged. To turn everything off: turn the dial of G1 to Service, then unplug the network cable from T1.", 15.5)
+    t(2.8, 68, "La batterie maintient le 24 V quand le câble réseau est débranché. Pour tout couper : tournez le sélecteur de G1 à Service, puis débranchez le câble réseau de T1.", 15.5)
     return g
 
 def trunk():

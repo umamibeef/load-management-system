@@ -31,7 +31,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>24 V supply</td>
-<td>Plugs into a wall socket and powers everything on the low-voltage side, with a battery as backup</td>
+<td>Comes in on the network cable (PoE) and powers everything on the low-voltage side, with a battery as backup</td>
 </tr>
 <tr>
 <td>Trunk cables</td>
@@ -484,17 +484,17 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>B15</td>
-<td>Sit in one box, indoors, in air from 0 to 30 C, with nothing above 30 V inside</td>
+<td>Sit in one box, indoors, in air from 0 to 30 C, with nothing above 60 V inside</td>
 <td>It can then be opened without turning off a breaker</td>
 </tr>
 <tr>
 <td>B16</td>
-<td>Take its power from an approved plug-in supply, in a wall socket nearby that has a ground and stays on in an outage. It must be possible to turn the battery off too</td>
-<td>P4 and B9 need it. Unplugging it is the way to disconnect it</td>
+<td>Take its power and its network connection from one network cable with PoE, from a switch that stays on in an outage. It must be possible to turn the battery off too</td>
+<td>No wall socket is needed at the base unit, and no line voltage enters it</td>
 </tr>
 <tr>
 <td>B17</td>
-<td>Serve a page on the home network, behind a password, to set up the system and to see every circuit. Neither the page nor any other network command may force a circuit on</td>
+<td>Serve a page on the home network, over the cable, behind a password, to set up the system and to see every circuit. Neither the page nor any other network command may force a circuit on</td>
 <td>It has no screen of its own. A person who forces a load on must be at its box</td>
 </tr>
 </tbody></table></div>
@@ -571,7 +571,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li><strong>Forcing on more than the limit is possible.</strong> The person at the box has the last word, as in the safety principles.</li>
 </ul>
 <h2 id="24-v-supply-requirements">24 V supply requirements</h2>
-<p>The supply has a small battery as backup. In an outage the house can go dark for a while before the inverter takes over. The battery keeps the displays, the page and the history going through that gap. It cannot keep a large load on, because each contactor takes its power from the circuit it switches.</p>
+<p>The supply has a small battery as backup. In an outage the house can go dark for a while before the inverter takes over. The battery keeps the displays and the history going through that gap. The page also needs the network switch and router to stay on. It cannot keep a large load on, because each contactor takes its power from the circuit it switches.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -587,23 +587,23 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>P2</td>
-<td>Give at least 60 W while it also charges the battery</td>
-<td>Four remote units with 16 circuits each take about 34 W on the longest cables. The rest is for the base unit and start-up</td>
+<td>Give at least 54 W, which includes charging the battery</td>
+<td>Four remote units with 16 circuits each take about 34 W on the longest cables. The base unit takes about 8 W and the battery up to 12 W</td>
 </tr>
 <tr>
 <td>P3</td>
-<td>Be the only source of 24 V. The base unit&#39;s network cable must carry no power</td>
+<td>Be the only source of 24 V. The network cable must carry no power past the splitter</td>
 <td>A second source could exceed the Class 2 limit</td>
 </tr>
 <tr>
 <td>P4</td>
-<td>Be fed from the side that stays powered in an outage</td>
+<td>Be fed by a switch on the side that stays powered in an outage</td>
 <td>The battery is for gaps, not for the whole outage</td>
 </tr>
 <tr>
 <td>P5</td>
-<td>Have its negative connected to earth</td>
-<td>B9 needs it</td>
+<td>Have its negative connected to the house ground at the base unit</td>
+<td>B9 needs it, and a network cable brings no ground</td>
 </tr>
 <tr>
 <td>P6</td>
@@ -1907,14 +1907,14 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <ol>
 <li>Every requirement above verified on the bench, including the tests that insert faults.</li>
 <li>One remote unit run on a real circuit indoors for 30 days without a missed or wrong switching.</li>
-<li>The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, the supply unplugged until the battery is empty, and real grid outages. The inverter must not trip.</li>
+<li>The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, the network cable unplugged until the battery is empty, and real grid outages. The inverter must not trip.</li>
 <li>Field evaluation passed before a box is left in permanent service.</li>
 </ol>
 <h2 id="open-questions">Open questions</h2>
 <p>Decisions that change the requirements:</p>
 <ol>
 <li><strong>One shed signal for the whole system, or several?</strong> One is assumed. A SolarEdge site can have up to ten load controllers, so circuits could be shed in groups.</li>
-<li><strong>Base unit:</strong> its controller is chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO, with a web page. Still open: the socket for the supply&#39;s plug, and whether it also needs a screen.</li>
+<li><strong>Base unit:</strong> its controller is chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO, with a web page. Still open: a PoE splitter with an approval for Canada, and whether it also needs a screen.</li>
 <li><strong>One CAN bus or one port for each remote unit?</strong> Separate ports keep a damaged cable from stopping every box.</li>
 <li><strong>Province:</strong> it decides who may install this and how the box is approved.</li>
 <li><strong>Turning loads off by what is measured?</strong> With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.</li>
@@ -1922,6 +1922,6 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li><strong>Short-circuit current at the panel (X9).</strong> The electrician or the utility gives it. ABB&#39;s contactors are rated 5 kA as standard, and 100 kA with fuses or breakers that it does not name.</li>
 <li><strong>Each motor&#39;s nameplate:</strong> full-load and locked-rotor amps, and whether it has a restart delay of its own. They set the contactor, the size while starting and the rest time.</li>
 <li><strong>Coil fuse ratings, wire sizes and the surge protector:</strong> for the electrician.</li>
-<li><strong>Values to confirm:</strong> the surge, static and radio figures (R26, R27), the insulation test (L12), the 0.1 ohm (X7), the base unit&#39;s 0 to 30 C (B15), the 1 A for each trunk (B7), the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 60 W supply (P2), the 30 minutes on battery (P7), the 30 day trial, R2&#39;s currents, and the CAN message list.</li>
+<li><strong>Values to confirm:</strong> the surge, static and radio figures (R26, R27), the insulation test (L12), the 0.1 ohm (X7), the base unit&#39;s 0 to 30 C (B15), the 1 A for each trunk (B7), the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 54 W supply (P2), the 30 minutes on battery (P7), the 30 day trial, R2&#39;s currents, and the CAN message list.</li>
 </ol>
 </main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>

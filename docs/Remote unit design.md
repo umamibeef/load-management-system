@@ -10,7 +10,7 @@ How the remote unit is built, what has been checked and what is still open. What
 | Boxes | Drawn in 3D in nine versions, for one, two and four circuits. No parts collide. Heat calculated from estimates: it may be too warm on a hot day. Nothing drawn for more than four circuits |
 | CAN and power cabling | Simulated and calculated, not measured |
 | Display board | Not designed |
-| Base unit | Parts chosen: plug-in supply, backup battery, protection, controller and box. Laid out and wired on paper. Nothing bought |
+| Base unit | Parts chosen: PoE splitter, backup battery, protection, controller and box. Laid out and wired on paper. Nothing bought |
 | Trunk cable, buttons | Exact parts not picked |
 | Firmware | Written, and compiles for both units. 78 tests pass on a computer. Not run on a board |
 
@@ -296,42 +296,44 @@ Check these on the board before relying on it:
 - **The current through the contact.** Requirement G2 asks for at least 10 mA.
 - **The CAN resistor.** The board has one 120 ohm resistor behind a jumper, which is off when new. The bus needs two at this end, so fit the jumper and add one across the terminals.
 - **CAN ground.** The CAN side is isolated from the supply. Find out whether it has a ground terminal to join to the trunk's GND.
-- **Powered Ethernet.** The board can also take its power from the network cable. PRD P3 forbids a second source, so never plug in a powered one. The firmware uses Wi-Fi only.
+- **Ethernet.** The board can also take its power from the network cable. PRD P3 forbids a second source of 24 V, so its cable comes from the splitter's DATA port. Measure that no power comes out of that port.
 
 **Supply, battery and box.** None of it is bought or tested.
 
-The base unit is one box with nothing above 30 V inside. Its supply plugs into a wall socket nearby. A small battery unit on the rail carries the LMS when that socket is dead.
+The base unit is one box with no line voltage inside. PoE can reach 57 V, and everything after the splitter is at 24 V. One network cable brings power and data from a PoE switch. A splitter makes 24 V from the power and passes the data to the controller. A small battery unit on the rail carries the LMS when the switch is off.
 
-![The base unit to scale: the controller, the backup battery, the protection and the terminals in one box, and the plug-in supply at a wall socket](images/base-box.png)
+![The base unit to scale: the controller, the backup battery, the protection, the terminals and the PoE splitter in one box, fed by a PoE switch](images/base-box.png)
 
-![Wiring diagram of the base unit, from the plug-in supply to the four trunk sockets](images/diagram-base.png)
+![Wiring diagram of the base unit, from the PoE cable to the four trunk sockets](images/diagram-base.png)
 
 | Part | Chosen | Why |
 | --- | --- | --- |
-| Plug-in supply | [Mean Well GST120A24-P1M](https://www.meanwell.com/Upload/PDF/GST120A/GST120A-SPEC.PDF), 24 V, 5 A | Approved for Canada and the United States. Its negative is joined to the ground pin of the plug, which gives the earth connection of PRD B9. The 60 and 90 W versions do not have that. -30 to +70 C |
+| PoE splitter | [TRENDnet TI-SG104](https://www.trendnet.com/products/industrial-poe-splitter/TI-SG104), set to 24 V with DIP 1 down and DIP 2 up | 55 W from a 90 W port. Plain gigabit data on its second port. 104 x 82 x 32 mm, on the plate or the rail. -40 to +75 C |
 | Backup battery | [Phoenix STEP-UPS/24DC/24DC/3/46WH](https://www.phoenixcontact.com/us/products/1081430), 1081430, 3 A, 108 x 90 x 71 mm | Charger, changeover and a 46 Wh lithium-ion battery in one unit. It gives 23 to 26.5 V on battery. The battery snaps out for replacement. 0 to 40 C |
 | Protection of the four trunks | [Phoenix CBMC E4 24DC/1-4A NO](https://www.phoenixcontact.com/product/2906031), 2906031, set to 1 A each | Each output is limited to Class 2. It opens within 10 ms above twice its setting, and within 1 second from 1.2 times. A short at the end of a 95 m, 22 AWG cable draws about 2.3 A |
 | Protection of the controller | [Phoenix PTCB E1 24DC/1A SI-R](https://www.phoenixcontact.com/product/1135751), 1135751 | The same for one output, 6.2 mm wide |
 | Terminals | Nine Phoenix PT 2,5-QUATTRO, 3209578, with FBS plug-in bridges | Four wires in each, and none of them shares a hole. The four 24 V feeds need none: they run from the protection straight to their sockets |
 | Trunk sockets | Phoenix 1139805, M12, five positions, A-coded, M20 thread | The wires push into the back, so each runs straight to its terminal. IP67, -40 to +85 C |
-| Box | Bud NBF-32428 with plate NBX-32928, 450 x 350 x 163 mm | The same box as the two-circuit remote unit. Everything sits on one rail, about 390 mm of the plate's 420 |
+| Box | Bud NBF-32428 with plate NBX-32928, 450 x 350 x 163 mm | The same box as the two-circuit remote unit. There is one rail, with about 390 mm used of the plate's 420. The splitter would make it 416, so it sits flat on the plate above the rail |
 
 **How long the battery lasts:** by calculation from Phoenix's figures for the smaller version, about 50 minutes with four full remote units, 42 W, and about 3 hours with one small one. When it is empty, the LMS stops with every circuit off, and starts again when the socket has power.
 
-**Setting:** turn the dial of the battery unit to ∞, so that it runs until it is empty. The link between R1 and R2 stays in. To turn everything off, turn the dial to Service, then unplug the supply.
+**Setting:** turn the dial of the battery unit to ∞, so that it runs until it is empty. The link between R1 and R2 stays in. To turn everything off, turn the dial to Service, then unplug the network cable from the splitter.
+
+**Power:** the whole system at full load takes about 42 W, and charging the battery up to 12 W more. Use a 90 W port (802.3bt), which gives 55 W at 24 V. A 60 W port gives 51 W. A 30 W port gives 23 W, enough for one or two small boxes but not while the battery charges at full rate.
 
 **No reports:** the battery unit shows its state with its own lights. Nothing from it goes to the controller.
 
-**Heat:** by `sim/heat.py`, the air in the box gets about 6 C warmer than the room with everything on. The battery unit may run in air up to 40 C, and above 35 C it gives less current, so the room should stay under 30 C.
+**Heat:** by `sim/heat.py`, the air in the box gets about 10 C warmer than the room with everything on. The battery unit may run in air up to 40 C, and above 35 C it gives less current, so the room must stay at 30 C or less.
 
 Check these on the bench:
 
-- **The changeover:** measure the 24 V while the supply is unplugged. Below 17.8 V the protection turns its outputs off, and every box restarts.
+- **The changeover:** measure the 24 V while the network cable is unplugged. Below 17.8 V the protection turns its outputs off, and every box restarts.
 - **After an empty battery:** see whether the four outputs come back by themselves. Phoenix's data sheet does not say.
-- **The voltage at the sockets:** the supply may be 3 percent low and the battery unit takes 0.3 V, which leaves 23.0 V before the protection. PRD P9 asks for 22.8 V.
-- **The earth connection:** it runs through the wall socket's ground pin and ends when the supply is unplugged. Test the socket's ground first.
+- **The voltage at the sockets:** TRENDnet gives no tolerance for the 24 V. The battery unit takes 0.3 V and needs at least 22.5 V. PRD P9 asks for 22.8 V at the sockets, so the splitter must give about 23.3 V or more at full load.
+- **The earth connection:** a network cable brings no ground, so a ground wire runs from the plate to the house ground. TRENDnet does not say whether the splitter's 24 V is isolated from the PoE side. Check it before joining the 24 V to ground.
 - **The PTCB's GND terminal.** It was not found in the listings.
-- **The socket for the supply's plug,** 5.5 x 2.5 mm and 5 A. It is not picked. It should hold the plug, so that it cannot fall out.
+- **The splitter's approval.** TRENDnet lists CE and FCC, and no safety approval for Canada. PRD P1 asks for one. Tripp Lite's NPOE-SPL-EXT, 65 W at 24 V, is the one to check next.
 
 Waveshare gives no temperature range for its controller, so B15 needs an answer from them.
 
@@ -972,7 +974,7 @@ The boards stay certifiable by never touching line voltage. The two sides meet o
 
 - **Class 2 only:** Every net on the controller and the modules is fed from a Class 2 output of the base unit. Ontario's safety authority states that equipment on the load side of an approved Class 2 supply needs no approval of its own. As parts of the finished box, the boards are still looked at when the box is evaluated. Technical Safety BC's position is still unconfirmed.
 - **Isolation:** The PLC-RSC-24DC/21 is tested at 4 kV between coil and contact. The module only ever drives its 24 V coil.
-- **Feedback wires:** They run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk cable. Bond the 24 V supply's GND to earth at the base unit so that such a fault trips the breaker; whether the supply chosen there allows this is still to check. On the module, the feedback wire keeps 5 mm from every other circuit, except its own supply and the far side of its optocoupler, which is 4.3 mm away because of the part's size. The 5 mm is our design target, not a code figure. The button wires never enter the line-voltage compartment, so the rule does not cover them.
+- **Feedback wires:** They run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk cable. Bond the 24 V supply's GND to earth at the base unit so that such a fault trips the breaker; whether the PoE splitter chosen there allows this is still to check. On the module, the feedback wire keeps 5 mm from every other circuit, except its own supply and the far side of its optocoupler, which is 4.3 mm away because of the part's size. The 5 mm is our design target, not a code figure. The button wires never enter the line-voltage compartment, so the rule does not cover them.
 - **Markings on the boards:** Name and revision, “24 V DC Class 2”, maximum current, the fuse's type and rating beside it, and the name of every terminal.
 - **Board material:** Order FR-4 rated UL 94 V-0 with the fabricator's UL mark on the board. A field evaluator is likely to look for it, but the evaluation code was not read.
 
@@ -1022,7 +1024,7 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [x] **Mounting:** Phoenix Contact BC cases on one upright DIN rail, joined by the HBUS connector in the rail.
 - [x] **Daisy-chaining the boxes on CAN:** No. The boxes sit where the appliance cables are, so each has its own cable from the base unit.
 - [x] **Backup for the 24 V:** A small battery unit in the base unit's box. It keeps the displays, the page and the history going while the house is dark.
-- [x] **Supply of the base unit:** It plugs into a wall socket, so no line voltage enters the box.
+- [x] **Supply of the base unit:** PoE. One network cable brings power and data, and no line voltage enters the box.
 - [ ] **Minimum cost of the case parts:** Phoenix sells most of them in packs of 10 or 50. Check the smallest quantity.
 
 ## Sources
@@ -1038,7 +1040,7 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [Definite purpose contactor catalogue, ABB](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf)
 - [NBF-32422 box, with its steel back plate NBX-32924, Bud](https://www.budind.com/product/nema-ip-rated-boxes/nbf-series-fiberglass-enclosure/nbf-32422/)
 - [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)
-- [GST120A data sheet, Mean Well](https://www.meanwell.com/Upload/PDF/GST120A/GST120A-SPEC.PDF)
+- [TI-SG104 page, TRENDnet](https://www.trendnet.com/products/industrial-poe-splitter/TI-SG104)
 - [STEP-UPS 46WH data sheet, Phoenix Contact](https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1081430.pdf)
 - [CBMC E4 data sheet, Phoenix Contact](https://www.phoenixcontact.com/us/products/2906031/pdf)
 - [DeviceNet M12 receptacle data sheet, Lumberg](https://www.mouser.com/datasheet/2/46/DN0936DMC151-1314797.pdf)

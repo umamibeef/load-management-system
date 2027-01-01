@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2240 1420" width="2240" height="1420" font-family="Helvetica, Arial, sans-serif">
-<rect width="2240" height="1420" fill="#fff"/><rect x="20" y="20" width="2200" height="1380" fill="#fff" stroke="#1f2933" stroke-width="3"/>
-<rect x="20" y="20" width="2200" height="80" fill="#eef2f4" stroke="#1f2933" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2520 1440" width="2520" height="1440" font-family="Helvetica, Arial, sans-serif">
+<rect width="2520" height="1440" fill="#fff"/><rect x="20" y="20" width="2480" height="1400" fill="#fff" stroke="#1f2933" stroke-width="3"/>
+<rect x="20" y="20" width="2480" height="80" fill="#eef2f4" stroke="#1f2933" stroke-width="3"/>
 <text x="40" y="54" font-size="26" text-anchor="start" fill="#1f2933" font-weight="bold">WIRING DIAGRAM / SCHÉMA DE CÂBLAGE</text>
 <text x="40" y="84" font-size="17" text-anchor="start" fill="#1f2933" font-weight="normal">LMS-B</text>
-<text x="2200" y="54" font-size="26" text-anchor="end" fill="#1f2933" font-weight="bold">Base unit / Unité de base</text>
-<text x="2200" y="84" font-size="17" text-anchor="end" fill="#1f2933" font-weight="normal">24 V DC, 5 A</text>
-<rect x="180" y="180" width="1700" height="870.0" fill="#f7fafd" stroke="#1f2933" stroke-width="2.5"/>
+<text x="2480" y="54" font-size="26" text-anchor="end" fill="#1f2933" font-weight="bold">Base unit / Unité de base</text>
+<text x="2480" y="84" font-size="17" text-anchor="end" fill="#1f2933" font-weight="normal">24 V DC, 2.3 A</text>
+<rect x="180" y="180" width="2060" height="890.0" fill="#f7fafd" stroke="#1f2933" stroke-width="2.5"/>
 <text x="180" y="160" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">Inside the box / Dans le boîtier</text>
 <polyline points="80,220 820,220 820,300 880,300" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="80,360 280,360" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
@@ -47,7 +47,8 @@
 <polyline points="986,790 1014,790" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
 <polyline points="991,796 1009,796" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
 <polyline points="996,802 1004,802" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
-<text x="1020" y="810" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">plate / plaque</text>
+<text x="1020" y="808" font-size="12" text-anchor="start" fill="#1f2933" font-weight="normal">plate and house ground</text>
+<text x="1020" y="826" font-size="12" text-anchor="start" fill="#5b6770" font-weight="normal">plaque et terre de la maison</text>
 <polyline points="680,700 780,700 780,840 880,840" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="680,740 740,740 740,960 880,960" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
 <polyline points="880,880 840,880 840,920 880,920" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
@@ -56,8 +57,8 @@
 <rect x="280" y="260" width="400" height="500" fill="#fffdf2" stroke="#1f2933" stroke-width="2.5"/>
 <text x="460" y="430" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">A1</text>
 <text x="460" y="456" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="normal">controller / contrôleur</text>
-<text x="460" y="510" font-size="14" text-anchor="middle" fill="#c62828" font-weight="normal">No powered Ethernet (PoE)</text>
-<text x="460" y="528" font-size="14" text-anchor="middle" fill="#c62828" font-weight="normal">Pas d'alimentation par Ethernet</text>
+<circle cx="360" cy="760" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="360" y="744" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">Ethernet</text>
 <circle cx="680" cy="340" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <text x="668" y="346" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">24 V +</text>
 <circle cx="680" cy="580" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
@@ -151,53 +152,56 @@
 <text x="1788" y="370" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">IN</text>
 <circle cx="1800" cy="400" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <text x="1788" y="406" font-size="15" text-anchor="end" fill="#1f2933" font-weight="normal">+</text>
-<circle cx="1880" cy="400" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="1800" cy="480" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <text x="1788" y="486" font-size="15" text-anchor="end" fill="#1f2933" font-weight="normal">−</text>
-<circle cx="1880" cy="480" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="1868" y="378" font-size="14" text-anchor="end" fill="#1f2933" font-weight="bold">XS0</text>
-<rect x="1980" y="320" width="220" height="240" fill="#fffde7" stroke="#1f2933" stroke-width="2.5"/>
-<text x="2096" y="380" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">T1</text>
-<text x="2096" y="430" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">supply, 24 V</text>
-<text x="2096" y="450" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">alimentation</text>
-<text x="2096" y="500" font-size="12" text-anchor="middle" fill="#5b6770" font-weight="normal">− joined to ground</text>
-<text x="2096" y="518" font-size="12" text-anchor="middle" fill="#5b6770" font-weight="normal">− relié à la terre</text>
+<rect x="1980" y="240" width="220" height="400" fill="#fffde7" stroke="#1f2933" stroke-width="2.5"/>
+<text x="2090" y="300" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">T1</text>
+<text x="2090" y="326" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="normal">PoE splitter</text>
+<text x="2090" y="346" font-size="14" text-anchor="middle" fill="#5b6770" font-weight="normal">séparateur PoE</text>
+<text x="2096" y="530" font-size="12" text-anchor="middle" fill="#1f2933" font-weight="normal">DIP 1 down, DIP 2 up</text>
+<text x="2096" y="548" font-size="12" text-anchor="middle" fill="#5b6770" font-weight="normal">DIP 1 en bas, DIP 2 en haut</text>
 <circle cx="1980" cy="400" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="1992" y="406" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">+</text>
+<text x="1992" y="406" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">24 V +</text>
 <circle cx="1980" cy="480" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="1992" y="486" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">−</text>
-<polyline points="2090.0,560 2090.0,680" fill="none" stroke="#1f2933" stroke-width="6" stroke-linejoin="miter"/>
-<rect x="1980" y="680" width="220" height="140" fill="#fff" stroke="#1f2933" stroke-width="2.5"/>
-<text x="2090" y="716" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">120 V wall socket</text>
-<text x="2090" y="736" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">with ground</text>
-<text x="2090" y="768" font-size="13" text-anchor="middle" fill="#5b6770" font-weight="normal">Prise murale de 120 V</text>
-<text x="2090" y="786" font-size="13" text-anchor="middle" fill="#5b6770" font-weight="normal">avec terre</text>
-<rect x="1140" y="820" width="420" height="180" fill="#fff" stroke="#5b6770" stroke-width="2"/>
-<text x="1156" y="850" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4, M12, pins / broches</text>
-<text x="1156" y="880" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">1 shield / blindage</text>
-<text x="1156" y="904" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">2 &#160;+24 V</text>
-<text x="1156" y="928" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">3 GND</text>
-<text x="1156" y="952" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">4 CANH</text>
-<text x="1156" y="976" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">5 CANL</text>
-<rect x="40" y="1090.0" width="2160" height="40.0" fill="#eef2f4" stroke="#1f2933" stroke-width="2"/>
-<text x="52" y="1116" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">PARTS / PIÈCES</text>
-<text x="52" y="1158" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">T1</text>
-<text x="152" y="1158" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">plug-in supply, Mean Well GST120A24-P1M / bloc d'alimentation</text>
-<text x="52" y="1184" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">G1</text>
-<text x="152" y="1184" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">backup battery, Phoenix STEP-UPS 1081430 / batterie de secours</text>
-<text x="52" y="1210" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">F1</text>
-<text x="152" y="1210" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">protection of the four cables, Phoenix CBMC E4 2906031 / protection des quatre câbles</text>
-<text x="52" y="1236" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">F2</text>
-<text x="152" y="1236" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">protection of the controller, Phoenix PTCB E1 1135751 / protection du contrôleur</text>
-<text x="1172" y="1158" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">A1</text>
-<text x="1272" y="1158" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO / contrôleur</text>
-<text x="1172" y="1184" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">X1</text>
-<text x="1272" y="1184" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">terminals, Phoenix PT 2,5-QUATTRO / bornes</text>
-<text x="1172" y="1210" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS0</text>
-<text x="1272" y="1210" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">socket for the supply's plug / prise de l'alimentation</text>
-<text x="1172" y="1236" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4</text>
-<text x="1272" y="1236" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets, one for each remote unit / prises M12, une par unité</text>
-<rect x="40" y="1270.0" width="2160" height="100.0" fill="#fff" stroke="#d98200" stroke-width="3"/>
-<text x="56" y="1296" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">⚠ WARNING / AVERTISSEMENT</text>
-<text x="56" y="1324" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">The battery keeps the 24 V on when the supply is unplugged. To turn everything off: turn the dial of G1 to Service, then unplug T1.</text>
-<text x="56" y="1350" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">La batterie maintient le 24 V quand l'alimentation est débranchée. Pour tout couper : tournez le sélecteur de G1 à Service, puis débranchez T1.</text></svg>
+<text x="1992" y="486" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">24 V −</text>
+<circle cx="2200" cy="440" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="2188" y="446" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">PoE IN</text>
+<circle cx="2080" cy="640" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="2080" y="624" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">DATA</text>
+<polyline points="2200,440 2300,440" fill="none" stroke="#1f2933" stroke-width="5" stroke-linejoin="miter"/>
+<rect x="2300" y="340" width="180" height="200" fill="#fff" stroke="#1f2933" stroke-width="2.5"/>
+<text x="2390" y="400" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">PoE switch</text>
+<text x="2390" y="420" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">90 W port</text>
+<text x="2390" y="460" font-size="13" text-anchor="middle" fill="#5b6770" font-weight="normal">Commutateur</text>
+<text x="2390" y="478" font-size="13" text-anchor="middle" fill="#5b6770" font-weight="normal">port PoE de 90 W</text>
+<polyline points="2080,640 2080,1040 360,1040 360,760" fill="none" stroke="#1f2933" stroke-width="4" stroke-linejoin="miter"/>
+<text x="1820" y="1026" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">network data / données réseau</text>
+<rect x="1240" y="830.0" width="420" height="180.0" fill="#fff" stroke="#5b6770" stroke-width="2"/>
+<text x="1256" y="860" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4, M12, pins / broches</text>
+<text x="1256" y="890" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">1 shield / blindage</text>
+<text x="1256" y="914" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">2 &#160;+24 V</text>
+<text x="1256" y="938" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">3 GND</text>
+<text x="1256" y="962" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">4 CANH</text>
+<text x="1256" y="986" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">5 CANL</text>
+<rect x="40" y="1100" width="2440" height="40" fill="#eef2f4" stroke="#1f2933" stroke-width="2"/>
+<text x="52" y="1126" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">PARTS / PIÈCES</text>
+<text x="52" y="1168" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">T1</text>
+<text x="152" y="1168" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">PoE splitter, TRENDnet TI-SG104, set to 24 V / séparateur PoE, réglé à 24 V</text>
+<text x="52" y="1194" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">G1</text>
+<text x="152" y="1194" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">backup battery, Phoenix STEP-UPS 1081430 / batterie de secours</text>
+<text x="52" y="1220" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">F1</text>
+<text x="152" y="1220" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">protection of the four cables, Phoenix CBMC E4 2906031 / protection des quatre câbles</text>
+<text x="52" y="1246" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">F2</text>
+<text x="152" y="1246" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">protection of the controller, Phoenix PTCB E1 1135751 / protection du contrôleur</text>
+<text x="1312" y="1168" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">A1</text>
+<text x="1412" y="1168" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO / contrôleur</text>
+<text x="1312" y="1194" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">X1</text>
+<text x="1412" y="1194" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">terminals, Phoenix PT 2,5-QUATTRO / bornes</text>
+<text x="1312" y="1220" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">PoE</text>
+<text x="1412" y="1220" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">network cable from a 90 W PoE switch port / câble réseau, port PoE de 90 W</text>
+<text x="1312" y="1246" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4</text>
+<text x="1412" y="1246" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets, one for each remote unit / prises M12, une par unité</text>
+<rect x="40" y="1280" width="2440" height="100" fill="#fff" stroke="#d98200" stroke-width="3"/>
+<text x="56" y="1306" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">⚠ WARNING / AVERTISSEMENT</text>
+<text x="56" y="1334" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">The battery keeps the 24 V on when the network cable is unplugged. To turn everything off: turn the dial of G1 to Service, then unplug the network cable from T1.</text>
+<text x="56" y="1360" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">La batterie maintient le 24 V quand le câble réseau est débranché. Pour tout couper : tournez le sélecteur de G1 à Service, puis débranchez le câble réseau de T1.</text></svg>
