@@ -92,7 +92,9 @@ class Base {
   uint8_t waiting[6] = {0};
   bool has_waiting = false;
   uint32_t now = 0;
-  Base();
+  Base() { defaults(); }
+
+  void defaults();  // boxes without a number, with plain names
   // A reading from the inverter. charge: -1 = not known
   void hear_house(int32_t watts, int charge);
   bool house_known() const { return house_ok_ && now - house_at_ < 10000; }

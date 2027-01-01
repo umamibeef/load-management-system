@@ -3,6 +3,8 @@
 #include <stdint.h>
 
 namespace ls {
+inline char point = '.';  // ',' in French
+
 // CH: circuits in the largest box. BTNS: buttons beside the display
 constexpr int CH = 16, BTNS = 4, BOXES = 4, COLS = 20, ROWS = 4, NAME = 20;
 
@@ -18,38 +20,6 @@ inline void copy(char *d, const char *s, int max) {
   int i = 0;
   for (; i < max && s[i]; i++) {
     d[i] = s[i];
-  }
-  d[i] = 0;
-}
-
-// A name as this display can draw it: accents go, and so do the two characters its controller draws differently
-inline void clean_name(char *d, const char *s, int max) {
-  static const char L[] = "AAAAAAACEEEEIIIIDNOOOOOxOUUUUYTsaaaaaaaceeeeiiiidnooooo/ouuuuyty";
-  int i = 0;
-  while (*s && i < max) {
-    const uint8_t a = (uint8_t) *s++;
-    if (a < 0x80) {
-      d[i++] = a < 0x20 || a == 0x7f ? ' ' : a == '\\' ? '/' : a == '~' ? '-' : (char) a;
-      continue;
-    }
-    const uint8_t b = (uint8_t) *s;
-    int more = a >= 0xf0 ? 3 : a >= 0xe0 ? 2 : a >= 0xc0 ? 1 : 0;
-    uint8_t last = b;
-    while (more-- && ((uint8_t) *s & 0xc0) == 0x80) {
-      last = (uint8_t) *s++;
-    }
-    if (a == 0xc3) {
-      d[i++] = L[b & 63];
-    } else if (a == 0xc5 && (b & 0xfe) == 0x92) {
-      d[i++] = b & 1 ? 'o' : 'O';
-      if (i < max) {
-        d[i++] = b & 1 ? 'e' : 'E';
-      }
-    } else {
-      d[i++] = a == 0xe2 && (last == 0x98 || last == 0x99)   ? '\''
-               : a == 0xe2 && (last == 0x93 || last == 0x94) ? '-'
-                                                             : '?';
-    }
   }
   d[i] = 0;
 }
@@ -102,7 +72,7 @@ struct Txt {
       t[k++] = (char) ('0' + u % 10);
       u /= 10;
       if (k == dec) {
-        t[k++] = '.';
+        t[k++] = point;
       }
     } while (u || k < dec + (dec ? 2 : 1));
     if (neg) {

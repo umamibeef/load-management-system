@@ -12,7 +12,7 @@ How the remote unit is built, what has been checked and what is still open. What
 | Display board | Not designed |
 | Base unit | Parts chosen: PoE splitter, backup battery, protection, controller and box. Laid out and wired on paper. Only the controller is bought. The [first build](#base-unit-first-build) leaves out the battery and the protection |
 | Trunk cable, buttons | Exact parts not picked |
-| Firmware | Written. 85 tests pass on a computer. Both units compiled before the base unit could take an inverter's readings, and the base unit has to be compiled again. Not run on a board |
+| Firmware | Written, in English and French. 86 tests pass on a computer, and both units compile for the chip. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
 
@@ -204,11 +204,13 @@ Both are built from one source folder, so the CAN messages, the settings and the
 | File in `firmware/` | What it is |
 | --- | --- |
 | `base-box.yaml`, `base-circuit.yaml`, `base-tools.yaml` | Parts of the base unit's page: one box, one circuit, and the settings and history. `common.yaml` is what both programs share |
+| `words-en.yaml`, `words-fr.yaml` | The words on the base unit's page, in each language |
 | `components/lms/lms_box` | Remote unit: permits, outputs, faults, wiring check, master switch test, energy |
 | `.../lms_chain.h` | The chain to the modules: commands, states, counting and checking |
 | `.../lms_ui.cpp` | The menus, and what each button does on each page |
 | `.../lms_ui_draw.cpp` | What each page shows |
-| `.../lms_glyph.h` | The symbols and the pieces of bars, graphs and big digits, as dots |
+| `.../lms_words.cpp` | Every word on the display in French, beside the English |
+| `.../lms_glyph.h` | The symbols, the accented letters and the pieces of bars, graphs and big digits, as dots |
 | `.../lms_lcd.h` | When to start, check and redraw the display |
 | `.../lms_base` | Base unit: shed signal, permits, priorities, numbers, names, monthly test |
 | `.../lms_can.h`, `lms_settings.h` | Every CAN message, and every setting with its limits |
@@ -232,9 +234,10 @@ The two exchange copies of the readings, the screen and the settings, held for a
 - **Calibration:** run a plain heater, measure volts and amps with a good meter, and enter both under Circuits, Calibrate meter. The chip keeps the result. It needs more than 20 percent of the sensor's rating.
 - **Sensor rating:** the chip always works as if the sensor were rated 100 A, and the controller scales. Changing the rating needs no new calibration.
 - **Display:** ESPHome's `lcd_pcf8574` driver, at address 0x27. The component reads the display board's I2C chip every 2 seconds and before each redraw. That chip starts with all pins high, and the driver always leaves two of them low, so even a short loss of power shows, and the display is started again. It is also restarted every 10 minutes, in case static scrambled it.
-- **Symbols and bars:** the display's controller holds 8 characters of our own at a time. The firmware loads the ones a screen needs, about 13 ms each, so there can be 36 in all. A screen never needs more than 8: the big digits take 3, and the graph 7.
+- **Symbols and bars:** the display's controller holds 8 characters of our own at a time. The firmware loads the ones a screen needs, about 13 ms each, so it can have more than 8 in all. There are 36 symbols and 11 accented letters. No screen needs more than 8 symbols: the big digits take 3, and the graph 7. Accented letters take the places that are left. A letter without a place shows without its accent.
 - **Graph:** 20 columns of 3 minutes each, kept in memory. It starts empty after a restart.
-- **Names:** the display has no accented letters. They become plain ones, and other characters it lacks become `?`.
+- **Names:** they can have the accented letters that French uses most. Other accented letters become plain ones, and other characters the display lacks become `?`.
+- **Language:** the remote unit's display is in English or French, under Settings, Display, Language. Each unit starts in the language it was built with. The base unit's page stays in that language.
 - **Saving:** settings go one after another into a 1 MB ring in flash, each with a checksum, so a cut during saving leaves the previous copy. Old space is erased at start, or one piece a second while every output is off. While erasing, no output may turn on. If the outputs are never all off, the space lasts at least five weeks of hourly saves, and the last places are kept for settings.
 - **Pages:** with more than four circuits the home screen shows three at a time. The bottom line says `Page 1 of 6` and `More`, and the bottom button turns the page. After 10 seconds without a press, the pages turn by themselves every 5 seconds. If a circuit has a fault, only the pages with faults take turns.
 - **CAN:** the ESP32's own controller, 50 kbit/s. With more than 8 circuits, a box sends its readings every 2 seconds, so that four full boxes fill about 21 percent of the bus. It leaves the bus after too many errors and comes back by itself.
@@ -253,7 +256,7 @@ Top and bottom, 2 s
  Faults           each fault, History, Clear
  Circuits         each circuit: Mode, Name, May force on, Voltage, Sensor rating, Breaker,
                                 May send back, Check wiring, Calibrate meter, Zero the kWh
- Settings         Display:   Home shows, Also show, Turns of, Light off, Home after, Scroll names, Status light
+ Settings         Display:   Language, Home shows, Also show, Turns of, Light off, Home after, Scroll names, Status light
                   Buttons:   Hold to force, Forced for, Menu code
                   Switching: Permit limit, Rest time, Contactor, Test every
                   Warnings:  Low 24 V, Too cold, Too hot, Temp. adjust
@@ -271,7 +274,7 @@ The Home Assistant action `change_setting` does the same with these numbers. The
 
 | Whose | Setting numbers |
 | --- | --- |
-| The box, circuit 16 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every, 18 Also show, 19 Turns of |
+| The box, circuit 16 in the action | 0 Circuits, 1 Permit limit, 2 Rest time, 3 Hold to force, 4 Forced for, 5 Contactor, 6 Low 24 V, 7 Too cold, 8 Too hot, 9 Temp. adjust, 10 Test every, 11 Home shows, 12 Light off, 13 Home after, 14 Scroll names, 15 Status light, 16 Menu code, 17 Report every, 18 Also show, 19 Turns of, 20 Language |
 | A circuit, 0 to 15 | 0 Mode, 1 Wiring checked, 2 Voltage, 3 Sensor rating, 4 Breaker, 5 May force on, 6 May send back, 7 Volts sensor, 8 Amps sensor |
 
 Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring check. Volts sensor and Amps sensor say what the box has found, so they can be read but not set to yes.
@@ -280,7 +283,7 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 
 ### What the tests cover
 
-`firmware/test/test.sh` runs 85 tests against the pretend house in about half a minute. All pass. They cover:
+`firmware/test/test.sh` runs 86 tests against the pretend house in about half a minute. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -396,6 +399,7 @@ Waveshare gives no temperature range for its controller, so B15 needs an answer 
 1. Install ESPHome 2026.12 or later.
 2. Remote unit: `esphome run firmware/remote-unit.yaml` with USB-C connected. The 24 V is not needed.
 3. Base unit: copy `secrets.example.yaml` to `secrets.yaml`, fill it in, and run `base-unit.yaml`.
+   For French, put `-s lang fr` after `esphome`, for either unit: `esphome -s lang fr run firmware/base-unit.yaml`. The buttons and headings that ESPHome adds to the page stay in English.
 4. On the bench, before any contactor: check with a scope that a stopped program drops the outputs within 100 ms, that saving settings does not, and that the display does not disturb the heartbeat.
 
 ### Still open in the firmware

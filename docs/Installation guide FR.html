@@ -1,0 +1,204 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guide d'installation</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E"><style>:root{--ink:#17191a;--soft:#4d5458;--line:#d5d8d6;--bg:#fff;--tint:#f4f5f4;--link:#0b5f82;--here:#ffc915;--on:#17191a}@media(prefers-color-scheme:dark){:root{--ink:#e6e8e7;--soft:#a5abae;--line:#3a3f42;--bg:#17191a;--tint:#212425;--link:#6cc3e6}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+.page{display:grid;grid-template-columns:280px minmax(0,1fr)}.side{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px 40px;background:var(--tint);border-right:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.side summary{display:none}.side h4{font-size:12.5px;font-weight:600;color:var(--soft);margin:22px 0 4px;padding:0 10px}.side h4:first-of-type{margin-top:0}.side a{display:block;padding:6px 10px;color:inherit;text-decoration:none}.side a:hover{text-decoration:underline}
+.side .here{background:var(--here);color:var(--on);font-weight:600}.side .in{border-left:2px solid var(--line);margin:4px 0 10px 10px}.side .in a{padding:3px 10px;font-size:13.5px}.side .in .h3{padding-left:22px;color:var(--soft)}
+main{padding:34px clamp(18px,4vw,56px) 90px;max-width:1160px}h1{font-size:clamp(32px,4vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0 0 20px}h2{margin:52px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.01em}h3{margin:32px 0 8px;font-size:19px;line-height:1.25}h1,h2,h3,h4{scroll-margin-top:16px}main>p,main>ul,main>ol,main>blockquote{max-width:76ch}main>p:has(img){max-width:none}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;margin:-6px 0 24px}blockquote{margin:18px 0;padding:12px 16px;background:var(--tint);border-left:4px solid var(--here)}blockquote p{margin:0}
+.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border-bottom:1px solid var(--line);padding:9px 16px 9px 0;text-align:left;vertical-align:top}th{border-bottom:2px solid var(--ink)}img,svg{max-width:100%;height:auto;background:#fff}img{cursor:zoom-in}li{margin:6px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;font-size:.92em}pre{background:var(--tint);padding:14px 16px;overflow-x:auto;line-height:1.45}pre code{padding:0}
+.lines{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-end;margin:22px 0 26px}figure.line{margin:0;max-width:100%}figure.line svg{display:block;max-width:100%;height:auto;padding:10px}figcaption{font-size:14px;line-height:1.5;margin-top:10px;max-width:640px}figcaption>b{display:block}figcaption span{display:flex;flex-wrap:wrap;gap:0 18px}figcaption i{font-style:normal}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
+@media(max-width:900px){.page{display:block}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 18px}.side summary{display:block;padding:14px 0;font-weight:600;cursor:pointer}.side details[open]{padding-bottom:18px}}@media print{.bar,.side{display:none}.page{display:block}main{max-width:none}img,tr{break-inside:avoid}}</style><!--bar--><style>.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;min-height:48px;padding:0 max(10px,calc(5vw - 14px));background:#17191a;color:#fff;font:15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}.bar a{padding:15px 14px;color:#fff;text-decoration:none}.bar a:first-child{font-weight:700;margin-right:auto}.bar a:hover{text-decoration:underline;text-underline-offset:4px}.bar a[aria-current]{background:#ffc915;color:#17191a;font-weight:600}.bar a:focus-visible{outline:3px solid #ffc915;outline-offset:-3px}@media(max-width:620px){.bar{padding:0}.bar a{padding:12px 11px}.bar a:first-child{margin-right:0}}@media print{.bar{display:none}}</style><nav class="bar"><a href="../index.html">LMS</a><a href="../firmware/simulator.html">Simulateur</a><a href="../drawings/box-3d.html">Unité distante en 3D</a><a href="../drawings/base-3d.html">Unité de base en 3D</a><a href="../index.html#documents" aria-current=page>Documents</a></nav><!--/bar--><div class="page"><nav class="side"><details open><summary>Documents et sommaire</summary><h4>Guides</h4><a href="Installation%20guide.html" lang="en">Installation guide</a><a class="here" href="#" aria-current="page">Guide d&#x27;installation</a><div class="in"><a class="h2" href="#avant-de-commencer">Avant de commencer</a><a class="h2" href="#choisir-lemplacement">Choisir l&#39;emplacement</a><a class="h3" href="#planifier-les-câbles-de-24v">Planifier les câbles de 24 V</a><a class="h2" href="#installer-lunité-de-base">Installer l&#39;unité de base</a><a class="h2" href="#installer-le-boîtier">Installer le boîtier</a><a class="h2" href="#raccorder-chaque-circuit">Raccorder chaque circuit</a><a class="h2" href="#raccorder-le-câble-de-24v">Raccorder le câble de 24 V</a><a class="h2" href="#première-mise-en-marche">Première mise en marche</a><a class="h2" href="#vérifier-chaque-circuit">Vérifier chaque circuit</a><a class="h2" href="#remettre-linstallation-au-propriétaire">Remettre l&#39;installation au propriétaire</a><a class="h2" href="#schémas">Schémas</a><a class="h3" href="#unité-de-base">Unité de base</a><a class="h3" href="#câble-de-24-v">Câble de 24 V</a><a class="h3" href="#charge-de-120-v">Charge de 120 V</a><a class="h3" href="#charge-de-chauffage-de-240-v">Charge de chauffage de 240 V</a><a class="h3" href="#moteur-de-240-v">Moteur de 240 V</a><a class="h3" href="#borne-de-recharge">Borne de recharge</a><a class="h3" href="#cuisinière-ou-sécheuse">Cuisinière ou sécheuse</a></div><a href="Owner%20guide.html" lang="en">Owner guide</a><a href="Owner%20guide%20FR.html">Guide du propriétaire</a><h4>Conception</h4><a href="LMS%20PRD.html" lang="en">PRD</a><a href="Remote%20unit%20design.html" lang="en">Remote unit design</a><a href="Switching%20module%20design.html" lang="en">Switching module design</a><a href="My%20SolarEdge.html" lang="en">My SolarEdge</a></details></nav><main><h1 id="guide-dinstallation">Guide d&#39;installation</h1><p class="top"><a href="Installation%20guide.html">English</a><a href="Installation%20guide%20FR.pdf">Version à imprimer (PDF)</a></p>
+
+<blockquote>
+<p><strong>Version préliminaire.</strong> Aucun boîtier n&#39;a encore été construit : ces étapes n&#39;ont donc jamais été mises à l&#39;essai.</p>
+</blockquote>
+<h2 id="avant-de-commencer">Avant de commencer</h2>
+<blockquote>
+<p><strong>⚠ AVERTISSEMENT.</strong> Tout travail à l&#39;intérieur du boîtier est réservé à un électricien qualifié. Coupez et cadenassez tous les disjoncteurs indiqués sur l&#39;étiquette du boîtier, puis vérifiez l&#39;absence de tension avant de toucher à quoi que ce soit. Le LMS n&#39;est pas un dispositif de sectionnement. Le côté disjoncteur de chaque contacteur reste sous tension même quand la charge est coupée.</p>
+</blockquote>
+<ul>
+<li>Obtenez le permis exigé par votre province ou votre ville. En Ontario, consultez l&#39;inspecteur avant d&#39;installer un appareil de commande sur le circuit d&#39;une cuisinière ou d&#39;une sécheuse.</li>
+<li>Vérifiez que le courant nominal de court-circuit inscrit sur la plaque signalétique est au moins égal au courant de court-circuit disponible au panneau.</li>
+<li>Comparez la plaque signalétique de chaque charge avec le schéma de câblage fixé à l&#39;intérieur de la porte. Pour un moteur, vérifiez le courant de marche et le courant de démarrage.</li>
+<li>Examinez le câble déjà en place. Le câble NMD90 n&#39;est pas homologué pour les emplacements mouillés. Si c&#39;est celui que vous avez, installez le boîtier à l&#39;intérieur ou utilisez, pour la partie extérieure, un câble homologué pour les emplacements mouillés.</li>
+</ul>
+<h2 id="choisir-lemplacement">Choisir l&#39;emplacement</h2>
+<ul>
+<li>Au-dessus du câble à couper : le côté disjoncteur entre par le haut et le côté charge sort par le bas.</li>
+<li>À l&#39;abri du soleil direct, avec un espace libre autour du boîtier pour que l&#39;air circule.</li>
+<li>À un endroit où l&#39;on peut lire l&#39;afficheur et atteindre les boutons.</li>
+<li>À portée d&#39;un câble de 24 V venant de l&#39;unité de base ou d&#39;un autre boîtier.</li>
+</ul>
+<h3 id="planifier-les-câbles-de-24v">Planifier les câbles de 24 V</h3>
+<p><img src="images/cable-layouts.svg" loading="lazy" width="1320" height="780" alt="Trois façons de disposer les câbles : en étoile, en chaîne ou une combinaison des deux, et les deux connecteurs de chaque boîtier"></p>
+<p>Vous pouvez poser un câble distinct pour chaque boîtier, relier les boîtiers l&#39;un à la suite de l&#39;autre ou combiner les deux. Chaque boîtier a deux connecteurs : un pour le câble d&#39;arrivée et un pour le câble de départ. Si un câble partagé est coupé, tous les boîtiers situés en aval s&#39;arrêtent. Ne formez jamais de boucle avec les câbles.</p>
+<p>Longueur maximale du câble avec un seul boîtier :</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Circuits dans le boîtier</th>
+<th>22 AWG</th>
+<th>20 AWG</th>
+<th>18 AWG ou plus gros</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jusqu&#39;à 4</td>
+<td>95 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>5 à 8</td>
+<td>75 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>9 à 12</td>
+<td>60 m</td>
+<td>100 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>13 à 16</td>
+<td>50 m</td>
+<td>85 m</td>
+<td>100 m</td>
+</tr>
+</tbody></table></div>
+<p>Si plusieurs boîtiers partagent un câble, additionnez leurs puissances : 4,8 W pour un boîtier de 4 circuits ou moins, 6,0 W pour 5 à 8 circuits, 7,3 W pour 9 à 12 et 8,5 W pour 13 à 16. Mesurez la longueur du câble entre l&#39;unité de base et le boîtier le plus éloigné. Chaque prise de l&#39;unité de base peut fournir jusqu&#39;à 20 W.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Puissance totale des boîtiers</th>
+<th>22 AWG</th>
+<th>20 AWG</th>
+<th>18 AWG</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jusqu&#39;à 10 W</td>
+<td>45 m</td>
+<td>70 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>Jusqu&#39;à 12 W</td>
+<td>35 m</td>
+<td>60 m</td>
+<td>95 m</td>
+</tr>
+<tr>
+<td>Jusqu&#39;à 15 W</td>
+<td>30 m</td>
+<td>45 m</td>
+<td>75 m</td>
+</tr>
+<tr>
+<td>Jusqu&#39;à 17 W</td>
+<td>25 m</td>
+<td>40 m</td>
+<td>65 m</td>
+</tr>
+<tr>
+<td>Jusqu&#39;à 20 W</td>
+<td>20 m</td>
+<td>35 m</td>
+<td>55 m</td>
+</tr>
+</tbody></table></div>
+<p>Utilisez un câble blindé à deux paires torsadées : une paire pour le 24 V et le GND, et une paire de 120 ohms pour le bus CAN. Le câble doit être homologué pour l&#39;endroit où il passe.</p>
+<h2 id="installer-lunité-de-base">Installer l&#39;unité de base</h2>
+<p>Suivez le <a href="#unit%C3%A9-de-base">schéma de câblage de l&#39;unité de base</a>. Aucune tension à l&#39;intérieur ne dépasse 60 V.</p><div class="lines"><figure class="line"><svg viewBox="-27 -30 2803 2897" style="width:105.7mm"><image href="images/line-base.png" width="2600" height="2841"/><path d="M130 682L746 1587" stroke="#fff" stroke-width="29.2"/><path d="M130 682L746 1587" stroke="#17191a" stroke-width="8.0"/><circle cx="746" cy="1587" r="21.2" fill="#17191a" stroke="#fff" stroke-width="6.6"/><rect x="32" y="608" width="196" height="149" fill="#fff" stroke="#17191a" stroke-width="9.3"/><text x="130" y="712" font-size="87.6" font-weight="700" text-anchor="middle" fill="#17191a">A1</text><path d="M442 497L1470 1267" stroke="#fff" stroke-width="29.2"/><path d="M442 497L1470 1267" stroke="#17191a" stroke-width="8.0"/><circle cx="1470" cy="1267" r="21.2" fill="#17191a" stroke="#fff" stroke-width="6.6"/><rect x="344" y="423" width="196" height="149" fill="#fff" stroke="#17191a" stroke-width="9.3"/><text x="442" y="528" font-size="87.6" font-weight="700" text-anchor="middle" fill="#17191a">G1</text><path d="M858 270L1702 767" stroke="#fff" stroke-width="29.2"/><path d="M858 270L1702 767" stroke="#17191a" stroke-width="8.0"/><circle cx="1702" cy="767" r="21.2" fill="#17191a" stroke="#fff" stroke-width="6.6"/><rect x="760" y="196" width="196" height="149" fill="#fff" stroke="#17191a" stroke-width="9.3"/><text x="858" y="300" font-size="87.6" font-weight="700" text-anchor="middle" fill="#17191a">F2</text><path d="M1196 71L1874 775" stroke="#fff" stroke-width="29.2"/><path d="M1196 71L1874 775" stroke="#17191a" stroke-width="8.0"/><circle cx="1874" cy="775" r="21.2" fill="#17191a" stroke="#fff" stroke-width="6.6"/><rect x="1098" y="-3" width="196" height="149" fill="#fff" stroke="#17191a" stroke-width="9.3"/><text x="1196" y="102" font-size="87.6" font-weight="700" text-anchor="middle" fill="#17191a">X1</text><path d="M2652 227L2238 799" stroke="#fff" stroke-width="29.2"/><path d="M2652 227L2238 799" stroke="#17191a" stroke-width="8.0"/><circle cx="2238" cy="799" r="21.2" fill="#17191a" stroke="#fff" stroke-width="6.6"/><rect x="2554" y="153" width="196" height="149" fill="#fff" stroke="#17191a" stroke-width="9.3"/><text x="2652" y="258" font-size="87.6" font-weight="700" text-anchor="middle" fill="#17191a">T1</text><path d="M2444 1989L1862 1039" stroke="#fff" stroke-width="29.2"/><path d="M2444 1989L1862 1039" stroke="#17191a" stroke-width="8.0"/><circle cx="1862" cy="1039" r="21.2" fill="#17191a" stroke="#fff" stroke-width="6.6"/><rect x="2346" y="1914" width="196" height="149" fill="#fff" stroke="#17191a" stroke-width="9.3"/><text x="2444" y="2019" font-size="87.6" font-weight="700" text-anchor="middle" fill="#17191a">F1</text></svg><figcaption><b>L'intérieur de l'unité de base</b><span><i><b>A1</b> Contrôleur</i><i><b>G1</b> Batterie de secours</i><i><b>F1</b> Protection des câbles de 24 V</i><i><b>F2</b> Protection du contrôleur</i><i><b>X1</b> Bornes</i><i><b>T1</b> Séparateur PoE</i></span></figcaption></figure></div>
+<ol>
+<li>Choisissez un endroit sec, à l&#39;intérieur, où la température reste entre 0 et 30 °C et où se rend un câble réseau venant d&#39;un port PoE de 90 W. Le commutateur réseau et le routeur doivent rester alimentés pendant une panne.</li>
+<li>Fixez le boîtier au mur. Faites passer un fil de terre par le presse-étoupe du milieu, entre le goujon situé au bas de la plaque d&#39;acier et la mise à la terre de la maison.</li>
+<li>Réglez le sélecteur de la batterie de secours G1 à ∞. Laissez en place le cavalier entre R1 et R2.</li>
+<li>Sur F1, réglez chacune des quatre sorties à 1 A.</li>
+<li>Raccordez le signal de délestage entre la borne + et l&#39;entrée DI1. Il s&#39;agit d&#39;un contact sec : fermé, il permet aux circuits de fonctionner; ouvert, il commande le délestage. Partout où ces fils partagent un boîtier avec la tension du secteur, leur isolant doit être prévu pour cette tension.</li>
+<li>Sur le séparateur PoE T1, mettez l&#39;interrupteur DIP 1 en bas et l&#39;interrupteur DIP 2 en haut pour obtenir 24 V. Mesurez la tension à sa sortie avant de la raccorder : elle doit être de 24 V.</li>
+<li>Passez le câble réseau dans son presse-étoupe avant d&#39;y poser la fiche. Pour les deux câbles réseau, utilisez des fiches sans manchon : avec un manchon, la fiche touche la porte. Branchez le câble au port PoE du séparateur, puis reliez le port DATA du séparateur au contrôleur à l&#39;aide d&#39;un câble court. Ne branchez jamais le câble PoE directement au contrôleur.</li>
+</ol>
+<blockquote>
+<p><strong>⚠ AVERTISSEMENT.</strong> La batterie maintient l&#39;alimentation de 24 V même quand le câble réseau est débranché. Pour tout mettre hors tension, réglez le sélecteur de G1 à Service, puis débranchez le câble réseau de T1.</p>
+</blockquote>
+<h2 id="installer-le-boîtier">Installer le boîtier</h2>
+<div class="lines"><figure class="line"><svg viewBox="-43 -43 2973 3114" style="width:68.6mm"><image href="images/line-mounted-fr.png" width="2600" height="2906"/><path d="M364 174L1034 380" stroke="#fff" stroke-width="47.7"/><path d="M364 174L1034 380" stroke="#17191a" stroke-width="13.0"/><circle cx="1034" cy="380" r="34.7" fill="#17191a" stroke="#fff" stroke-width="10.8"/><rect x="208" y="53" width="312" height="243" fill="#fff" stroke="#17191a" stroke-width="15.2"/><text x="364" y="224" font-size="143.0" font-weight="700" text-anchor="middle" fill="#17191a">1</text><path d="M1456 2906L1042 2804" stroke="#fff" stroke-width="47.7"/><path d="M1456 2906L1042 2804" stroke="#17191a" stroke-width="13.0"/><circle cx="1042" cy="2804" r="34.7" fill="#17191a" stroke="#fff" stroke-width="10.8"/><rect x="1300" y="2785" width="312" height="243" fill="#fff" stroke="#17191a" stroke-width="15.2"/><text x="1456" y="2956" font-size="143.0" font-weight="700" text-anchor="middle" fill="#17191a">2</text><path d="M2340 2615L1906 2348" stroke="#fff" stroke-width="47.7"/><path d="M2340 2615L1906 2348" stroke="#17191a" stroke-width="13.0"/><circle cx="1906" cy="2348" r="34.7" fill="#17191a" stroke="#fff" stroke-width="10.8"/><rect x="2184" y="2494" width="312" height="243" fill="#fff" stroke="#17191a" stroke-width="15.2"/><text x="2340" y="2665" font-size="143.0" font-weight="700" text-anchor="middle" fill="#17191a">3</text><path d="M2730 814L2182 1212" stroke="#fff" stroke-width="47.7"/><path d="M2730 814L2182 1212" stroke="#17191a" stroke-width="13.0"/><circle cx="2182" cy="1212" r="34.7" fill="#17191a" stroke="#fff" stroke-width="10.8"/><rect x="2574" y="692" width="312" height="243" fill="#fff" stroke="#17191a" stroke-width="15.2"/><text x="2730" y="864" font-size="143.0" font-weight="700" text-anchor="middle" fill="#17191a">4</text></svg><figcaption><b>Le boîtier au mur</b><span><i><b>1</b> Du disjoncteur</i><i><b>2</b> Vers la charge</i><i><b>3</b> Câbles de 24 V</i><i><b>4</b> Afficheur et boutons</i></span></figcaption></figure></div><ol>
+<li>Coupez et cadenassez le disjoncteur. Vérifiez l&#39;absence de tension.</li>
+<li>Coupez le câble une seule fois, à l&#39;endroit prévu pour le boîtier.</li>
+<li>Fixez le boîtier par-dessus la coupure, sur une surface plane, les charnières de la porte vers le bas.</li>
+<li>Faites entrer chaque câble par un presse-étoupe dont l&#39;indice de protection est le même que celui du boîtier. Serrez les presse-étoupes.</li>
+</ol>
+<h2 id="raccorder-chaque-circuit">Raccorder chaque circuit</h2>
+<p>Suivez le schéma de câblage fixé à l&#39;intérieur de la porte qui correspond au type de charge. Ces schémas se trouvent aussi dans la section <a href="#sch%C3%A9mas">Schémas</a>.</p><div class="lines"><figure class="line"><svg viewBox="-92 -25 3070 3110" style="width:122.8mm"><image href="images/line-circuit.png" width="2600" height="3060"/><path d="M104 857L646 1926" stroke="#fff" stroke-width="27.5"/><path d="M104 857L646 1926" stroke="#17191a" stroke-width="7.5"/><circle cx="646" cy="1926" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="-67" y="787" width="342" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="104" y="886" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">F1 F2</text><path d="M364 688L918 2086" stroke="#fff" stroke-width="27.5"/><path d="M364 688L918 2086" stroke="#17191a" stroke-width="7.5"/><circle cx="918" cy="2086" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="272" y="618" width="185" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="364" y="717" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">S1</text><path d="M624 520L906 1778" stroke="#fff" stroke-width="27.5"/><path d="M624 520L906 1778" stroke="#17191a" stroke-width="7.5"/><circle cx="906" cy="1778" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="534" y="450" width="180" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="624" y="549" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">G</text><path d="M884 352L994 1750" stroke="#fff" stroke-width="27.5"/><path d="M884 352L994 1750" stroke="#17191a" stroke-width="7.5"/><circle cx="994" cy="1750" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="794" y="282" width="180" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="884" y="381" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">N</text><path d="M2730 214L2178 774" stroke="#fff" stroke-width="27.5"/><path d="M2730 214L2178 774" stroke="#17191a" stroke-width="7.5"/><circle cx="2178" cy="774" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="2559" y="144" width="342" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="2730" y="243" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">LMS-C</text><path d="M2782 1377L2090 1162" stroke="#fff" stroke-width="27.5"/><path d="M2782 1377L2090 1162" stroke="#17191a" stroke-width="7.5"/><circle cx="2090" cy="1162" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="2611" y="1307" width="342" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="2782" y="1406" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">LMS-S</text><path d="M2470 2081L1994 1526" stroke="#fff" stroke-width="27.5"/><path d="M2470 2081L1994 1526" stroke="#17191a" stroke-width="7.5"/><circle cx="1994" cy="1526" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="2378" y="2011" width="185" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="2470" y="2110" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">K2</text><path d="M2158 2326L1446 1722" stroke="#fff" stroke-width="27.5"/><path d="M2158 2326L1446 1722" stroke="#17191a" stroke-width="7.5"/><circle cx="1446" cy="1722" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="2066" y="2256" width="185" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="2158" y="2354" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">K1</text><path d="M1872 2601L1622 2154" stroke="#fff" stroke-width="27.5"/><path d="M1872 2601L1622 2154" stroke="#17191a" stroke-width="7.5"/><circle cx="1622" cy="2154" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="1780" y="2531" width="185" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="1872" y="2630" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">T2</text><path d="M1560 2907L1190 2270" stroke="#fff" stroke-width="27.5"/><path d="M1560 2907L1190 2270" stroke="#17191a" stroke-width="7.5"/><circle cx="1190" cy="2270" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="1468" y="2837" width="185" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="1560" y="2936" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">T3</text><path d="M962 2968L542 2650" stroke="#fff" stroke-width="27.5"/><path d="M962 2968L542 2650" stroke="#17191a" stroke-width="7.5"/><circle cx="542" cy="2650" r="20.0" fill="#17191a" stroke="#fff" stroke-width="6.2"/><rect x="870" y="2898" width="185" height="140" fill="#fff" stroke="#17191a" stroke-width="8.8"/><text x="962" y="2997" font-size="82.5" font-weight="700" text-anchor="middle" fill="#17191a">T1</text></svg><figcaption><b>L'intérieur du boîtier, circuit de cuisinière ou de sécheuse</b><span><i><b>K1</b> Contacteur</i><i><b>K2</b> Relais</i><i><b>F1 F2</b> Fusibles</i><i><b>S1</b> Commande manuelle</i><i><b>G</b> Borne de terre</i><i><b>N</b> Borne de neutre</i><i><b>T1</b> Transformateur de tension</i><i><b>T2</b> Transformateur de courant, L1</i><i><b>T3</b> Transformateur de courant, L2</i><i><b>LMS-C</b> Contrôleur</i><i><b>LMS-S</b> Module de commutation</i></span></figcaption></figure></div>
+<ol>
+<li>Utilisez des fils de cuivre dont le calibre convient au disjoncteur, selon la colonne 60 °C, sauf si les bornes sont marquées pour une température plus élevée.</li>
+<li><strong>Mise à la terre :</strong> raccordez le côté disjoncteur en haut de la borne de terre et le côté charge en bas.</li>
+<li><strong>Neutre, s&#39;il y en a un :</strong> raccordez le côté disjoncteur en haut de la borne de neutre et le côté charge en bas. Le neutre n&#39;est jamais coupé. Ne reliez jamais ensemble les neutres de deux circuits.</li>
+<li><strong>Conducteurs sous tension :</strong> raccordez le côté disjoncteur en haut du contacteur K1 et le côté charge en bas. À 240 V, les deux conducteurs passent par K1.</li>
+<li><strong>Transformateur de courant, s&#39;il y en a un :</strong> passez le conducteur sous tension dans l&#39;anneau avant de le raccorder, l&#39;étiquette orientée vers le disjoncteur. S&#39;il y en a un deuxième, sur le conducteur L2 d&#39;une cuisinière ou d&#39;une sécheuse, orientez-le dans l&#39;autre sens.</li>
+<li>Serrez chaque vis au couple indiqué sur la pièce.</li>
+<li>Mesurez la résistance entre le fil de terre d&#39;arrivée et la plaque d&#39;acier, puis entre ce fil et la goulotte. Elle doit être de 0,1 ohm ou moins dans les deux cas.</li>
+<li>Remettez en place le couvercle transparent qui protège les pièces sous tension.</li>
+<li>Inscrivez le numéro du disjoncteur de chaque circuit sur l&#39;étiquette près de la porte.</li>
+</ol>
+<h2 id="raccorder-le-câble-de-24v">Raccorder le câble de 24 V</h2>
+<div class="lines"><figure class="line"><svg viewBox="-36 -33 2669 3389" style="width:80.1mm"><image href="images/line-sockets.png" width="2600" height="3135"/><path d="M156 2445L526 2045" stroke="#fff" stroke-width="36.7"/><path d="M156 2445L526 2045" stroke="#17191a" stroke-width="10.0"/><circle cx="526" cy="2045" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="-2" y="2352" width="317" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="156" y="2484" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">XS1</text><path d="M468 2633L830 2217" stroke="#fff" stroke-width="36.7"/><path d="M468 2633L830 2217" stroke="#17191a" stroke-width="10.0"/><circle cx="830" cy="2217" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="310" y="2540" width="317" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="468" y="2672" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">XS2</text><path d="M780 2822L1130 2389" stroke="#fff" stroke-width="36.7"/><path d="M780 2822L1130 2389" stroke="#17191a" stroke-width="10.0"/><circle cx="1130" cy="2389" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="622" y="2728" width="317" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="780" y="2860" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">XS3</text><path d="M1092 3010L1410 2561" stroke="#fff" stroke-width="36.7"/><path d="M1092 3010L1410 2561" stroke="#17191a" stroke-width="10.0"/><circle cx="1410" cy="2561" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="934" y="2916" width="317" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="1092" y="3048" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">XS4</text><path d="M1508 3166L1714 2785" stroke="#fff" stroke-width="36.7"/><path d="M1508 3166L1714 2785" stroke="#17191a" stroke-width="10.0"/><circle cx="1714" cy="2785" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="1388" y="3073" width="240" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="1508" y="3205" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">1</text><path d="M1924 3229L1842 2861" stroke="#fff" stroke-width="36.7"/><path d="M1924 3229L1842 2861" stroke="#17191a" stroke-width="10.0"/><circle cx="1842" cy="2861" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="1804" y="3136" width="240" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="1924" y="3267" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">2</text><path d="M2340 3135L1970 2937" stroke="#fff" stroke-width="36.7"/><path d="M2340 3135L1970 2937" stroke="#17191a" stroke-width="10.0"/><circle cx="1970" cy="2937" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="2220" y="3042" width="240" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="2340" y="3173" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">3</text></svg><figcaption><b>L'unité de base vue de dessous</b><span><i><b>XS1</b> à XS4 : câbles de 24 V</i><i><b>1</b> Signal de délestage</i><i><b>2</b> Fil de terre</i><i><b>3</b> Câble réseau</i></span></figcaption></figure><figure class="line"><svg viewBox="-33 -33 2667 3200" style="width:80.0mm"><image href="images/line-below.png" width="2600" height="3133"/><path d="M1378 2976L1718 2467" stroke="#fff" stroke-width="36.7"/><path d="M1378 2976L1718 2467" stroke="#17191a" stroke-width="10.0"/><circle cx="1718" cy="2467" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="1258" y="2883" width="240" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="1378" y="3015" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">1</text><path d="M2392 2914L1906 2575" stroke="#fff" stroke-width="36.7"/><path d="M2392 2914L1906 2575" stroke="#17191a" stroke-width="10.0"/><circle cx="1906" cy="2575" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="2272" y="2820" width="240" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="2392" y="2952" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">2</text><path d="M624 2914L1034 2519" stroke="#fff" stroke-width="36.7"/><path d="M624 2914L1034 2519" stroke="#17191a" stroke-width="10.0"/><circle cx="1034" cy="2519" r="26.7" fill="#17191a" stroke="#fff" stroke-width="8.3"/><rect x="504" y="2820" width="240" height="187" fill="#fff" stroke="#17191a" stroke-width="11.7"/><text x="624" y="2952" font-size="110.0" font-weight="700" text-anchor="middle" fill="#17191a">3</text></svg><figcaption><b>Le boîtier vu de dessous</b><span><i><b>1</b> Câble de 24 V, arrivée</i><i><b>2</b> Câble de 24 V, départ</i><i><b>3</b> Vers la charge</i></span></figcaption></figure></div><ol>
+<li>Dans l&#39;unité de base, réglez le sélecteur de G1 à Service et débranchez le câble réseau de T1.</li>
+<li>Câblez les deux extrémités selon le <a href="#c%C3%A2ble-de-24-v">schéma du câble</a> : +24 V et GND sur une paire torsadée, CANH et CANL sur l&#39;autre. Raccordez le blindage à la broche 1 aux deux extrémités. Chaque câble a un connecteur mâle du côté de l&#39;unité de base et un connecteur femelle du côté du boîtier.</li>
+<li>Branchez une extrémité à l&#39;une des prises XS1 à XS4 de l&#39;unité de base et l&#39;autre sous le boîtier.</li>
+<li>Pour relier un autre boîtier, branchez le câble suivant au connecteur de départ du premier boîtier, puis au connecteur d&#39;arrivée du deuxième. Le câble d&#39;arrivée se branche au connecteur à broches : il n&#39;entre pas dans l&#39;autre.</li>
+<li>Fermez toutes les prises inutilisées avec un capuchon M12, sur l&#39;unité de base et sur le dernier boîtier de chaque câble.</li>
+</ol>
+<h2 id="première-mise-en-marche">Première mise en marche</h2>
+<p>Laissez les disjoncteurs coupés pendant les étapes 1 à 5. Si l&#39;afficheur est en anglais, choisissez <strong>Settings</strong>, <strong>Display</strong>, puis <strong>Language</strong> dans le menu.</p>
+<ol>
+<li>Rebranchez le câble réseau à T1 et remettez le sélecteur de G1 à ∞. L&#39;afficheur s&#39;allume et montre l&#39;écran de démarrage.</li>
+<li>Maintenez les boutons du haut et du bas enfoncés ensemble 2 secondes pour ouvrir le menu. Dans <strong>Configuration</strong>, choisissez <strong>Circuits</strong> et réglez le nombre de circuits.</li>
+<li>Dans <strong>Circuits</strong>, ouvrez chaque circuit et réglez sa tension, le calibre de son disjoncteur et, s&#39;il a des transformateurs de mesure, leur courant nominal. Pour un compresseur qui n&#39;a pas sa propre temporisation au redémarrage, réglez le temps de repos à 300 s dans <strong>Réglages</strong>, <strong>Commutation</strong>, <strong>Temps repos</strong>.</li>
+<li>Sur un téléphone ou un ordinateur branché au même réseau, ouvrez la page de l&#39;unité de base, <code>http://lms-base-unit.local</code>. Appuyez sur <strong>Boîtier 1 : accepter</strong>, puis donnez un nom au boîtier et à ses circuits.</li>
+<li>Sur la même page, indiquez pour chaque circuit s&#39;il obéit au signal de délestage, sa priorité, sa puissance et sa phase. Pour un moteur, indiquez aussi la puissance au démarrage. Entrez ensuite la limite de puissance pour les pannes. Si elle est de 0, tous les circuits qui obéissent au signal restent coupés pendant une panne.</li>
+<li>Fermez le boîtier et enclenchez les disjoncteurs.</li>
+</ol>
+<h2 id="vérifier-chaque-circuit">Vérifier chaque circuit</h2>
+<ol>
+<li>Fermez le contact de délestage et attendez 60 secondes.</li>
+<li>Dans le menu, choisissez <strong>Configuration</strong>, puis <strong>Vérif. du câblage</strong>, puis le circuit. Les autres circuits sont coupés.</li>
+<li>Le circuit se met en marche. Quand l&#39;afficheur demande <strong>Fonctionne-t-il?</strong>, regardez la charge et répondez.</li>
+<li>Le circuit s&#39;arrête. Répondez de la même façon à la question <strong>S&#39;est-il arrêté?</strong></li>
+<li>Lisez la liste des transformateurs de mesure détectés. Si l&#39;un de ceux que vous avez installés n&#39;y est pas, trouvez pourquoi.</li>
+<li>Répétez ces étapes pour chaque circuit. Un circuit reste coupé tant que sa vérification n&#39;est pas réussie.</li>
+</ol>
+<p>Vérifiez ensuite l&#39;ensemble du système :</p>
+<ol>
+<li>Dans <strong>Configuration</strong>, choisissez <strong>Tester int. princ.</strong> Tous les circuits sont coupés pendant environ 30 secondes. Le test doit réussir.</li>
+<li>Ouvrez le contact de délestage. Tous les circuits qui obéissent au signal doivent être coupés immédiatement.</li>
+<li>Attendez deux minutes. Seuls les circuits qui respectent la limite pour les pannes peuvent redémarrer, un à la fois.</li>
+<li>Fermez le contact. Après 60 secondes, les autres circuits doivent redémarrer un à la fois.</li>
+<li>Débranchez le câble de 24 V du boîtier. Tous les circuits du boîtier doivent être coupés en 3 secondes ou moins. Rebranchez le câble.</li>
+<li>Débranchez le câble réseau de T1. Tous les afficheurs doivent rester allumés. Rebranchez le câble.</li>
+</ol>
+<h2 id="remettre-linstallation-au-propriétaire">Remettre l&#39;installation au propriétaire</h2>
+<ul>
+<li>Remettez au propriétaire ce guide et le <a href="Owner%20guide%20FR.html">guide du propriétaire</a>.</li>
+<li>Remplissez les espaces vides du schéma de câblage à l&#39;intérieur de la porte : disjoncteur, canal, fusible, puissances et priorité.</li>
+<li>Montrez au propriétaire les disjoncteurs et les boutons, et expliquez-lui ce que fait le boîtier pendant une panne.</li>
+</ul>
+<h2 id="schémas">Schémas</h2>
+<h3 id="unité-de-base">Unité de base</h3>
+<p><img src="images/diagram-base.svg" loading="lazy" width="2520" height="1440" alt="Unité de base"></p>
+<h3 id="câble-de-24-v">Câble de 24 V</h3>
+<p><img src="images/diagram-trunk.svg" loading="lazy" width="2400" height="1300" alt="Câble de 24 V"></p>
+<h3 id="charge-de-120-v">Charge de 120 V</h3>
+<p><img src="images/diagram-120v.svg" loading="lazy" width="2000" height="1400" alt="Charge de 120 V"></p>
+<h3 id="charge-de-chauffage-de-240-v">Charge de chauffage de 240 V</h3>
+<p><img src="images/diagram-heating.svg" loading="lazy" width="2000" height="1400" alt="Charge de chauffage de 240 V"></p>
+<h3 id="moteur-de-240-v">Moteur de 240 V</h3>
+<p><img src="images/diagram-motor.svg" loading="lazy" width="2000" height="1400" alt="Moteur de 240 V"></p>
+<h3 id="borne-de-recharge">Borne de recharge</h3>
+<p><img src="images/diagram-ev.svg" loading="lazy" width="2000" height="1400" alt="Borne de recharge"></p>
+<h3 id="cuisinière-ou-sécheuse">Cuisinière ou sécheuse</h3>
+<p><img src="images/diagram-range.svg" loading="lazy" width="2000" height="1400" alt="Cuisinière ou sécheuse"></p>
+</main></div><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close();if(innerWidth<=900)document.querySelector(".side details").open=false</script></html>

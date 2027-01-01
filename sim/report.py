@@ -92,7 +92,7 @@ table {{ border-collapse:collapse; width:100%; background:var(--card); font-size
 figure {{ margin:20px 0; background:var(--card); padding:14px }} figcaption {{ font-weight:600; margin-bottom:6px }} .plot {{ position:relative }} svg {{ width:100%; height:auto; display:block }}
 .tip {{ position:absolute; top:34px; background:var(--card); border:1px solid var(--grid); padding:6px 9px; font-size:13px; pointer-events:none; white-space:nowrap }}
 details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {{ font-size:14px }}
-</style></head><body><main>
+</style></head><body><!--bar--><!--/bar--><main>
 <h1>LMS remote unit, simulation report</h1>
 <div class="sum"><b>{npass} of {npass+nfail} checks on the transistor circuits pass. The calculated watchdog timing is {'within' if w.returncode == 0 else 'OUTSIDE'} its 100 ms limit. The metering inputs {'pass' if mgood else 'FAIL'} all {mok} cases. {'Every' if xgood else 'NOT every'} wrong order of a module's contactor wires is caught. CAN at 50 kbit/s {'works' if cs.returncode == 0 else 'FAILS'} with a separate cable to each box.</b><br>These are simulations and calculations. No board has been built or measured.</div>
 <ul>

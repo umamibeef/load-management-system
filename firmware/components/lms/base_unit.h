@@ -6,8 +6,16 @@
 #include "lms_port.h"
 
 namespace esphome::lms {
+std::string say(const char *t);  // a text of ours, in this unit's language, for the page or the log
+
 class BaseUnit : public Component {
  public:
+  void set_french(bool fr) {
+    ls::first_language = fr;
+    ls::speak(fr);
+    base_.defaults();
+  }
+
   void set_pins(int tx, int rx, int shed) {
     tx_ = tx;
     rx_ = rx;
@@ -137,7 +145,7 @@ class BaseUnit : public Component {
   ls::Base base_;
   CanPort can_;
   int tx_ = 12, rx_ = 13, shed_ = 10;
-  std::string last_ = "Started";
+  std::string last_;
   bool clock_ = false;
   Partition flash_, log_flash_;
   using Saved = ls::Store<2048>;

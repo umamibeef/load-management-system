@@ -9,22 +9,22 @@
 :root{color-scheme:light;--sun:#ffc915;--ink:#17191a;--soft:#4d5458;--line:#d5d8d6;--panel:#b3b6b5}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
-section,footer{padding:clamp(36px,5vw,76px) max(5vw,18px)}section>div,section>a,section>ul,section>header,footer>*{max-width:1240px;margin-inline:auto}
+section,footer{padding:clamp(34px,4.4vw,64px) max(5vw,18px)}section:not([class])+section:not([class]){padding-top:0}section>div,section>a,section>ul,section>header,footer>*{max-width:1240px;margin-inline:auto}
 h1{font-size:clamp(46px,7vw,88px);line-height:.98;letter-spacing:-.03em;margin:0 0 22px}h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px}h3{font-size:21px;line-height:1.25;margin:0 0 6px}
 p{margin:0 0 18px;max-width:60ch}img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid #0b6a8f;outline-offset:3px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
 .sun{background:var(--sun)}.hero{padding-block:clamp(20px,3vw,40px) 0}.hero .two>div{padding-bottom:clamp(20px,3vw,40px)}@media(max-width:760px){.hero .two>div{padding-bottom:0}}.hero p{font-size:20px;line-height:1.45}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}.go a{padding:13px 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}.go a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.go a:hover{background:#000;color:#fff}
-.front{background:linear-gradient(#bbbdbc,#a6aaa8)}.dark{background:var(--ink);color:#fff}.dark p{color:#c9cdcb}.boards p{margin-bottom:6px}.crop img{aspect-ratio:4/3;object-fit:cover}
+.front{background:linear-gradient(#e9ebea,#dfe2e0)}.dark{background:var(--ink);color:#fff}.dark p{color:#c9cdcb}.boards p{margin-bottom:6px}.crop img{aspect-ratio:4/3;object-fit:cover}
 .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:34px}.boards img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px}
-ul{list-style:none;padding:0;margin-block:26px 0;border-top:2px solid var(--ink)}li{border-bottom:1px solid var(--line)}li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 30px;padding:18px 0;text-decoration:none}li b{font-size:19px;line-height:1.3}li span{color:var(--soft)}li a:hover b{text-decoration:underline}
-.wide{display:block;margin-top:34px}.wide img{width:100%}header>:last-child{margin-bottom:0}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(20px,3vw,44px);margin-top:30px}.docs h3{padding-bottom:10px;border-bottom:2px solid var(--ink);margin:0}ul{list-style:none;padding:0;margin:0}li{border-bottom:1px solid var(--line);padding:14px 0}li b{display:block;font-size:18px;line-height:1.3}li b a{text-decoration:none}li b a:hover{text-decoration:underline}li span{display:block;color:var(--soft);font-size:15.5px;line-height:1.45;margin-top:2px}li span a{color:var(--ink)}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px clamp(20px,3vw,44px);align-items:start}header h2{margin:0;grid-row:1/span 3}header p{margin:0}.wide{display:block;margin-top:34px}.wide img{width:100%}
 .house{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(20px,3vw,44px);margin-top:34px}figure{margin:0;display:flex;flex-direction:column}figure p{margin-bottom:14px}figure img{width:100%;margin-top:auto}
 .load{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:12px;color:#17191a;--c:#2e8b57}.bad{--c:#d62f1f}.load b+b{color:var(--c)}.load i{grid-column:1/-1;height:16px;background:linear-gradient(#17191a,#17191a) 70%/3px 100% no-repeat,linear-gradient(var(--c),var(--c)) 0/var(--n) 100% no-repeat,#e6ebee}.load small{grid-column:1/-1;margin-left:70%;transform:translateX(-50%);width:max-content;color:var(--soft)}
-.after{margin-top:34px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}footer p{margin:0 auto;max-width:1240px}
-@media(max-width:760px){.two,.boards,.house{grid-template-columns:minmax(0,1fr)}li a{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.two,.boards,.house{grid-template-columns:minmax(0,1fr)}header,.docs{grid-template-columns:minmax(0,1fr)}header h2{grid-row:auto}}
 </style>
+<!--bar--><style>.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;min-height:48px;padding:0 max(10px,calc(5vw - 14px));background:#17191a;color:#fff;font:15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}.bar a{padding:15px 14px;color:#fff;text-decoration:none}.bar a:first-child{font-weight:700;margin-right:auto}.bar a:hover{text-decoration:underline;text-underline-offset:4px}.bar a[aria-current]{background:#ffc915;color:#17191a;font-weight:600}.bar a:focus-visible{outline:3px solid #ffc915;outline-offset:-3px}@media(max-width:620px){.bar{padding:0}.bar a{padding:12px 11px}.bar a:first-child{margin-right:0}}@media print{.bar{display:none}}</style><nav class="bar"><a href="#" aria-current=page>LMS</a><a href="firmware/simulator.html">Simulator</a><a href="drawings/box-3d.html">Remote unit in 3D</a><a href="drawings/base-3d.html">Base unit in 3D</a><a href="#documents">Documents</a></nav><!--/bar-->
 
 <section class="sun hero"><div class="two">
   <div>
@@ -40,24 +40,25 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   <header>
     <h2>What happens in an outage</h2>
     <p>The house runs from its solar panels and battery through an inverter, which can only supply so much power.</p>
+    <p>The LMS turns the large loads off. You can turn individual loads back on during an outage, such as the range when you want to cook. When the grid returns, the LMS turns the rest back on.</p>
   </header>
   <div class="house">
     <figure><h3>Without the LMS</h3><p>Everything runs at once. The inverter can overload and shut down.</p><img src="docs/images/house-without-lms.jpg" width="1800" height="1395" loading="lazy" alt="House in a storm with the grid line down: every room is dark, and the inverter shows red"><div class="load bad"><b>Load on the inverter</b><b>Overloaded</b><i style="--n:100%"></i><small>the most it can supply</small></div></figure>
     <figure><h3>With the LMS</h3><p>The large loads go off. The rest of the house stays on.</p><img src="docs/images/house-with-lms.jpg" width="1800" height="1395" loading="lazy" alt="House in a storm: the rooms are lit, and the heat pump, hot water tank, range and EV chargers are off"><div class="load"><b>Load on the inverter</b><b>Fine</b><i style="--n:36%"></i><small>the most it can supply</small></div></figure>
   </div>
-  <div class="after"><p>You can turn individual loads back on during an outage, such as the range when you want to cook. When the grid returns, the LMS turns the rest back on.</p></div>
 </section>
 
-<section>
-  <header>
+<section class="front"><div class="two">
+  <div>
     <h2>How it works</h2>
     <p>The inverter system opens a contact when the grid goes out. The base unit sees it and tells the boxes near the loads to turn off their circuits.</p>
     <p>You rank the loads. If you set a limit for outages, the ones you ranked first can keep running, as long as they fit under it.</p>
-  </header>
-  <a class="wide crop" href="drawings/base-3d.html" title="Turn it around in 3D"><img src="docs/images/base-unit.jpg" width="1800" height="1620" loading="lazy" alt="The base unit with its door open: controller, backup battery, protection, terminals and PoE splitter on one rail, with four trunk sockets below"></a>
-</section>
+    <div class="go"><a href="drawings/base-3d.html">See the base unit in 3D</a></div>
+  </div>
+  <a href="drawings/base-3d.html" title="Turn it around in 3D"><img src="docs/images/base-unit.jpg" width="1800" height="1620" loading="lazy" alt="The base unit with its door open: controller, backup battery, protection, terminals and PoE splitter on one rail, with four trunk sockets below"></a>
+</div></section>
 
-<section>
+<section class="plain">
   <header>
     <h2>One module for each circuit</h2>
     <p>Each box has a controller and one switching module for each circuit, up to 16. Most boxes need one or two. To add a circuit, clip on another module and wire in its contactor.</p>
@@ -66,10 +67,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   <a class="wide" href="drawings/box-3d.html#v=four&amp;only=rail&amp;hide=1&amp;lift=75" title="Turn it around in 3D"><img src="docs/images/rail-modules.jpg" width="1920" height="1200" alt="The same controller on a DIN rail three times: with 1, 4 and 16 switching modules clipped on below it"></a>
 </section>
 
-<section class="front"><div class="two">
+<section class="sun"><div class="two">
   <div>
     <h2>Try it in your browser</h2>
-    <p>The simulator runs the real firmware on a pretend house. Start an outage, press the buttons or pull a cable, and see what happens.</p>
+    <p>The simulator runs the firmware's own code on a pretend house. Start an outage, press the buttons or pull a cable, and see what happens.</p>
     <div class="go"><a href="firmware/simulator.html">Open the simulator</a></div>
   </div>
   <a href="firmware/simulator.html" title="Open the simulator"><img src="docs/images/display.png" width="1262" height="496" alt="The display: Range 6200 W, Dryer 4800 W, together 11.0 kW, with four round buttons beside it"></a>
@@ -83,19 +84,31 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   </div>
 </section>
 
-<section>
-  <header><h2>Documents and drawings</h2></header>
-  <ul>
-    <li><a href="docs/LMS%20PRD.html"><b>PRD</b><span>What the system must do</span></a></li>
-    <li><a href="docs/Installation%20guide.html"><b>Installation guide</b><span>For the electrician, in English and French</span></a></li>
-    <li><a href="docs/Owner%20guide.html"><b>Owner guide</b><span>For the people in the house, in English and French</span></a></li>
-    <li><a href="docs/Remote%20unit%20design.html"><b>Remote unit design</b><span>The box, the controller, the firmware and the wiring of each type of load</span></a></li>
-    <li><a href="docs/Switching%20module%20design.html"><b>Switching module design</b><span>How a module switches and measures its circuit</span></a></li>
-    <li><a href="drawings/box-3d.html"><b>The box in 3D</b><span>Nine versions, with every wire (7 MB)</span></a></li>
-    <li><a href="drawings/base-3d.html"><b>The base unit in 3D</b><span>Every part and every wire (3 MB)</span></a></li>
-    <li><a href="sim/report.html"><b>Circuit simulations</b><span>The switching, watchdog and sensor circuits, with faults</span></a></li>
-    <li><a href="docs/My%20SolarEdge.html"><b>My SolarEdge</b><span>An add-on for one house that reads its inverter</span></a></li>
-  </ul>
+<section id="documents">
+  <header><h2>Documents</h2></header>
+  <div class="docs">
+    <div><h3>Guides</h3>
+      <ul>
+        <li><b>Installation guide</b><span>For the electrician. English: <a href="docs/Installation%20guide.pdf">PDF</a>, <a href="docs/Installation%20guide.html">web page</a></span></li>
+        <li lang="fr"><b>Guide d'installation</b><span>Pour l'électricien. Français : <a href="docs/Installation%20guide%20FR.pdf">PDF</a>, <a href="docs/Installation%20guide%20FR.html">page Web</a></span></li>
+        <li><b>Owner guide</b><span>For the people in the house. English: <a href="docs/Owner%20guide.pdf">PDF</a>, <a href="docs/Owner%20guide.html">web page</a></span></li>
+        <li lang="fr"><b>Guide du propriétaire</b><span>Pour les propriétaires. Français : <a href="docs/Owner%20guide%20FR.pdf">PDF</a>, <a href="docs/Owner%20guide%20FR.html">page Web</a></span></li>
+      </ul></div>
+    <div><h3>Design</h3>
+      <ul>
+        <li><b><a href="docs/LMS%20PRD.html">PRD</a></b><span>What the system must do</span></li>
+        <li><b><a href="docs/Remote%20unit%20design.html">Remote unit design</a></b><span>The box, the controller, the firmware and the wiring of each type of load</span></li>
+        <li><b><a href="docs/Switching%20module%20design.html">Switching module design</a></b><span>How a module switches and measures its circuit</span></li>
+        <li><b><a href="docs/My%20SolarEdge.html">My SolarEdge</a></b><span>An add-on for one house that reads its inverter</span></li>
+      </ul></div>
+    <div><h3>3D and simulations</h3>
+      <ul>
+        <li><b><a href="firmware/simulator.html">Simulator</a></b><span>The display and buttons, in English or <a href="firmware/simulator.html#fr" lang="fr">en français</a></span></li>
+        <li><b><a href="drawings/box-3d.html">Remote unit in 3D</a></b><span>Nine versions, with every wire (7 MB)</span></li>
+        <li><b><a href="drawings/base-3d.html">Base unit in 3D</a></b><span>Every part and every wire (3 MB)</span></li>
+        <li><b><a href="sim/report.html">Circuit simulations</a></b><span>The switching, watchdog and sensor circuits, with faults</span></li>
+      </ul></div>
+  </div>
 </section>
 
 <footer><p><a id="src" hidden>Source on GitHub</a></p></footer>

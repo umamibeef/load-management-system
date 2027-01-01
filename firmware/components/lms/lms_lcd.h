@@ -102,7 +102,7 @@ struct LcdLoop {
       if (o[i] >= 1 && o[i] <= 8) {
         on_glass[o[i] & 7] = true;
       }
-      if (is_glyph(w[i])) {
+      if (is_glyph(w[i]) && accent_at(w[i]) < 0) {
         for (int k = 0; k < 8; k++) {
           keep[k] |= slot[k] == (uint8_t) w[i] - 0x80;
         }
@@ -110,8 +110,10 @@ struct LcdLoop {
     }
     Screen out = want;
     char *t = out.c[0];
-    for (int i = 0; i < N; i++) {
-      if (is_glyph(w[i])) {
+    // Symbols first, then letters, which can do without their accent
+    for (int n = 0; n < 2 * N; n++) {
+      const int i = n % N, accent = accent_at(w[i]);
+      if (is_glyph(w[i]) && (accent >= 0) == (n >= N)) {
         const uint8_t g = (uint8_t) ((uint8_t) w[i] - 0x80);
         int k = 0;
         while (k < 8 && slot[k] != g) {
@@ -125,8 +127,8 @@ struct LcdLoop {
             }
           }
           if (k == 8) {
-            Screen::lose(true);
-            t[i] = '*';
+            Screen::lose(accent < 0);
+            t[i] = accent < 0 ? '*' : ACCENT[accent].plain;
             continue;
           }
           slot[k] = g;

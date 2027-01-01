@@ -34,13 +34,15 @@ void Box::defaults() {
   for (int k = 0; k < BOX_KEYS; k++) {
     set[k] = BOX_DEF[k].def;
   }
+  set[K_LANG] = first_language;
+  speak(first_language);
   for (int c = 0; c < CH; c++) {
     for (int k = 0; k < CIRC_KEYS; k++) {
       cset[c][k] = CIRC_DEF[k].def;
     }
-    copy(name[c], Txt().s("Circuit ").d(c).b, NAME);
+    copy(name[c], Txt().s(tr("Circuit ")).d(c).b, NAME);
   }
-  copy(name[CH], "New box", NAME);
+  copy(name[CH], tr("New box"), NAME);
   number = 0;
 }
 
@@ -893,7 +895,7 @@ void Box::report() {
 
 namespace ls {
 // Raise it when the list below changes. An older layout reads as lost settings
-static constexpr uint8_t LAYOUT = 4;
+static constexpr uint8_t LAYOUT = 5;
 
 // Only the circuits this box has, so that a small box writes little
 int Box::save(uint8_t *d) const {

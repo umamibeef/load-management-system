@@ -14,7 +14,7 @@ struct Group {
 };
 
 static constexpr Group GROUPS[] = {
-    {"Display", 7, {K_SHOW, K_CYCLE, K_CYCLE_S, K_LIGHT, K_HOME, K_SCROLL, K_RGB}},
+    {"Display", 8, {K_LANG, K_SHOW, K_CYCLE, K_CYCLE_S, K_LIGHT, K_HOME, K_SCROLL, K_RGB}},
     {"Buttons", 3, {K_HOLD, K_FORCE_MAX, K_CODE}},
     {"Switching", 4, {K_PERMIT, K_REST, K_CONTACT, K_TEST_DAYS}},
     {"Warnings", 4, {K_LOW24, K_COLD, K_HOT, K_TEMP_ADJ}},
@@ -134,7 +134,7 @@ void Ui::offer_count_() {
   const int m = b_.in.modules;
   if (m > 0) {
     act_ch_ = m;
-    ask(A_COUNT, Txt().s("This box has").b, Txt().d(m).s(m > 1 ? " circuits?" : " circuit?").b);
+    ask(A_COUNT, Txt().s(tr("This box has")).b, Txt().d(m).s(m > 1 ? tr(" circuits?") : tr(" circuit?")).b);
   }
 }
 
@@ -204,6 +204,7 @@ void Ui::watch_calm_(bool any) {
 
 void Ui::tick(uint32_t now, const bool d[BTNS]) {
   now_ = now;
+  speak(b_.set[K_LANG]);
   if (!b_.loading) {
     splash_ = false;
   }
@@ -242,13 +243,13 @@ void Ui::hold(int k) {
   b_.force_on(k);
   Txt t;
   if (!b_.cset[k][C_FORCE]) {
-    t.s("Forcing on is off");
+    t.s(tr("Forcing on is off"));
   } else if (b_.why(k) == W_NOT_READY) {
-    t.s("Not set up yet");
+    t.s(tr("Not set up yet"));
   } else if (!b_.permit_ok()) {
-    t.s("No permit: stays off");
+    t.s(tr("No permit: stays off"));
   } else if (!b_.accepted()) {
-    t.s("Accept box at base");
+    t.s(tr("Accept box at base"));
   } else {
     return;
   }
@@ -321,26 +322,26 @@ Txt Ui::item(int i, bool &open) const {
   auto setting = [&](const Def &d, int32_t v) {
     open = false;
     Txt s = show_value(d, v);
-    return t.s(d.name).pad(19 - s.n).s(s.b);
+    return t.s(tr(d.name)).pad(19 - s.n).s(s.b);
   };
   switch (l.p) {
     case P_MENU: {
       static const char *const M[] = {"Live readings", "Faults", "Circuits", "Settings", "Set up the box", "Help"};
       static const uint8_t G[] = {I_CHART, I_WARN, I_PLUG, I_GEAR, I_HOUSE, I_SMILE};
-      t.c(icon(G[i])).c(' ').s(M[i]);
+      t.c(icon(G[i])).c(' ').s(tr(M[i]));
       if (i == 1) {
         t.s(" (").d(b_.fault_count()).c(')');
       }
       return t;
     }
     case P_LIVE:
-      return i < b_.circuits() ? t.s(b_.name[i], 18) : t.s(i == b_.circuits() && i > 1 ? "All circuits" : "The box");
+      return i < b_.circuits() ? t.s(b_.name[i], 18) : t.s(i == b_.circuits() && i > 1 ? tr("All circuits") : tr("The box"));
     case P_FAULTS:
       if (i < b_.fault_count()) {
         active(i, f, c);
-        return t.s(FAULT_TEXT[f].brief).s(FAULT_TEXT[f].ch ? " " : "").s(FAULT_TEXT[f].ch ? b_.name[c] : "", 6);
+        return t.s(tr(FAULT_TEXT[f].brief)).s(FAULT_TEXT[f].ch ? " " : "").s(FAULT_TEXT[f].ch ? b_.name[c] : "", 6);
       }
-      return t.s(i == b_.fault_count() ? "History" : "Clear");
+      return t.s(i == b_.fault_count() ? tr("History") : tr("Clear"));
     case P_CIRCUITS:
     case P_CHECK_PICK:
       t.s(b_.name[i], 14);
@@ -352,38 +353,36 @@ Txt Ui::item(int i, bool &open) const {
       static const uint8_t K[] = {C_MODE, 255, C_FORCE, C_VOLTS, C_SENSOR, C_BREAKER, C_REVERSE};
       if (i == 0) {
         open = false;
-        return t.s("Mode")
-            .pad(b_.mode[l.a] == M_AUTO ? 10 : 9)
-            .s(b_.mode[l.a] == M_AUTO  ? "automatic"
-               : b_.mode[l.a] == M_OFF ? "forced off"
-                                       : " forced on");
+        const char *m = tr(b_.mode[l.a] == M_AUTO ? "automatic" : b_.mode[l.a] == M_OFF ? "forced off" : "forced on");
+        return t.s(tr("Mode")).pad(19 - len(m)).s(m);
       }
       if (i == 1) {
-        return t.s("Name");
+        return t.s(tr("Name"));
       }
       if (i < 7) {
         return setting(CIRC_DEF[K[i]], b_.cset[l.a][K[i]]);
       }
       static const char *const M[] = {"Check wiring", "Calibrate meter", "Zero the kWh"};
-      return t.s(M[i - 7]);
+      return t.s(tr(M[i - 7]));
     }
     case P_CAL: {
       if (i == 2) {
-        return t.s("Calibrate now");
+        return t.s(tr("Calibrate now"));
       }
       open = false;
       Txt v = show_value(i ? CAL_A : CAL_V, i ? cal_a_ : cal_v_);
-      return t.s(i ? "Real amps" : "Real volts").pad(19 - v.n).s(v.b);
+      return t.s(i ? tr("Real amps") : tr("Real volts")).pad(19 - v.n).s(v.b);
     }
     case P_SETTINGS: {
       static const uint8_t G[] = {I_SCREEN, I_BUTTON, I_BOLT, I_WARN, I_MAST};
-      return t.c(icon(G[i])).c(' ').s(GROUPS[i].name);
+      return t.c(icon(G[i])).c(' ').s(tr(GROUPS[i].name));
     }
     case P_GROUP: {
       int k = GROUPS[l.a].key[i];
       if (k == K_CODE) {
         open = false;
-        return t.s("Menu code").pad(b_.set[k] ? 17 : 15).s(b_.set[k] ? "on" : "none");
+        const char *m = b_.set[k] ? tr("on", "code on") : tr("none");
+        return t.s(tr("Menu code")).pad(19 - len(m)).s(m);
       }
       return setting(BOX_DEF[k], b_.set[k]);
     }
@@ -393,7 +392,7 @@ Txt Ui::item(int i, bool &open) const {
       }
       static const char *const M[] = {"Check wiring",      "Box name", "Test master switch",
                                       "Forget box number", "Restart",  "Factory reset"};
-      return t.s(M[i - 1]);
+      return t.s(tr(M[i - 1]));
     }
     default:
       return t;
@@ -442,15 +441,15 @@ void Ui::pick_circuit_(int c, int i) {
       text(TX_NAME, c, b_.name[c], NAME, false);
       break;
     case 7:
-      ask(A_CHECK, b_.name[c], "will turn on. Others", "turn off. OK?");
+      ask(A_CHECK, b_.name[c], tr("will turn on. Others"), tr("turn off. OK?"));
       break;
     case 8:
       if (!b_.present(c)) {
-        note("Meter not answering");
+        note(tr("Meter not answering"));
         break;
       }
       if (!b_.watts_ok(c)) {
-        note(b_.no_sensors(c) ? "No sensors connected" : "No reading to correct");
+        note(b_.no_sensors(c) ? tr("No sensors connected") : tr("No reading to adjust"));
         break;
       }
       cal_v_ = clampi(b_.in.rd[c].dv, CAL_V.lo, CAL_V.hi);
@@ -458,7 +457,7 @@ void Ui::pick_circuit_(int c, int i) {
       go(P_CAL, c);
       break;
     case 9:
-      ask(A_ZERO, "Set used and sent", "energy to zero?");
+      ask(A_ZERO, tr("Set used and sent"), tr("energy to zero?"));
       break;
     default: {
       static const uint8_t K[] = {C_FORCE, C_VOLTS, C_SENSOR, C_BREAKER, C_REVERSE};
@@ -471,7 +470,7 @@ void Ui::pick_calibrate_(int i) {
   Level &l = st_[depth_];
   if (i == 2) {
     act_ch_ = l.a;
-    ask(A_CAL, "Use a plain heater", "load, over 20% of", "its rating. Go?");
+    ask(A_CAL, tr("Use a plain heater"), tr("load, over 20% of"), tr("its rating. Go?"));
   } else {
     ed_circ_ = false;
     ed_key_ = i ? NUM_CAL_A : NUM_CAL_V;
@@ -501,23 +500,23 @@ void Ui::pick_setup_(int i) {
       if (b_.circuits()) {
         go(P_CHECK_PICK);
       } else {
-        note("Set the number of", "circuits first");
+        note(tr("Set the number of"), tr("circuits first"));
       }
       break;
     case 2:
       text(TX_NAME, CH, b_.name[CH], NAME, false);
       break;
     case 3:
-      ask(A_TEST, "All circuits turn", "off for 30 seconds.", "OK?");
+      ask(A_TEST, tr("All circuits turn"), tr("off for 30 seconds."), tr("OK?"));
       break;
     case 4:
-      ask(A_FORGET, "Forget the number?", "All circuits go off");
+      ask(A_FORGET, tr("Forget the number?"), tr("All circuits go off"));
       break;
     case 5:
-      ask(A_RESTART, "Restart? All", "circuits go off");
+      ask(A_RESTART, tr("Restart? All"), tr("circuits go off"));
       break;
     case 6:
-      ask(A_FACTORY, "Erase every setting,", "name and kWh?");
+      ask(A_FACTORY, tr("Erase every setting,"), tr("name and kWh?"));
       break;
   }
 }
@@ -529,7 +528,7 @@ void Ui::pick(int i) {
     case P_MENU: {
       static const Page P[] = {P_LIVE, P_FAULTS, P_CIRCUITS, P_SETTINGS, P_SETUP, P_HELP};
       if (i == 2 && !b_.circuits()) {
-        note("No circuits yet", "See Set up the box");
+        note(tr("No circuits yet"), tr("See Set up the box"));
       } else {
         go(P[i]);
       }
@@ -549,7 +548,7 @@ void Ui::pick(int i) {
       } else if (i == b_.fault_count()) {
         go(P_LOG);
       } else {
-        ask(A_CLEAR, "Clear the faults", "that have ended?");
+        ask(A_CLEAR, tr("Clear the faults"), tr("that have ended?"));
       }
       break;
     case P_CIRCUITS:
@@ -557,7 +556,7 @@ void Ui::pick(int i) {
       break;
     case P_CHECK_PICK:
       act_ch_ = i;
-      ask(A_CHECK, b_.name[i], "will turn on. Others", "turn off. OK?");
+      ask(A_CHECK, b_.name[i], tr("will turn on. Others"), tr("turn off. OK?"));
       break;
     case P_CIRCUIT:
       pick_circuit_(l.a, i);
@@ -587,11 +586,11 @@ void Ui::act() {
       if (b_.start_check(act_ch_)) {
         go(P_CHECK);
       } else {
-        note("Cannot check now", b_.accepted() ? "Modules or a test" : "No permit from base");
+        note(tr("Cannot check now"), b_.accepted() ? tr("Modules or a test") : tr("No permit from base"));
       }
       break;
     case A_TEST:
-      note(b_.start_test() ? "Testing. Look at" : "Cannot test now", "Live, The box");
+      note(b_.start_test() ? tr("Testing. Look at") : tr("Cannot test now"), tr("Live, The box"));
       break;
     case A_RESTART:
       b_.restart = true;
@@ -609,17 +608,17 @@ void Ui::act() {
     case A_FORGET:
       b_.number = 0;
       b_.dirty = true;
-      note("Waiting for the base", "to give a number");
+      note(tr("Waiting for the base"), tr("to give a number"));
       break;
     case A_CAL:
       b_.cal_dv = cal_v_;
       b_.cal_ma = cal_a_ * 100;
       b_.cal_ch = (uint8_t) act_ch_;
-      note("Calibrating...", "Compare the readings");
+      note(tr("Calibrating..."), tr("Compare the readings"));
       break;
     case A_COUNT:
       b_.change(false, 0, K_CIRCUITS, act_ch_);
-      note("Saved. Next: Check", "wiring, in the menu");
+      note(tr("Saved. Next: Check"), tr("wiring, in the menu"));
       break;
     default:
       break;
@@ -641,7 +640,7 @@ void Ui::finish_text() {
     if (e) {
       b_.rename(tx_ch_, buf_, true);
     } else {
-      note("A name needs at", "least one letter");
+      note(tr("A name needs at"), tr("least one letter"));
     }
   } else if (tx_what_ == TX_CODE_SET) {
     b_.change(false, 0, K_CODE, code);
@@ -649,7 +648,7 @@ void Ui::finish_text() {
     unlocked_ = true;
     go(P_MENU);
   } else {
-    copy(msg_, "Wrong code", 20);
+    copy(msg_, tr("Wrong code"), 20);
     msg_at_ = now_;
   }
 }

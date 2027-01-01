@@ -1,5 +1,8 @@
 # The remote unit. The same file, unchanged, goes into every one. No radio: it has no wifi or bluetooth section.
-#   esphome run remote-unit.yaml
+#   esphome run remote-unit.yaml                   starts in English
+#   esphome -s lang fr run remote-unit.yaml        starts in French. The menu can change it
+substitutions:
+  lang: en    # en or fr
 packages:
   common: !include common.yaml
 esphome:
@@ -20,5 +23,6 @@ display:
     lambda: id(unit).draw(it);
 lms:
   role: remote_unit
+  language: ${lang}
   id: unit
   display_id: front_lcd

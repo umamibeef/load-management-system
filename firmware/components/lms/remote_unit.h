@@ -18,6 +18,11 @@
 namespace esphome::lms {
 class RemoteUnit : public Component, public i2c::I2CDevice {
  public:
+  void set_french(bool fr) {  // before anybody picks a language in the menu
+    ls::first_language = fr;
+    box_.defaults();
+  }
+
   void set_display(lcd_pcf8574::PCF8574LCDDisplay *d) { lcd_ = d; }
 
   void setup() override;

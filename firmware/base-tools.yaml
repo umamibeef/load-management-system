@@ -2,35 +2,35 @@
 web_server:
   include_internal: true
   sorting_groups:
-    - { id: g_house, name: "The house", sorting_weight: 10 }
-    - { id: g_box1, name: "Box 1", sorting_weight: 21 }
-    - { id: g_box2, name: "Box 2", sorting_weight: 22 }
-    - { id: g_box3, name: "Box 3", sorting_weight: 23 }
-    - { id: g_box4, name: "Box 4", sorting_weight: 24 }
-    - { id: g_set, name: "Any setting of any box", sorting_weight: 30 }
-    - { id: g_hist, name: "History", sorting_weight: 40 }
+    - { id: g_house, name: "${t_the_house}", sorting_weight: 10 }
+    - { id: g_box1, name: "${t_box} 1", sorting_weight: 21 }
+    - { id: g_box2, name: "${t_box} 2", sorting_weight: 22 }
+    - { id: g_box3, name: "${t_box} 3", sorting_weight: 23 }
+    - { id: g_box4, name: "${t_box} 4", sorting_weight: 24 }
+    - { id: g_set, name: "${t_any_setting}", sorting_weight: 30 }
+    - { id: g_hist, name: "${t_history}", sorting_weight: 40 }
 select:
-  - { platform: template, name: "Setting of box", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 1 }, options: ["Box 1", "Box 2", "Box 3", "Box 4"], update_interval: 1s, lambda: "return id(base).edit_box();", set_action: [{ lambda: "id(base).edit_box(x);" }] }
-  - { platform: template, name: "Setting of circuit", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 2 }, options: ["Circuit 0", "Circuit 1", "Circuit 2", "Circuit 3", "Circuit 4", "Circuit 5", "Circuit 6", "Circuit 7", "Circuit 8", "Circuit 9", "Circuit 10", "Circuit 11", "Circuit 12", "Circuit 13", "Circuit 14", "Circuit 15"], update_interval: 1s, lambda: "return id(base).edit_circuit();", set_action: [{ lambda: "id(base).edit_circuit(x);" }] }
-  # The first five belong to a circuit, the rest to the whole box. The names are those in lms_settings.h
-  - { platform: template, name: "Setting", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 3 }, options: ["Voltage", "Sensor rating", "Breaker", "May force on", "May send back", "Circuits", "Permit limit", "Rest time", "Hold to force", "Forced for", "Contactor", "Low 24 V", "Too cold", "Too hot", "Temp. adjust", "Test every", "Home shows", "Light off", "Home after", "Scroll names", "Status light", "Menu code", "Report every", "Also show", "Turns of"], update_interval: 1s, lambda: "return id(base).edit_setting();", set_action: [{ lambda: "id(base).edit_setting(x);" }] }
-  - { platform: template, name: "History shows", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 1 }, options: ["faults and switching", "energy each hour"], update_interval: 1s, lambda: "return std::string(id(base).history_energy() ? \"energy each hour\" : \"faults and switching\");", set_action: [{ lambda: "id(base).history_energy(x == \"energy each hour\");" }] }
+  - { platform: template, name: "${t_setting_box}", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 1 }, options: ["${t_box} 1", "${t_box} 2", "${t_box} 3", "${t_box} 4"], update_interval: 1s, lambda: "return id(base).edit_box();", set_action: [{ lambda: "id(base).edit_box(x);" }] }
+  - { platform: template, name: "${t_setting_circuit}", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 2 }, options: ["Circuit 0", "Circuit 1", "Circuit 2", "Circuit 3", "Circuit 4", "Circuit 5", "Circuit 6", "Circuit 7", "Circuit 8", "Circuit 9", "Circuit 10", "Circuit 11", "Circuit 12", "Circuit 13", "Circuit 14", "Circuit 15"], update_interval: 1s, lambda: "return id(base).edit_circuit();", set_action: [{ lambda: "id(base).edit_circuit(x);" }] }
+  # The first five belong to a circuit, the rest to the whole box. The names are in the words files, as in lms_settings.h and lms_words.cpp
+  - { platform: template, name: "${t_setting}", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 3 }, options: "${t_settings}", update_interval: 1s, lambda: "return id(base).edit_setting();", set_action: [{ lambda: "id(base).edit_setting(x);" }] }
+  - { platform: template, name: "${t_history_shows}", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 1 }, options: ["${t_by_event}", "${t_by_hour}"], update_interval: 1s, lambda: "return std::string(id(base).history_energy() ? \"${t_by_hour}\" : \"${t_by_event}\");", set_action: [{ lambda: "id(base).history_energy(x == \"${t_by_hour}\");" }] }
 text:
-  - { platform: template, name: "Change it to", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 5 }, mode: text, min_length: 0, max_length: 12, update_interval: 1s, lambda: "return std::string();", set_action: [{ lambda: "id(base).edit_set(x);" }] }
+  - { platform: template, name: "${t_change_to}", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 5 }, mode: text, min_length: 0, max_length: 12, update_interval: 1s, lambda: "return std::string();", set_action: [{ lambda: "id(base).edit_set(x);" }] }
 number:
-  - { platform: template, name: "History from days ago", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 2 }, mode: box, min_value: 0, max_value: 800, step: 1, unit_of_measurement: d, update_interval: 1s, lambda: "return id(base).history_days();", set_action: [{ lambda: "id(base).history_open((int) x);" }] }
+  - { platform: template, name: "${t_history_days}", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 2 }, mode: box, min_value: 0, max_value: 800, step: 1, unit_of_measurement: d, update_interval: 1s, lambda: "return id(base).history_days();", set_action: [{ lambda: "id(base).history_open((int) x);" }] }
 button:
-  - { platform: template, name: "History, older", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 3 }, on_press: [{ lambda: "id(base).history_older();" }] }
-  - { platform: template, name: "History, newer", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 4 }, on_press: [{ lambda: "id(base).history_newer();" }] }
+  - { platform: template, name: "${t_older}", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 3 }, on_press: [{ lambda: "id(base).history_older();" }] }
+  - { platform: template, name: "${t_newer}", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 4 }, on_press: [{ lambda: "id(base).history_newer();" }] }
 text_sensor:
-  - { platform: template, name: "Value now", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 4 }, update_interval: 1s, lambda: "return id(base).edit_value();" }
-  - { platform: template, name: "History line 01", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 10 }, update_interval: 1s, lambda: "return id(base).history_line(0);" }
-  - { platform: template, name: "History line 02", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 11 }, update_interval: 1s, lambda: "return id(base).history_line(1);" }
-  - { platform: template, name: "History line 03", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 12 }, update_interval: 1s, lambda: "return id(base).history_line(2);" }
-  - { platform: template, name: "History line 04", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 13 }, update_interval: 1s, lambda: "return id(base).history_line(3);" }
-  - { platform: template, name: "History line 05", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 14 }, update_interval: 1s, lambda: "return id(base).history_line(4);" }
-  - { platform: template, name: "History line 06", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 15 }, update_interval: 1s, lambda: "return id(base).history_line(5);" }
-  - { platform: template, name: "History line 07", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 16 }, update_interval: 1s, lambda: "return id(base).history_line(6);" }
-  - { platform: template, name: "History line 08", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 17 }, update_interval: 1s, lambda: "return id(base).history_line(7);" }
-  - { platform: template, name: "History line 09", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 18 }, update_interval: 1s, lambda: "return id(base).history_line(8);" }
-  - { platform: template, name: "History line 10", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 19 }, update_interval: 1s, lambda: "return id(base).history_line(9);" }
+  - { platform: template, name: "${t_value_now}", internal: true, web_server: { sorting_group_id: g_set, sorting_weight: 4 }, update_interval: 1s, lambda: "return id(base).edit_value();" }
+  - { platform: template, name: "${t_line} 01", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 10 }, update_interval: 1s, lambda: "return id(base).history_line(0);" }
+  - { platform: template, name: "${t_line} 02", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 11 }, update_interval: 1s, lambda: "return id(base).history_line(1);" }
+  - { platform: template, name: "${t_line} 03", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 12 }, update_interval: 1s, lambda: "return id(base).history_line(2);" }
+  - { platform: template, name: "${t_line} 04", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 13 }, update_interval: 1s, lambda: "return id(base).history_line(3);" }
+  - { platform: template, name: "${t_line} 05", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 14 }, update_interval: 1s, lambda: "return id(base).history_line(4);" }
+  - { platform: template, name: "${t_line} 06", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 15 }, update_interval: 1s, lambda: "return id(base).history_line(5);" }
+  - { platform: template, name: "${t_line} 07", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 16 }, update_interval: 1s, lambda: "return id(base).history_line(6);" }
+  - { platform: template, name: "${t_line} 08", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 17 }, update_interval: 1s, lambda: "return id(base).history_line(7);" }
+  - { platform: template, name: "${t_line} 09", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 18 }, update_interval: 1s, lambda: "return id(base).history_line(8);" }
+  - { platform: template, name: "${t_line} 10", internal: true, web_server: { sorting_group_id: g_hist, sorting_weight: 19 }, update_interval: 1s, lambda: "return id(base).history_line(9);" }

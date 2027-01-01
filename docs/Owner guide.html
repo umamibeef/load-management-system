@@ -1,13 +1,17 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner guide</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E"><style>:root{--ink:#1f2933;--soft:#5b6770;--line:#d9e0e4;--bg:#fff;--tint:#f4f7f8;--link:#0b6a8f}@media(prefers-color-scheme:dark){:root{--ink:#e3e8eb;--soft:#a3b0b8;--line:#37434b;--bg:#161c20;--tint:#1f272c;--link:#6cc3e6}}
-*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link)}
-nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;background:var(--tint);border-right:1px solid var(--line);font-size:14px;line-height:1.35}nav a{display:block;padding:4px 6px;color:var(--ink);text-decoration:none;border-radius:4px}nav a:hover{background:var(--line)}nav .h3{padding-left:20px;color:var(--soft)}nav .doc{color:var(--link)}nav .h2:first-of-type,nav .doc+.h2{margin-top:14px}
-main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px;line-height:1.2}h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:24px}h3{margin-top:30px;font-size:19px}h1,h2,h3,h4{scroll-margin-top:12px}
-.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner guide</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E"><style>:root{--ink:#17191a;--soft:#4d5458;--line:#d5d8d6;--bg:#fff;--tint:#f4f5f4;--link:#0b5f82;--here:#ffc915;--on:#17191a}@media(prefers-color-scheme:dark){:root{--ink:#e6e8e7;--soft:#a5abae;--line:#3a3f42;--bg:#17191a;--tint:#212425;--link:#6cc3e6}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+.page{display:grid;grid-template-columns:280px minmax(0,1fr)}.side{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px 40px;background:var(--tint);border-right:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.side summary{display:none}.side h4{font-size:12.5px;font-weight:600;color:var(--soft);margin:22px 0 4px;padding:0 10px}.side h4:first-of-type{margin-top:0}.side a{display:block;padding:6px 10px;color:inherit;text-decoration:none}.side a:hover{text-decoration:underline}
+.side .here{background:var(--here);color:var(--on);font-weight:600}.side .in{border-left:2px solid var(--line);margin:4px 0 10px 10px}.side .in a{padding:3px 10px;font-size:13.5px}.side .in .h3{padding-left:22px;color:var(--soft)}
+main{padding:34px clamp(18px,4vw,56px) 90px;max-width:1160px}h1{font-size:clamp(32px,4vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0 0 20px}h2{margin:52px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.01em}h3{margin:32px 0 8px;font-size:19px;line-height:1.25}h1,h2,h3,h4{scroll-margin-top:16px}main>p,main>ul,main>ol,main>blockquote{max-width:76ch}main>p:has(img){max-width:none}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;margin:-6px 0 24px}blockquote{margin:18px 0;padding:12px 16px;background:var(--tint);border-left:4px solid var(--here)}blockquote p{margin:0}
+.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border-bottom:1px solid var(--line);padding:9px 16px 9px 0;text-align:left;vertical-align:top}th{border-bottom:2px solid var(--ink)}img,svg{max-width:100%;height:auto;background:#fff}img{cursor:zoom-in}li{margin:6px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;font-size:.92em}pre{background:var(--tint);padding:14px 16px;overflow-x:auto;line-height:1.45}pre code{padding:0}
+.lines{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-end;margin:22px 0 26px}figure.line{margin:0;max-width:100%}figure.line svg{display:block;max-width:100%;height:auto;padding:10px}figcaption{font-size:14px;line-height:1.5;margin-top:10px;max-width:640px}figcaption>b{display:block}figcaption span{display:flex;flex-wrap:wrap;gap:0 18px}figcaption i{font-style:normal}
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
-@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="LMS%20PRD.html">Open LMS PRD</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="Installation%20guide.html">Open Installation guide</a><a class="doc" href="My%20SolarEdge.html">Open My SolarEdge</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../drawings/base-3d.html">The base unit in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#what-it-does">What it does</a><a class="h2" href="#the-four-buttons">The four buttons</a><a class="h2" href="#in-an-outage">In an outage</a><a class="h2" href="#what-the-display-says">What the display says</a><a class="h2" href="#if-something-is-wrong">If something is wrong</a><a class="h2" href="#the-base-units-page">The base unit&#39;s page</a><a class="h2" href="#once-a-month">Once a month</a><a class="h2" href="#ce-quil-fait">Ce qu&#39;il fait</a><a class="h2" href="#les-quatre-boutons">Les quatre boutons</a><a class="h2" href="#pendant-une-panne">Pendant une panne</a><a class="h2" href="#ce-que-dit-lafficheur">Ce que dit l&#39;afficheur</a><a class="h2" href="#en-cas-de-problème">En cas de problème</a><a class="h2" href="#la-page-de-lunité-de-base">La page de l&#39;unité de base</a><a class="h2" href="#une-fois-par-mois">Une fois par mois</a></nav><main><h1 id="owner-guide--guide-du-propriétaire">Owner guide / Guide du propriétaire</h1>
-<p><strong><a href="#what-it-does">English</a></strong> · <strong><a href="#ce-quil-fait">Français</a></strong></p>
+@media(max-width:900px){.page{display:block}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 18px}.side summary{display:block;padding:14px 0;font-weight:600;cursor:pointer}.side details[open]{padding-bottom:18px}}@media print{.bar,.side{display:none}.page{display:block}main{max-width:none}img,tr{break-inside:avoid}}</style><!--bar--><style>.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;min-height:48px;padding:0 max(10px,calc(5vw - 14px));background:#17191a;color:#fff;font:15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}.bar a{padding:15px 14px;color:#fff;text-decoration:none}.bar a:first-child{font-weight:700;margin-right:auto}.bar a:hover{text-decoration:underline;text-underline-offset:4px}.bar a[aria-current]{background:#ffc915;color:#17191a;font-weight:600}.bar a:focus-visible{outline:3px solid #ffc915;outline-offset:-3px}@media(max-width:620px){.bar{padding:0}.bar a{padding:12px 11px}.bar a:first-child{margin-right:0}}@media print{.bar{display:none}}</style><nav class="bar"><a href="../index.html">LMS</a><a href="../firmware/simulator.html">Simulator</a><a href="../drawings/box-3d.html">Remote unit in 3D</a><a href="../drawings/base-3d.html">Base unit in 3D</a><a href="../index.html#documents" aria-current=page>Documents</a></nav><!--/bar--><div class="page"><nav class="side"><details open><summary>Documents and contents</summary><h4>Guides</h4><a href="Installation%20guide.html">Installation guide</a><a href="Installation%20guide%20FR.html" lang="fr">Guide d&#x27;installation</a><a class="here" href="#" aria-current="page">Owner guide</a><div class="in"><a class="h2" href="#what-it-does">What it does</a><a class="h2" href="#the-four-buttons">The four buttons</a><a class="h2" href="#in-an-outage">In an outage</a><a class="h2" href="#what-the-display-says">What the display says</a><a class="h2" href="#if-something-is-wrong">If something is wrong</a><a class="h2" href="#the-base-units-page">The base unit&#39;s page</a><a class="h2" href="#once-a-month">Once a month</a></div><a href="Owner%20guide%20FR.html" lang="fr">Guide du propriétaire</a><h4>Design</h4><a href="LMS%20PRD.html">PRD</a><a href="Remote%20unit%20design.html">Remote unit design</a><a href="Switching%20module%20design.html">Switching module design</a><a href="My%20SolarEdge.html">My SolarEdge</a><h4>Checks</h4><a href="../sim/report.html">Circuit simulations</a></details></nav><main><h1 id="owner-guide">Owner guide</h1><p class="top"><a href="Owner%20guide%20FR.html">Français</a><a href="Owner%20guide.pdf">Print version (PDF)</a></p>
+
 <blockquote>
-<p><strong>Draft / Ébauche.</strong> No box has been built yet. / Aucun boîtier n&#39;a encore été construit.</p>
+<p><strong>Draft.</strong> No box has been built yet.</p>
 </blockquote>
 <h2 id="what-it-does">What it does</h2>
 <p>In a power outage, your house runs from its battery and solar panels, which can only supply so much at once. The LMS turns off large loads such as the heat pump, water heater or car charger, and turns them back on when the grid returns. It does this by itself.</p>
@@ -16,7 +20,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <p><strong>⚠ WARNING.</strong> Turning a load off at the box does not make it safe to work on. Turn off its breaker. Do not open the box: there is house voltage inside.</p>
 </blockquote>
 <h2 id="the-four-buttons">The four buttons</h2>
-<p>Each button works on the circuit written beside it.</p>
+<p>Each button works on the circuit written beside it.</p><div class="lines"><figure class="line"><svg viewBox="-62 -176 3207 3186" style="width:51.8mm"><image href="images/line-display.png" width="2600" height="2948"/><path d="M2860 59L2390 266" stroke="#fff" stroke-width="68.1"/><path d="M2860 59L2390 266" stroke="#17191a" stroke-width="18.6"/><circle cx="2390" cy="266" r="49.5" fill="#17191a" stroke="#fff" stroke-width="15.5"/><rect x="2637" y="-114" width="446" height="347" fill="#fff" stroke="#17191a" stroke-width="21.7"/><text x="2860" y="130" font-size="204.3" font-weight="700" text-anchor="middle" fill="#17191a">1</text><path d="M2860 1651L2390 1342" stroke="#fff" stroke-width="68.1"/><path d="M2860 1651L2390 1342" stroke="#17191a" stroke-width="18.6"/><circle cx="2390" cy="1342" r="49.5" fill="#17191a" stroke="#fff" stroke-width="15.5"/><rect x="2637" y="1478" width="446" height="347" fill="#fff" stroke="#17191a" stroke-width="21.7"/><text x="2860" y="1722" font-size="204.3" font-weight="700" text-anchor="middle" fill="#17191a">4</text></svg><figcaption><b>The display and its buttons</b><span><i><b>1</b> Top button</i><i><b>4</b> Bottom button</i></span></figcaption></figure></div>
 <div class="t"><table>
 <thead>
 <tr>
@@ -56,6 +60,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li>When the grid has been back for a minute, the rest come back one at a time.</li>
 </ol>
 <h2 id="what-the-display-says">What the display says</h2>
+<p>The display can also be in French. Open the menu, then choose <strong>Settings</strong>, <strong>Display</strong> and <strong>Language</strong>.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -149,145 +154,4 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <p>The base unit gets its power through its network cable. Leave the cable and the network switch on: without them, the LMS runs on a small battery for a while, then turns every circuit off. The battery also keeps the displays on if the whole house goes dark. It does not run your appliances.</p>
 <h2 id="once-a-month">Once a month</h2>
 <p>The LMS tests itself once a month, at 10 in the morning unless you change it. The circuits of one box turn off for about 30 seconds. If <strong>Master test overdue</strong> appears, open the menu, choose <strong>Set up the box</strong>, then <strong>Test master switch</strong>.</p>
-<hr>
-<h2 id="ce-quil-fait">Ce qu&#39;il fait</h2>
-<p>Pendant une panne de courant, votre maison est alimentée par sa batterie et ses panneaux solaires, qui ne peuvent fournir qu&#39;une puissance limitée. Le LMS éteint les grosses charges, comme la thermopompe, le chauffe-eau ou la borne de recharge, et les rallume au retour du réseau. Il le fait tout seul.</p>
-<p>Si vous avez fixé une limite en cas de panne, les charges que vous avez placées en premier peuvent revenir pendant la panne, tant que la limite est respectée.</p>
-<blockquote>
-<p><strong>⚠ AVERTISSEMENT.</strong> Éteindre une charge au boîtier ne permet pas d&#39;y travailler sans danger. Coupez son disjoncteur. N&#39;ouvrez pas le boîtier : il contient la tension du secteur.</p>
-</blockquote>
-<h2 id="les-quatre-boutons">Les quatre boutons</h2>
-<p>Chaque bouton commande le circuit écrit à côté de lui.</p>
-<div class="t"><table>
-<thead>
-<tr>
-<th>Vous voulez</th>
-<th>Faites ceci</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Éteindre un circuit et le garder éteint</td>
-<td>Appuyez sur son bouton. L&#39;afficheur montre <strong>F-OFF</strong></td>
-</tr>
-<tr>
-<td>Le rendre au LMS</td>
-<td>Appuyez de nouveau</td>
-</tr>
-<tr>
-<td>Le faire fonctionner maintenant, même en panne</td>
-<td>Tenez son bouton pendant 3 secondes. L&#39;afficheur montre <strong>F-ON</strong></td>
-</tr>
-<tr>
-<td>Ouvrir le menu</td>
-<td>Tenez les boutons du haut et du bas ensemble pendant 2 secondes</td>
-</tr>
-</tbody></table></div>
-<ul>
-<li>Si l&#39;afficheur est éteint, le premier appui ne fait que l&#39;allumer.</li>
-<li>Un circuit attend au moins 30 secondes après son arrêt avant de repartir.</li>
-<li>Un circuit que vous avez éteint le reste, même après une coupure. Un circuit que vous avez forcé en marche redevient automatique quand le boîtier redémarre.</li>
-<li>Dans un boîtier de plus de quatre circuits, le bouton du bas change de page.</li>
-</ul>
-<h2 id="pendant-une-panne">Pendant une panne</h2>
-<ol>
-<li>Les circuits s&#39;éteignent aussitôt.</li>
-<li>Après une minute, ceux qui respectent votre limite reviennent un à la fois, par ordre de priorité.</li>
-<li>Pour cuisiner, tenez le bouton de la cuisinière pendant 3 secondes. D&#39;autres charges s&#39;éteignent pour lui faire de la place.</li>
-<li>Quand vous avez fini, appuyez sur le bouton. Les autres reviennent.</li>
-<li>Une minute après le retour du réseau, le reste revient un circuit à la fois.</li>
-</ol>
-<h2 id="ce-que-dit-lafficheur">Ce que dit l&#39;afficheur</h2>
-<div class="t"><table>
-<thead>
-<tr>
-<th>Afficheur</th>
-<th>Signification</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>SHED</strong></td>
-<td>Éteint à cause de la panne</td>
-</tr>
-<tr>
-<td><strong>WAIT</strong></td>
-<td>Au repos avant de repartir</td>
-</tr>
-<tr>
-<td><strong>BASE?</strong></td>
-<td>Aucune nouvelle de l&#39;unité de base : il reste éteint</td>
-</tr>
-<tr>
-<td><strong>SETUP</strong></td>
-<td>Pas encore configuré</td>
-</tr>
-<tr>
-<td><strong>NEW</strong></td>
-<td>Le boîtier n&#39;a pas encore été accepté à l&#39;unité de base</td>
-</tr>
-<tr>
-<td><strong>SHORT</strong></td>
-<td>Un fil est en court-circuit dans le boîtier. Il réessaie chaque minute. Appelez l&#39;électricien</td>
-</tr>
-<tr>
-<td><strong>F-ON</strong>, <strong>F-OFF</strong></td>
-<td>Quelqu&#39;un l&#39;a forcé en marche ou à l&#39;arrêt</td>
-</tr>
-<tr>
-<td><strong>--</strong></td>
-<td>Une mesure manque</td>
-</tr>
-</tbody></table></div>
-<p>Le voyant du contrôleur est blanc quand tout va bien, jaune quand un circuit est forcé, bleu sans l&#39;unité de base, et rouge clignotant en cas de défaut.</p>
-<h2 id="en-cas-de-problème">En cas de problème</h2>
-<p>Ouvrez le menu et choisissez <strong>Faults</strong>. L&#39;afficheur nomme le défaut et dit quoi faire, en anglais.</p>
-<div class="t"><table>
-<thead>
-<tr>
-<th>Défaut</th>
-<th>Ce que vous pouvez faire</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>On, should be off</strong></td>
-<td>Le LMS ne peut pas éteindre la charge. En cas de panne, coupez son disjoncteur. Appelez l&#39;électricien</td>
-</tr>
-<tr>
-<td><strong>Off, should be on</strong></td>
-<td>Voyez si son disjoncteur s&#39;est déclenché. Sinon, appelez l&#39;électricien</td>
-</tr>
-<tr>
-<td><strong>Contactor let go</strong></td>
-<td>Le plus souvent, une brève baisse de tension. Le circuit revient tout seul</td>
-</tr>
-<tr>
-<td><strong>Over 80% of breaker</strong></td>
-<td>Réduisez la charge sur ce circuit</td>
-</tr>
-<tr>
-<td><strong>No word from base</strong></td>
-<td>Voyez si l&#39;unité de base est alimentée et si le câble sous le boîtier est branché</td>
-</tr>
-<tr>
-<td><strong>24 V is too low</strong></td>
-<td>Appelez l&#39;électricien</td>
-</tr>
-<tr>
-<td><strong>Too hot or too cold</strong></td>
-<td>Mettez le boîtier à l&#39;ombre et laissez l&#39;air circuler. Si le message reste, appelez l&#39;électricien</td>
-</tr>
-<tr>
-<td><strong>Power flows backward</strong>, <strong>Meter not answering</strong>, <strong>Display is missing</strong></td>
-<td>Les circuits fonctionnent encore. Faites vérifier</td>
-</tr>
-<tr>
-<td>Tout autre</td>
-<td>Appelez l&#39;électricien</td>
-</tr>
-</tbody></table></div>
-<p>Si un disjoncteur se déclenche encore après avoir été réarmé, laissez-le coupé et appelez l&#39;électricien.</p>
-<h2 id="la-page-de-lunité-de-base">La page de l&#39;unité de base</h2>
-<p>L&#39;unité de base a une page sur votre réseau domestique, <code>http://lms-base-unit.local</code>. Votre installateur vous donne le nom d&#39;utilisateur et le mot de passe. Elle montre chaque circuit et permet de changer les noms, les priorités, les puissances, la limite en cas de panne et l&#39;heure du test mensuel. Elle peut garder un circuit éteint, mais on ne peut en forcer un en marche qu&#39;au boîtier. La commande des circuits ne dépend pas du réseau : sans réseau, seule la page s&#39;arrête.</p>
-<p>L&#39;unité de base est alimentée par son câble réseau. Laissez le câble branché et le commutateur réseau allumé : sans eux, le LMS fonctionne un certain temps sur une petite batterie, puis éteint tous les circuits. La batterie garde aussi les afficheurs allumés si toute la maison est privée de courant. Elle n&#39;alimente pas vos appareils.</p>
-<h2 id="une-fois-par-mois">Une fois par mois</h2>
-<p>Le LMS se vérifie une fois par mois, à 10 h sauf si vous changez l&#39;heure. Les circuits d&#39;un boîtier s&#39;éteignent pendant environ 30 secondes. Si <strong>Master test overdue</strong> apparaît, ouvrez le menu, choisissez <strong>Set up the box</strong>, puis <strong>Test master switch</strong>.</p>
-</main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>
+</main></div><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close();if(innerWidth<=900)document.querySelector(".side details").open=false</script></html>

@@ -8,6 +8,16 @@
 namespace esphome::lms {
 static const char *const TAG = "lms";
 
+std::string say(const char *t) {
+  char b[2 * 120 + 1];
+  ls::utf8(b, ls::tr(t));
+  return b;
+}
+
+static const char *sep() {
+  return ls::french ? " : " : ": ";
+}
+
 void BaseUnit::setup() {
   mutex_ = xSemaphoreCreateMutex();
   gpio_config_t i = {};
@@ -81,8 +91,8 @@ void BaseUnit::loop() {
     edit_.heard(a.box, a.key, a.ch, a.ok, a.value);
   }
   if (a.fresh) {
-    last_ = "Box " + std::to_string(a.box) + ", setting " + std::to_string(a.key) +
-            (a.ok ? " is " + std::to_string(a.value) : ": refused");
+    last_ = say("Box ") + std::to_string(a.box) + say(", setting ") + std::to_string(a.key) +
+            (a.ok ? say(" is ") + std::to_string(a.value) : say(": refused"));
     ESP_LOGI(TAG, "%s", last_.c_str());
   }
   if (any) {
@@ -136,7 +146,7 @@ void BaseUnit::loop() {
 std::string BaseUnit::describe_(const ls::Event &e) {
   char t[48];
   ls::event_text(e, t, sizeof(t));
-  return !e.box ? t : name(e.box, ls::CH) + (ls::event_has_circuit(e) ? ", " + name(e.box, e.ch) : "") + ": " + t;
+  return !e.box ? say(t) : name(e.box, ls::CH) + (ls::event_has_circuit(e) ? ", " + name(e.box, e.ch) : "") + sep() + say(t);
 }
 
 void BaseUnit::print_history(int days) {
@@ -188,31 +198,31 @@ std::string BaseUnit::record_text_(const uint8_t *b) {
       e += (e.empty() ? "" : "; ") + name(box, ls::CH) + ", " + name(box, at % ls::CH) + k;
     }
   }
-  return e.empty() ? e : t + ("Energy so far: " + e);
+  return e.empty() ? e : t + (say("Energy so far: ") + e);
 }
 
 // ---- the page's settings and history
 void BaseUnit::edit_ask_() {
   Lock l(mutex_);
-  edit_.choose(edit_.box, edit_.circuit, edit_.def().name, base_);
+  edit_.choose(edit_.box, edit_.circuit, ls::tr(edit_.def().name), base_);
 }
 
 std::string BaseUnit::edit_box() {
-  return "Box " + std::to_string(edit_.box);
+  return say("Box ") + std::to_string(edit_.box);
 }
 
 std::string BaseUnit::edit_circuit() {
-  return "Circuit " + std::to_string(edit_.circuit);
+  return say("Circuit ") + std::to_string(edit_.circuit);
 }
 
 std::string BaseUnit::edit_setting() {
-  return edit_.def().name;
+  return say(edit_.def().name);
 }
 
 std::string BaseUnit::edit_value() {
   char t[120];
   edit_.text(t, sizeof(t));
-  return name(edit_.box, ls::CH) + (edit_.of_box ? "" : ", " + name(edit_.box, edit_.circuit)) + ": " + t;
+  return name(edit_.box, ls::CH) + (edit_.of_box ? "" : ", " + name(edit_.box, edit_.circuit)) + sep() + say(t);
 }
 
 void BaseUnit::edit_box(const std::string &s) {
@@ -251,13 +261,13 @@ void BaseUnit::history_open(int days_ago) {
 
 std::string BaseUnit::history_line(int i) {
   if (pages_.busy) {
-    return i ? "" : "Reading...";
+    return i ? "" : say("Reading...");
   }
   if (i >= pages_.n) {
-    return !i ? "Nothing here" : i == pages_.n && pages_.last ? "End of the history" : "";
+    return say(!i ? "Nothing here" : i == pages_.n && pages_.last ? "End of the history" : "");
   }
   const std::string t = record_text_(pages_.line[i].raw + 8);
-  return t.empty() ? "No energy counted yet" : t;
+  return t.empty() ? say("No energy counted yet") : t;
 }
 
 #define BOX base_.box[(b - 1) & 3]
@@ -325,19 +335,21 @@ int BaseUnit::faults(int b) {
 
 std::string BaseUnit::name(int b, int c) {
   GUARD;
-  return BOX.name[c < 0 || c > ls::CH ? ls::CH : c];
+  char t[2 * ls::NAME + 1];
+  ls::utf8(t, BOX.name[c < 0 || c > ls::CH ? ls::CH : c]);
+  return t;
 }
 
 std::string BaseUnit::mode(int b, int c) {
   GUARD;
   const int m = BOX.modes >> (2 * at_(c)) & 3;
-  return m == ls::M_AUTO ? "automatic" : m == ls::M_OFF ? "forced off" : "forced on";
+  return say(m == ls::M_AUTO ? "automatic" : m == ls::M_OFF ? "forced off" : "forced on");
 }
 
 std::string BaseUnit::state(int b) {
   GUARD;
   const auto &u = BOX;
-  return !u.known                       ? (base_.has_waiting ? "a new box waits: add or replace" : "no box")
+  return say(!u.known                   ? (base_.has_waiting ? "a new box waits: add or replace" : "no box")
          : !u.accepted                  ? "new, not accepted"
          : !u.online                    ? "does not answer"
          : u.status & ls::ST_LOCKED     ? "stopped: output, modules or master switch"
@@ -345,7 +357,7 @@ std::string BaseUnit::state(int b) {
          : u.status & ls::ST_TESTING    ? "master switch test"
          : !(u.status & ls::ST_MODULES) ? "wrong number of modules"
          : u.faults                     ? "fault"
-                                        : "ok";
+                                        : "ok");
 }
 
 std::string BaseUnit::last_event() {
@@ -417,7 +429,7 @@ static const char *const LEGS[] = {"not set", "L1", "L2", "L1 and L2"};
 void BaseUnit::set_leg(int b, int c, const std::string &which) {
   GUARD;
   for (uint8_t i = 0; i < 4; i++) {
-    if (which == LEGS[i]) {
+    if (which == say(LEGS[i])) {
       BOX.leg[at_(c)] = i;
       base_.dirty = true;
     }

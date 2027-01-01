@@ -64,6 +64,10 @@ OUT void init(int set_up_) {
   }
 }
 
+OUT void language(int fr) {  // before init
+  first_language = (uint8_t) fr;
+}
+
 OUT void run(int ms) {
   h.run((uint32_t) ms);
 }

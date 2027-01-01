@@ -3,16 +3,17 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#dfe4e8;font:14px/1.4 Helvetica,Arial,sans-serif;color:#1d2429}
 canvas{display:block;touch-action:none}
-#p{position:fixed;left:14px;top:14px;width:290px;max-height:calc(100% - 28px);overflow:auto;background:#fffffff0;border:1px solid #b8c2c9;border-radius:6px;padding:14px}
+#p{position:fixed;left:14px;top:62px;width:290px;max-height:calc(100% - 76px);overflow:auto;background:#fffffff0;border:1px solid #b8c2c9;padding:14px}
 h1{font-size:17px;margin:0 0 10px}h2{font-size:13px;margin:14px 0 6px}
 button{font:inherit;padding:6px 9px;border:1px solid #9aa6ae;border-radius:4px;background:#fff;color:inherit;cursor:pointer;margin:0 3px 5px 0}button[aria-pressed=true]{background:#1d2429;color:#fff;border-color:#1d2429}
 label{display:block;padding:2px 0;cursor:pointer}
 #w button{display:flex;gap:8px;width:100%;text-align:left;border:0;border-radius:3px;padding:4px 6px;margin:0;font-size:13px}#w b{min-width:20px}#w button:hover{background:#e6ebee}#w button[aria-pressed=true]:hover{background:#1d2429}
 #tip{position:fixed;pointer-events:none;background:#1d2429;color:#fff;padding:5px 9px;border-radius:4px;font-size:13px;max-width:300px;display:none}
 .n{color:#55626b;font-size:12px;margin:10px 0 0}
-@media(max-width:700px){#p{width:auto;right:14px;top:auto;bottom:14px;max-height:38%}}
+.bar{position:fixed;inset:0 0 auto;z-index:2}@media(max-width:700px){#p{width:auto;right:14px;top:auto;bottom:14px;max-height:38%}}
 </style></head><body>
-<div id="p"><h1>LMS remote unit</h1><div id="v"></div>
+<!--bar--><style>.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;min-height:48px;padding:0 max(10px,calc(5vw - 14px));background:#17191a;color:#fff;font:15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}.bar a{padding:15px 14px;color:#fff;text-decoration:none}.bar a:first-child{font-weight:700;margin-right:auto}.bar a:hover{text-decoration:underline;text-underline-offset:4px}.bar a[aria-current]{background:#ffc915;color:#17191a;font-weight:600}.bar a:focus-visible{outline:3px solid #ffc915;outline-offset:-3px}@media(max-width:620px){.bar{padding:0}.bar a{padding:12px 11px}.bar a:first-child{margin-right:0}}@media print{.bar{display:none}}</style><nav class="bar"><a href="../index.html">LMS</a><a href="../firmware/simulator.html">Simulator</a><a href="#" aria-current=page>Remote unit in 3D</a><a href="base-3d.html">Base unit in 3D</a><a href="../index.html#documents">Documents</a></nav><!--/bar-->
+<div id="p"><h1>Remote unit in 3D</h1><div id="v"></div>
 <h2>View</h2><div id="c"></div>
 <h2>Show</h2><div id="t"></div>
 <h2>Wires (click one to pick it out)</h2><div id="w"></div>

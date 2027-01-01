@@ -117,8 +117,8 @@ class Ui {
   void draw_text_();
 
   void more_() {  // the bottom line of a page with more pages
-    scr.put(3, 0, "hold: back");
-    scr.right(3, "More");
+    scr.put(3, 0, tr("hold: back"));
+    scr.right(3, tr("More"));
   }
 
   const char *state_word_(Why w) const;

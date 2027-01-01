@@ -400,11 +400,11 @@
 <text x="482" y="1254" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">T2, T3</text>
 <text x="542" y="1254" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">current transformer / transformateur de courant</text>
 <text x="912" y="1206" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">NC</text>
-<text x="972" y="1206" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">opens when K1 is on / contact repos</text>
+<text x="972" y="1206" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">opens when K1 is on / normalement fermé</text>
 <text x="912" y="1230" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">TB</text>
-<text x="972" y="1230" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">neutral terminal / borne du neutre</text>
+<text x="972" y="1230" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">neutral terminal / borne de neutre</text>
 <path d="M912 1251H956" stroke="#1f2933" stroke-width="2.5" stroke-dasharray="9 6"/>
-<text x="972" y="1256" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">only with metering / avec comptage seulement</text>
+<text x="972" y="1256" font-size="14.5" text-anchor="start" fill="#1f2933" font-weight="normal">only with metering / avec mesure seulement</text>
 <rect x="40" y="1280" width="1260" height="80" fill="#fff" stroke="#d98200" stroke-width="3"/>
 <text x="56" y="1304" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">⚠ WARNING / AVERTISSEMENT</text>
 <text x="56" y="1328" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">Turn off the breaker and test for voltage. F1, F2, S1 and the contactor's line side stay live when K1 is off.</text>

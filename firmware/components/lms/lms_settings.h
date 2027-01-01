@@ -1,9 +1,9 @@
 #pragma once
 // Every setting of a remote unit: one table feeds the menus, CAN, the limits and the saved copy.
-#include "lms_util.h"
+#include "lms_words.h"
 
 namespace ls {
-enum Fmt : uint8_t { F_NUM, F_TENTH, F_YESNO, F_SHOW, F_MODE, F_NEVER0, F_ALWAYS0, F_VOLT, F_CYCLE };
+enum Fmt : uint8_t { F_NUM, F_TENTH, F_YESNO, F_SHOW, F_MODE, F_NEVER0, F_ALWAYS0, F_VOLT, F_CYCLE, F_LANG };
 
 struct Def {
   const char *name;
@@ -33,6 +33,7 @@ enum BoxKey : uint8_t {
   K_REPORT,
   K_CYCLE,
   K_CYCLE_S,
+  K_LANG,
   BOX_KEYS
 };
 
@@ -57,6 +58,7 @@ constexpr Def BOX_DEF[BOX_KEYS] = {
     {"Report every", "s", 1, 5, 1, 1, F_NUM},
     {"Also show", "", 0, 3, 1, 0, F_CYCLE},  // what the home screen takes turns with
     {"Turns of", "s", 5, 60, 5, 10, F_NUM},
+    {"Language", "", 0, 1, 1, 0, F_LANG},
 };
 
 enum CircKey : uint8_t { C_MODE, C_CHECKED, C_VOLTS, C_SENSOR, C_BREAKER, C_FORCE, C_REVERSE, C_HAS_V, C_HAS_A, CIRC_KEYS };
@@ -79,23 +81,25 @@ inline Txt show_value(const Def &d, int32_t v) {
   Txt t;
   switch (d.fmt) {
     case F_YESNO:
-      return t.s(v ? "yes" : "no");
+      return t.s(tr(v ? "yes" : "no"));
     case F_SHOW:
-      return t.s(SHOW[v & 3]);
+      return t.s(tr(SHOW[v & 3]));
     case F_CYCLE: {
       static const char *const C[] = {"nothing", "total", "graph", "both"};
-      return t.s(C[v & 3]);
+      return t.s(tr(C[v & 3]));
     }
+    case F_LANG:
+      return v ? t.s("fran").c(icon(FIRST_ACCENT + 5)).s("ais") : t.s("English");
     case F_MODE:
-      return t.s(v == 0 ? "auto" : v == 1 ? "off" : "on");
+      return t.s(tr(v == 0 ? "auto" : v == 1 ? "off" : "on"));
     case F_NEVER0:
       if (!v) {
-        return t.s("none");
+        return t.s(tr("none"));
       }
       break;
     case F_ALWAYS0:
       if (!v) {
-        return t.s("never");
+        return t.s(tr("never"));
       }
       break;
     default:
@@ -103,7 +107,7 @@ inline Txt show_value(const Def &d, int32_t v) {
   }
   t.d(v, d.fmt == F_TENTH);
   if (d.unit[0]) {
-    t.c(' ').s(d.unit);
+    t.c(' ').s(d.unit[0] == 'd' ? tr(d.unit) : d.unit);
   }
   return t;
 }

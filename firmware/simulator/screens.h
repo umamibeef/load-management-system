@@ -27,7 +27,7 @@ struct Txt2 {  // a longer text, for where a screen is found
 
   void press(const char *row, bool last) {  // adds the words beside the button
     int a = 0, e = COLS;
-    while (a < COLS - 1 && ((uint8_t) row[a] >= 0x80 || row[a] == ' ')) {
+    while (a < COLS - 1 && (((uint8_t) row[a] >= 0x80 && accent_at(row[a]) < 0) || row[a] == ' ')) {
       a++;
     }
     const int from = a;
@@ -55,7 +55,7 @@ struct Txt2 {  // a longer text, for where a screen is found
         }
       }
     }
-    if (last && e - a == 4 && row[a] == 'M') {
+    if (last && row[a] == tr("More")[0] && e - a == len(tr("More"))) {
       add(" +", 2);
       return;
     }
@@ -132,7 +132,9 @@ struct Probe {
 };
 
 inline void set_up(House &h, bool in_use) {
-  static const char *const N[] = {"Range", "Dryer", "Water heater", "Car charger"};
+  static const char *const EN[] = {"Range", "Dryer", "Water heater", "Car charger"},
+                           *const FR[] = {"Four", "Sécheuse", "Chauffe-eau", "Borne auto"};
+  const char *const *N = first_language ? FR : EN;
   static const int W[] = {6200, 4800, 3800, 7200};
   for (int i = 0; i < 4; i++) {
     h.c[i].load_w = W[i];
@@ -157,8 +159,11 @@ inline void set_up(House &h, bool in_use) {
 }
 
 inline void many_circuits(House &h, int n) {
-  static const char *const N[] = {"Heat pump", "Air handler", "Hot tub",   "Sauna",    "Pool pump",  "Oven",
-                                  "Freezer",   "Baseboard 1", "Baseboard 2", "Workshop", "Compressor", "Spare"};
+  static const char *const EN[] = {"Heat pump", "Air handler", "Hot tub",   "Sauna",    "Pool pump",  "Oven",
+                                  "Freezer",   "Baseboard 1", "Baseboard 2", "Workshop", "Compressor", "Spare"},
+                           *const FR[] = {"Thermopompe", "Ventilation", "Spa", "Sauna", "Piscine", "Cuisinière",
+                                          "Congélateur", "Plinthe 1", "Plinthe 2", "Atelier", "Compresseur", "Libre"};
+  const char *const *N = first_language ? FR : EN;
   h.box.set[K_CIRCUITS] = h.fitted = n;
   for (int i = 4; i < n; i++) {
     h.box.cset[i][C_CHECKED] = 1;
@@ -220,6 +225,23 @@ struct Screens {
   // Always back to the same address, because the house points into itself
   void load(int i) { bytes(&h, snap[i]); }
 
+  void look([[maybe_unused]] const char *where) {  // draws, and says what does not fit
+#ifdef LMS_TEST
+    const int was = Screen::lost;
+    h.ui.draw();
+    if (Screen::lost > was && told++ < 10) {
+      printf("  does not fit: %s\n", where);
+      for (auto &r : h.ui.scr.c) {
+        printf("    |%s|\n", r);
+      }
+    }
+  }
+  int told = 0;
+#else
+    h.ui.draw();
+  }
+#endif
+
   void add(const Txt2 &name, Group g, int parent) {
     const uint32_t k = Probe::key(h.ui, h.box);
     const int p = Probe::page(h.ui);
@@ -238,7 +260,7 @@ struct Screens {
       full = true;
       return;
     }
-    h.ui.draw();
+    look(name.b);
     Shot &s = shot[n];
     s.scr = h.ui.scr;
     copy(s.name, name.b, 99);
@@ -265,9 +287,10 @@ struct Screens {
     return false;
   }
 
-  bool until(const char *t, int ms) {
+  bool until(const char *en, int ms) {
+    const char *t = tr(en);
     for (; ms > 0; ms -= 50) {
-      h.ui.draw();
+      look(en);
       if (has(h.ui.scr, t)) {
         return true;
       }
@@ -276,9 +299,11 @@ struct Screens {
     return false;
   }
 
-  void tap(const char *t) {
+  void tap(const char *en) { tap_row(tr(en)); }
+
+  void tap_row(const char *t) {
     for (int p = 0; p < 9; p++) {
-      h.ui.draw();
+      look(t);
       for (int r = 0; r < ROWS; r++) {
         Screen one;
         one.clear();
@@ -410,7 +435,7 @@ struct Screens {
     h.menu();
     tap("Set up the box");
     tap("Check wiring");
-    tap("Dryer");
+    tap_row(h.box.name[1]);
     tap("Yes");
     for (int k = 0; k < 2400 && h.box.check != CK_DONE; k++) {
       h.run(50);
@@ -464,7 +489,7 @@ struct Screens {
       case 6:
         h.base.box[0].accepted = false;
         h.run(2500);
-        until("Accept", 9000);
+        until("Accept box at base", 9000);
         add(Txt2("Not accepted yet"), G_HOME, -1);
         break;
       case 7:
@@ -490,7 +515,7 @@ struct Screens {
       case 11:
         h.box.start_test();
         h.run(1500);
-        until("Testing", 9000);
+        until("Testing master sw.", 9000);
         add(Txt2("Master switch test"), G_HOME, -1);
         break;
       case 12:
@@ -586,7 +611,7 @@ struct Screens {
           add(Txt2("Sixteen circuits, the second page"), G_HOME, -1);
           h.c[10].coil_open = true;
           h.run(50000);
-          until("Coil", 100);
+          until("Coil fuse? Breaker?", 9000);
           add(Txt2("Sixteen circuits, one with a fault"), G_HOME, -1);
         }
         break;
@@ -641,7 +666,7 @@ struct Screens {
     }
     h.run(1000);
     if (i == 7) {
-      until("Coil fuse", 9000);
+      until("Coil fuse? Breaker?", 9000);
     }
     char t[40] = "One circuit, ";
     copy(t + 13, N[i], 26);

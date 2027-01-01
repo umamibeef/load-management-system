@@ -64,7 +64,7 @@ def wiring():
     box(60, 18.5, 68, 33); t(64, 25.5, "F1", 17, "middle", **B_); t(64, 26.7, "4 × 1 A", 14, "middle"); term(68, 21); term(68, 31); t(67.4, 21.3, "IN+", 13, "end"); t(67.4, 31.3, "IN−", 13, "end"); [(term(60, y), t(60.6, y+.3, str(i+1), 13)) for i, y in enumerate((20, 22, 24, 26))]
     # G1
     box(76, 12, 90, 40, "#fff3e0", w=2.5); t(83, 24.5, "G1", 18, "middle", **B_); t(83, 25.8, "backup battery", 15, "middle"); t(83, 26.8, "batterie de secours", 14, "middle"); t(83, 29.5, "Set the dial to ∞", 13, "middle", SOFT); t(83, 30.4, "Régler le sélecteur à ∞", 13, "middle", SOFT)
-    p(LOW, (80, 12), (80, 14), (86, 14), (86, 12)); term(80, 12); term(86, 12); t(80, 11.3, "R1", 13, "middle"); t(86, 11.3, "R2", 13, "middle"); t(83, 15.2, "link stays in / garder le pont", 12, "middle", SOFT)
+    p(LOW, (80, 12), (80, 14), (86, 14), (86, 12)); term(80, 12); term(86, 12); t(80, 11.3, "R1", 13, "middle"); t(86, 11.3, "R2", 13, "middle"); t(83, 15.2, "link stays in / laisser le cavalier", 12, "middle", SOFT)
     for y, s in ((14, "+"), (21, "+"), (34, "−")): term(76, y); t(76.6, y+.3, s, 15)
     t(76.6, 19.5, "OUT", 13); t(89.4, 18.5, "IN", 13, "end")
     for y, s in ((20, "+"), (24, "−")): term(90, y); t(89.4, y+.3, s, 15, "end")
@@ -82,14 +82,14 @@ def wiring():
     for i, (n, e, f) in enumerate(PARTS): x = 2.6+i//4*63; t(x, 58.4+i % 4*1.3, n, 15, **B_); t(x+5, 58.4+i % 4*1.3, f"{e} / {f}", 14)
     box(2, 64, 124, 69, "#fff", "#d98200", 3); t(2.8, 65.3, "⚠ WARNING / AVERTISSEMENT", 18, **B_)
     t(2.8, 66.7, "The battery keeps the 24 V on when the network cable is unplugged. To turn everything off: turn the dial of G1 to Service, then unplug the network cable from T1.", 15.5)
-    t(2.8, 68, "La batterie maintient le 24 V quand le câble réseau est débranché. Pour tout couper : tournez le sélecteur de G1 à Service, puis débranchez le câble réseau de T1.", 15.5)
+    t(2.8, 68, "La batterie maintient le 24 V quand le câble réseau est débranché. Pour tout couper : réglez le sélecteur de G1 à Service, puis débranchez le câble réseau de T1.", 15.5)
     return g
 
 def trunk():
     g = Page(120, 65); t, p, box, term = g.text, g.wire, g.box, g.term; Y = (14, 25, 29, 35, 40); C = (RED, GND, GRN, LOW, LOW)
     box(1, 1, 119, 64, w=3); box(1, 1, 119, 5, "#eef2f4", w=3)
-    t(2, 2.7, "ONE TRUNK CABLE, END TO END / UN CÂBLE, D'UN BOUT À L'AUTRE", 26, **B_); t(2, 4.2, "24 V and CAN. Every trunk cable is wired like this / 24 V et CAN. Tous les câbles sont faits ainsi", 17)
-    box(3, 9, 46, 49, "#f7fafd", INK, 2.5); t(3, 8, "Base unit / Unité de base", 18, **B_); box(84, 9, 113, 49, "#f7fafd", INK, 2.5); t(84, 8, "Remote unit / Unité à distance", 18, **B_)
+    t(2, 2.7, "ONE TRUNK CABLE, END TO END / UN CÂBLE, D'UN BOUT À L'AUTRE", 26, **B_); t(2, 4.2, "24 V and CAN. Every trunk cable is wired like this / 24 V et CAN. Tous les câbles ont ce câblage", 17)
+    box(3, 9, 46, 49, "#f7fafd", INK, 2.5); t(3, 8, "Base unit / Unité de base", 18, **B_); box(84, 9, 113, 49, "#f7fafd", INK, 2.5); t(84, 8, "Remote unit / Unité distante", 18, **B_)
     for y, c in zip(Y, C): p(c, (34, y), (44, y)); p(c, (86, y), (92, y)); p(c, (105, y), (111, y))
     # into the blocks
     p(RED, (18, 14), (26, 14)); p(GND, (18, 25), (26, 25)); t(17.5, 14.3, "G1, backup battery: +", 14, "end"); t(17.5, 15.2, "batterie de secours", 13, "end", SOFT); t(17.5, 25.3, "G1, backup battery: −", 14, "end"); t(17.5, 26.2, "batterie de secours", 13, "end", SOFT)
@@ -116,9 +116,9 @@ def trunk():
     box(92, 12, 105, 46, "#fffdf2", w=2.5); t(98.5, 18.5, "LMS-C", 18, "middle", **B_); t(98.5, 19.8, "controller", 14, "middle"); t(98.5, 20.7, "contrôleur", 13, "middle", SOFT); t(98.5, 31.6, "TRUNK plug: two wires", 12, "middle"); t(98.5, 32.4, "in each clamp", 12, "middle"); t(98.5, 33.3, "deux fils par borne", 12, "middle", SOFT)
     for y, s in zip(Y, ("2 24V", "3 GND", "1 SHLD", "4 CANH", "5 CANL")): g.mark(INK, (92, y), (95.5, y), w=1.5); g.mark(INK, (101.5, y), (105, y), w=1.5); term(92, y); term(105, y); t(98.5, y+.3, s, 14, "middle")
     t(98.5, 43, "echo absorber on the board", 13, "middle"); t(98.5, 43.9, "120 Ω + 4.7 nF", 13, "middle"); t(98.5, 44.8, "absorbeur sur la carte", 13, "middle", SOFT)
-    for i, (e, f) in enumerate((("CAN ends at the base unit: two 120 Ω across H and L, one in A1 and one on the terminals. Add no resistor in a remote unit.", "Le CAN se termine à l'unité de base : deux 120 Ω entre H et L, une dans A1 et une sur les bornes. N'ajoutez aucune résistance dans une unité à distance."),
-        ("The shield joins GND at the base unit only. Connect it to pin 1 at both ends of every cable. Keep +24 V and GND on one pair, and CANH and CANL on the other.", "Le blindage est relié au GND à l'unité de base seulement. Reliez-le à la broche 1 aux deux bouts de chaque câble. Gardez le +24 V et le GND sur une paire, CANH et CANL sur l'autre."),
-        ("The next remote unit plugs into OUT, with the same kind of cable. On the last one, close OUT with an M12 cap. Never join wires along a cable, and never form a loop.", "L'unité suivante se branche à SORTIE, avec le même genre de câble. À la dernière, fermez SORTIE avec un capuchon M12. Ne raccordez jamais de fils en chemin et ne formez jamais de boucle."))):
+    for i, (e, f) in enumerate((("CAN ends at the base unit: two 120 Ω across H and L, one in A1 and one on the terminals. Add no resistor in a remote unit.", "Le CAN se termine à l'unité de base : deux 120 Ω entre H et L, une dans A1 et une sur les bornes. N'ajoutez aucune résistance dans une unité distante."),
+        ("The shield joins GND at the base unit only. Connect it to pin 1 at both ends of every cable. Keep +24 V and GND on one pair, and CANH and CANL on the other.", "Le blindage est relié au GND à l'unité de base seulement. Reliez-le à la broche 1 aux deux extrémités de chaque câble. Gardez le +24 V et le GND sur une paire, CANH et CANL sur l'autre."),
+        ("The next remote unit plugs into OUT, with the same kind of cable. On the last one, close OUT with an M12 cap. Never join wires along a cable, and never form a loop.", "L'unité suivante se branche à SORTIE, avec le même type de câble. À la dernière, fermez SORTIE avec un capuchon M12. Ne raccordez jamais de fils le long d'un câble et ne formez jamais de boucle."))):
         y = 52.5+i*3.5; t(3, y, f"{i+1}", 18, **B_); t(5, y-.3, e, 15.5); t(5, y+.8, f, 14, c=SOFT)
     return g
 

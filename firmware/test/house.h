@@ -130,7 +130,16 @@ struct House {
       box.tick(bt);
       if (t - drawn >= 100) {
         drawn = t;
+        [[maybe_unused]] const int was = Screen::lost;
         ui.draw();
+#ifdef LMS_TEST
+        static int told = 0;
+        if (Screen::lost > was && told++ < 5) {
+          for (auto &r : ui.scr.c) {
+            printf("  does not fit: |%s|\n", r);
+          }
+        }
+#endif
       }
       box.in.no_display = door.tick(t, ui.scr, ui.light);
     }

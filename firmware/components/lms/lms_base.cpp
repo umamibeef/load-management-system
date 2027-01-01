@@ -14,13 +14,13 @@ static bool same6(const uint8_t *a, const uint8_t *b) {
 static void fresh(Unit &u, int n) {
   u = Unit();
   for (int c = 0; c < CH; c++) {
-    copy(u.name[c], Txt().s("Circuit ").d(c).b, NAME);
+    copy(u.name[c], Txt().s(tr("Circuit ")).d(c).b, NAME);
     u.priority[c] = (uint8_t) (n * CH + c);
   }
-  copy(u.name[CH], Txt().s("Box ").d(n + 1).b, NAME);
+  copy(u.name[CH], Txt().s(tr("Box ")).d(n + 1).b, NAME);
 }
 
-Base::Base() {
+void Base::defaults() {
   for (int i = 0; i < BOXES; i++) {
     fresh(box[i], i);
   }
@@ -713,16 +713,16 @@ int event_text(const Event &e, char *out, int n) {
                                   "House battery"};
   Txt t;
   if (e.code < FAULTS) {
-    t.s(FAULT_TEXT[e.code].full).s(e.on ? "" : ": over");
+    t.s(tr(FAULT_TEXT[e.code].full)).s(e.on ? "" : tr(": over"));
   } else if (e.code < EV_SHED || e.code > EV_LOW) {
-    t.s("Unknown event ").d(e.code);
+    t.s(tr("Unknown event ")).d(e.code);
   } else {
-    t.s(T[e.code - EV_SHED])
-        .s(e.code == EV_SWITCH ? (e.on ? " on" : " off")
+    t.s(tr(T[e.code - EV_SHED]))
+        .s(tr(e.code == EV_SWITCH ? (e.on ? " on" : " off")
            : e.code == EV_MODE ? (e.on ? ": forced" : ": automatic")
            : e.code == EV_LOW  ? (e.on ? " low: circuits off" : " has charge again")
            : e.code == EV_TEST ? (e.on ? ": passed" : ": FAILED")
-                               : "");
+                               : ""));
   }
   copy(out, t.b, n - 1);
   return len(out);
@@ -734,7 +734,7 @@ int day_text(uint32_t day, char *out, int n) {
     t.c((char) ('0' + v / 10 % 10)).c((char) ('0' + v % 10));
   };
   if (day < 10000) {
-    t.s("day ").d((int32_t) day);
+    t.s(tr("day ")).d((int32_t) day);
   } else {
     uint32_t z = day + 719468, era = z / 146097, d = z % 146097, y = (d - d / 1460 + d / 36524 - d / 146096) / 365,
              k = d - (365 * y + y / 4 - y / 100), m = (5 * k + 2) / 153;
@@ -747,16 +747,18 @@ int day_text(uint32_t day, char *out, int n) {
   return len(out);
 }
 
-bool Editor::find(const char *name, bool &ob, int &k) {
+bool Editor::find(const char *utf, bool &ob, int &k) {
+  char name[NAME + 1];
+  clean_name(name, utf, NAME);
   for (int i = 0; i < BOX_KEYS; i++) {
-    if (same(BOX_DEF[i].name, name)) {
+    if (same(tr(BOX_DEF[i].name), name)) {
       ob = true;
       k = i;
       return true;
     }
   }
   for (int i = 0; i < CIRC_KEYS; i++) {
-    if (same(CIRC_DEF[i].name, name)) {
+    if (same(tr(CIRC_DEF[i].name), name)) {
       ob = false;
       k = i;
       return true;
@@ -765,7 +767,13 @@ bool Editor::find(const char *name, bool &ob, int &k) {
   return false;
 }
 
-bool Editor::parse(const Def &d, const char *s, int32_t &v) {
+bool Editor::parse(const Def &d, const char *utf, int32_t &v) {
+  char clean[NAME + 1];
+  clean_name(clean, utf, NAME);
+  for (char &c : clean) {
+    c = c == ',' || c == '.' ? point : c;  // either one will do
+  }
+  const char *s = clean;
   while (*s == ' ') {
     s++;
   }
@@ -794,7 +802,7 @@ bool Editor::parse(const Def &d, const char *s, int32_t &v) {
       v = x;
       return true;
     }
-    if (d.fmt == F_YESNO || d.fmt == F_SHOW || d.fmt == F_CYCLE || d.fmt == F_MODE) {
+    if (d.fmt == F_YESNO || d.fmt == F_SHOW || d.fmt == F_CYCLE || d.fmt == F_LANG || d.fmt == F_MODE) {
       continue;
     }
     const Txt u = Txt().d(x, d.fmt == F_TENTH);
@@ -848,26 +856,28 @@ int Editor::text(char *out, int n) const {
     out[k] = 0;
   };
   if (refused) {
-    add("Not accepted. ");
+    add(tr("Not accepted. "));
   } else if (sending) {
-    add("Sending. ");
+    add(tr("Sending. "));
   }
-  add(known ? show_value(d, value).b : "waiting for the box");
+  add(known ? show_value(d, value).b : tr("waiting for the box"));
   add("   (");
   if (d.fmt == F_YESNO) {
-    add("yes or no");
+    add(tr("yes or no"));
   } else if (d.fmt == F_SHOW) {
-    add("watts, amps, volts or W then A");
+    add(tr("watts, amps, volts or W then A"));
   } else if (d.fmt == F_CYCLE) {
-    add("nothing, total, graph or both");
+    add(tr("nothing, total, graph or both"));
+  } else if (d.fmt == F_LANG) {
+    add(tr("English or French"));
   } else if (d.fmt == F_MODE) {
-    add("auto or off");
+    add(tr("auto or off"));
   } else {
     add(show_value(d, d.lo).b);
-    add(d.fmt == F_VOLT ? " or " : " to ");
+    add(tr(d.fmt == F_VOLT ? " or " : " to "));
     add(show_value(d, d.hi).b);
     if (d.step > 1 && d.fmt != F_VOLT) {
-      add(", in steps of ");
+      add(tr(", in steps of "));
       add(Txt().d(d.step, d.fmt == F_TENTH).b);
     }
   }

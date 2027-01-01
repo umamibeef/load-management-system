@@ -14,7 +14,7 @@
 <text x="520.0" y="362.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
 <text x="80.0" y="418.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
 <text x="80.0" y="448.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Les contacteurs ne sont pas un dispositif de sectionnement.</text>
-<text x="80.0" y="478.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Ils peuvent se fermer seuls.</text>
+<text x="80.0" y="478.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Ils peuvent se fermer d'eux-mêmes.</text>
 <text x="80.0" y="520.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Test for voltage before touching.</text>
 <text x="80.0" y="550.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Vérifiez l'absence de tension avant de toucher.</text>
 <rect x="50.0" y="638.0" width="760.0" height="534.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
@@ -38,7 +38,7 @@
 <text x="520.0" y="936.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
 <text x="80.0" y="992.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
 <text x="80.0" y="1022.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Les contacteurs ne sont pas un dispositif de sectionnement.</text>
-<text x="80.0" y="1052.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Ils peuvent se fermer seuls.</text>
+<text x="80.0" y="1052.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Ils peuvent se fermer d'eux-mêmes.</text>
 <text x="80.0" y="1094.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Test for voltage before touching.</text>
 <text x="80.0" y="1124.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Vérifiez l'absence de tension avant de toucher.</text>
 <rect x="870.0" y="130.0" width="760.0" height="666.0" fill="#fff" stroke="#212121" stroke-width="3" rx="14"/>
@@ -76,7 +76,7 @@
 <text x="1340.0" y="560.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Load / Charge</text>
 <text x="900.0" y="616.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">The contactors are not a disconnect. They can turn on by themselves.</text>
 <text x="900.0" y="646.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Les contacteurs ne sont pas un dispositif de sectionnement.</text>
-<text x="900.0" y="676.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Ils peuvent se fermer seuls.</text>
+<text x="900.0" y="676.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Ils peuvent se fermer d'eux-mêmes.</text>
 <text x="900.0" y="718.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Test for voltage before touching.</text>
 <text x="900.0" y="748.0" font-size="19" text-anchor="start" font-weight="bold" fill="#212121">Vérifiez l'absence de tension avant de toucher.</text>
 <text x="870.0" y="836.0" font-size="16" text-anchor="start" font-weight="normal" fill="#212121">Nameplate: outside of the box. The evaluator sets the short-circuit rating and adds the approval mark.</text>
@@ -93,10 +93,10 @@
 <text x="900.0" y="1092.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Alimentation</text>
 <text x="1205.0" y="1082.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">____ circuits, 120 V / 240 V AC / c.a., 60 Hz</text>
 <text x="900.0" y="1122.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Largest breaker</text>
-<text x="900.0" y="1142.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Disjoncteur maximal</text>
+<text x="900.0" y="1142.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Calibre maximal du disjoncteur</text>
 <text x="1205.0" y="1132.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">____ A for each circuit / par circuit</text>
 <text x="900.0" y="1172.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Short-circuit rating</text>
-<text x="900.0" y="1192.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Courant de court-circuit nominal</text>
+<text x="900.0" y="1192.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Courant nominal de court-circuit</text>
 <text x="1205.0" y="1182.0" font-size="20" text-anchor="start" font-weight="normal" fill="#212121">______ kA</text>
 <text x="900.0" y="1222.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Control supply</text>
 <text x="900.0" y="1242.0" font-size="18" text-anchor="start" font-weight="bold" fill="#212121">Alimentation de commande</text>

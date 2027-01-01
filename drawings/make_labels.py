@@ -28,11 +28,11 @@ def warn(X, Y, n):  # English and French at the same size and weight. French ter
         y = Y+212+66*i; t(X+30, y, f"{i+1}.", 21, w="bold")
         for x, w, s in ((60, 200, "Panel / Panneau"), (280, 170, "Breaker / Disjoncteur"), (470, 260, "Load / Charge")): box(X+x, y, w, 1.5, "#212121", sw=0); t(X+x, y+20, s, 16)
     y = Y+222+66*n
-    for i, s in enumerate(("The contactors are not a disconnect. They can turn on by themselves.", "Les contacteurs ne sont pas un dispositif de sectionnement.", "Ils peuvent se fermer seuls.", "Test for voltage before touching.", "Vérifiez l'absence de tension avant de toucher.")): t(X+30, y+30*i+(12 if i > 2 else 0), s, 19, w="bold")
+    for i, s in enumerate(("The contactors are not a disconnect. They can turn on by themselves.", "Les contacteurs ne sont pas un dispositif de sectionnement.", "Ils peuvent se fermer d'eux-mêmes.", "Test for voltage before touching.", "Vérifiez l'absence de tension avant de toucher.")): t(X+30, y+30*i+(12 if i > 2 else 0), s, 19, w="bold")
 t(50, 56, "Labels for the box", 32, w="bold"); t(50, 88, "Warning label: outside of the door, one version per box size. Print on outdoor label stock. The blanks are filled in at installation.", 19)
 warn(50, 130, 1); warn(50, 638, 2); warn(870, 130, 4)
 X, Y = 870, 850; t(X, Y-14, "Nameplate: outside of the box. The evaluator sets the short-circuit rating and adds the approval mark.", 16); box(X, Y, 760, 480, "#fff", "#212121", 3, 'rx="14"')
 t(X+30, Y+48, "LMS-R REMOTE UNIT", 28, w="bold"); t(X+30, Y+82, "UNITÉ DISTANTE LMS-R", 28, w="bold")
-for i, (a, f, b) in enumerate((("Maker", "Fabricant", ""), ("Model / serial", "Modèle / n° de série", ""), ("Supply", "Alimentation", "____ circuits, 120 V / 240 V AC / c.a., 60 Hz"), ("Largest breaker", "Disjoncteur maximal", "____ A for each circuit / par circuit"), ("Short-circuit rating", "Courant de court-circuit nominal", "______ kA"), ("Control supply", "Alimentation de commande", "24 V DC / c.c., Class 2 / classe 2"), ("Approval", "Homologation", ""))):
+for i, (a, f, b) in enumerate((("Maker", "Fabricant", ""), ("Model / serial", "Modèle / n° de série", ""), ("Supply", "Alimentation", "____ circuits, 120 V / 240 V AC / c.a., 60 Hz"), ("Largest breaker", "Calibre maximal du disjoncteur", "____ A for each circuit / par circuit"), ("Short-circuit rating", "Courant nominal de court-circuit", "______ kA"), ("Control supply", "Alimentation de commande", "24 V DC / c.c., Class 2 / classe 2"), ("Approval", "Homologation", ""))):
     y = Y+122+50*i; t(X+30, y, a, 18, w="bold"); t(X+30, y+20, f, 18, w="bold"); t(X+335, y+10, b or "_"*35, 20)
 save("labels.svg", 1680, 1360)

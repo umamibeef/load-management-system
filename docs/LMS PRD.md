@@ -434,6 +434,7 @@ A box must have no more modules than circuits, and never more than 16. If one is
 | D11 | Offer to take turns between the circuits, the total in large digits, and the graph. A fault or a press must bring the circuits back, and that press must not switch anything |
 | D12 | Show nothing in place of a reading on a circuit without sensors. `--` is for a reading that is missing. A total must only show when every circuit in the box has both sensors |
 | D13 | With more than four circuits, show three on each page and use the bottom button to turn the page. When nobody touches the buttons, the pages must turn by themselves. While a circuit has a fault, only the pages with faults may take turns |
+| D14 | Show every word in English or French, chosen in the menu. The base unit's page must also come in both languages |
 
 ## Firmware requirements
 
@@ -616,7 +617,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 | X8 | Have a heat calculation for every size, confirmed by measuring a loaded box |
 | X9 | Have a short-circuit rating at least as high as the current available at its panel, marked on the nameplate |
 | X10 | Carry the wiring diagram of each of its circuits inside the door, with every word in English and French |
-| X11 | Come with an [installation guide](Installation%20guide.md) and an [owner's guide](Owner%20guide.md), in English and French |
+| X11 | Come with an installation guide and an owner's guide, each as separate English and French documents: installation in [English](Installation%20guide.md) and [French](Installation%20guide%20FR.md), owner's in [English](Owner%20guide.md) and [French](Owner%20guide%20FR.md) |
 
 ## Safety and certification requirements
 

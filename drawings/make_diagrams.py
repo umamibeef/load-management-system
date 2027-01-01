@@ -10,15 +10,15 @@ WIRE, SIZE, LEGS = "Copper, sized for the breaker|Cuivre, calibre selon le disjo
 
 SHEETS = {
  "120v": dict(en="120 V load", fr="Charge de 120 V", ex="Freezer, sump pump, lights / Congélateur, pompe de puisard, éclairage", v240=0, n=1, load="plain", rows=(
-    ("Breaker", "Disjoncteur", "1-pole, 15 or 20 A|Unipolaire, 15 ou 20 A"), ("Contactor K1", "Contacteur", "ABB DP30C3P-1, 120 V coil|ABB DP30C3P-1, bobine de 120 V"), ("Largest load", "Charge maximale", "The breaker's rating. 80% of it when it runs 3 hours or more|Calibre du disjoncteur. 80 % si elle fonctionne 3 heures ou plus"),
+    ("Breaker", "Disjoncteur", "1-pole, 15 or 20 A|Unipolaire, 15 ou 20 A"), ("Contactor K1", "Contacteur", "ABB DP30C3P-1, 120 V coil|ABB DP30C3P-1, bobine de 120 V"), ("Largest load", "Charge maximale", "The breaker's rating. 80% of it when it runs 3 hours or more|Calibre du disjoncteur. 80 % pour 3 heures ou plus"),
     ("Circuit wire", "Fil du circuit", "Copper: 14 AWG at 15 A, 12 AWG at 20 A|Cuivre : 14 AWG à 15 A, 12 AWG à 20 A"), ("Leg", "Phase", "☐ L1 &#160; &#160; ☐ L2"))),
- "heating": dict(en="240 V heating load", fr="Charge chauffante de 240 V", ex="Water heater, baseboard heaters / Chauffe-eau, plinthes chauffantes", v240=1, n=0, load="heat", rows=(
-    ("Breaker", "Disjoncteur", "2-pole, 15 to 60 A|Bipolaire, 15 à 60 A"), ("Contactor K1", "Contacteur", SIZE), ("Largest load", "Charge maximale", "80% of the breaker's rating when it runs 3 hours or more|80 % du calibre du disjoncteur si elle fonctionne 3 heures ou plus"),
+ "heating": dict(en="240 V heating load", fr="Charge de chauffage de 240 V", ex="Water heater, baseboard heaters / Chauffe-eau, plinthes chauffantes", v240=1, n=0, load="heat", rows=(
+    ("Breaker", "Disjoncteur", "2-pole, 15 to 60 A|Bipolaire, 15 à 60 A"), ("Contactor K1", "Contacteur", SIZE), ("Largest load", "Charge maximale", "80% of the breaker's rating when it runs 3 hours or more|80 % du calibre du disjoncteur pour 3 heures ou plus"),
     ("Circuit wire", "Fil du circuit", WIRE), ("Leg", "Phase", LEGS))),
  "motor": dict(en="240 V motor load", fr="Charge à moteur de 240 V", ex="Heat pump, pump, compressor / Thermopompe, pompe, compresseur", v240=1, n=0, load="motor", rows=(
     ("Breaker", "Disjoncteur", "2-pole, 15 to 60 A, as on the load's nameplate|Bipolaire, 15 à 60 A, selon la plaque signalétique"), ("Contactor K1", "Contacteur", "☐ DP40C3P-2: 40 A running, 240 A starting|40 A en marche, 240 A au démarrage"), ("", "", "☐ DP60C3P-2: 60 A running, 360 A starting|60 A en marche, 360 A au démarrage"),
     ("Circuit wire", "Fil du circuit", "Copper, as on the load's nameplate|Cuivre, selon la plaque signalétique"), ("Leg", "Phase", LEGS))),
- "ev": dict(en="Electric vehicle charging station", fr="Borne de recharge pour véhicules électriques", ex="Wired in, or on a receptacle without neutral / Raccordée, ou sur une prise sans neutre", v240=1, n=0, load="ev", rows=(
+ "ev": dict(en="Electric vehicle charging station", fr="Borne de recharge pour véhicules électriques", ex="Wired in, or on a receptacle without neutral / Raccordement fixe, ou prise sans neutre", v240=1, n=0, load="ev", rows=(
     ("Breaker", "Disjoncteur", "2-pole, up to 60 A|Bipolaire, 60 A au plus"), ("Contactor K1", "Contacteur", SIZE), ("Largest load", "Charge maximale", "80% of the breaker: 48 A on 60 A, 32 A on 40 A|80 % du disjoncteur : 48 A sur 60 A, 32 A sur 40 A"),
     ("Circuit wire", "Fil du circuit", WIRE), ("Leg", "Phase", LEGS))),
  "range": dict(en="240 V range or dryer, with neutral", fr="Cuisinière ou sécheuse de 240 V, avec neutre", ex="Any 240 V load with a neutral / Toute charge de 240 V avec neutre", v240=1, n=1, load="range", rows=(
@@ -83,7 +83,7 @@ def draw(key, d):
     zig = lambda: g.mark(INK, (a, 52), (a+.4, 52), *[(a+.4+(b-a-.8)/12*(i+.5), 52+(.5 if i % 2 else -.5)) for i in range(12)], (b-.4, 52), (b, 52), w=2)  # heating element: a lead at each end, six peaks up and six down
     if d["load"] == "heat": zig(); t(m, 54, "elements / éléments", 14, "middle")
     if d["load"] == "motor": p(INK, (a, 52), (b, 52)); g.coil(m, 52, "M", 24); t(m, 54.4, "motor / moteur", 14, "middle")
-    if d["load"] == "ev": box(a-1, 51, b+1, 53); t(m, 52.3, "charger / borne", 14, "middle"); t(m, 54.4, "to the car", 14, "middle"); t(m, 55.3, "vers l'auto", 14, "middle")
+    if d["load"] == "ev": box(a-1, 51, b+1, 53); t(m, 52.3, "charger / borne", 14, "middle"); t(m, 54.4, "to the car", 14, "middle"); t(m, 55.3, "vers le véhicule", 14, "middle")
     if d["load"] == "plain": box(a-1, 51, b+1, 53); t(13, 52.3, "load / charge", 16, "middle")
     if d["load"] == "range": zig(); p(NEU, (N, 49), (N, 54), (11, 54)); p(RED, (b, 52), (b, 54), (15, 54)); box(11, 53, 15, 55); t(13, 54.3, "120 V", 15, "middle"); dot(b, 52, RED)
     for x in (G, N, L2, L1): x and term(x, 49)
@@ -110,9 +110,9 @@ def draw(key, d):
     for e, f, s in rows: box(67, y, 98, y+2, "#fff", "#aab4ba", 1); t(67.6, y+.9, e, 15, **B_); t(67.6, y+1.7, f, 14, c=SOFT); a, _, b = s.partition("|"); t(77.4, y+(.9 if b else 1.3), a, 14.5); b and t(77.4, y+1.7, b, 14, c=SOFT); y += 2
     # ---- legend and warning
     box(2, 57, 65, 59, "#eef2f4"); t(2.6, 58.3, "PARTS / PIÈCES", 16, **B_)
-    L = [("K1", "contactor / contacteur"), ("K2", "relay, 24 V / relais, Phoenix PLC-RSC-24DC/21"), ("F1, F2" if v240 else "F1", "fuse / fusible"), ("S1", "override switch / commutateur de commande manuelle"), ("T1", "voltage transformer / transformateur de tension"), ("T2, T3" if both else "T2", "current transformer / transformateur de courant"), ("NC", "opens when K1 is on / contact repos")] + ([("TB", "neutral terminal / borne du neutre")] if ntr else [])
+    L = [("K1", "contactor / contacteur"), ("K2", "relay, 24 V / relais, Phoenix PLC-RSC-24DC/21"), ("F1, F2" if v240 else "F1", "fuse / fusible"), ("S1", "override switch / commutateur de commande manuelle"), ("T1", "voltage transformer / transformateur de tension"), ("T2, T3" if both else "T2", "current transformer / transformateur de courant"), ("NC", "opens when K1 is on / normalement fermé")] + ([("TB", "neutral terminal / borne de neutre")] if ntr else [])
     for i, (n, s) in enumerate(L): x = 2.6+i//3*21.5; t(x, 60.3+i % 3*1.2, n, 15, **B_); t(x+3, 60.3+i % 3*1.2, s, 14.5)
-    g.raw(f'<path d="M912 1251H956" stroke="{INK}" stroke-width="2.5" stroke-dasharray="9 6"/>'); t(48.6, 62.8, "only with metering / avec comptage seulement", 14.5)
+    g.raw(f'<path d="M912 1251H956" stroke="{INK}" stroke-width="2.5" stroke-dasharray="9 6"/>'); t(48.6, 62.8, "only with metering / avec mesure seulement", 14.5)
     box(2, 64, 65, 68, "#fff", "#d98200", 3); t(2.8, 65.2, "⚠ WARNING / AVERTISSEMENT", 18, **B_)
     t(2.8, 66.4, f"Turn off the breaker and test for voltage. F1, {'F2, ' if v240 else ''}S1 and the contactor's line side stay live when K1 is off.", 15.5); t(2.8, 67.4, f"Coupez le disjoncteur et vérifiez l'absence de tension. F1, {'F2, ' if v240 else ''}S1 et le côté disjoncteur du contacteur restent sous tension quand K1 est ouvert.", 15.5)
     g.save(f"diagram-{key}.svg")

@@ -531,12 +531,12 @@ TEST(t23, "every setting changes from the menu, keeps to its limits, and is save
   ready(h);
   const char *G[] = {"Display", "Buttons", "Switching", "Warnings", "Network"};
   int seen = 0;
-  static const uint8_t K[5][8] = {{K_SHOW, K_CYCLE, K_CYCLE_S, K_LIGHT, K_HOME, K_SCROLL, K_RGB},
+  static const uint8_t K[5][8] = {{K_LANG, K_SHOW, K_CYCLE, K_CYCLE_S, K_LIGHT, K_HOME, K_SCROLL, K_RGB},
                                   {K_HOLD, K_FORCE_MAX},
                                   {K_PERMIT, K_REST, K_CONTACT, K_TEST_DAYS},
                                   {K_LOW24, K_COLD, K_HOT, K_TEMP_ADJ},
                                   {K_REPORT}};
-  const int N[] = {7, 2, 4, 4, 1};
+  const int N[] = {8, 2, 4, 4, 1};
   for (int g = 0; g < 5; g++) {
     for (int i = 0; i < N[g]; i++) {
       int k = K[g][i];
@@ -555,6 +555,9 @@ TEST(t23, "every setting changes from the menu, keeps to its limits, and is save
         CHECK(h.box.set[k] == want);
         for (int b = 0; b < 4 && !h.ui.home(); b++) {
           h.press(3, 900);
+        }
+        if (k == K_LANG) {
+          h.box.set[k] = 0;
         }
         if (k == K_HOME) {
           h.box.set[k] = 60;
@@ -1020,7 +1023,7 @@ TEST(t43, "the display comes back after a loose plug, however short") {
   }
 }
 
-TEST(t39, "every screen reaches the glass unchanged") {
+static void every_screen() {
   NEW;
   auto sp = std::make_unique<Screens<700>>(h, true);
   auto &s = *sp;
@@ -1050,6 +1053,7 @@ TEST(t39, "every screen reaches the glass unchanged") {
   Screen e;
   e.clear();
   settle(e);
+  int bare = 0;
   for (int i = 0; i < s.n; i++) {
     const Screen &x = s.shot[i].scr;
     settle(x);
@@ -1057,7 +1061,9 @@ TEST(t39, "every screen reaches the glass unchanged") {
     for (int r = 0; r < ROWS; r++) {
       for (int k = 0; k < COLS; k++) {
         const uint8_t v = (uint8_t) x.c[r][k], g = c.at(r, k);
-        if (is_glyph(x.c[r][k])) {
+        if (const int a = accent_at(x.c[r][k]); a >= 0 && g == ACCENT[a].plain) {
+          bare++;  // no place left for this accent
+        } else if (is_glyph(x.c[r][k])) {
           ok &= g < 16;
           for (int y = 0; y < 8; y++) {
             ok &= c.cgram[(g & 7) * 8 + y] == GLYPH[v - 0x80][y];
@@ -1078,7 +1084,8 @@ TEST(t39, "every screen reaches the glass unchanged") {
   if (Screen::lost) {
     printf("  %d letters cut off or written over\n", Screen::lost);
   }
-  printf("      %d screens\n", s.n);
+  printf("      %d screens, %d letters without their accent\n", s.n, bare);
+  CHECK(bare <= (french ? 12 : 0));
   if (getenv("SHOW")) {
     for (int i = 0; i < s.n; i++) {
       printf("--- %s\n", s.shot[i].name);
@@ -1087,6 +1094,22 @@ TEST(t39, "every screen reaches the glass unchanged") {
       }
     }
   }
+}
+
+TEST(t39, "every screen reaches the glass unchanged") {
+  every_screen();
+}
+
+TEST(all_french, "every screen in French: nothing cut off, nothing left in English") {
+  first_language = 1;
+  untranslated[0] = 0;
+  every_screen();
+  CHECK(!untranslated[0]);
+  if (untranslated[0]) {
+    printf("  no French for: %s\n", untranslated);
+  }
+  first_language = 0;
+  speak(false);
 }
 
 TEST(t42, "the master test line keeps its gap after days") {
@@ -1109,24 +1132,34 @@ TEST(t42, "the master test line keeps its gap after days") {
 TEST(t41, "every setting's name and value fit on one line with a gap") {
   auto fits = [](const Def &d) {
     for (int32_t v = d.lo; v <= d.hi; v += d.step) {
-      if (len(d.name) + show_value(d, v).n + 1 > 19) {
+      if (len(tr(d.name)) + show_value(d, v).n + 1 > 19) {
         printf("  %s %s\n", d.name, show_value(d, v).b);
         return false;
       }
     }
     return true;
   };
-  for (auto &d : BOX_DEF) {
-    CHECK(fits(d));
+  for (bool fr : {false, true}) {
+    speak(fr);
+    for (auto &d : BOX_DEF) {
+      CHECK(fits(d));
+    }
+    for (auto &d : CIRC_DEF) {
+      CHECK(fits(d));
+    }
+    for (auto &f : FAULT_TEXT) {
+      CHECK(len(tr(f.brief)) <= (f.ch ? 10 : 11) && len(tr(f.full)) <= (f.ch ? 20 : 19) && len(tr(f.tip)) <= 20);
+    }
   }
-  for (auto &d : CIRC_DEF) {
-    CHECK(fits(d));
-  }
+  speak(false);
 }
 
-TEST(t44, "the base unit's page: every setting can be read and changed by name") {
+static void page_settings(bool fr) {
+  speak(fr);
   NEW;
   ready(h, 1);
+  h.box.set[K_LANG] = fr;
+  h.run(10);
   Editor e;
   auto wait = [&] {
     h.run(100);
@@ -1148,17 +1181,23 @@ TEST(t44, "the base unit's page: every setting can be read and changed by name")
     auto live = [&] {
       return ob ? h.box.set[key] : h.box.cset[2][key];
     };
-    e.choose(1, 2, d.name, h.base);
+    char n[2 * NAME + 1], text[2 * NAME + 1];  // the page sends UTF-8
+    utf8(n, tr(d.name));
+    e.choose(1, 2, n, h.base);
     wait();
     CHECK(e.known && e.value == was && e.of_box == ob && e.key == key);
     for (int32_t v : {d.lo, d.hi, was}) {
-      CHECK(e.set(show_value(d, v).b, h.base));
+      speak(fr);
+      utf8(text, show_value(d, v).b);
+      CHECK(e.set(text, h.base));
       wait();
       CHECK(live() == v && e.value == v && !e.refused && !e.sending);
     }
+    speak(fr);
     CHECK(!e.set("banana", h.base) && e.refused);
     CHECK(!e.set(Txt().d(d.hi + d.step, d.fmt == F_TENTH).b, h.base));
     wait();
+    speak(fr);
     CHECK(live() == was);
     e.text(s, 120);
     CHECK(strlen(s) < 110);
@@ -1166,24 +1205,26 @@ TEST(t44, "the base unit's page: every setting can be read and changed by name")
   int32_t v = 0;
   CHECK(Editor::parse(BOX_DEF[K_LOW24], "19", v) && v == 190);
   CHECK(Editor::parse(BOX_DEF[K_LOW24], " 19.5 v ", v) && v == 195);
-  CHECK(Editor::parse(BOX_DEF[K_CODE], "None", v) && v == 0);
+  CHECK(Editor::parse(BOX_DEF[K_LOW24], "19,5", v) && v == 195);
+  CHECK(Editor::parse(BOX_DEF[K_CODE], fr ? "Aucun" : "None", v) && v == 0);
   CHECK(!Editor::parse(BOX_DEF[K_REST], "33", v));
   CHECK(!Editor::parse(BOX_DEF[K_REST], "", v));
   CHECK(!Editor::parse(BOX_DEF[K_REST], "3", v));
   h.cable = false;
-  e.choose(1, 0, "Rest time", h.base);
+  e.choose(1, 0, tr("Rest time"), h.base);
   wait();
   e.text(s, 120);
-  CHECK(strstr(s, "waiting"));
-  FILE *f = fopen("../base-tools.yaml", "r");
+  CHECK(strstr(s, tr("waiting for the box")));
+  FILE *f = fopen(fr ? "../words-fr.yaml" : "../words-en.yaml", "r");
   CHECK(f);
   if (f) {
     static char y[20000];
     y[fread(y, 1, sizeof(y) - 1, f)] = 0;
     fclose(f);
     auto in = [&](const char *n) {
-      char q[40];
-      snprintf(q, sizeof(q), "\"%s\"", n);
+      char q[50], u[41];
+      utf8(u, tr(n));
+      snprintf(q, sizeof(q), "\"%s\"", u);
       return strstr(y, q) != nullptr;
     };
     for (auto &d : BOX_DEF) {
@@ -1193,6 +1234,12 @@ TEST(t44, "the base unit's page: every setting can be read and changed by name")
       CHECK(in(CIRC_DEF[k].name));
     }
   }
+  speak(false);
+}
+
+TEST(t44, "the base unit's page: every setting can be read and changed by name") {
+  page_settings(false);
+  page_settings(true);
 }
 
 TEST(t45, "the base unit's history pages: newest first, older, newer, and from a day") {
@@ -1456,7 +1503,15 @@ TEST(t40, "names the display cannot draw are made plain") {
              "R\xc3\xa9"
              "chaud \xc3\x89t\xc3\xa9",
              20);
-  CHECK(!strcmp(t, "Rechaud Ete"));
+  CHECK(!strcmp(t, "R\xa4" "chaud \xadt\xa4"));  // the display has our e acute and E acute
+  char again[21];
+  clean_name(again, t, 20);
+  CHECK(!strcmp(t, again));
+  char web[41];
+  utf8(web, t);
+  CHECK(!strcmp(web, "Réchaud Été"));
+  clean_name(t, "Noël Über", 20);
+  CHECK(!strcmp(t, "Noel Uber"));
   clean_name(t,
              "L\xe2\x80\x99"
              "\xc5\x93uf \\ ~",

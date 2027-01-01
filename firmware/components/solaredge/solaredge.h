@@ -33,7 +33,10 @@ class SolarEdge : public Component {
   float watts() const { return seen_ && lms::now_ms() - at_ < 10000 ? (float) link_.inverter.watts : NAN; }
   float charge() const { return std::isnan(watts()) || link_.inverter.charge < 0 ? NAN : (float) link_.inverter.charge; }
 
-  std::string state() const {
+  std::string state() const { return lms::say(state_()); }
+
+ protected:
+  const char *state_() const {
     if (std::isnan(watts())) {
       return link_.connected() ? "Connected, no readings" : "No connection";
     }
@@ -41,7 +44,6 @@ class SolarEdge : public Component {
     return g > 0 ? "Grid on" : !g ? "Grid out" : "Connected, grid not known";
   }
 
- protected:
   lms::BaseUnit *base_ = nullptr;
   ::solaredge::Link link_;
   uint32_t ip_ = 0, seen_ = 0, at_ = 0;

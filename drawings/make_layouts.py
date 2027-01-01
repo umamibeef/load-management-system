@@ -28,7 +28,7 @@ sockets(45)
 # ---- the two connectors
 p.raw('<path d="M20 450H1300" stroke="#c9d1d8" stroke-width="2"/>')
 p.text(1, 24.7, "Two connectors on each box", 20, w="bold"); p.text(1, 25.9, "Deux connecteurs sur chaque boîtier", 15, c=GREY)
-p.box(20, 24, 34, 32, "#eef1f4"); p.text(27, 25.7, "Remote unit", 17, "middle", w="bold"); p.text(27, 26.8, "Unité à distance", 14, "middle", GREY)
+p.box(20, 24, 34, 32, "#eef1f4"); p.text(27, 25.7, "Remote unit", 17, "middle", w="bold"); p.text(27, 26.8, "Unité distante", 14, "middle", GREY)
 p.wire(BLUE, (8, 35), (23, 35), (23, 29), (25, 29), w=6); p.wire(BLUE, (29, 29), (31, 29), (31, 35), (46, 35), w=6)
 p.box(25, 28, 29, 30, "#3f9b4b"); p.text(27, 29.3, "TRUNK", 14, "middle", "#fff", "bold")
 p.term(23, 32, 8); p.term(31, 32, 8); p.text(22.3, 31.3, "IN", 14, "end", w="bold"); p.text(31.7, 31.3, "OUT", 14, w="bold")

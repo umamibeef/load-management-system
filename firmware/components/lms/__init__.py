@@ -10,6 +10,7 @@ from esphome import pins
 
 DEPENDENCIES = ["esp32"]
 CONF_SHED_PIN = "shed_pin"
+LANGUAGE = {cv.Optional("language", default="en"): cv.one_of("en", "fr", lower=True)}
 ns = cg.esphome_ns.namespace("lms")
 RemoteUnit = ns.class_("RemoteUnit", cg.Component, i2c.I2CDevice)
 BaseUnit = ns.class_("BaseUnit", cg.Component)
@@ -21,6 +22,7 @@ CONFIG_SCHEMA = cv.All(
                 {
                     cv.GenerateID(): cv.declare_id(RemoteUnit),
                     cv.Required(CONF_DISPLAY_ID): cv.use_id(PCF8574LCDDisplay),
+                    **LANGUAGE,
                 }
             ).extend(cv.COMPONENT_SCHEMA).extend(i2c.i2c_device_schema(0x74)),
             "base_unit": cv.Schema(
@@ -29,6 +31,7 @@ CONFIG_SCHEMA = cv.All(
                     cv.Required(CONF_TX_PIN): pins.internal_gpio_output_pin_number,
                     cv.Required(CONF_RX_PIN): pins.internal_gpio_input_pin_number,
                     cv.Required(CONF_SHED_PIN): pins.internal_gpio_input_pin_number,
+                    **LANGUAGE,
                 }
             ).extend(cv.COMPONENT_SCHEMA),
         },
@@ -44,6 +47,7 @@ async def to_code(config):
     add_partition("settings", "data", 0x40, 0x100000)
     var = cg.new_Pvariable(config[CONF_ID])
     await cg.register_component(var, config)
+    cg.add(var.set_french(config["language"] == "fr"))
     if config["role"] == "remote_unit":
         cg.add_define("USE_LMS_REMOTE")
         include_builtin_idf_component("esp_adc")

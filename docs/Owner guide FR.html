@@ -1,0 +1,157 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guide du propriétaire</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E"><style>:root{--ink:#17191a;--soft:#4d5458;--line:#d5d8d6;--bg:#fff;--tint:#f4f5f4;--link:#0b5f82;--here:#ffc915;--on:#17191a}@media(prefers-color-scheme:dark){:root{--ink:#e6e8e7;--soft:#a5abae;--line:#3a3f42;--bg:#17191a;--tint:#212425;--link:#6cc3e6}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+.page{display:grid;grid-template-columns:280px minmax(0,1fr)}.side{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px 40px;background:var(--tint);border-right:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.side summary{display:none}.side h4{font-size:12.5px;font-weight:600;color:var(--soft);margin:22px 0 4px;padding:0 10px}.side h4:first-of-type{margin-top:0}.side a{display:block;padding:6px 10px;color:inherit;text-decoration:none}.side a:hover{text-decoration:underline}
+.side .here{background:var(--here);color:var(--on);font-weight:600}.side .in{border-left:2px solid var(--line);margin:4px 0 10px 10px}.side .in a{padding:3px 10px;font-size:13.5px}.side .in .h3{padding-left:22px;color:var(--soft)}
+main{padding:34px clamp(18px,4vw,56px) 90px;max-width:1160px}h1{font-size:clamp(32px,4vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0 0 20px}h2{margin:52px 0 12px;font-size:26px;line-height:1.15;letter-spacing:-.01em}h3{margin:32px 0 8px;font-size:19px;line-height:1.25}h1,h2,h3,h4{scroll-margin-top:16px}main>p,main>ul,main>ol,main>blockquote{max-width:76ch}main>p:has(img){max-width:none}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;margin:-6px 0 24px}blockquote{margin:18px 0;padding:12px 16px;background:var(--tint);border-left:4px solid var(--here)}blockquote p{margin:0}
+.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border-bottom:1px solid var(--line);padding:9px 16px 9px 0;text-align:left;vertical-align:top}th{border-bottom:2px solid var(--ink)}img,svg{max-width:100%;height:auto;background:#fff}img{cursor:zoom-in}li{margin:6px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;font-size:.92em}pre{background:var(--tint);padding:14px 16px;overflow-x:auto;line-height:1.45}pre code{padding:0}
+.lines{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-end;margin:22px 0 26px}figure.line{margin:0;max-width:100%}figure.line svg{display:block;max-width:100%;height:auto;padding:10px}figcaption{font-size:14px;line-height:1.5;margin-top:10px;max-width:640px}figcaption>b{display:block}figcaption span{display:flex;flex-wrap:wrap;gap:0 18px}figcaption i{font-style:normal}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
+@media(max-width:900px){.page{display:block}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 18px}.side summary{display:block;padding:14px 0;font-weight:600;cursor:pointer}.side details[open]{padding-bottom:18px}}@media print{.bar,.side{display:none}.page{display:block}main{max-width:none}img,tr{break-inside:avoid}}</style><!--bar--><style>.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;min-height:48px;padding:0 max(10px,calc(5vw - 14px));background:#17191a;color:#fff;font:15px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}.bar a{padding:15px 14px;color:#fff;text-decoration:none}.bar a:first-child{font-weight:700;margin-right:auto}.bar a:hover{text-decoration:underline;text-underline-offset:4px}.bar a[aria-current]{background:#ffc915;color:#17191a;font-weight:600}.bar a:focus-visible{outline:3px solid #ffc915;outline-offset:-3px}@media(max-width:620px){.bar{padding:0}.bar a{padding:12px 11px}.bar a:first-child{margin-right:0}}@media print{.bar{display:none}}</style><nav class="bar"><a href="../index.html">LMS</a><a href="../firmware/simulator.html">Simulateur</a><a href="../drawings/box-3d.html">Unité distante en 3D</a><a href="../drawings/base-3d.html">Unité de base en 3D</a><a href="../index.html#documents" aria-current=page>Documents</a></nav><!--/bar--><div class="page"><nav class="side"><details open><summary>Documents et sommaire</summary><h4>Guides</h4><a href="Installation%20guide.html" lang="en">Installation guide</a><a href="Installation%20guide%20FR.html">Guide d&#x27;installation</a><a href="Owner%20guide.html" lang="en">Owner guide</a><a class="here" href="#" aria-current="page">Guide du propriétaire</a><div class="in"><a class="h2" href="#à-quoi-sert-le-lms">À quoi sert le LMS</a><a class="h2" href="#les-quatre-boutons">Les quatre boutons</a><a class="h2" href="#pendant-une-panne">Pendant une panne</a><a class="h2" href="#ce-que-montre-lafficheur">Ce que montre l&#39;afficheur</a><a class="h2" href="#en-cas-de-problème">En cas de problème</a><a class="h2" href="#la-page-web-de-lunité-de-base">La page Web de l&#39;unité de base</a><a class="h2" href="#une-fois-par-mois">Une fois par mois</a></div><h4>Conception</h4><a href="LMS%20PRD.html" lang="en">PRD</a><a href="Remote%20unit%20design.html" lang="en">Remote unit design</a><a href="Switching%20module%20design.html" lang="en">Switching module design</a><a href="My%20SolarEdge.html" lang="en">My SolarEdge</a></details></nav><main><h1 id="guide-du-propriétaire">Guide du propriétaire</h1><p class="top"><a href="Owner%20guide.html">English</a><a href="Owner%20guide%20FR.pdf">Version à imprimer (PDF)</a></p>
+
+<blockquote>
+<p><strong>Version préliminaire.</strong> Aucun boîtier n&#39;a encore été construit.</p>
+</blockquote>
+<h2 id="à-quoi-sert-le-lms">À quoi sert le LMS</h2>
+<p>Pendant une panne de courant, votre maison est alimentée par sa batterie et ses panneaux solaires, qui ne peuvent pas tout faire fonctionner en même temps. Le LMS coupe alors les appareils les plus gourmands, comme la thermopompe, le chauffe-eau ou la borne de recharge, puis les remet en marche quand le courant revient. Tout se fait automatiquement.</p>
+<p>Si vous avez fixé une limite de puissance pour les pannes, les appareils que vous avez classés en premier peuvent redémarrer pendant la panne, tant que cette limite n&#39;est pas dépassée.</p>
+<blockquote>
+<p><strong>⚠ AVERTISSEMENT.</strong> Couper un appareil au boîtier ne suffit pas pour y travailler en toute sécurité : coupez aussi son disjoncteur. N&#39;ouvrez pas le boîtier : les pièces à l&#39;intérieur sont à la tension de la maison.</p>
+</blockquote>
+<h2 id="les-quatre-boutons">Les quatre boutons</h2>
+<p>Chaque bouton commande le circuit affiché à côté de lui.</p><div class="lines"><figure class="line"><svg viewBox="-62 -176 3207 3186" style="width:51.8mm"><image href="images/line-display-fr.png" width="2600" height="2948"/><path d="M2860 59L2390 266" stroke="#fff" stroke-width="68.1"/><path d="M2860 59L2390 266" stroke="#17191a" stroke-width="18.6"/><circle cx="2390" cy="266" r="49.5" fill="#17191a" stroke="#fff" stroke-width="15.5"/><rect x="2637" y="-114" width="446" height="347" fill="#fff" stroke="#17191a" stroke-width="21.7"/><text x="2860" y="130" font-size="204.3" font-weight="700" text-anchor="middle" fill="#17191a">1</text><path d="M2860 1651L2390 1342" stroke="#fff" stroke-width="68.1"/><path d="M2860 1651L2390 1342" stroke="#17191a" stroke-width="18.6"/><circle cx="2390" cy="1342" r="49.5" fill="#17191a" stroke="#fff" stroke-width="15.5"/><rect x="2637" y="1478" width="446" height="347" fill="#fff" stroke="#17191a" stroke-width="21.7"/><text x="2860" y="1722" font-size="204.3" font-weight="700" text-anchor="middle" fill="#17191a">4</text></svg><figcaption><b>L'afficheur et ses boutons</b><span><i><b>1</b> Bouton du haut</i><i><b>4</b> Bouton du bas</i></span></figcaption></figure></div>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Pour</th>
+<th>Faites ceci</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Couper un circuit et le garder coupé</td>
+<td>Appuyez sur son bouton. L&#39;afficheur indique <strong>F-ARR</strong></td>
+</tr>
+<tr>
+<td>Le remettre en mode automatique</td>
+<td>Appuyez de nouveau</td>
+</tr>
+<tr>
+<td>Le faire fonctionner tout de suite, même pendant une panne</td>
+<td>Maintenez son bouton enfoncé 3 secondes. L&#39;afficheur indique <strong>F-MAR</strong></td>
+</tr>
+<tr>
+<td>Ouvrir le menu</td>
+<td>Maintenez les boutons du haut et du bas enfoncés ensemble 2 secondes</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Quand l&#39;afficheur est éteint, le premier appui ne fait que l&#39;allumer.</li>
+<li>Après un arrêt, un circuit attend au moins 30 secondes avant de redémarrer.</li>
+<li>Un circuit que vous avez coupé le reste, même après une panne. Un circuit en marche forcée revient en mode automatique quand le boîtier redémarre.</li>
+<li>Si le boîtier compte plus de quatre circuits, le bouton du bas sert à changer de page.</li>
+</ul>
+<h2 id="pendant-une-panne">Pendant une panne</h2>
+<ol>
+<li>Les circuits sont coupés immédiatement.</li>
+<li>Après une minute, ceux qui respectent votre limite redémarrent un à la fois, par ordre de priorité.</li>
+<li>Pour cuisiner, maintenez le bouton de la cuisinière enfoncé 3 secondes. D&#39;autres appareils s&#39;arrêtent pour lui laisser la puissance nécessaire.</li>
+<li>Quand vous avez terminé, appuyez sur le bouton. Les autres appareils redémarrent.</li>
+<li>Une minute après le retour du courant, les derniers circuits redémarrent un à la fois.</li>
+</ol>
+<h2 id="ce-que-montre-lafficheur">Ce que montre l&#39;afficheur</h2>
+<p>Si l&#39;afficheur est en anglais, ouvrez le menu, puis choisissez <strong>Settings</strong>, <strong>Display</strong> et <strong>Language</strong>.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>COUPÉ</strong></td>
+<td>Circuit coupé à cause de la panne</td>
+</tr>
+<tr>
+<td><strong>PAUSE</strong></td>
+<td>Pause avant le redémarrage</td>
+</tr>
+<tr>
+<td><strong>BASE?</strong></td>
+<td>Aucune communication avec l&#39;unité de base : le circuit reste coupé</td>
+</tr>
+<tr>
+<td><strong>CONF.</strong></td>
+<td>Circuit pas encore configuré</td>
+</tr>
+<tr>
+<td><strong>NOUV.</strong></td>
+<td>Boîtier pas encore accepté par l&#39;unité de base</td>
+</tr>
+<tr>
+<td><strong>COURT</strong></td>
+<td>Court-circuit dans le câblage du boîtier. Le LMS réessaie chaque minute. Appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>F-MAR</strong>, <strong>F-ARR</strong></td>
+<td>Marche forcée ou arrêt forcé</td>
+</tr>
+<tr>
+<td><strong>--</strong></td>
+<td>Mesure manquante</td>
+</tr>
+</tbody></table></div>
+<p>Le voyant du contrôleur est blanc quand tout va bien, jaune quand un circuit est en marche forcée ou en arrêt forcé, bleu quand la communication avec l&#39;unité de base est perdue, et rouge clignotant en cas d&#39;anomalie.</p>
+<h2 id="en-cas-de-problème">En cas de problème</h2>
+<p>Ouvrez le menu et choisissez <strong>Anomalies</strong>. L&#39;afficheur nomme le problème et indique quoi faire.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Devrait être coupé</strong></td>
+<td>Le LMS n&#39;arrive pas à couper l&#39;appareil. Pendant une panne, coupez son disjoncteur. Appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>Devrait fonctionner</strong></td>
+<td>Vérifiez si le disjoncteur s&#39;est déclenché. Sinon, appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>Contacteur retombé</strong></td>
+<td>Souvent une brève baisse de tension. Le circuit redémarre de lui-même</td>
+</tr>
+<tr>
+<td><strong>Plus de 80% du disj.</strong></td>
+<td>Faites fonctionner moins d&#39;appareils sur ce circuit</td>
+</tr>
+<tr>
+<td><strong>Base ne répond pas</strong></td>
+<td>Vérifiez que l&#39;unité de base est alimentée et que le câble sous le boîtier est bien branché</td>
+</tr>
+<tr>
+<td><strong>24 V trop faible</strong></td>
+<td>Appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>Trop chaud ou froid</strong></td>
+<td>Mettez le boîtier à l&#39;ombre et laissez l&#39;air circuler autour. Si le message persiste, appelez l&#39;électricien</td>
+</tr>
+<tr>
+<td><strong>Puissance inversée</strong>, <strong>Mesure ne répond pas</strong>, <strong>Afficheur absent</strong></td>
+<td>La commande des circuits fonctionne toujours. Faites vérifier le boîtier</td>
+</tr>
+<tr>
+<td>Tout autre message</td>
+<td>Appelez l&#39;électricien</td>
+</tr>
+</tbody></table></div>
+<p>Si un disjoncteur se déclenche de nouveau après avoir été réenclenché, laissez-le coupé et appelez l&#39;électricien.</p>
+<h2 id="la-page-web-de-lunité-de-base">La page Web de l&#39;unité de base</h2>
+<p>L&#39;unité de base a sa propre page Web, accessible depuis votre réseau domestique à l&#39;adresse <code>http://lms-base-unit.local</code>. Votre installateur vous remet le nom d&#39;utilisateur et le mot de passe. La page montre tous les circuits et permet de modifier les noms, les priorités, les puissances, la limite pour les pannes et l&#39;heure du test mensuel. Elle permet aussi de garder un circuit coupé, mais la marche forcée ne se commande qu&#39;au boîtier. Les circuits n&#39;ont pas besoin de ce réseau : s&#39;il tombe en panne, seule la page cesse de fonctionner.</p>
+<p>L&#39;unité de base est alimentée par son câble réseau. Laissez ce câble branché et le commutateur réseau allumé : sans eux, le LMS fonctionne un certain temps sur une petite batterie, puis coupe tous les circuits. Cette batterie garde aussi les afficheurs allumés si toute la maison est privée de courant. Elle n&#39;alimente pas vos appareils.</p>
+<h2 id="une-fois-par-mois">Une fois par mois</h2>
+<p>Le LMS fait un test automatique une fois par mois, à 10 h, à moins que vous ne changiez l&#39;heure. Les circuits d&#39;un boîtier sont alors coupés pendant environ 30 secondes. Si le message <strong>Test en retard</strong> apparaît, ouvrez le menu, choisissez <strong>Configuration</strong>, puis <strong>Tester int. princ.</strong></p>
+</main></div><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close();if(innerWidth<=900)document.querySelector(".side details").open=false</script></html>
