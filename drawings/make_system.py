@@ -14,7 +14,7 @@ def signal(d, dash=False): o.append(f'<path d="{d}" fill="none" stroke="{BLUE}" 
 def panel(y, out):
     """One state of the house. Power along the top, the signal along the bottom."""
     t = lambda normal, outage: outage if out else normal
-    o.append(f'<g transform="translate(0 {y})">'); text(30, 30, t("Grid on", "Power outage"), 24, "bold"); text(30, 54, t("Everything runs.", "The battery carries the house. The large loads are off."), 15)
+    o.append(f'<g transform="translate(0 {y})">'); text(30, 30, t("Grid on", "Power outage"), 24, "bold"); text(30, 54, t("Everything runs.", "Solar and the battery carry the house. The large loads are off."), 15)
     wire("M150 148H210", not out); wire("M400 148H470", True); wire("M620 148H846", True); wire("M902 148H1050", not out); wire("M545 110V60H1050", True)
     o.append(f'<rect x="770" y="92" width="220" height="222" fill="{TINT}" stroke="{INK}" stroke-width="2"/>'); text(784, 118, "Remote unit", 16, "bold")
     wire("M768 148H846", True); wire("M902 148H992", not out)
@@ -24,7 +24,7 @@ def panel(y, out):
     signal("M880 236V188"); text(784, 258, "Controller and", 14); text(784, 278, "switching modules", 14); text(784, 300, t("hold it closed", "check that it opened"), 14)
     box(30, 110, 120, 76, "Grid", t("On", "Down"), ink=OFF if out else INK, dash=out)
     if out: o.append(f'<path d="M168 136l24 24m0 -24l-24 24" stroke="{INK}" stroke-width="4"/>')
-    box(210, 110, 190, 76, "Inverter", t("Battery on standby", "Runs on the battery"))
+    box(210, 110, 190, 76, "Inverter", t("Converts solar power", "Runs on solar and battery"))
     box(470, 110, 150, 76, "Breaker panel", "Has power")
     box(1050, 30, 210, 60, "Lights, fridge, outlets", "On")
     box(1050, 110, 210, 76, "Range or dryer", t("On", "Off until the grid is back"), ink=OFF if out else INK, dash=out)

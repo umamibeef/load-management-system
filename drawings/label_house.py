@@ -1,13 +1,13 @@
 """Adds the sky, rain and labels to the renders of the house, and lays all five out on one sheet. make_house.sh runs it."""
 import json, random, sys
 D = sys.argv[1]; W, H = 2400, 1860
-# name: title, two lines, how full the load bar is (.7 is the most the inverter can supply), the word beside it, what is on
+# name: title, two lines, how full the load bar is (.7 is the most the inverter can supply), the word beside it, what is on. With the grid on there is no bar: the inverter's limit does not matter
 SCENES = {
-    "grid-on": ("Grid on", "The grid and the solar panels power everything.", "", .12, "Light", ("Heat pump", "Hot water", "Air handler", "Range", "EV chargers")),
+    "grid-on": ("Grid on", "The grid and the solar panels power everything.", "", 0, "", ("Heat pump", "Hot water", "Air handler", "Range", "EV chargers")),
     "without-lms": ("Outage, without the LMS", "Everything runs from the inverter at once.", "It overloads, and the whole house can go dark.", 1, "Overloaded", ()),
     "with-lms": ("Outage, with the LMS", "The LMS turns the large loads off.", "Solar and the battery run the rest of the house.", .36, "Fine", ()),
     "cooking": ("Cooking in an outage", "Hold the range’s button for 3 seconds to turn it on.", "The heat pump and the other large loads stay off.", .6, "Fine", ("Range",)),
-    "grid-back": ("Grid back", "The LMS turns the large loads on again, one at a time.", "Here the range is next, then the EV chargers.", .12, "Light", ("Heat pump", "Hot water", "Air handler"))}
+    "grid-back": ("Grid back", "The LMS turns the large loads on again, one at a time.", "The inverter supplies solar power, and the grid adds the rest.", 0, "", ("Heat pump", "Hot water", "Air handler"))}
 ORDER = {"Hot water": 1, "Heat pump": 2, "Air handler": 2, "Range": 3, "EV chargers": 4}
 #         middle of the label, width of the words
 LABELS = {"Grid": (245, 1090, 100), "Heat pump": (368, 1262, 254), "Hot water": (790, 1562, 238), "Air handler": (1215, 1672, 262), "Range": (1668, 872, 154), "EV chargers": (2090, 846, 302)}
@@ -27,6 +27,8 @@ for n, (title, one, two, load, says, on) in SCENES.items():
 <rect width="{W}" height="{H}" fill="url(#s)"/>{"" if day else f'<path d="{rain}" stroke="#93a7b5" stroke-width="3" stroke-linecap="round" opacity=".5" mask="url(#m)"/>'}<image href="{n}.png" width="{W}" height="{H}"/>{lines}{pills}</svg>''')
 def panel(n):
     title, one, two, load, says, on = SCENES[n]; c = RED if load > .9 else GREEN
-    return f'<figure class="{n}"><h2>{title}</h2><p>{one}<br>{two}&nbsp;</p><img src="{n}.shot.png"><div class="t"><b>Load on the inverter</b><b style="color:{c}">{says}</b></div><div class="bar"><i style="width:{load*100}%;background:{c}"></i><u></u></div><small>the most it can supply</small></figure>'
+    top = f'<figure class="{n}"><h2>{title}</h2><p>{one}<br>{two}&nbsp;</p><img src="{n}.shot.png">'
+    if n.startswith("grid"): return top+"</figure>"
+    return top+f'<div class="t"><b>Load on the inverter</b><b style="color:{c}">{says}</b></div><div class="bar"><i style="width:{load*100}%;background:{c}"></i><u></u></div><small>the most it can supply</small></figure>'
 open(f"{D}/why.html", "w").write('''<meta charset="utf-8"><style>body{margin:0;background:#fff;font:26px/1.35 Helvetica,Arial;color:#17191a;width:2000px;box-sizing:border-box;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:56px 40px}figure{margin:0}h2{margin:0;font-size:38px}p{margin:6px 0 16px}img{width:100%;display:block}.with-lms{grid-column:1/3}
 .t{display:flex;justify-content:space-between;margin:16px 0 8px}.bar{height:26px;background:#e6ebee;position:relative}.bar i{position:absolute;inset:0 auto 0 0}.bar u{position:absolute;left:70%;top:-6px;bottom:-6px;width:4px;background:#17191a}small{display:block;margin-left:70%;transform:translateX(-50%);width:max-content;font-size:23px;padding-top:10px}</style>'''+"".join(map(panel, SCENES)))

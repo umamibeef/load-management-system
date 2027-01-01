@@ -6,7 +6,7 @@ In a power outage, the house runs from solar panels and a battery through an inv
 
 A base unit reads the shed signal. Up to four remote units, each with its own cable, switch up to 16 circuits each. Most boxes need only one or two. Metering is optional: leave the sensors out and a circuit still switches. The controls run on 24 V DC, Class 2, and ordinary contactors switch the household circuits.
 
-![Five cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Cooking in an outage: the range is on, and the other large loads stay off. Grid back: the LMS turns the large loads on again one at a time](docs/images/why.jpg)
+![Five cutaway pictures of a house with solar panels, a battery and an inverter. Grid on: everything runs. Outage without the LMS: the heat pump, hot water tank, EV chargers, induction range and everything else load the inverter at once, it overloads and the house goes dark. Outage with the LMS: those large loads are off, and the bedrooms, living room and kitchen still have power. Cooking in an outage: the range is on, and the other large loads stay off. Grid back: the inverter and the grid power the house together, and the LMS turns the large loads on again one at a time](docs/images/why.jpg)
 
 Nothing has been built yet. Both boards are at REV A, and the firmware has only run on a computer.
 
