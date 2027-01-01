@@ -316,7 +316,7 @@ The base unit is one box with no line voltage inside. PoE can reach 57 V, and ev
 | Trunk sockets | Phoenix 1139805, M12, five positions, A-coded, M20 thread | The wires push into the back, so each runs straight to its terminal. IP67, -40 to +85 C |
 | Box | Bud NBF-32428 with plate NBX-32928, 450 x 350 x 163 mm | The same box as the two-circuit remote unit. Everything sits on one rail: about 401 mm of the plate's 420, with a 5 mm Phoenix CLIPFIX 35-5 clamp, 3022276, at each end |
 
-**How long the battery lasts:** by calculation from Phoenix's figures for the smaller version, about 50 minutes with four full remote units, 42 W, and about 3 hours with one small one. When it is empty, the LMS stops with every circuit off, and starts again when the socket has power.
+**How long the battery lasts:** by calculation from Phoenix's figures for the smaller version, about 50 minutes with four full remote units, 42 W, and about 3 hours with one small one. When it is empty, the LMS stops with every circuit off, and starts again when the network cable has power.
 
 **Setting:** turn the dial of the battery unit to ∞, so that it runs until it is empty. The link between R1 and R2 stays in. To turn everything off, turn the dial to Service, then unplug the network cable from the splitter.
 

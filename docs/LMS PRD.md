@@ -213,7 +213,7 @@ In an outage the inverter may have room for some of the large loads, but not for
 
 ## 24 V supply requirements
 
-The supply has a small battery as backup. In an outage the house can go dark for a while before the inverter takes over. The battery keeps the displays and the history going through that gap. The page also needs the network switch and router to stay on. It cannot keep a large load on, because each contactor takes its power from the circuit it switches.
+The supply has a small battery as backup. In an outage the house can go dark for a while before the inverter takes over. The battery keeps the displays and the history going through that gap. The page also needs the network switch and router to stay on. The battery cannot keep a large load on, because each contactor takes its power from the circuit it switches.
 
 | ID | The supply must | Why |
 | --- | --- | --- |
