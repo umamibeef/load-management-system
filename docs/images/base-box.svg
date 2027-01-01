@@ -9,14 +9,19 @@
 <rect x="120" y="410.0" width="350.0" height="180.0" fill="#e3f2fd" stroke="#1f2933" stroke-width="2"/>
 <text x="295" y="500" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">A1</text>
 <text x="295" y="520" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">controller, 175 x 90</text>
-<text x="620" y="510" font-size="14" text-anchor="middle" fill="#5b6770" font-weight="normal">free rail</text>
+<rect x="470.0" y="410.0" width="220.0" height="180.0" fill="#fff3e0" stroke="#1f2933" stroke-width="2"/>
+<text x="580" y="500" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">G1</text>
+<text x="580" y="520" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">backup battery</text>
+<text x="580" y="540" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">108 x 90</text>
+<rect x="690.0" y="410.0" width="70.0" height="180.0" fill="#bbdefb" stroke="#1f2933" stroke-width="2"/>
+<text x="725" y="506" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">F1</text>
+<rect x="760" y="390.0" width="10.0" height="210.0" fill="#bbdefb" stroke="#1f2933" stroke-width="2"/>
+<text x="766" y="374" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">F2</text>
 <rect x="770.0" y="440" width="70.0" height="120" fill="#eceff1" stroke="#1f2933" stroke-width="2"/>
 <text x="805" y="506" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">X1</text>
 <rect x="840" y="400" width="60" height="210.0" fill="#fffde7" stroke="#1f2933" stroke-width="2"/>
 <text x="870" y="511" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">T1</text>
 <rect x="110.0" y="460" width="10.0" height="90.0" fill="#b0bec5" stroke="#1f2933" stroke-width="2"/>
-<rect x="470.0" y="460" width="10.0" height="90.0" fill="#b0bec5" stroke="#1f2933" stroke-width="2"/>
-<rect x="760" y="460" width="10.0" height="90.0" fill="#b0bec5" stroke="#1f2933" stroke-width="2"/>
 <rect x="900" y="460" width="10.0" height="90.0" fill="#b0bec5" stroke="#1f2933" stroke-width="2"/>
 <rect x="140" y="680" width="740" height="60" fill="#f5f5f5" stroke="#90a4ae" stroke-width="2"/>
 <text x="510" y="716" font-size="14" text-anchor="middle" fill="#5b6770" font-weight="normal">wire duct</text>
@@ -36,20 +41,26 @@
 <text x="860" y="954" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">PoE</text>
 <text x="60" y="1000" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">XS1 to XS4: cables to the remote units. Signal: the shed contact. Ground: to the house ground. PoE: the network cable</text>
 <text x="1080" y="154" font-size="19" text-anchor="start" fill="#1f2933" font-weight="bold">At the network switch</text>
-<text x="1080" y="172" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Switch and router have backup power</text>
+<text x="1080" y="172" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Switch and router stay powered in an outage</text>
 <rect x="1160" y="240" width="440" height="140" fill="#eceff1" stroke="#1f2933" stroke-width="2"/>
 <text x="1380" y="310" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">PoE switch</text>
 <text x="1380" y="330" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">port with 90 W PoE</text>
 <polyline points="1160,310.0 1020,310.0 1020,910.0 880,910.0" fill="none" stroke="#1f2933" stroke-width="3" stroke-linejoin="miter"/>
-<rect x="1080" y="540" width="700" height="230.0" fill="#f7f9fa" stroke="#b0bec5" stroke-width="2"/>
+<rect x="1080" y="540" width="700" height="330.0" fill="#f7f9fa" stroke="#b0bec5" stroke-width="2"/>
 <text x="1100" y="574" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">PARTS</text>
 <text x="1100" y="612" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">T1</text>
 <text x="1190" y="612" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">PoE splitter, TRENDnet TI-SG104, set to 24 V</text>
-<text x="1100" y="644" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">A1</text>
-<text x="1190" y="644" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO</text>
-<text x="1100" y="676" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">X1</text>
-<text x="1190" y="676" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Terminals, Phoenix PT 1,5/S-QUATTRO</text>
-<text x="1100" y="708" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">PoE</text>
-<text x="1190" y="708" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Network cable from a 90 W PoE switch port</text>
-<text x="1100" y="740" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4</text>
-<text x="1190" y="740" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets for the trunk cables</text></svg>
+<text x="1100" y="644" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">G1</text>
+<text x="1190" y="644" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Backup battery, Phoenix STEP-UPS 1081430</text>
+<text x="1100" y="676" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">F1</text>
+<text x="1190" y="676" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Protection of the four cables, Phoenix CBMC E4 2906031</text>
+<text x="1100" y="708" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">F2</text>
+<text x="1190" y="708" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Protection of the controller, Phoenix PTCB E1 1135751</text>
+<text x="1100" y="740" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">A1</text>
+<text x="1190" y="740" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO</text>
+<text x="1100" y="772" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">X1</text>
+<text x="1190" y="772" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Terminals, Phoenix PT 1,5/S-QUATTRO</text>
+<text x="1100" y="804" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">PoE</text>
+<text x="1190" y="804" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Network cable from a 90 W PoE switch port</text>
+<text x="1100" y="836" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4</text>
+<text x="1190" y="836" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets for the trunk cables</text></svg>
