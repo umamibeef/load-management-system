@@ -57,10 +57,10 @@ api:
       then: [{ lambda: "id(base).set_setting(box, circuit, setting, value);" }]
 ota:
   - platform: esphome
-    password: !secret ota_password
+    encryption: {}    # the same key as the api. An update without it is refused
 web_server:
   version: 3
-  auth: { username: !secret web_user, password: !secret web_password }
+  auth: { type: digest, username: !secret web_user, password: !secret web_password }
 time:
   - platform: sntp
     id: clock_time

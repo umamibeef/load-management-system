@@ -447,7 +447,7 @@ One firmware must serve every remote unit, and one the base unit. These rules ad
 | F2 | Keep the switching rules separate from the hardware, so that the same code can be tested on a computer against simulated faults |
 | F3 | Build with an established open-source framework, and use its drivers for the display, I2C, network and updates wherever they exist |
 | F4 | Restart itself if it hangs, and report why it restarted |
-| F5 | Be updated over USB. A remote unit must contain no radio software. The base unit may also be updated over the home network, with a password |
+| F5 | Be updated over USB. A remote unit must contain no radio software. The base unit may also be updated on the home network, through an encrypted connection that needs its secret key |
 | F6 | Keep settings, names and numbers through a power cut at any moment, a cut during saving included, and lose at most an hour of energy counting |
 | F7 | Never erase flash while a circuit is on |
 
