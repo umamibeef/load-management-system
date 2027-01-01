@@ -81,7 +81,7 @@ An output is on only when three things agree: the controller commands it, the AL
 
 ## Connectors and pinouts
 
-J1 follows the M12 receptacle's pin numbers, so its five leads land in order.
+J1 follows the pin numbers of the M12 connectors, so the five leads of each land in order. Each of its clamps holds two wires, one from the cable in and one from the cable out.
 
 | Connector | Type | Pin | Signal |
 | --- | --- | --- | --- |
@@ -156,25 +156,28 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 
 ![One trunk cable from the base unit to a remote unit, with every pin, the two 120 ohm resistors and the shield](images/diagram-trunk.png)
 
-Each cable has 24 V on one twisted pair and CAN on the other. It feeds one remote unit, or goes on to the next one through a tee. The CAN wires of all four sockets meet on the base unit's terminals.
+Each cable has 24 V on one twisted pair and CAN on the other. It feeds one remote unit, and a second cable can go on from there to the next. The CAN wires of all four sockets meet on the base unit's terminals.
 
-![Three ways to run the trunk cables: a star, a chain and a mix, with a tee at each box that passes the cable on](images/cable-layouts.svg)
+![Three ways to run the trunk cables: a star, a chain and a mix, and the two connectors on each box](images/cable-layouts.svg)
 
-A tee passes the cable on. It has one M12 plug and two M12 sockets, wired in parallel, and every cable has a plug at one end and a socket at the other. The cable from the base unit goes into the tee's plug. One of its sockets goes onto the connector under the box, and the other takes the next cable. The box and the controller are the same in every layout, and the other boxes keep running when one is unplugged from its tee.
+Each box has two M12 connectors side by side in its bottom wall, in the low-voltage half. The cable in goes to one, and the next cable leaves from the other. Inside, the wires of both meet in the clamps of the controller's TRUNK plug, pin 1 with pin 1 and so on.
 
 | | |
 | --- | --- |
-| Tee | [Phoenix SAC-5P-M12T/2XM12 VP](https://www.digikey.ca/en/products/detail/phoenix-contact/1541186/2463190), 1541186: five positions, A-coded, 4 A, 30 V, IP65 and IP67, -25 to +90 C |
-| Last box on a cable | No tee |
-| Tee that does not fit under the box | Put it farther back and run a short cable from it to the box. The branch can have any length within the limits |
-| Shield | On pin 1 at an end that goes into the base unit or a tee, so that it carries on. Left off at an end that goes straight into a box |
-| Unused sockets, on a tee or on the base unit | Close them with an M12 cap |
+| Cable in | [Phoenix 1139804](https://www.digikey.ca/en/products/detail/phoenix-contact/1139804/17936979), M12 with pins, five positions, A-coded, M20 thread, 4 A, IP67 |
+| Cable out | [Phoenix 1139805](https://www.digikey.ca/en/products/detail/phoenix-contact/1139805/17937351), its twin with a socket, the same part as on the base unit |
+| Wires inside | 20 AWG (0.5 mm²), stranded. Crimp the two wires for each clamp into one twin ferrule. Phoenix's data sheet for the plug allows two 0.5 mm² wires this way |
+| Cables | A plug at the base unit's end and a socket at the box's end, so no live pins are exposed when a cable is unplugged |
+| Shield | On pin 1 at both ends of every cable. In the box it passes through clamp 1, which connects to nothing on the board |
+| Last box on a cable, and unused sockets on the base unit | Close the open socket with an M12 cap |
 
-Phoenix calls it a parallel distributor. Check on the part that each pin goes to the same pin of both sockets, and that it clears the glands beside it. Nothing is bought yet.
+To take a controller out, pull its TRUNK plug. The wires stay joined in the plug, so the boxes after it keep running. To take a whole box out, plug its two cables into each other.
+
+By calculation, the wires and connectors inside the boxes lose about 0.17 V with four boxes on one cable. Every length in the PRD's tables still leaves 20 V at the last box.
 
 One socket of the base unit gives 1 A, which is 20 W at 20 V, so power limits how many boxes one cable can feed. The PRD has the table of lengths.
 
-R1 (120 ohm) and C32 (4.7 nF) at J1 are the echo absorber that the PRD asks for. `sim/can_star.py` ran 14 layouts with it: up to eight boxes on 100 m each, uneven lengths, and one cable that splits into four. All pass at 50 kbit/s, and up to four boxes settle within about 3 µs. Without the absorbers, 9 of the 14 fail. `sim/can_layouts.py` runs chains, splits, 40 random mixes and cables with a box unplugged. All of them pass, and its results are within 0.33 µs and 0.004 V of ngspice in the 20 runs compared. `sim/can_star.py ways` makes the comparison of topologies in the PRD.
+R1 (120 ohm) and C32 (4.7 nF) at J1 are the echo absorber that the PRD asks for. `sim/can_star.py` ran 14 layouts with it: up to eight boxes on 100 m each, uneven lengths, and one cable that splits into four. All pass at 50 kbit/s, and up to four boxes settle within about 3 µs. Without the absorbers, 9 of the 14 fail. `sim/can_layouts.py` runs chains, 40 random mixes and cables with a box unplugged. All of them pass, and its results are within 0.33 µs and 0.004 V of ngspice in the 20 runs compared. `sim/can_star.py ways` makes the comparison of topologies in the PRD.
 
 At 95 m on 22 AWG and full load, GND at the box sits about 1.4 V above GND at the base unit. The CAN chip reads correctly with the wires up to 30 V away from its own GND, per TI.
 
@@ -823,7 +826,7 @@ Open `drawings/box-3d.html` in a browser to turn the box around, open the door a
 |---|---|
 | The maker's own 3D file | Fuse holders, ground terminal, full-size neutral terminal, end brackets |
 | Built from the maker's dimension drawing | Box and door, contactors, override switch, four-wire neutral terminal, current sensor, voltage sensor, lever connectors, cable glands, DIN rail, controller and module cases |
-| Outline only, details guessed | Relay, feedback contact, M12 socket |
+| Outline only, details guessed | Relay, feedback contact, M12 connectors |
 
 ABB calls its own contactor drawings approximate, and some depths were scaled off the drawings, good to about 1 mm. Steel plate corners, wire paths and the display's position are ours. `drawings/check_fit.py` looks for parts or wires that run into each other in all nine versions, and finds none. `drawings/get_models.sh` downloads the makers' files, which stay out of git because no licence is stated for them.
 
@@ -841,7 +844,7 @@ ABB calls its own contactor drawings approximate, and some depths were scaled of
 
 ![Inside the box with a 120 V circuit](images/box-120v.png)
 
-- **Box:** Bud NBF-32422, 350 x 250 x 150 mm outside and about 326 x 226 x 135 mm inside, with Bud's steel back plate NBX-32924, 324 x 223 mm. It is the outdoor version, UV-stabilized with a clear door, rated -40 to +75 C, NEMA 4X, UL 508. Bud's NBF-322xx boxes are for indoor use only. The next size down, about 280 x 178 mm inside, is too small. The NBF-32424 is the same box 30 mm deeper, if the display needs the room. The ground terminal's metal foot joins the plate through its rail, so put lock washers under that rail's screws and check the joint with a meter. The door hinges along the bottom edge and latches at the top. Everything fixes to the plate, so the only holes in the box are for the cable glands, the M12 socket, and the display and buttons in the door.
+- **Box:** Bud NBF-32422, 350 x 250 x 150 mm outside and about 326 x 226 x 135 mm inside, with Bud's steel back plate NBX-32924, 324 x 223 mm. It is the outdoor version, UV-stabilized with a clear door, rated -40 to +75 C, NEMA 4X, UL 508. Bud's NBF-322xx boxes are for indoor use only. The next size down, about 280 x 178 mm inside, is too small. The NBF-32424 is the same box 30 mm deeper, if the display needs the room. The ground terminal's metal foot joins the plate through its rail, so put lock washers under that rail's screws and check the joint with a meter. The door hinges along the bottom edge and latches at the top. Everything fixes to the plate, so the only holes in the box are for the cable glands, the two M12 connectors, and the display and buttons in the door.
 - **Heat:** about 14 to 28 C warmer inside than outside at 48 A. See [Heat](#heat).
 - **Fits in line with the existing cable:** the installer cuts the cable once, where the box should go, and mounts the box over the cut. The breaker side enters through the top wall, straight above the contactor, and the load side leaves through the bottom wall, straight below it. No cable is added and no junction box is needed. With the cable running straight, about 226 mm of it crosses the inside of the box. L1 needs up to 220 mm of that, L2 155 mm, ground up to 201 mm and a neutral up to 194 mm, so trim each wire to its own length. L1 in the 120 V box has only about 5 mm to spare. `drawings/make_box.py` checks these lengths. The box's wall and glands take up cable outside that 226 mm, and are not counted.
 - **Top entry:** outdoors, the top gland must be rated for the same weather as the box, because rain runs down the cable onto it.
@@ -856,7 +859,7 @@ ABB calls its own contactor drawings approximate, and some depths were scaled of
 - **Rail parts:** Edison EHCC2DU fuse holder (EHCC1DU for 120 V), ABB E211-16-10 override switch, Konnect-It KN-G4 ground terminal and KN-EB3 end brackets. The KN-G4 takes one 12 to 4 AWG wire on each side: supply on top, load below.
 - **Contactor tabs:** the full-size wire enters its lug between two push-on tabs, with under 1 mm to spare on each side for a 6 AWG wire. Try the insulated push-on connectors on a real contactor before ordering a quantity.
 - **Voltage sensor:** 57 x 46 x 37 mm and about 490 g, flat on the plate, held by two #8-32 screws from behind into its own threaded holes.
-- **Controller and switching module:** one below the other on the upright rail, joined through the rail. The sensor wires go into the module's left end, and the relay and feedback wires into its right end. The trunk cable runs from the M12 socket in the bottom wall to the TRUNK plug. The button and display cables go to the door, on the hinge side, with a loop so that it can open.
+- **Controller and switching module:** one below the other on the upright rail, joined through the rail. The sensor wires go into the module's left end, and the relay and feedback wires into its right end. The trunk wires run from the two M12 connectors in the bottom wall to the TRUNK plug. The button and display cables go to the door, on the hinge side, with a loop so that it can open.
 - **Range or dryer circuit:** the same as the 240 V box, plus a neutral terminal and a second current sensor on L2, facing the other way. The neutral is never switched. Its terminal is a Konnect-It KN-T4, 12 to 4 AWG, one wire on each side. The two sensors' leads join in two 3-way lever connectors on the back plate, one for + and one for -, and a single pair goes on to the switching module. They are WAGO 221-413, 18.8 x 18.6 mm. The switching module design explains how the two sensors work together.
 - **120 V circuit:** the same box, with the DP30C3P-1 (60 x 92 mm), one fuse instead of two, and a neutral terminal beside the ground terminal. Only the pole next to the partition is used. The neutral is cut with the rest of the cable, joined again at its terminal, and never switched. That terminal also feeds the coil and the voltage sensor, so it is a four-wire block, Konnect-It KN-P4-2-2, 28 to 10 AWG and 30 A. Its wires push in from the front.
 - **Not confirmed:** the shapes of the CADP40-11 feedback contact and the relay are approximate. The Konnect-It terminals are UL Recognized, with no CSA file listed, so the evaluator has to accept them. Follow the markings on the parts. A UL or CSA mark for the override switch is not checked.
@@ -1067,7 +1070,7 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [x] **RS-485 footprint:** Left out.
 - [x] **Input clearance:** The 5 mm rule applies between the feedback wire and other circuits on the module. The exceptions are listed under safety and certification.
 - [x] **Mounting:** Phoenix Contact BC cases on one upright DIN rail, joined by the HBUS connector in the rail.
-- [x] **Daisy-chaining the boxes on CAN:** Yes, through a tee at each box, or a cable to each box, or a mix. Power limits how many boxes one cable can feed.
+- [x] **Daisy-chaining the boxes on CAN:** Yes, in and out of each box through two connectors, or a cable to each box, or a mix. Power limits how many boxes one cable can feed.
 - [x] **Backup for the 24 V:** A small battery unit in the base unit's box. It keeps the displays, the page and the history going while the house is dark.
 - [x] **Supply of the base unit:** PoE. One network cable brings power and data, and no line voltage enters the box.
 - [ ] **Minimum cost of the case parts:** Phoenix sells most of them in packs of 10 or 50. Check the smallest quantity.
@@ -1088,6 +1091,6 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [TI-SG104 page, TRENDnet](https://www.trendnet.com/products/industrial-poe-splitter/TI-SG104)
 - [STEP-UPS 46WH data sheet, Phoenix Contact](https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1081430.pdf)
 - [CBMC E4 product page, DigiKey](https://www.digikey.ca/en/products/detail/phoenix-contact/2906031/7558644)
-- [DeviceNet M12 receptacle data sheet, Lumberg](https://www.mouser.com/datasheet/2/46/DN0936DMC151-1314797.pdf)
+- [MC 1,5/5-ST-3,81 plug data sheet, Phoenix Contact, on Octopart](https://datasheet.octopart.com/1803604-Phoenix-Contact-datasheet-23713069.pdf)
 
 The data sheets for the parts in the “Checked” column, the display and the ABB catalogue were checked directly, except where a row says otherwise. The rest were read as search results and product-page extracts.

@@ -229,16 +229,26 @@
 <rect x="2269.8" y="448.9" width="11.9" height="11.9" rx="2" fill="#c3cbd0" stroke="#4c565b" stroke-width="1.4"/>
 <line x1="2271.5" x2="2279.9" y1="454.8" y2="454.8" stroke="#4c565b" stroke-width="2"/>
 <rect x="2247.8" y="449.1" width="15.8" height="11.4" rx="2" fill="#16351b" stroke="#16351b" stroke-width="1.4"/>
-<polyline points="2201.5,494.4 2201.5,490.0 2226.0,481.2 2226.0,387.7 2255.7,387.7" fill="none" stroke="#fff" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2201.5,494.4 2201.5,490.0 2226.0,481.2 2226.0,387.7 2255.7,387.7" fill="none" stroke="#9aa5ab" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2203.9,494.4 2203.9,490.0 2229.3,478.6 2229.3,404.5 2255.7,404.5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2203.9,494.4 2203.9,490.0 2229.3,478.6 2229.3,404.5 2255.7,404.5" fill="none" stroke="#d32f2f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2206.3,494.4 2206.3,490.0 2232.6,475.9 2232.6,421.3 2255.7,421.3" fill="none" stroke="#fff" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2206.3,494.4 2206.3,490.0 2232.6,475.9 2232.6,421.3 2255.7,421.3" fill="none" stroke="#111111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2208.7,494.4 2208.7,490.0 2235.9,473.3 2235.9,438.0 2255.7,438.0" fill="none" stroke="#222" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2208.7,494.4 2208.7,490.0 2235.9,473.3 2235.9,438.0 2255.7,438.0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2211.2,494.4 2211.2,490.0 2239.2,470.6 2239.2,454.8 2255.7,454.8" fill="none" stroke="#fff" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="2211.2,494.4 2211.2,490.0 2239.2,470.6 2239.2,454.8 2255.7,454.8" fill="none" stroke="#1976d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2199.7,494.4 2199.7,490.0 2208.4,479.4 2208.4,383.6 2255.7,383.6" fill="none" stroke="#fff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2199.7,494.4 2199.7,490.0 2208.4,479.4 2208.4,383.6 2255.7,383.6" fill="none" stroke="#9aa5ab" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2201.7,494.4 2201.7,490.0 2215.0,477.7 2215.0,400.3 2255.7,400.3" fill="none" stroke="#fff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2201.7,494.4 2201.7,490.0 2215.0,477.7 2215.0,400.3 2255.7,400.3" fill="none" stroke="#d32f2f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2203.7,494.4 2203.7,490.0 2221.6,475.9 2221.6,417.1 2255.7,417.1" fill="none" stroke="#fff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2203.7,494.4 2203.7,490.0 2221.6,475.9 2221.6,417.1 2255.7,417.1" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2205.7,494.4 2205.7,490.0 2228.2,474.2 2228.2,433.9 2255.7,433.9" fill="none" stroke="#222" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2205.7,494.4 2205.7,490.0 2228.2,474.2 2228.2,433.9 2255.7,433.9" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2207.6,494.4 2207.6,490.0 2234.8,472.4 2234.8,450.6 2255.7,450.6" fill="none" stroke="#fff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2207.6,494.4 2207.6,490.0 2234.8,472.4 2234.8,450.6 2255.7,450.6" fill="none" stroke="#1976d2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2210.3,494.4 2210.3,490.0 2211.5,479.4 2211.5,391.9 2255.7,391.9" fill="none" stroke="#fff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2210.3,494.4 2210.3,490.0 2211.5,479.4 2211.5,391.9 2255.7,391.9" fill="none" stroke="#9aa5ab" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2212.3,494.4 2212.3,490.0 2218.1,477.7 2218.1,408.7 2255.7,408.7" fill="none" stroke="#fff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2212.3,494.4 2212.3,490.0 2218.1,477.7 2218.1,408.7 2255.7,408.7" fill="none" stroke="#d32f2f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2214.2,494.4 2214.2,490.0 2224.7,475.9 2224.7,425.4 2255.7,425.4" fill="none" stroke="#fff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2214.2,494.4 2214.2,490.0 2224.7,475.9 2224.7,425.4 2255.7,425.4" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2216.2,494.4 2216.2,490.0 2231.3,474.2 2231.3,442.2 2255.7,442.2" fill="none" stroke="#222" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2216.2,494.4 2216.2,490.0 2231.3,474.2 2231.3,442.2 2255.7,442.2" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2218.2,494.4 2218.2,490.0 2237.9,472.4 2237.9,459.0 2255.7,459.0" fill="none" stroke="#fff" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2218.2,494.4 2218.2,490.0 2237.9,472.4 2237.9,459.0 2255.7,459.0" fill="none" stroke="#1976d2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="2596.6" y="432.0" width="23.3" height="55.9" rx="2" fill="#eceae0" stroke="#8b887a" stroke-width="1.4"/>
 <rect x="2604.5" y="434.0" width="7.0" height="7.0" rx="2" fill="#3b3a34" stroke="#3b3a34" stroke-width="1.4"/>
 <polyline points="2608.0,437.5 2649.7,437.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -474,7 +484,8 @@
 <path d="M1672.6 1103.4L1672.6 1226.6" stroke="#ffffff" stroke-width="3"/>
 <path d="M1663.4 1103.4L1663.4 1226.6" stroke="#fff" stroke-width="5.5"/>
 <path d="M1663.4 1103.4L1663.4 1226.6" stroke="#8d3b00" stroke-width="3"/>
-<polyline points="2248.6,2342.0 2248.6,1090.2 2206.3,1055.0 2206.3,494.4" fill="none" stroke="#fff" stroke-width="10.5" stroke-linejoin="round"/><polyline points="2248.6,2342.0 2248.6,1090.2 2206.3,1055.0 2206.3,494.4" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2266.2,2342.0 2266.2,1266.2 2203.7,1266.2 2203.7,494.4" fill="none" stroke="#fff" stroke-width="9.5" stroke-linejoin="round"/><polyline points="2266.2,2342.0 2266.2,1266.2 2203.7,1266.2 2203.7,494.4" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="2424.6,2342.0 2424.6,1244.2 2214.2,1244.2 2214.2,494.4" fill="none" stroke="#fff" stroke-width="9.5" stroke-linejoin="round"/><polyline points="2424.6,2342.0 2424.6,1244.2 2214.2,1244.2 2214.2,494.4" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="413.1" cy="1805.2" r="8" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M409.1 1805.2h8M413.1 1801.2v8" stroke="#ef6c00" stroke-width="2.5"/>
 <circle cx="932.3" cy="1805.2" r="8" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M928.3 1805.2h8M932.3 1801.2v8" stroke="#ef6c00" stroke-width="2.5"/>
 <circle cx="1451.5" cy="1805.2" r="8" fill="#fff" stroke="#ef6c00" stroke-width="3"/><path d="M1447.5 1805.2h8M1451.5 1801.2v8" stroke="#ef6c00" stroke-width="2.5"/>
@@ -655,8 +666,10 @@
 <text x="1892.6" y="1086.4" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">12</text>
 <circle cx="2236.0" cy="980.2" r="11" fill="#fff" stroke="#00897b" stroke-width="3"/>
 <text x="2236.0" y="985.2" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">12</text>
-<circle cx="2206.3" cy="879.0" r="11" fill="#fff" stroke="#111" stroke-width="3"/>
-<text x="2206.3" y="884.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">13</text>
+<circle cx="2266.2" cy="2280.4" r="11" fill="#fff" stroke="#111" stroke-width="3"/>
+<text x="2266.2" y="2285.4" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">13</text>
+<circle cx="2424.6" cy="2280.4" r="11" fill="#fff" stroke="#111" stroke-width="3"/>
+<text x="2424.6" y="2285.4" font-size="13" text-anchor="middle" font-weight="bold" fill="#222">13</text>
 <rect x="434.0" y="144.2" width="105.6" height="30.8" fill="#9e9e9e" stroke="#333" stroke-width="1.6" />
 <rect x="434.0" y="2342.0" width="105.6" height="30.8" fill="#9e9e9e" stroke="#333" stroke-width="1.6" />
 <rect x="456.0" y="120.19999999999999" width="61.60000000000001" height="24" fill="#eceff1" stroke="#555"/>
@@ -689,7 +702,10 @@
 <text x="1982.8" y="166.0" font-size="14" text-anchor="end" font-weight="normal" fill="#222">from the breaker</text>
 <text x="1982.8" y="2362.0" font-size="15" text-anchor="end" font-weight="bold" fill="#222">120 V circuit 3</text>
 <text x="1982.8" y="2381.0" font-size="14" text-anchor="end" font-weight="normal" fill="#222">to the load</text>
-<text x="2319.0" y="2366.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#222">cable from the base unit (M12)</text>
+<rect x="2222.2" y="2347.0" width="88.0" height="17.6" fill="#9aa5ab" stroke="#333" stroke-width="2"/><rect x="2239.8" y="2364.6" width="52.8" height="22.0" fill="#cfd8dc" stroke="#333" stroke-width="2"/>
+<text x="2266.2" y="2405.6" font-size="15" text-anchor="middle" fill="#222">cable in (M12)</text>
+<rect x="2380.6" y="2347.0" width="88.0" height="17.6" fill="#9aa5ab" stroke="#333" stroke-width="2"/><rect x="2398.2" y="2364.6" width="52.8" height="22.0" fill="#cfd8dc" stroke="#333" stroke-width="2"/>
+<text x="2424.6" y="2405.6" font-size="15" text-anchor="middle" fill="#222">cable out (M12)</text>
 <text x="2436.0" y="166.0" font-size="18" text-anchor="middle" font-weight="bold" fill="#388e3c">LOW-VOLTAGE SIDE</text>
 <text x="60.0" y="2432.0" font-size="22" text-anchor="start" font-weight="bold" fill="#222">Wires</text>
 <text x="170.0" y="2432.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">5 to 8 are 14 AWG. 9 and 10 need 600 V insulation, because they start beside mains.</text>
@@ -718,7 +734,7 @@
 <text x="1310.0" y="2582.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">12</text>
 <text x="1344.0" y="2582.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Current sensors: to CURRENT on the module</text>
 <text x="1310.0" y="2611.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">13</text>
-<text x="1344.0" y="2611.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Trunk cable to the controller's TRUNK plug: shield, 24 V, GND, CANH, CANL</text>
+<text x="1344.0" y="2611.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Trunk cables, in and out, to the controller's TRUNK plug: two wires in each clamp, 1 to 1, 2 to 2 and so on</text>
 <text x="1310.0" y="2640.0" font-size="17" text-anchor="start" font-weight="bold" fill="#222">14</text>
 <text x="1344.0" y="2640.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">Button and display cables, from their plugs to the door</text>
 <text x="60.0" y="2692.0" font-size="17" text-anchor="start" font-weight="normal" fill="#222">The wiring duct has a lid. Only low-voltage wires go inside it, and mains wires cross over the lid. Never join the neutrals: each goes back to its own breaker's cable.</text></svg>

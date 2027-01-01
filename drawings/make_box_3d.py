@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 def shapes():
     if not os.path.isfile("part-models.json"): sys.exit("part-models.json is missing. Run get_models.sh, then make_models.py with FreeCAD")
-    base = "wave ups cbmc ptcb quad4 quadend fbs2 fbs4 clip split rj45 m12b m12plug gland20 duct ductlid tie tie1 stud plate rail screw resistor".split()   # only in base-3d.html
+    base = "wave ups cbmc ptcb quad4 quadend fbs2 fbs4 clip split rj45 m12 gland20 duct ductlid tie tie1 stud plate rail screw resistor".split()   # only in base-3d.html
     return {k: v for k, v in json.load(open("part-models.json")).items() if k not in base}
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 

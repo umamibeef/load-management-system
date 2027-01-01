@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""CAN with the boxes wired in any layout: a star, a chain through tees, or a mix. Run: python3 can_layouts.py   (about 20 s. "check" compares the method with ngspice)
+"""CAN with the boxes wired in any layout: a star, a chain through the boxes, or a mix. Run: python3 can_layouts.py   (about 20 s. "check" compares the method with ngspice)
 Same circuit and assumptions as can_star.py, but every box has its echo absorber wherever it sits, not only at the end of a cable. A cable is a pure delay (Bergeron's method), which is exact when it has no loss."""
 import random, sys
 from concurrent.futures import ProcessPoolExecutor
 DT, Z, T, BITS = 2.5e-9, 120, 40e-6, (20, 50, 125, 250)
 def settle(cables, talker, boxes):
-    """cables: (from node, to node, whole metres). Node 0 is the base unit. boxes: nodes with a box plugged in. Any other node is a split or a bare cable end.
+    """cables: (from node, to node, whole metres). Node 0 is the base unit. boxes: nodes with a box plugged in. Any other node is a bare cable end, or a box with its controller out.
     Returns the time in us until every unit reads each edge right, and the lowest dominant level"""
     n = max(max(c[:2]) for c in cables)+1; units = [0, *boxes]
     lines = [(a, b, [0.]*round(l*5e-9/DT), [0.]*round(l*5e-9/DT)) for a, b, l in cables]   # the waves on their way from a to b, and from b to a
@@ -39,18 +39,16 @@ chain = lambda *L: [(i, i+1, l) for i, l in enumerate(L)]
 star = lambda *L: [(0, i+1, l) for i, l in enumerate(L)]
 B = (1, 2, 3, 4)
 LAYOUTS = [("Star, 100 m each", star(100, 100, 100, 100), B), ("Chain, 25 m between boxes", chain(25, 25, 25, 25), B), ("Chain of four close together, 97 m away", chain(97, 1, 1, 1), B),
-    ("Two chains of two, 50 m and 50 m", [(0, 1, 50), (1, 2, 50), (0, 3, 50), (3, 4, 50)], B), ("Chain of three and one alone, all 100 m out", [(0, 1, 40), (1, 2, 30), (2, 3, 30), (0, 4, 100)], B),
-    ("One cable that splits into four, 50 m and 50 m", [(0, 5, 50)]+[(5, i, 50) for i in B], B), ("Tees with 30 m branches, 20 m apart", [(0, 5, 20), (5, 6, 20), (6, 7, 20), (5, 1, 30), (6, 2, 30), (7, 3, 30), (7, 4, 30)], B)]
+    ("Two chains of two, 50 m and 50 m", [(0, 1, 50), (1, 2, 50), (0, 3, 50), (3, 4, 50)], B), ("Chain of three and one alone, all 100 m out", [(0, 1, 40), (1, 2, 30), (2, 3, 30), (0, 4, 100)], B)]
 BARE = [("Star, 100 m each, one box unplugged", star(100, 100, 100, 100), (1, 2, 3)), ("Star, 100 m each, three boxes unplugged", star(100, 100, 100, 100), (1,)), ("Two boxes on 100 m, one unplugged", star(100, 100), (1,)),
-    ("Two boxes on 30 m, one unplugged", star(30, 30), (1,)), ("Chain, 25 m between boxes, the last one unplugged", chain(25, 25, 25, 25), (1, 2, 3)), ("Chain, 25 m between boxes, one in the middle unplugged at its tee", chain(25, 25, 25, 25), (1, 3, 4))]
+    ("Two boxes on 30 m, one unplugged", star(30, 30), (1,)), ("Chain, 25 m between boxes, the last one unplugged", chain(25, 25, 25, 25), (1, 2, 3)), ("Chain, 25 m between boxes, one in the middle with its controller out", chain(25, 25, 25, 25), (1, 3, 4))]
 def mixes(count):
-    """Any layout of two to four boxes, with splits on the way, and no box more than 100 m of cable from the base unit"""
+    """Any layout of two to four boxes, up to four cables from the base unit and one out of each box, and no box more than 100 m of cable from the base unit"""
     random.seed(7); out = []
     while len(out) < count:
-        nb = random.randint(2, 4); d = {0: 0}; c = []; order = list(range(1, nb+random.choice((0, 0, 1, 2))+1)); nodes = len(order)
-        box = random.sample(order, nb)
-        for i in order: p = random.choice([x for x in d if d[x] < 100]); l = random.choice((1, random.randint(1, 100-d[p]), 100-d[p])); d[i] = d[p]+l; c.append((p, i, l))
-        if all(i in box or any(a == i for a, *_ in c) for i in order): out.append((f"Mix {len(out)+1}", c, tuple(sorted(box))))
+        nb = random.randint(2, 4); d = {0: 0}; c = []
+        for i in range(1, nb+1): p = random.choice([x for x in d if d[x] < 100 and (x == 0 or all(a != x for a, *_ in c))]); l = random.choice((1, random.randint(1, 100-d[p]), 100-d[p])); d[i] = d[p]+l; c.append((p, i, l))
+        out.append((f"Mix {len(out)+1}", c, tuple(range(1, nb+1))))
     return out
 if __name__ == "__main__":
     if sys.argv[1:] == ["check"]:

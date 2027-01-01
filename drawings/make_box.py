@@ -109,18 +109,18 @@ if NTR:  # second sensor on L2, facing the other way, its leads joined to the fi
 for j_ in (0, 1): low((TEA, TEB)[j_], "12", src[j_], j_, 1, ("C1", "C3")[j_], at=[(LOW.lane(0, "C1"), 178)] if j_ == 0 else ())
 for j_ in (0, 1): low(SIG, "11", [(SX+56.6, (209, 212.6)[j_])], 2+j_, 1, ("V1", "V3")[j_], at=[(LOW.lane(0, "V3"), 160)] if j_ else ())
 DUCT = (74.5, DY, 250, DH); duct(74.5, 324.5, 195); [f() for f in late]
-wire("#111", *LOW.trunk_way(IH), w=8, n="13", z=66, at=(LOW.trunk, 142))
+LOW.trunks(wire, IH, 8)
 for x in (25.5+F, 105.5) if V240 else (39, 113.5): screw(x, C)
 for u, v in ((-22.225, 17.145), (22.225, -17.145)): screw(SX+28.3+u, SY+23.25+v)
 o += dots
 for n, c, x, y in tags: c = "#757575" if c == NEU else c; o.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="13" fill="#fff" stroke="{c}" stroke-width="3"/>'); t(X(x), Y(y)+5.5, n, 15, "middle", "bold")
-t(X(139), Y(0)-10, "from the breaker", 16, "start", "bold"); t(X(139), Y(IH)+30, "to the load", 16, "start", "bold"); [o.append(f'<rect x="{X(118):.1f}" y="{y}" width="{14*S}" height="24" fill="#eceff1" stroke="#555"/>') for y in (Y(-7)-24, Y(IH+7))]; t(X(LOW.m12), Y(IH)+24, "cable from the base unit (M12)", 15, "middle")
+t(X(139), Y(0)-10, "from the breaker", 16, "start", "bold"); t(X(139), Y(IH)+30, "to the load", 16, "start", "bold"); [o.append(f'<rect x="{X(118):.1f}" y="{y}" width="{14*S}" height="24" fill="#eceff1" stroke="#555"/>') for y in (Y(-7)-24, Y(IH+7))]; LOW.ports(o, X, Y, S, IH)
 # wire list
 y0 = Y(IH)+105; t(OX, y0, "Wires", 22, w="bold"); t(OX+110, y0, "5 to 8 are 14 AWG. 9 and 10 need 600 V insulation, because they start beside mains.", 17)
 # four posts for the clear cover, in spots that clear every part and wire
 COVERS = [[(98, 57), (192, 58), (98, 138), (202, 152)] if V240 else [(106, 62), (189, 53), (122, 160), (200, 152)]]
 LIST = (("1", "From the breaker: L1 (red) and L2 (purple) to the contactor, neutral (white) to its terminal" if NTR else "Breaker to contactor: L1 (red) and L2 (purple), full circuit size" if V240 else "From the breaker: L1 (red) to the contactor, neutral (white) to its terminal"), ("2", "To the load: L1 and L2 from the contactor, neutral from its terminal. A current sensor on each hot" if NTR else "Contactor to load, full circuit size. The current sensor clamps around L1 only" if V240 else "To the load: L1 from the contactor, neutral from its terminal. The current sensor is on L1"), ("3", "Ground: supply and load on one terminal. Its metal foot connects them to the rail and the steel panel"), ("4", "Taps: 12 AWG wires pushed onto the contactor's tabs, to the top of each fuse" if V240 else "Tap: 12 AWG wire pushed onto the contactor's L1 tab, to the top of the fuse"), ("5", "Fuse outputs to the voltage sensor: L1 to brown, L2 to blue" if V240 else "To the voltage sensor: fused L1 to brown, neutral to blue"), ("6", "Fused L1 to the override switch and to relay contact 11"), ("7", "Fused L2 to contactor coil A2" if V240 else "Neutral to contactor coil A2"),
-    ("8", "Switched L1: relay contact 14 and override switch to coil A1"), ("9", "Relay coil A1 and A2 to CHANNEL 0, COIL: OUT and GND"), ("10", "Feedback contact to CHANNEL 0, FEEDBACK: COM and FB"), ("11", "Voltage sensor white and black to CHANNEL 0, VOLTAGE"), ("12", "Both current sensors to CHANNEL 0, CURRENT, joined first in the orange connectors" if NTR else "Current sensor to CHANNEL 0, CURRENT"), ("13", "Trunk cable to the controller's TRUNK plug: shield, 24 V, GND, CANH, CANL"), ("14", "Button and display cables, from their plugs to the door"))
+    ("8", "Switched L1: relay contact 14 and override switch to coil A1"), ("9", "Relay coil A1 and A2 to CHANNEL 0, COIL: OUT and GND"), ("10", "Feedback contact to CHANNEL 0, FEEDBACK: COM and FB"), ("11", "Voltage sensor white and black to CHANNEL 0, VOLTAGE"), ("12", "Both current sensors to CHANNEL 0, CURRENT, joined first in the orange connectors" if NTR else "Current sensor to CHANNEL 0, CURRENT"), ("13", "Trunk cables, in and out, to the controller's TRUNK plug: two wires in each clamp, 1 to 1, 2 to 2 and so on"), ("14", "Button and display cables, from their plugs to the door"))
 for i, (n, s) in enumerate(LIST):
     x, y = OX+(i//7)*980, y0+34+(i%7)*29; t(x, y, n, 17, w="bold"); t(x+34, y, s, 17)
 # fixings, seen from the side

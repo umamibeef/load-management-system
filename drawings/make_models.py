@@ -125,8 +125,6 @@ save("wago", ("#dfe7ea", b, .45), ("#ef6a1a", Part.makeCompound([rnd(B(-8.8+6.0*
 for n, af, thr, L, tl, bore in (("gland1", 42, 33, 60, 15, 20), ("gland34", 33, 26.4, 53, 15, 14)):
     body = fuse(hexa(0, af, 9), C(0, 9, 0, af*.45, 7, "y"), hexa(16, af*.95, 16), C(0, 32, 0, af*.42, L-tl-32, "y"), C(0, -tl, 0, thr/2, tl, "y")).cut(C(0, -tl-1, 0, bore/2, L+2, "y"))
     save(n, ("#33383c", body), ("#4a5156", hexa(-11.5, af, 6).cut(C(0, -13, 0, thr/2, 9, "y"))))
-# --- M12 socket: Lumberg 0936 DMC 351 drawing (same family as our 151). Outside of the wall at y = 0, pointing down
-save("m12", (STEEL, fuse(hexa(-2.5, 18, 2.5), C(0, -12, 0, 6, 10, "y"), C(0, 0, 0, 8, 10, "y"), hexa(4.5, 18, 3)).cut(C(0, -13, 0, 4.4, 9, "y"))), (BRASS, Part.makeCompound([C(3*math.cos(a), -11, 3*math.sin(a), .5, 9, "y") for a in (.8, 2.36, 3.93, 5.5)]+[C(0, -11, 0, .5, 9, "y")])))
 
 # --- Bud NBF boxes, drawings hb32022, hb32028 and hb32040. Origin: middle of the floor inside
 def rect(w, h, z, r):
@@ -198,7 +196,7 @@ plug = rnd(B(-12, 53, 20.4, 15.4, 11.4, 20.8), .5, lambda c, d: abs(d.y) > .99);
 save("split", ("#1b1e21", shell), ("#101214", panel), (STEEL, Part.makeCompound(js+[C(-3.1, 52, 73, 3.4, 2.2, "y"), C(-3.1, 51, 73, 1.9, 2, "y")]+[C(2.6, 57.2, z, 1.7, .5, "x") for z in zs]+[C(k*15.6-.3, y, 73, 2.6, .8, "x") for k in (-1, 1) for y in (29, -29)])), (GREEN, fuse(plug, B(-9.2, 51.8, 20.7, 9.6, 1.6, 22.7))), ("#c0392b", B(-3.3, Yt(23.8), 81, 6, 4.9, 2.6)), ("#f4f6f7", Part.makeCompound([B(-1, Yt(21.2)+.2, 83.6, 3, 1.6, .9), B(-3, Yt(23.5), 83.6, 3, 1.6, .9)])), ("#15181a", Part.makeCompound([B(-11, -19.5, -1, 22, 8, 4), B(-11, 11.5, -1, 22, 8, 4), B(-11, 17.6, -4.5, 22, 3, 5), B(-11, -20.6, -4.5, 22, 3, 5)])))
 # --- network plug without a boot, 21.5 long, 10 mm of it outside the jack. Origin: the jack's face, the cable leaves along +z
 save("rj45", ("#dfeaf0", rnd(B(-5.85, -4, -11.3, 11.7, 8, 21.3), .5, lambda c, d: abs(d.z) > .99).cut(C(0, 0, 4, 2.9, 8)), .55), ("#dfeaf0", prism([(4, -9), (5.7, 2), (5.1, 2.4), (4, -6)], -2, 4), .55), (BRASS, Part.makeCompound([B(-3.9+1.02*i, -4.05, -10.5, .5, 1.2, 5) for i in range(8)])))
-# --- Phoenix M12 socket 1139805: M20 thread, 19.2 mm behind the wall (data sheet). Flange, nut and details approximate. Outside of the wall at y = 0, pointing down
+# --- Phoenix M12 socket 1139805, and its twin with pins, 1139804: M20 thread, 19.2 mm behind the wall (data sheet). Flange, nut and details approximate. Outside of the wall at y = 0, pointing down
 save("m12b", (STEEL, fuse(hexa(-3, 24, 3), C(0, -11.5, 0, 6, 9, "y"), C(0, 0, 0, 10, 12, "y"), hexa(3.6, 27, 4)).cut(C(0, -12.5, 0, 4.4, 9, "y"))), (BLACK, fuse(C(0, 11.9, 0, 8.6, 7.3, "y"), C(0, -9, 0, 4.4, 9, "y")).cut([C(3.9*math.cos(a), 15, 3.9*math.sin(a), 1.15, 6, "y") for a in (.3, 1.557, 2.813, 4.07, 5.33)])), (BRASS, Part.makeCompound([C(2.7*math.cos(a), -9.3, 2.7*math.sin(a), .6, 2, "y") for a in (.8, 2.36, 3.93, 5.5)]+[C(0, -9.3, 0, .6, 2, "y")])))
 kn = C(0, -25, 0, 7.4, 21, "y").cut([C(7.6*math.cos(math.pi/8*i), -26, 7.6*math.sin(math.pi/8*i), .7, 24, "y") for i in range(16)])
 save("m12plug", (STEEL, kn), (BLACK, fuse(C(0, -50, 0, 7, 25.1, "y"), hexa(-62, 13, 12)).cut(C(0, -63, 0, 3.8, 4, "y"))))

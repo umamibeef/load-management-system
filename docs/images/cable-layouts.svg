@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 760" width="1320" height="760" font-family="Helvetica, Arial, sans-serif">
-<rect width="1320" height="760" fill="#fff"/><text x="20" y="40" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">Star</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 780" width="1320" height="780" font-family="Helvetica, Arial, sans-serif">
+<rect width="1320" height="780" fill="#fff"/><text x="20" y="40" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">Star</text>
 <text x="20" y="64" font-size="15" text-anchor="start" fill="#5f6b76" font-weight="normal">Étoile</text>
 <text x="20" y="400" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">One cable to each box</text>
 <text x="20" y="420" font-size="14" text-anchor="start" fill="#5f6b76" font-weight="normal">Un câble pour chaque boîtier</text>
@@ -29,24 +29,22 @@
 <rect x="440" y="120" width="80" height="240" fill="#1f2933" stroke="#1f2933" stroke-width="2"/>
 <text x="480" y="234" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">Base unit</text>
 <text x="480" y="256" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">Unité de base</text>
-<polyline points="520,150.0 800,150.0 800,220" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
-<polyline points="580,150.0 580,220" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
-<polyline points="650.0,150.0 650.0,220" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
-<polyline points="720,150.0 720,220" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
-<rect x="560" y="220" width="40" height="40" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="580" y="247" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
-<rect x="630.0" y="220" width="40.0" height="40" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="650" y="247" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">2</text>
-<rect x="700" y="220" width="40" height="40" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="720" y="247" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">3</text>
-<rect x="780" y="220" width="40" height="40" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="800" y="247" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">4</text>
-<rect x="569" y="139.0" width="22" height="22" fill="#ffe0b2" stroke="#1f2933" stroke-width="2"/>
-<circle cx="580" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<rect x="639.0" y="139.0" width="22" height="22" fill="#ffe0b2" stroke="#1f2933" stroke-width="2"/>
-<circle cx="650.0" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<rect x="709" y="139.0" width="22" height="22" fill="#ffe0b2" stroke="#1f2933" stroke-width="2"/>
+<polyline points="520,150.0 800,150.0" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
+<rect x="560" y="130.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="580" y="157" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
+<circle cx="560" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="600" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="640" y="130.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="660" y="157" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">2</text>
+<circle cx="640" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="680" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="720" y="130.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="740" y="157" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">3</text>
 <circle cx="720" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="760" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="800" y="130.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="820" y="157" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">4</text>
+<circle cx="800" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="520" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="520" cy="210.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="520" cy="270.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
@@ -58,48 +56,49 @@
 <rect x="900" y="120" width="80" height="240" fill="#1f2933" stroke="#1f2933" stroke-width="2"/>
 <text x="940" y="234" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">Base unit</text>
 <text x="940" y="256" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal">Unité de base</text>
-<polyline points="980,150.0 1240,150.0" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
-<rect x="1240" y="130.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="1260" y="157" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
-<polyline points="980,270.0 1240,270.0" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
-<polyline points="1060,270.0 1060,320" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
-<polyline points="1160,270.0 1160,220" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
-<rect x="1040" y="320" width="40" height="40" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="1060" y="347" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">2</text>
-<rect x="1140" y="180" width="40" height="40" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="1160" y="207" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">3</text>
-<rect x="1240" y="250.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="1260" y="277" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">4</text>
-<rect x="1049" y="259.0" width="22" height="22" fill="#ffe0b2" stroke="#1f2933" stroke-width="2"/>
-<circle cx="1060" cy="270.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<rect x="1149" y="259.0" width="22" height="22" fill="#ffe0b2" stroke="#1f2933" stroke-width="2"/>
+<polyline points="980,150.0 1200,150.0" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
+<rect x="1200" y="130.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1220" y="157" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">1</text>
+<polyline points="980,270.0 1200,270.0" fill="none" stroke="#0b6a8f" stroke-width="4" stroke-linejoin="miter"/>
+<rect x="1040" y="250.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1060" y="277" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">2</text>
+<circle cx="1040" cy="270.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="1080" cy="270.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="1120" y="250.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1140" y="277" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">3</text>
+<circle cx="1120" cy="270.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="1160" cy="270.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="1200" y="250.0" width="40" height="40.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1220" y="277" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">4</text>
+<circle cx="1200" cy="270.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="980" cy="150.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="980" cy="210.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="980" cy="270.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="980" cy="330.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <path d="M20 450H1300" stroke="#c9d1d8" stroke-width="2"/>
-<text x="20" y="494" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">A tee at a box</text>
-<text x="20" y="518" font-size="15" text-anchor="start" fill="#5f6b76" font-weight="normal">Un raccord en T à un boîtier</text>
-<polyline points="180,670.0 900,670.0" fill="none" stroke="#0b6a8f" stroke-width="6" stroke-linejoin="miter"/>
-<polyline points="540,670.0 540,600" fill="none" stroke="#0b6a8f" stroke-width="6" stroke-linejoin="miter"/>
-<rect x="420" y="480" width="240" height="120" fill="#eef1f4" stroke="#1f2933" stroke-width="2"/>
-<text x="540" y="534" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">Remote unit</text>
-<text x="540" y="558" font-size="14" text-anchor="middle" fill="#5f6b76" font-weight="normal">Unité à distance</text>
-<rect x="510.0" y="650.0" width="60.0" height="40.0" fill="#ffe0b2" stroke="#1f2933" stroke-width="2"/>
-<text x="540" y="676" font-size="20" text-anchor="middle" fill="#1f2933" font-weight="bold">T</text>
-<circle cx="540" cy="600" r="8" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="180" y="650" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">From the base unit</text>
-<text x="180" y="704" font-size="14" text-anchor="start" fill="#5f6b76" font-weight="normal">De l'unité de base</text>
-<text x="900" y="650" font-size="15" text-anchor="end" fill="#1f2933" font-weight="normal">To the next box</text>
-<text x="900" y="704" font-size="14" text-anchor="end" fill="#5f6b76" font-weight="normal">Vers le boîtier suivant</text>
-<text x="940" y="560" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">To take a controller out, unplug the</text>
-<text x="940" y="580" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">box from the tee. The others stay on.</text>
-<text x="940" y="620" font-size="14" text-anchor="start" fill="#5f6b76" font-weight="normal">Pour retirer un contrôleur, débranchez</text>
-<text x="940" y="640" font-size="14" text-anchor="start" fill="#5f6b76" font-weight="normal">le boîtier du raccord. Les autres</text>
-<text x="940" y="660" font-size="14" text-anchor="start" fill="#5f6b76" font-weight="normal">restent sous tension.</text>
-<rect x="29" y="719.0" width="22" height="22" fill="#ffe0b2" stroke="#1f2933" stroke-width="2"/>
-<circle cx="40" cy="730.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="60" y="736" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">M12 tee / Raccord M12 en T</text>
-<circle cx="380" cy="730.0" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
-<text x="400" y="736" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">M12 connector / Connecteur M12</text></svg>
+<text x="20" y="494" font-size="20" text-anchor="start" fill="#1f2933" font-weight="bold">Two connectors on each box</text>
+<text x="20" y="518" font-size="15" text-anchor="start" fill="#5f6b76" font-weight="normal">Deux connecteurs sur chaque boîtier</text>
+<rect x="400" y="480" width="280" height="160" fill="#eef1f4" stroke="#1f2933" stroke-width="2"/>
+<text x="540" y="514" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">Remote unit</text>
+<text x="540" y="536" font-size="14" text-anchor="middle" fill="#5f6b76" font-weight="normal">Unité à distance</text>
+<polyline points="160,700 460,700 460,580 500,580" fill="none" stroke="#0b6a8f" stroke-width="6" stroke-linejoin="miter"/>
+<polyline points="580,580 620,580 620,700 920,700" fill="none" stroke="#0b6a8f" stroke-width="6" stroke-linejoin="miter"/>
+<rect x="500" y="560" width="80" height="40" fill="#3f9b4b" stroke="#1f2933" stroke-width="2"/>
+<text x="540" y="586" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">TRUNK</text>
+<circle cx="460" cy="640" r="8" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="620" cy="640" r="8" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="446" y="626" font-size="14" text-anchor="end" fill="#1f2933" font-weight="bold">IN</text>
+<text x="634" y="626" font-size="14" text-anchor="start" fill="#1f2933" font-weight="bold">OUT</text>
+<text x="160" y="684" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">From the base unit or the box before</text>
+<text x="160" y="728" font-size="13" text-anchor="start" fill="#5f6b76" font-weight="normal">De l'unité de base ou du boîtier précédent</text>
+<text x="920" y="684" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">To the next box</text>
+<text x="920" y="728" font-size="13" text-anchor="end" fill="#5f6b76" font-weight="normal">Vers le boîtier suivant</text>
+<text x="960" y="520" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">To take a controller out, pull its TRUNK</text>
+<text x="960" y="540" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">plug. The boxes after it stay on.</text>
+<text x="960" y="564" font-size="13" text-anchor="start" fill="#5f6b76" font-weight="normal">Pour retirer un contrôleur, débranchez sa</text>
+<text x="960" y="582" font-size="13" text-anchor="start" fill="#5f6b76" font-weight="normal">fiche TRUNK. Les boîtiers suivants restent</text>
+<text x="960" y="600" font-size="13" text-anchor="start" fill="#5f6b76" font-weight="normal">sous tension.</text>
+<text x="960" y="640" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">To take a whole box out, plug its two</text>
+<text x="960" y="660" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">cables into each other.</text>
+<text x="960" y="684" font-size="13" text-anchor="start" fill="#5f6b76" font-weight="normal">Pour retirer tout le boîtier, branchez ses</text>
+<text x="960" y="702" font-size="13" text-anchor="start" fill="#5f6b76" font-weight="normal">deux câbles l'un dans l'autre.</text></svg>

@@ -89,7 +89,7 @@ for i, u in enumerate(U):  # mains wires go over the duct, so draw them again on
                 if u <= a[0] < u+118 and min(a[1], b[1]) < DY+26 and max(a[1], b[1]) > DY:
                     c0, c1 = [(a[0]+(b[0]-a[0])*(yy-a[1])/(b[1]-a[1]), yy) for yy in (max(min(a[1], b[1]), DY-1), min(max(a[1], b[1]), DY+27))]
                     for cc, ww in (("#555" if c == NEU else "#fff", w+(2 if c == NEU else 2.5)), (c, w)): o.append(f'<path d="M{X(c0[0]):.1f} {Y(c0[1]):.1f}L{X(c1[0]):.1f} {Y(c1[1]):.1f}" stroke="{cc}" stroke-width="{ww}"/>')
-wire("#111", *LOW.trunk_way(IH), n="13", z=66, w=8, at=(LOW.trunk, 160))
+LOW.trunks(wire, IH, 7)
 for x, w, y in RAILS[:4]: screw(x+w/2+8, y)
 for x, y, w, h in SENS:
     for s in (-1, 1): screw(x+w/2+17.145*s, y+h/2+22.225*s)
@@ -99,11 +99,11 @@ for i, (x, v) in enumerate(GL):
     for y in (-7, IH): box(x-12, y, 24, 7, "#9e9e9e")
     for y in (Y(-7)-24, Y(IH+7)): o.append(f'<rect x="{X(x-7):.1f}" y="{y}" width="{14*S}" height="24" fill="#eceff1" stroke="#555"/>')
     s = f"{240 if v else 120} V circuit {i}"; t(X(x-14), Y(0)-28, s, 15, "end", "bold"); t(X(x-14), Y(0)-9, "from the breaker", 14, "end"); t(X(x-14), Y(IH)+20, s, 15, "end", "bold"); t(X(x-14), Y(IH)+39, "to the load", 14, "end")
-t(X(LOW.m12+16), Y(IH)+24, "cable from the base unit (M12)", 15, "middle"); t(X(540), Y(0)-9, "LOW-VOLTAGE SIDE", 18, "middle", "bold", GRN)
+LOW.ports(o, X, Y, S, IH); t(X(540), Y(0)-9, "LOW-VOLTAGE SIDE", 18, "middle", "bold", GRN)
 assert max(LEN.values()) <= IH, LEN  # no added cable
 y0 = Y(IH)+90; t(OX, y0, "Wires", 22, w="bold"); t(OX+110, y0, "5 to 8 are 14 AWG. 9 and 10 need 600 V insulation, because they start beside mains.", 17); some = KIND == "mixed"
 LIST = (("1", "From each breaker: hots to the contactor, neutral (white) to its own terminal"), ("2", "To each load: hots from the contactor, neutral from its own terminal"), ("3", "Grounds: supply and load on each circuit's terminal. Its metal foot connects them to the rail and the steel plate"), ("4", "Taps: 12 AWG wires pushed onto the contactor's tabs, to the fuses"), ("5", "To the voltage sensors: fused L1, and " + {"240": "fused L2", "120": "the circuit's own neutral", "mixed": "fused L2 (240 V) or the circuit's own neutral (120 V)"}[KIND]), ("6", "Fused L1 to the override switch and to the relay's contact 11"), ("7", {"240": "Fused L2", "120": "The circuit's own neutral", "mixed": "Fused L2 (240 V) or the circuit's own neutral (120 V)"}[KIND] + " to the contactor's coil A2"),
-    ("8", "Switched L1: relay contact 14 and override switch to coil A1"), ("9", "Relay coils: to COIL, OUT and GND, on the module with the same number"), ("10", "Feedback contacts: to FEEDBACK, COM and FB, on the module with the same number"), ("11", "Voltage sensors: to VOLTAGE on the module with the same number"), ("12", "Current sensors: to CURRENT on the module" + ("" if KIND == "120" else ". 240 V: both sensors join in the orange connectors first")), ("13", "Trunk cable to the controller's TRUNK plug: shield, 24 V, GND, CANH, CANL"), ("14", "Button and display cables, from their plugs to the door"))
+    ("8", "Switched L1: relay contact 14 and override switch to coil A1"), ("9", "Relay coils: to COIL, OUT and GND, on the module with the same number"), ("10", "Feedback contacts: to FEEDBACK, COM and FB, on the module with the same number"), ("11", "Voltage sensors: to VOLTAGE on the module with the same number"), ("12", "Current sensors: to CURRENT on the module" + ("" if KIND == "120" else ". 240 V: both sensors join in the orange connectors first")), ("13", "Trunk cables, in and out, to the controller's TRUNK plug: two wires in each clamp, 1 to 1, 2 to 2 and so on"), ("14", "Button and display cables, from their plugs to the door"))
 for i, (n, s) in enumerate(LIST): x, y = OX+(i//7)*1250, y0+34+(i%7)*29; t(x, y, n, 17, w="bold"); t(x+34, y, s, 17)
 t(OX, y0+260, "The wiring duct has a lid. Only low-voltage wires go inside it, and mains wires cross over the lid. Never join the neutrals: each goes back to its own breaker's cable." + (" For a 240 V load without a neutral, leave out its neutral terminal, its second current sensor (b) and the connectors." if True in V else ""), 17)
 COVERS = [[(u+x, y) for x, y in (((9, 25), (93, 58), (19, 190), (81, 189)) if V[i] else ((19, 51), (92, 55), (23, 161), (81, 197)))] for i, u in enumerate(U)]  # cover posts, in spots that clear every part and wire

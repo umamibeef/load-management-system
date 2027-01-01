@@ -86,11 +86,11 @@ def wiring():
     return g
 
 def trunk():
-    g = Page(112, 65); t, p, box, term = g.text, g.wire, g.box, g.term; Y = (14, 25, 29, 35, 40); C = (RED, GND, GRN, LOW, LOW)
-    box(1, 1, 111, 64, w=3); box(1, 1, 111, 5, "#eef2f4", w=3)
+    g = Page(120, 65); t, p, box, term = g.text, g.wire, g.box, g.term; Y = (14, 25, 29, 35, 40); C = (RED, GND, GRN, LOW, LOW)
+    box(1, 1, 119, 64, w=3); box(1, 1, 119, 5, "#eef2f4", w=3)
     t(2, 2.7, "ONE TRUNK CABLE, END TO END / UN CÂBLE, D'UN BOUT À L'AUTRE", 26, **B_); t(2, 4.2, "24 V and CAN. Every trunk cable is wired like this / 24 V et CAN. Tous les câbles sont faits ainsi", 17)
-    box(3, 9, 46, 49, "#f7fafd", INK, 2.5); t(3, 8, "Base unit / Unité de base", 18, **B_); box(84, 9, 109, 49, "#f7fafd", INK, 2.5); t(84, 8, "Remote unit / Unité à distance", 18, **B_)
-    for y, c in zip(Y, C): p(c, (34, y), (44, y)); p(c, (86, y), (94, y))
+    box(3, 9, 46, 49, "#f7fafd", INK, 2.5); t(3, 8, "Base unit / Unité de base", 18, **B_); box(84, 9, 113, 49, "#f7fafd", INK, 2.5); t(84, 8, "Remote unit / Unité à distance", 18, **B_)
+    for y, c in zip(Y, C): p(c, (34, y), (44, y)); p(c, (86, y), (92, y)); p(c, (105, y), (111, y))
     # into the blocks
     p(RED, (18, 14), (26, 14)); p(GND, (18, 25), (26, 25)); t(17.5, 14.3, "G1, backup battery: +", 14, "end"); t(17.5, 15.2, "batterie de secours", 13, "end", SOFT); t(17.5, 25.3, "G1, backup battery: −", 14, "end"); t(17.5, 26.2, "batterie de secours", 13, "end", SOFT)
     p(GND, (11, 33), (11, 29), (26, 29)); p(LOW, (18, 35), (26, 35)); p(LOW, (18, 42), (26, 42)); p(LOW, (26, 37), (24, 37), (24, 40), (26, 40)); box(23.5, 37.5, 24.5, 39.5); t(23, 38.8, "120 Ω", 14, "end")
@@ -103,22 +103,22 @@ def trunk():
     t(25.5, 17, "+24 V", 13, "end"); t(25.5, 31, "bridged", 13, "end"); t(25.5, 31.9, "pontées", 13, "end", SOFT)
     # the cable: a pair for power, a pair for CAN, and the shield around both
     box(57, 23, 73, 37, "#eceff1", GRN, 3, dash=True)
-    p(GRN, (48, 29), (57, 29))
+    p(GRN, (48, 29), (57, 29)); p(GRN, (73, 29), (82, 29))
     for c, a, x, y in ((RED, 14, 54, 26), (GND, 25, 52, 27), (LOW, 35, 54, 32), (LOW, 40, 55.5, 33)): X = {54: 76, 52: 78, 55.5: 74.5}[x]; p(c, (48, a), (x, a), (x, y), (58, y)); p(c, (72, y), (X, y), (X, a), (82, a))
     for y, c, d in ((26, RED, GND), (32, LOW, LOW)):
         for k, col in ((0, c), (1, d)): g.mark(col, *[(58+14/16*i, y+((i//2+k) % 2 if i % 2 == 0 else ((i//2+k) % 2))) for i in range(17)])
     t(65, 25, "twisted pair / paire torsadée", 13, "middle"); t(65, 31, "twisted pair, 120 Ω / paire torsadée", 13, "middle"); t(65, 35.6, "shield / blindage", 13, "middle", GRN)
-    t(65, 21.9, "Cable, up to 100 m / Câble, 100 m au plus", 15, "middle", **B_); t(73.6, 29.2, "cut back, not", 12); t(73.6, 30, "connected", 12); t(73.6, 30.9, "non raccordé", 12, c=SOFT)
+    t(65, 21.9, "Cable, up to 100 m / Câble, 100 m au plus", 15, "middle", **B_);
     # the two connectors and the board
-    for x, n, lx, an in ((44, "XS1", 45.5, "end"), (82, "M12", 84.5, "start")):
+    for x, n, lx, an in ((44, "XS1", 45.5, "end"), (82, "IN / ENTRÉE", 84.5, "start"), (111, "OUT / SORTIE", 112.5, "end")):
         box(x, 12, x+4, 43, "#546e7a"); t(lx, 11, n, 15, an, **B_)
         for y, k in zip(Y, "23145"): term(x, y); term(x+4, y); t(x+2, y+.35, k, 17, "middle", "#fff", "bold")
-    box(94, 12, 107, 46, "#fffdf2", w=2.5); t(101, 18.5, "LMS-C", 18, "middle", **B_); t(101, 19.8, "controller", 14, "middle"); t(101, 20.7, "contrôleur", 13, "middle", SOFT)
-    for y, s in zip(Y, ("2 24V", "3 GND", "1 SHLD", "4 CANH", "5 CANL")): term(94, y); t(94.6, y+.3, s, 14)
-    t(100.5, 43, "echo absorber on the board", 13, "middle"); t(100.5, 43.9, "120 Ω + 4.7 nF", 13, "middle"); t(100.5, 44.8, "absorbeur sur la carte", 13, "middle", SOFT)
+    box(92, 12, 105, 46, "#fffdf2", w=2.5); t(98.5, 18.5, "LMS-C", 18, "middle", **B_); t(98.5, 19.8, "controller", 14, "middle"); t(98.5, 20.7, "contrôleur", 13, "middle", SOFT); t(98.5, 31.6, "TRUNK plug: two wires", 12, "middle"); t(98.5, 32.4, "in each clamp", 12, "middle"); t(98.5, 33.3, "deux fils par borne", 12, "middle", SOFT)
+    for y, s in zip(Y, ("2 24V", "3 GND", "1 SHLD", "4 CANH", "5 CANL")): g.mark(INK, (92, y), (95.5, y), w=1.5); g.mark(INK, (101.5, y), (105, y), w=1.5); term(92, y); term(105, y); t(98.5, y+.3, s, 14, "middle")
+    t(98.5, 43, "echo absorber on the board", 13, "middle"); t(98.5, 43.9, "120 Ω + 4.7 nF", 13, "middle"); t(98.5, 44.8, "absorbeur sur la carte", 13, "middle", SOFT)
     for i, (e, f) in enumerate((("CAN ends at the base unit: two 120 Ω across H and L, one in A1 and one on the terminals. Add no resistor in a remote unit.", "Le CAN se termine à l'unité de base : deux 120 Ω entre H et L, une dans A1 et une sur les bornes. N'ajoutez aucune résistance dans une unité à distance."),
-        ("The shield joins GND at the base unit only. At an end that goes into a tee, connect it to pin 1. Keep +24 V and GND on one pair, and CANH and CANL on the other.", "Le blindage est relié au GND à l'unité de base seulement. Au bout qui va à un raccord en T, reliez-le à la broche 1. Gardez le +24 V et le GND sur une paire, CANH et CANL sur l'autre."),
-        ("To go on to the next remote unit, use an M12 tee. Never join wires along the cable, and never form a loop.", "Pour continuer vers l'unité suivante, utilisez un raccord M12 en T. Ne raccordez jamais de fils en chemin et ne formez jamais de boucle."))):
+        ("The shield joins GND at the base unit only. Connect it to pin 1 at both ends of every cable. Keep +24 V and GND on one pair, and CANH and CANL on the other.", "Le blindage est relié au GND à l'unité de base seulement. Reliez-le à la broche 1 aux deux bouts de chaque câble. Gardez le +24 V et le GND sur une paire, CANH et CANL sur l'autre."),
+        ("The next remote unit plugs into OUT, with the same kind of cable. On the last one, close OUT with an M12 cap. Never join wires along a cable, and never form a loop.", "L'unité suivante se branche à SORTIE, avec le même genre de câble. À la dernière, fermez SORTIE avec un capuchon M12. Ne raccordez jamais de fils en chemin et ne formez jamais de boucle."))):
         y = 52.5+i*3.5; t(3, y, f"{i+1}", 18, **B_); t(5, y-.3, e, 15.5); t(5, y+.8, f, 14, c=SOFT)
     return g
 

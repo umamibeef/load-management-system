@@ -15,7 +15,7 @@ class Side:
     def __init__(s, px, iw, n, duct):
         s.n, s.duct = n, duct; s.l, s.r = px+2.4, iw; gap = s.r-s.l-CASE; s.x = s.l+gap*.62; s.cx = s.x+CASE/2
         s.case = (s.x, TOP); s.ctrl = (s.x+(CASE-BW)/2, TOP+(CTRL_H-BH)/2); s.met = [(s.x, TOP+CTRL_H+MOD_H*i) for i in range(n)]
-        s.end = TOP+CTRL_H+MOD_H*n; s.rail = (s.cx, TOP-BRK-3, s.end+BRK+3); s.brackets = [TOP-BRK+1.2, s.end+.3]; s.m12 = s.l+13; s.trunk = s.l+3.4
+        s.end = TOP+CTRL_H+MOD_H*n; s.rail = (s.cx, TOP-BRK-3, s.end+BRK+3); s.brackets = [TOP-BRK+1.2, s.end+.3]; s.m12 = (s.l+17, s.l+53); s.trunk = (s.l+2.8, s.l+5.2)   # the two trunk connectors: cable in, cable out
     def pin(s, i, name): x, y, z = PIN[name]; return s.met[i][0]+x, s.met[i][1]+y
     def lane(s, i, name):   # the way up beside the modules. The outermost wire goes to the highest terminal, so none of them cross
         left = name in LEFT; k = 4*i+{0: 0, 1: 2, 2: 1, 3: 3}[(LEFT if left else RIGHT).index(name)]; a, b = (s.l+7.4, s.x-.9) if left else (s.r-1.6, s.x+CASE+1.1); m = max(4*s.n-1, 1); return a+(b-a)*k/m
@@ -23,9 +23,15 @@ class Side:
         """from just above the duct to the terminal: points, and depths of the pieces between them"""
         x, y = s.pin(i, name); u = s.lane(i, name); return ((u, s.duct-2), (u, y), (x, y)), [PIN[name][2]-3*(s.n-1-i), PIN[name][2]]
     def tag(s, i, name): x, y = s.pin(i, name); return s.lane(i, name), y+5
-    def trunk_way(s, ih):
-        """the trunk cable, from the socket in the wall to where its jacket ends below the plug"""
-        return ((s.m12, ih), (s.m12, s.duct-4), (s.trunk, s.duct-12), (s.trunk, s.ctrl[1]+BOARD["J1"][-1][1]+9))
+    def trunk_way(s, ih, k):
+        """the five wires of a trunk connector, from the wall to where they fan out below the plug. k: 0 for the cable in, 1 for the cable out"""
+        y = s.duct+{1: -5, 2: 27, 4: 36}[s.n]-5*k; return ((s.m12[k], ih), (s.m12[k], y), (s.trunk[k], y), (s.trunk[k], s.ctrl[1]+BOARD["J1"][-1][1]+9))
+    def trunks(s, wire, ih, w):
+        for k in (0, 1): wire("#111", *s.trunk_way(ih, k), n="13", z=64+5.2*k, w=w, at=[(s.m12[k], ih-14)])
+    def ports(s, o, X, Y, S, ih):
+        for x, a in zip(s.m12, ("cable in", "cable out")):
+            o.append(f'<rect x="{X(x-10):.1f}" y="{Y(ih)+5:.1f}" width="{20*S:.1f}" height="{4*S:.1f}" fill="#9aa5ab" stroke="#333" stroke-width="2"/><rect x="{X(x-6):.1f}" y="{Y(ih)+5+4*S:.1f}" width="{12*S:.1f}" height="{5*S:.1f}" fill="#cfd8dc" stroke="#333" stroke-width="2"/>')
+            o.append(f'<text x="{X(x):.1f}" y="{Y(ih)+9*S+24:.1f}" font-size="15" text-anchor="middle" fill="#222">{a} (M12)</text>')
     def plugs(s):
         """the plugs that go into the controller: shape, x, y, name"""
         out = []
@@ -33,8 +39,8 @@ class Side:
             q = BOARD[ref]; out.append((key, s.ctrl[0]+sum(p[0] for p in q)/len(q), s.ctrl[1]+sum(p[1] for p in q)/len(q), name))
         return out
     def leads(s):
-        """single wires from the end of the trunk cable to each clamp of its plug: colour, start, end, name. The colours are the usual DeviceNet ones"""
-        x, y = s.trunk_way(0)[-1]; return [(c, (x+.55*(i-2), y), (s.ctrl[0]+a, s.ctrl[1]+b), n) for i, ((a, b), c, n) in enumerate(zip(BOARD["J1"], ("#9aa5ab", "#d32f2f", "#111111", "#ffffff", "#1976d2"), ("SHLD", "24V", "GND", "CANH", "CANL")))]
+        """single wires from both trunk connectors to the clamps of one plug, two in each clamp: colour, start, end, name. The colours are the usual DeviceNet ones"""
+        return [(c, (s.trunk[k]+.45*(i-2), s.trunk_way(0, k)[-1][1]), (s.ctrl[0]+a, s.ctrl[1]+b+(.95 if k else -.95)), n+(", cable out" if k else ", cable in")) for k in (0, 1) for i, ((a, b), c, n) in enumerate(zip(BOARD["J1"], ("#9aa5ab", "#d32f2f", "#111111", "#ffffff", "#1976d2"), ("SHLD", "24V", "GND", "CANH", "CANL")))]
     def lids(s):
         """the two cables to the door: name, contacts of the plug"""
         return [(n, [(s.ctrl[0]+a, s.ctrl[1]+b) for a, b in BOARD[r]]) for r, n in (("J3", "Buttons"), ("J4", "Display"))]
@@ -53,9 +59,9 @@ class Side:
         # the plugs, pushed into their sockets, with their wires
         def w(c, *q, k=3):
             for col, e in (("#222" if c == "#ffffff" else "#fff", 1.6), (c, 0)): o.append(f'<polyline points="{" ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in q)}" fill="none" stroke="{col}" stroke-width="{k+e}" stroke-linejoin="round" stroke-linecap="round"/>')
-        L = s.leads(); (px, y0), (_, y1) = L[0][2], L[-1][2]; r(px-5.55, y0-2.3, 11.1, y1-y0+4.6, "#3f9b4b", "#1b4d23")
-        for c, a, b, n in L: r(b[0]+1.6, b[1]-1.35, 2.7, 2.7, "#c3cbd0", "#4c565b"); o.append(f'<line x1="{X(b[0]+2.0):.1f}" x2="{X(b[0]+3.9):.1f}" y1="{Y(b[1]):.1f}" y2="{Y(b[1]):.1f}" stroke="#4c565b" stroke-width="2"/>'); r(b[0]-3.4, b[1]-1.3, 3.6, 2.6, "#16351b", "#16351b")
-        for c, a, b, n in L: u = x-3.6+.75*L.index((c, a, b, n)); w(c, a, (a[0], a[1]-1), (u, a[1]-3-.6*L.index((c, a, b, n))), (u, b[1]), (b[0]-1.6, b[1]))
+        L = s.leads(); J = [(s.ctrl[0]+a, s.ctrl[1]+b) for a, b in BOARD["J1"]]; (px, y0), (_, y1) = J[0], J[-1]; r(px-5.55, y0-2.3, 11.1, y1-y0+4.6, "#3f9b4b", "#1b4d23")
+        for b in J: r(b[0]+1.6, b[1]-1.35, 2.7, 2.7, "#c3cbd0", "#4c565b"); o.append(f'<line x1="{X(b[0]+2.0):.1f}" x2="{X(b[0]+3.9):.1f}" y1="{Y(b[1]):.1f}" y2="{Y(b[1]):.1f}" stroke="#4c565b" stroke-width="2"/>'); r(b[0]-3.4, b[1]-1.3, 3.6, 2.6, "#16351b", "#16351b")
+        for j, (c, a, b, n) in enumerate(L): i = j % 5; u = x-7.6+1.5*i+.7*(j//5); w(c, a, (a[0], a[1]-1), (u, a[1]-3.4-.4*i), (u, b[1]), (b[0]-1.6, b[1]), k=2.4)
         for k, (n, q) in enumerate(s.lids()):
             u = x+CASE+3; down = q[0][1] < y+CTRL_H/2; r(q[0][0]-2.6, q[0][1]-1.27, 5.3, q[-1][1]-q[0][1]+2.54, "#eceae0", "#8b887a")
             for a, b in q: r(a-.8, b-.8, 1.6, 1.6, "#3b3a34", "#3b3a34"); w("#5b646a", (a, b), (u, b), k=1.6)

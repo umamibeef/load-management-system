@@ -27,8 +27,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li>Within reach of a 24 V cable, from the base unit or from another box.</li>
 </ul>
 <h3 id="plan-the-24-v-cables">Plan the 24 V cables</h3>
-<p><img src="images/cable-layouts.svg" loading="lazy" alt="Three ways to run the trunk cables: a star, a chain and a mix, with a tee at each box that passes the cable on"></p>
-<p>Give each box its own cable, or carry one cable on from box to box with an M12 tee, or do both. A break in a shared cable turns off every box after it. Never join the cables into a loop.</p>
+<p><img src="images/cable-layouts.svg" loading="lazy" alt="Three ways to run the trunk cables: a star, a chain and a mix, and the two connectors on each box"></p>
+<p>Give each box its own cable, or carry the cable on from box to box, or do both. Each box has two connectors: one for the cable in and one for the cable out. A break in a shared cable turns off every box after it. Never join the cables into a loop.</p>
 <p>Longest cable with one box on it:</p>
 <div class="t"><table>
 <thead>
@@ -143,10 +143,10 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <h2 id="connect-the-24-v-cable">Connect the 24 V cable</h2>
 <ol>
 <li>At the base unit, turn the dial of G1 to Service and unplug the network cable from T1.</li>
-<li>Wire both ends as in the <a href="Remote%20unit%20design.html#can-and-trunk-wiring">drawing of the cable</a>: +24 V and GND on one twisted pair, CANH and CANL on the other. Connect the shield to pin 1 at an end that goes into the base unit or a tee. Leave it off at an end that goes straight into a box.</li>
+<li>Wire both ends as in the <a href="Remote%20unit%20design.html#can-and-trunk-wiring">drawing of the cable</a>: +24 V and GND on one twisted pair, CANH and CANL on the other. Connect the shield to pin 1 at both ends. Each cable has a plug at the base unit&#39;s end and a socket at the box&#39;s end.</li>
 <li>Plug one end into the base unit, in any of XS1 to XS4, and the other into the bottom of the box.</li>
-<li>To carry the cable on, plug it into a tee instead. Plug the tee onto the connector under the box, and the next cable into the tee. The last box needs no tee.</li>
-<li>Close every unused socket with an M12 cap.</li>
+<li>To carry the cable on, plug the next cable into the cable-out connector of the box, and its other end into the cable-in connector of the next box. The cable in goes to the connector with pins, and only fits that one.</li>
+<li>Close every unused socket with an M12 cap, on the base unit and on the last box of each cable.</li>
 </ol>
 <h2 id="first-start">First start</h2>
 <p>Leave the breakers off for steps 1 to 5.</p>
@@ -201,8 +201,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li>À portée d&#39;un câble de 24 V, venant de l&#39;unité de base ou d&#39;un autre boîtier.</li>
 </ul>
 <h3 id="prévoir-les-câbles-de-24-v">Prévoir les câbles de 24 V</h3>
-<p><img src="images/cable-layouts.svg" loading="lazy" alt="Trois façons de poser les câbles : en étoile, en chaîne ou les deux, avec un raccord en T à chaque boîtier où le câble continue"></p>
-<p>Donnez à chaque boîtier son propre câble, ou prolongez un câble d&#39;un boîtier à l&#39;autre avec un raccord M12 en T, ou combinez les deux. Une coupure dans un câble partagé éteint tous les boîtiers qui suivent. Ne formez jamais une boucle avec les câbles.</p>
+<p><img src="images/cable-layouts.svg" loading="lazy" alt="Trois façons de poser les câbles : en étoile, en chaîne ou les deux, et les deux connecteurs de chaque boîtier"></p>
+<p>Donnez à chaque boîtier son propre câble, ou prolongez le câble d&#39;un boîtier à l&#39;autre, ou combinez les deux. Chaque boîtier a deux connecteurs : un pour le câble d&#39;entrée et un pour le câble de sortie. Une coupure dans un câble partagé éteint tous les boîtiers qui suivent. Ne formez jamais une boucle avec les câbles.</p>
 <p>Longueur maximale avec un seul boîtier sur le câble :</p>
 <div class="t"><table>
 <thead>
@@ -317,10 +317,10 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <h2 id="raccorder-le-câble-de-24-v">Raccorder le câble de 24 V</h2>
 <ol>
 <li>À l&#39;unité de base, tournez le sélecteur de G1 à Service et débranchez le câble réseau de T1.</li>
-<li>Câblez les deux bouts selon le <a href="Remote%20unit%20design.html#can-and-trunk-wiring">schéma du câble</a> : +24 V et GND sur une paire torsadée, CANH et CANL sur l&#39;autre. Raccordez le blindage à la broche 1 à un bout qui va à l&#39;unité de base ou à un raccord en T. Ne le raccordez pas à un bout qui va directement à un boîtier.</li>
+<li>Câblez les deux bouts selon le <a href="Remote%20unit%20design.html#can-and-trunk-wiring">schéma du câble</a> : +24 V et GND sur une paire torsadée, CANH et CANL sur l&#39;autre. Raccordez le blindage à la broche 1 aux deux bouts. Chaque câble a une fiche du côté de l&#39;unité de base et une prise du côté du boîtier.</li>
 <li>Branchez un bout à l&#39;unité de base, à l&#39;une des prises XS1 à XS4, et l&#39;autre sous le boîtier.</li>
-<li>Pour prolonger le câble, branchez-le plutôt à un raccord en T. Branchez le raccord sous le boîtier, et le câble suivant au raccord. Le dernier boîtier n&#39;en a pas besoin.</li>
-<li>Fermez chaque prise inutilisée avec un capuchon M12.</li>
+<li>Pour prolonger le câble, branchez le câble suivant au connecteur de sortie du boîtier, et son autre bout au connecteur d&#39;entrée du boîtier suivant. Le câble d&#39;entrée va au connecteur à broches, le seul où il entre.</li>
+<li>Fermez chaque prise inutilisée avec un capuchon M12, à l&#39;unité de base et au dernier boîtier de chaque câble.</li>
 </ol>
 <h2 id="première-mise-en-marche">Première mise en marche</h2>
 <p>Laissez les disjoncteurs coupés pour les étapes 1 à 5. Les menus sont en anglais.</p>

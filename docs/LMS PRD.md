@@ -236,20 +236,20 @@ The supply has a small battery as backup. In an outage the house can go dark for
 | T2 | Keep every box within the length that the tables below allow | At least 20 V must reach the box, and CAN is simulated up to 100 m |
 | T3 | Have two twisted pairs, one for power and one for CAN, and a shield. The CAN pair must be 120 ohm | The wrong pair picks up noise and echoes |
 | T4 | Be rated for where it runs: outdoors, or in the ground | |
-| T5 | End in an M12 connector at the box | A box must unplug without tools |
-| T6 | Have its shield earthed at the base unit only, and carried on through every tee | |
-| T7 | Split only at a tee with M12 connectors, with all five contacts carried through to both outlets | No wire may branch along its length |
-| T8 | Let any box unplug without cutting off the boxes after it | One controller can be taken out while the others run |
+| T5 | End in M12 connectors, a plug at the base unit's end and a socket at the box's end | A box must unplug without tools, and two cables can be joined to bypass a box |
+| T6 | Have its shield earthed at the base unit only, and carried on through every box | |
+| T7 | Have no splits. Each box must have one connector for the cable in and one for the cable out, with all five contacts carried through | No wire may branch along its length, and nothing hangs under the box but its own cables |
+| T8 | Let a controller be unplugged without cutting off the boxes after it | One controller can be taken out while the others run |
 | T9 | Feed no more than 20 W of boxes from one socket | It is what 1 A carries at 20 V |
 | T10 | Not form a loop, or join two sockets of the base unit | Two outputs would feed one cable, and its protection would no longer limit the current |
 
 ### Layouts
 
-![Three ways to run the trunk cables: a star, a chain and a mix, with a tee at each box that passes the cable on](images/cable-layouts.svg)
+![Three ways to run the trunk cables: a star, a chain and a mix, and the two connectors on each box](images/cable-layouts.svg)
 
 - **Star:** each box has its own cable from the base unit. A damaged 24 V wire stops one box only, and each box can have the full length.
-- **Chain:** the cable goes on from box to box through a tee at each one. It takes less cable when boxes are close together. A break turns off every box after it, and a short turns off the whole chain.
-- **Mix:** any combination of these, with branches of any length, as long as every box is within the limits.
+- **Chain:** the cable goes on from box to box, in and out of each one. It takes less cable when boxes are close together. A break turns off every box after it, and a short turns off the whole chain.
+- **Mix:** any combination of these, as long as every box is within the limits.
 
 ### Longest cable
 
@@ -312,9 +312,7 @@ With an absorber in every box, the other layouts work as well as the star:
 | Chain of four boxes close together, 97 m away | 2.7 µs | 1.65 V | Works |
 | Two chains of two boxes, 50 m and 50 m | 3.2 µs | 1.65 V | Works |
 | Chain of three boxes and one box alone, each end 100 m away | 3.3 µs | 1.65 V | Works |
-| One cable that splits into four, 50 m and 50 m | 2.8 µs | 1.65 V | Works |
-| Tees 20 m apart with 30 m branches | 2.5 µs | 1.65 V | Works |
-| The worst of 40 random mixes of two to four boxes, all within 100 m | 3.2 µs | 1.65 V | Works |
+| The worst of 40 random mixes of two to four boxes, all within 100 m | 3.5 µs | 1.65 V | Works |
 | Star, 100 m each, with one box unplugged | 3.1 µs | 1.65 V | Works |
 
 Simulated with `sim/can_layouts.py`. The five other cases with boxes unplugged settle in 2.4 µs or less.
@@ -323,7 +321,7 @@ Simulated with `sim/can_layouts.py`. The five other cases with boxes unplugged s
 
 - **At the base unit:** there must be two 120 ohm resistors side by side across the pair, 60 ohm together, at the four sockets.
 - **In every box:** there must be 120 ohm in series with 4.7 nF across the pair, where the cable enters the controller. While the signal changes, the capacitor passes it and the resistor absorbs the echo. Once the signal is steady, the capacitor blocks it, so the absorbers do not load the bus. They must always be fitted, with no jumper to set.
-- **Speed:** every unit must run at 50 kbit/s. A bit lasts 20 µs and is read after about 16 µs. For up to four boxes everything has settled after about 3 µs.
+- **Speed:** every unit must run at 50 kbit/s. A bit lasts 20 µs and is read after about 16 µs. For up to four boxes everything has settled after 3.5 µs.
 - **Range:** it must work with one to four boxes in any layout without loops, each within 100 m of cable from the base unit.
 - **Nothing else on the pair:** a laptop adapter with its own 120 ohm resistor loads the bus. Switch its resistor off.
 

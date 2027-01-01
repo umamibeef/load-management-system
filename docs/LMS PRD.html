@@ -662,22 +662,22 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>T5</td>
-<td>End in an M12 connector at the box</td>
-<td>A box must unplug without tools</td>
+<td>End in M12 connectors, a plug at the base unit&#39;s end and a socket at the box&#39;s end</td>
+<td>A box must unplug without tools, and two cables can be joined to bypass a box</td>
 </tr>
 <tr>
 <td>T6</td>
-<td>Have its shield earthed at the base unit only, and carried on through every tee</td>
+<td>Have its shield earthed at the base unit only, and carried on through every box</td>
 <td></td>
 </tr>
 <tr>
 <td>T7</td>
-<td>Split only at a tee with M12 connectors, with all five contacts carried through to both outlets</td>
-<td>No wire may branch along its length</td>
+<td>Have no splits. Each box must have one connector for the cable in and one for the cable out, with all five contacts carried through</td>
+<td>No wire may branch along its length, and nothing hangs under the box but its own cables</td>
 </tr>
 <tr>
 <td>T8</td>
-<td>Let any box unplug without cutting off the boxes after it</td>
+<td>Let a controller be unplugged without cutting off the boxes after it</td>
 <td>One controller can be taken out while the others run</td>
 </tr>
 <tr>
@@ -692,11 +692,11 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <h3 id="layouts">Layouts</h3>
-<p><img src="images/cable-layouts.svg" loading="lazy" alt="Three ways to run the trunk cables: a star, a chain and a mix, with a tee at each box that passes the cable on"></p>
+<p><img src="images/cable-layouts.svg" loading="lazy" alt="Three ways to run the trunk cables: a star, a chain and a mix, and the two connectors on each box"></p>
 <ul>
 <li><strong>Star:</strong> each box has its own cable from the base unit. A damaged 24 V wire stops one box only, and each box can have the full length.</li>
-<li><strong>Chain:</strong> the cable goes on from box to box through a tee at each one. It takes less cable when boxes are close together. A break turns off every box after it, and a short turns off the whole chain.</li>
-<li><strong>Mix:</strong> any combination of these, with branches of any length, as long as every box is within the limits.</li>
+<li><strong>Chain:</strong> the cable goes on from box to box, in and out of each one. It takes less cable when boxes are close together. A break turns off every box after it, and a short turns off the whole chain.</li>
+<li><strong>Mix:</strong> any combination of these, as long as every box is within the limits.</li>
 </ul>
 <h3 id="longest-cable">Longest cable</h3>
 <p>With one box on the cable, by the number of circuits in the box:</p>
@@ -894,20 +894,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>Works</td>
 </tr>
 <tr>
-<td>One cable that splits into four, 50 m and 50 m</td>
-<td>2.8 µs</td>
-<td>1.65 V</td>
-<td>Works</td>
-</tr>
-<tr>
-<td>Tees 20 m apart with 30 m branches</td>
-<td>2.5 µs</td>
-<td>1.65 V</td>
-<td>Works</td>
-</tr>
-<tr>
 <td>The worst of 40 random mixes of two to four boxes, all within 100 m</td>
-<td>3.2 µs</td>
+<td>3.5 µs</td>
 <td>1.65 V</td>
 <td>Works</td>
 </tr>
@@ -923,7 +911,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <ul>
 <li><strong>At the base unit:</strong> there must be two 120 ohm resistors side by side across the pair, 60 ohm together, at the four sockets.</li>
 <li><strong>In every box:</strong> there must be 120 ohm in series with 4.7 nF across the pair, where the cable enters the controller. While the signal changes, the capacitor passes it and the resistor absorbs the echo. Once the signal is steady, the capacitor blocks it, so the absorbers do not load the bus. They must always be fitted, with no jumper to set.</li>
-<li><strong>Speed:</strong> every unit must run at 50 kbit/s. A bit lasts 20 µs and is read after about 16 µs. For up to four boxes everything has settled after about 3 µs.</li>
+<li><strong>Speed:</strong> every unit must run at 50 kbit/s. A bit lasts 20 µs and is read after about 16 µs. For up to four boxes everything has settled after 3.5 µs.</li>
 <li><strong>Range:</strong> it must work with one to four boxes in any layout without loops, each within 100 m of cable from the base unit.</li>
 <li><strong>Nothing else on the pair:</strong> a laptop adapter with its own 120 ohm resistor loads the bus. Switch its resistor off.</li>
 </ul>
