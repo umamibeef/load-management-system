@@ -4,22 +4,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Load Management System</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E">
-<meta name="description" content="Turns off large loads in a power outage so they do not overload the inverter, and meters each circuit.">
+<meta name="description" content="Turns off the large loads in a power outage, so the house does not overload its inverter.">
 <style>
 :root{color-scheme:light;--sun:#ffc915;--ink:#17191a;--soft:#4d5458;--line:#d5d8d6;--panel:#b3b6b5}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
-section,footer{padding:clamp(36px,5vw,76px) max(5vw,18px)}section>*,footer>*{max-width:1240px;margin-inline:auto}
+section,footer{padding:clamp(36px,5vw,76px) max(5vw,18px)}section>div,section>a,section>ul,section>header,footer>*{max-width:1240px;margin-inline:auto}
 h1{font-size:clamp(46px,7vw,88px);line-height:.98;letter-spacing:-.03em;margin:0 0 22px}h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px}h3{font-size:21px;line-height:1.25;margin:0 0 6px}
 p{margin:0 0 18px;max-width:60ch}img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}:focus-visible{outline:3px solid #0b6a8f;outline-offset:3px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
 .sun{background:var(--sun)}.hero{padding-block:clamp(20px,3vw,40px) 0}.hero .two>div{padding-bottom:clamp(20px,3vw,40px)}@media(max-width:760px){.hero .two>div{padding-bottom:0}}.hero p{font-size:20px;line-height:1.45}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}.go a{padding:13px 20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}.go a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.go a:hover{background:#000;color:#fff}
-.front{background:linear-gradient(#bbbdbc,#a6aaa8)}.dark{background:var(--ink);color:#fff}.dark p{color:#c9cdcb}
+.front{background:linear-gradient(#bbbdbc,#a6aaa8)}.dark{background:var(--ink);color:#fff}.dark p{color:#c9cdcb}.boards p{margin-bottom:6px}.crop img{aspect-ratio:4/3;object-fit:cover}
 .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:34px}.boards img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px}
-ul{list-style:none;padding:0;margin-block:26px 0;border-top:2px solid var(--ink)}li{border-bottom:1px solid var(--line)}li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 30px;padding:18px 0;text-decoration:none}li b{font-size:21px;line-height:1.3}li span{color:var(--soft)}li a:hover b{text-decoration:underline}
-.wide{display:block;margin-top:34px}.wide img{width:100%}.star{overflow-x:auto;margin-top:26px}.star img{width:100%;min-width:640px}
-.house{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(20px,3vw,44px);margin-top:34px}figure{margin:0;display:flex;flex-direction:column}figure p{margin-bottom:14px}figure img{width:100%;margin-top:auto}.wide-one{grid-column:1/-1}
+ul{list-style:none;padding:0;margin-block:26px 0;border-top:2px solid var(--ink)}li{border-bottom:1px solid var(--line)}li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 30px;padding:18px 0;text-decoration:none}li b{font-size:19px;line-height:1.3}li span{color:var(--soft)}li a:hover b{text-decoration:underline}
+.wide{display:block;margin-top:34px}.wide img{width:100%}header>:last-child{margin-bottom:0}
+.house{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(20px,3vw,44px);margin-top:34px}figure{margin:0;display:flex;flex-direction:column}figure p{margin-bottom:14px}figure img{width:100%;margin-top:auto}
 .load{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:12px;color:#17191a;--c:#2e8b57}.bad{--c:#d62f1f}.load b+b{color:var(--c)}.load i{grid-column:1/-1;height:16px;background:linear-gradient(#17191a,#17191a) 70%/3px 100% no-repeat,linear-gradient(var(--c),var(--c)) 0/var(--n) 100% no-repeat,#e6ebee}.load small{grid-column:1/-1;margin-left:70%;transform:translateX(-50%);width:max-content;color:var(--soft)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}footer p{margin:0 auto;max-width:1240px}
 @media(max-width:760px){.two,.boards,.house{grid-template-columns:minmax(0,1fr)}li a{grid-template-columns:minmax(0,1fr)}}
@@ -28,74 +28,76 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <section class="sun hero"><div class="two">
   <div>
     <h1>Load Management System</h1>
-    <p>Turns off large loads in a power outage so they do not overload the inverter. You choose which ones come first. It can also meter each circuit.</p>
-    <p>The controls run on 24 V. Ordinary contactors switch the household circuits.</p>
-    <div class="go"><a href="docs/LMS%20PRD.html">Read the PRD</a><a href="firmware/simulator.html">Try the display</a></div>
+    <p>Turns off the large loads in a power outage, so the house does not overload its inverter.</p>
+    <p>Nothing has been built yet. The boards are designed, and the firmware runs in a simulator.</p>
+    <div class="go"><a href="firmware/simulator.html">Try the simulator</a><a href="docs/LMS%20PRD.html">Read the PRD</a></div>
   </div>
   <a href="drawings/box-3d.html" title="Open the box in 3D"><img src="docs/images/front-box.jpg" width="1370" height="1370" alt="A two-circuit box with its door open: contactors, fuses and sensors on the left, the controller and switching modules on the right"></a>
 </div></section>
 
 <section>
-  <h2>Why it is needed</h2>
-  <p>In a power outage, the house runs from solar panels and a battery through an inverter, and the inverter can only supply so much power. With the heat pump, hot water tank, EV chargers and induction range all on at once, it can overload and shut down. The LMS turns these large loads off to ease the strain on the inverter.</p>
+  <header>
+    <h2>What happens in an outage</h2>
+    <p>The house runs from its solar panels and battery through an inverter, which can only supply so much power.</p>
+  </header>
   <div class="house">
-    <figure><h3>Grid on</h3><p>The grid and the solar panels power everything.</p><img src="docs/images/house-grid-on.jpg" width="1800" height="1395" loading="lazy" alt="House in the sun: every wire is live, and both cars are charging"><div class="load"><b>Load on the inverter</b><b>Light</b><i style="--n:12%"></i><small>the most it can supply</small></div></figure>
-    <figure><h3>Outage, without the LMS</h3><p>Everything runs from the inverter at once. It overloads, and the whole house can go dark.</p><img src="docs/images/house-without-lms.jpg" width="1800" height="1395" loading="lazy" alt="House in a storm with the grid line down: every room is dark, and the inverter shows red"><div class="load bad"><b>Load on the inverter</b><b>Overloaded</b><i style="--n:100%"></i><small>the most it can supply</small></div></figure>
-    <figure class="wide-one"><h3>Outage, with the LMS</h3><p>The LMS turns the large loads off. Solar and the battery run the rest of the house.</p><img src="docs/images/house-with-lms.jpg" width="1800" height="1395" loading="lazy" alt="House in a storm: the rooms are lit, and the heat pump, hot water tank, range and EV chargers are off"><div class="load"><b>Load on the inverter</b><b>Fine</b><i style="--n:36%"></i><small>the most it can supply</small></div></figure>
-    <figure><h3>Cooking in an outage</h3><p>Hold the range’s button for 3 seconds to turn it on. The heat pump and the other large loads stay off.</p><img src="docs/images/house-cooking.jpg" width="1800" height="1395" loading="lazy" alt="The same storm with the range on, while the heat pump, hot water tank and EV chargers stay off"><div class="load"><b>Load on the inverter</b><b>Fine</b><i style="--n:60%"></i><small>the most it can supply</small></div></figure>
-    <figure><h3>Grid back</h3><p>The LMS turns the large loads on again, one at a time. Here the range is next, then the EV chargers.</p><img src="docs/images/house-grid-back.jpg" width="1800" height="1395" loading="lazy" alt="House in the sun: hot water and heat pump are back on, and the range and EV chargers are waiting"><div class="load"><b>Load on the inverter</b><b>Light</b><i style="--n:12%"></i><small>the most it can supply</small></div></figure>
+    <figure><h3>Without the LMS</h3><p>Everything runs at once. The inverter can overload and shut down.</p><img src="docs/images/house-without-lms.jpg" width="1800" height="1395" loading="lazy" alt="House in a storm with the grid line down: every room is dark, and the inverter shows red"><div class="load bad"><b>Load on the inverter</b><b>Overloaded</b><i style="--n:100%"></i><small>the most it can supply</small></div></figure>
+    <figure><h3>With the LMS</h3><p>The large loads go off. The rest of the house stays on.</p><img src="docs/images/house-with-lms.jpg" width="1800" height="1395" loading="lazy" alt="House in a storm: the rooms are lit, and the heat pump, hot water tank, range and EV chargers are off"><div class="load"><b>Load on the inverter</b><b>Fine</b><i style="--n:36%"></i><small>the most it can supply</small></div></figure>
+    <figure><h3>Time to cook</h3><p>Hold the range’s button for 3 seconds to turn it on.</p><img src="docs/images/house-cooking.jpg" width="1800" height="1395" loading="lazy" alt="The same storm with the range on, while the heat pump, hot water tank and EV chargers stay off"><div class="load"><b>Load on the inverter</b><b>Fine</b><i style="--n:60%"></i><small>the most it can supply</small></div></figure>
+    <figure><h3>Grid back</h3><p>The large loads come back one at a time.</p><img src="docs/images/house-grid-back.jpg" width="1800" height="1395" loading="lazy" alt="House in the sun: hot water and heat pump are back on, and the range and EV chargers are waiting"><div class="load"><b>Load on the inverter</b><b>Light</b><i style="--n:12%"></i><small>the most it can supply</small></div></figure>
   </div>
 </section>
 
 <section>
-  <h2>One signal, up to 64 circuits</h2>
-  <p>A dry contact tells the base unit when to shed. It passes that on over CAN to as many as four remote units. Each one opens the contactors of up to 16 circuits, and returns them one at a time when the signal clears.</p>
-  <p>Each circuit has a priority and a size. Set a limit for outages, and the base unit keeps the most important loads running as long as they fit under it. Turn on the range to cook, and a lower priority load such as the heat pump turns off to make room.</p>
-  <div class="star"><img src="docs/images/trunk-star.svg" alt="The base unit in the middle, with its own cable to each of four remote units"></div>
-  <p>One network cable powers the base unit, and a small backup battery keeps the LMS and its displays on if the whole house goes dark for a while.</p>
-  <a class="wide" href="drawings/base-3d.html" title="Turn it around in 3D"><img src="docs/images/base-unit.jpg" width="1800" height="1620" loading="lazy" alt="The base unit with its door open: controller, backup battery, protection, terminals and PoE splitter on one rail, with four trunk sockets below"></a>
+  <header>
+    <h2>How it works</h2>
+    <p>The inverter system opens a contact when the grid goes out. The base unit sees it and tells the boxes near the loads to turn off their circuits.</p>
+    <p>You rank the loads. If you set a limit for outages, the ones you ranked first can keep running, as long as they fit under it.</p>
+  </header>
+  <a class="wide crop" href="drawings/base-3d.html" title="Turn it around in 3D"><img src="docs/images/base-unit.jpg" width="1800" height="1620" loading="lazy" alt="The base unit with its door open: controller, backup battery, protection, terminals and PoE splitter on one rail, with four trunk sockets below"></a>
 </section>
 
 <section>
-  <h2>One switching module for each circuit</h2>
-  <p>Every box starts with one controller. Each circuit adds one switching module on the same rail, up to 16. Most boxes need one or two. The module switches the circuit and can also meter it. A connector in the rail brings the module its power and data, and the module takes its number from its position. There is no address to set and nothing to program.</p>
-  <p>Each circuit also has its own contactor, so the box is sized for the number of circuits. The voltage and current sensors are optional. Leave them unplugged and the circuit still switches, without readings.</p>
+  <header>
+    <h2>One module for each circuit</h2>
+    <p>Each box has a controller and one switching module for each circuit, up to 16. Most boxes need one or two. To add a circuit, clip on another module and wire in its contactor.</p>
+    <p>Add sensors to a module and it also measures the circuit.</p>
+  </header>
   <a class="wide" href="drawings/box-3d.html#v=four&amp;only=rail&amp;hide=1&amp;lift=75" title="Turn it around in 3D"><img src="docs/images/rail-modules.jpg" width="1920" height="1200" alt="The same controller on a DIN rail three times: with 1, 4 and 16 switching modules clipped on below it"></a>
 </section>
 
 <section class="front"><div class="two">
   <div>
     <h2>Try it in your browser</h2>
-    <p>The simulator runs the real firmware for both units against a pretend house. Press the buttons, open the shed contact, weld a contactor or pull a cable, and see what the box does.</p>
+    <p>The simulator runs the real firmware on a pretend house. Start an outage, press the buttons or pull a cable, and see what happens.</p>
     <div class="go"><a href="firmware/simulator.html">Open the simulator</a></div>
   </div>
   <a href="firmware/simulator.html" title="Open the simulator"><img src="docs/images/display.png" width="1262" height="496" alt="The display: Range 6200 W, Dryer 4800 W, together 11.0 kW, with four round buttons beside it"></a>
 </div></section>
 
 <section class="dark">
-  <h2>The two boards</h2>
-  <p>Both boards sit in Phoenix Contact cases that clip onto a DIN rail and open without tools. Both are at revision A.</p>
+  <header><h2>The two boards</h2></header>
   <div class="boards">
-    <div><img loading="lazy" src="docs/images/controller-case.jpg" width="1400" height="1050" alt="The controller in its case on the DIN rail, with its cable plug fitted and switching modules below it"><h3>Controller</h3><p>One in each box. It has the processor, the master switch, CAN, and the display and buttons. <a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LMS-C.pdf">Schematic</a></p></div>
-    <div><img loading="lazy" src="docs/images/switching-case.jpg" width="1400" height="1050" alt="A switching module in its case, pulled off the rail below three others"><h3>Switching module</h3><p>One for each circuit. It drives the contactor's relay. With sensors plugged in, it also measures volts, amps and energy. <a href="docs/Switching%20module%20design.html">Design</a> · <a href="switching/LMS-S.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/controller-case.jpg" width="1400" height="1050" alt="The controller in its case on the DIN rail, with its cable plug fitted and switching modules below it"><h3>Controller</h3><p>One in each box. It runs the display, the buttons and the modules.</p><p><a href="docs/Remote%20unit%20design.html">Design</a> · <a href="controller/LMS-C.pdf">Schematic</a></p></div>
+    <div><img loading="lazy" src="docs/images/switching-case.jpg" width="1400" height="1050" alt="A switching module in its case, pulled off the rail below three others"><h3>Switching module</h3><p>One for each circuit. It turns the contactor on and off.</p><p><a href="docs/Switching%20module%20design.html">Design</a> · <a href="switching/LMS-S.pdf">Schematic</a></p></div>
   </div>
 </section>
 
 <section>
-  <h2>Everything else</h2>
+  <header><h2>Documents and drawings</h2></header>
   <ul>
-    <li><a href="docs/LMS%20PRD.html"><b>PRD</b><span>What the system must do, and how each requirement will be checked</span></a></li>
-    <li><a href="docs/Remote%20unit%20design.html"><b>Remote unit design</b><span>Controller, firmware and its state machines, box, a wiring diagram for each type of load, and electrical code</span></a></li>
-    <li><a href="docs/Switching%20module%20design.html"><b>Switching module design</b><span>How one circuit is measured and switched, and how modules number themselves</span></a></li>
-    <li><a href="docs/Installation%20guide.html"><b>Installation guide</b><span>For the electrician: mounting, wiring, first start and checks. English and French</span></a></li>
-    <li><a href="docs/Owner%20guide.html"><b>Owner guide</b><span>For the people in the house: buttons, outages and fault messages. English and French</span></a></li>
-    <li><a href="docs/My%20SolarEdge.html"><b>My SolarEdge</b><span>An add-on for one house that reads its inverter. The LMS does not need it</span></a></li>
-    <li><a href="drawings/box-3d.html"><b>The box in 3D</b><span>Nine versions, for one, two and four circuits, with every wire. Click one to pick it out. 7 MB</span></a></li>
-    <li><a href="drawings/base-3d.html"><b>The base unit in 3D</b><span>Every part and every wire, with the door open or closed. 3 MB</span></a></li>
-    <li><a href="sim/report.html"><b>Circuit simulations</b><span>Every simulation of the switching, watchdog and sensor circuits, faults included</span></a></li>
+    <li><a href="docs/LMS%20PRD.html"><b>PRD</b><span>What the system must do</span></a></li>
+    <li><a href="docs/Installation%20guide.html"><b>Installation guide</b><span>For the electrician, in English and French</span></a></li>
+    <li><a href="docs/Owner%20guide.html"><b>Owner guide</b><span>For the people in the house, in English and French</span></a></li>
+    <li><a href="docs/Remote%20unit%20design.html"><b>Remote unit design</b><span>The box, the controller, the firmware and the wiring of each type of load</span></a></li>
+    <li><a href="docs/Switching%20module%20design.html"><b>Switching module design</b><span>How a module switches and measures its circuit</span></a></li>
+    <li><a href="drawings/box-3d.html"><b>The box in 3D</b><span>Nine versions, with every wire (7 MB)</span></a></li>
+    <li><a href="drawings/base-3d.html"><b>The base unit in 3D</b><span>Every part and every wire (3 MB)</span></a></li>
+    <li><a href="sim/report.html"><b>Circuit simulations</b><span>The switching, watchdog and sensor circuits, with faults</span></a></li>
+    <li><a href="docs/My%20SolarEdge.html"><b>My SolarEdge</b><span>An add-on for one house that reads its inverter</span></a></li>
   </ul>
 </section>
 
-<footer><p>Nothing has been built yet. The boards are designed, and the firmware has only run on a computer. <a id="src" hidden>Source on GitHub</a></p></footer>
+<footer><p><a id="src" hidden>Source on GitHub</a></p></footer>
 <script>{const m=location.hostname.match(/^(.+)\.github\.io$/),r=location.pathname.split("/")[1];if(m&&r){const a=document.getElementById("src");a.href=`https://github.com/${m[1]}/${r}`;a.hidden=false}}</script>
 </html>
