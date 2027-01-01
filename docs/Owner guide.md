@@ -71,9 +71,7 @@ If a breaker trips again after you reset it, leave it off and call the electrici
 
 ## The base unit's page
 
-The base unit has a page on your home network, `http://lms-base-unit.local`. Your installer gives you the name and password. It shows every circuit, and lets you change names, priorities, sizes, the outage limit and the time of the monthly test. It can keep a circuit off, but you can only force one on at the box. Switching does not need the network: if the network is down, only the page and the inverter's readings stop.
-
-If your installer connected the base unit to your inverter, the page also shows what the inverter supplies. In an outage, the LMS then turns circuits off when the inverter is over its limit or the house battery is low. After an overload, they stay off for at least 15 minutes. One you forced on stays on.
+The base unit has a page on your home network, `http://lms-base-unit.local`. Your installer gives you the name and password. It shows every circuit, and lets you change names, priorities, sizes, the outage limit and the time of the monthly test. It can keep a circuit off, but you can only force one on at the box. Switching does not need the network: if the network is down, only the page stops.
 
 The base unit gets its power through its network cable. Leave the cable and the network switch on: without them, the LMS runs on a small battery for a while, then turns every circuit off. The battery also keeps the displays on if the whole house goes dark. It does not run your appliances.
 
@@ -150,9 +148,7 @@ Si un disjoncteur se déclenche encore après avoir été réarmé, laissez-le c
 
 ## La page de l'unité de base
 
-L'unité de base a une page sur votre réseau domestique, `http://lms-base-unit.local`. Votre installateur vous donne le nom d'utilisateur et le mot de passe. Elle montre chaque circuit et permet de changer les noms, les priorités, les puissances, la limite en cas de panne et l'heure du test mensuel. Elle peut garder un circuit éteint, mais on ne peut en forcer un en marche qu'au boîtier. La commande des circuits ne dépend pas du réseau : sans réseau, seules la page et les mesures de l'onduleur s'arrêtent.
-
-Si votre installateur a relié l'unité de base à votre onduleur, la page montre aussi la puissance qu'il fournit. Pendant une panne, le LMS éteint alors des circuits quand l'onduleur dépasse sa limite ou que la batterie de la maison est faible. Après une surcharge, ils restent éteints au moins 15 minutes. Un circuit que vous avez forcé en marche le reste.
+L'unité de base a une page sur votre réseau domestique, `http://lms-base-unit.local`. Votre installateur vous donne le nom d'utilisateur et le mot de passe. Elle montre chaque circuit et permet de changer les noms, les priorités, les puissances, la limite en cas de panne et l'heure du test mensuel. Elle peut garder un circuit éteint, mais on ne peut en forcer un en marche qu'au boîtier. La commande des circuits ne dépend pas du réseau : sans réseau, seule la page s'arrête.
 
 L'unité de base est alimentée par son câble réseau. Laissez le câble branché et le commutateur réseau allumé : sans eux, le LMS fonctionne un certain temps sur une petite batterie, puis éteint tous les circuits. La batterie garde aussi les afficheurs allumés si toute la maison est privée de courant. Elle n'alimente pas vos appareils.
 

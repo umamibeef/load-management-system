@@ -40,7 +40,6 @@ Follow the [base unit's wiring diagram](Remote%20unit%20design.md#base-unit-cont
 5. Connect the shed signal between the + terminal and input DI1: a dry contact, closed when the circuits may be on and open to shed. Use line-rated wire wherever it shares a box with line voltage.
 6. On the splitter T1, set DIP 1 down and DIP 2 up, for 24 V. Measure 24 V on its output before you connect it.
 7. Pass the network cable through its gland before you put its plug on. Use plugs without boots on both network cables: with a boot, the plug touches the door. Plug the cable into the splitter's PoE port. Run a short cable from its DATA port to the controller. Never plug the PoE cable into the controller itself.
-8. Optional, for a SolarEdge inverter on the same network by cable: turn on Modbus TCP in the inverter, under Site Communication. After the [first start](#first-start), open the base unit's page and enter the inverter's address, its limit in an outage and the battery charge to keep. Nothing else may read the inverter by Modbus TCP, because it takes one connection at a time.
 
 > **⚠ WARNING.** The battery keeps the 24 V on when the network cable is unplugged. To turn everything off, turn the dial of G1 to Service, then unplug the network cable from T1.
 
@@ -144,7 +143,6 @@ Suivez le [schéma de câblage de l'unité de base](Remote%20unit%20design.md#ba
 5. Raccordez le signal de délestage entre la borne + et l'entrée DI1 : un contact sec, fermé quand les circuits peuvent fonctionner et ouvert pour délester. Utilisez des fils isolés pour la tension du secteur partout où ils partagent un boîtier avec celle-ci.
 6. Sur le séparateur T1, placez DIP 1 en bas et DIP 2 en haut, pour 24 V. Mesurez 24 V à sa sortie avant de la raccorder.
 7. Passez le câble réseau dans son presse-étoupe avant de poser sa fiche. Utilisez des fiches sans manchon aux deux câbles réseau : avec un manchon, la fiche touche la porte. Branchez le câble au port PoE du séparateur. Reliez son port DATA au contrôleur avec un câble court. Ne branchez jamais le câble PoE au contrôleur lui-même.
-8. Facultatif, pour un onduleur SolarEdge relié au même réseau par câble : activez Modbus TCP dans l'onduleur, sous Site Communication. Après la [première mise en marche](#première-mise-en-marche), ouvrez la page de l'unité de base et entrez l'adresse de l'onduleur, sa limite pendant une panne et la charge de batterie à conserver. Aucun autre appareil ne doit lire l'onduleur par Modbus TCP, car il n'accepte qu'une connexion à la fois.
 
 > **⚠ AVERTISSEMENT.** La batterie maintient le 24 V quand le câble réseau est débranché. Pour tout couper, tournez le sélecteur de G1 à Service, puis débranchez le câble réseau de T1.
 

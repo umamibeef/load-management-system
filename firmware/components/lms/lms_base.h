@@ -76,9 +76,7 @@ class Base {
   int32_t limit = 0;  // in 100 W: what our circuits may use together in an outage. 0 = they all stay off
   int32_t leg_limit = 0;    // the same for each leg. 0 = half of the limit
   int32_t start_limit = 0;  // for the moment a motor starts. 0 = the limit itself
-  // The inverter, read over the network. Optional, and it can only turn circuits off. 0 = not used
-  uint32_t inverter_ip = 0;
-  int32_t inverter_port = 1502;
+  // For a component that reads the inverter. They can only turn circuits off. 0 = not used
   int32_t house_limit = 0;  // in 100 W: what the inverter may supply to the whole house in an outage
   int32_t reserve = 0;      // in %: below this charge our circuits go off in an outage
   bool dirty = false;
@@ -117,7 +115,7 @@ class Base {
   // The sizes of the circuits that are on, in 100 W
   int32_t counted() const;
   int32_t counted_leg(int leg) const;  // 1 or 2
-  static constexpr int SAVE_MAX = 22 + BOXES * (13 + 5 * CH + (CH + 1) * NAME);
+  static constexpr int SAVE_MAX = 16 + BOXES * (13 + 5 * CH + (CH + 1) * NAME);
   int save(uint8_t *d) const;
   bool load(const uint8_t *d, int n);
 

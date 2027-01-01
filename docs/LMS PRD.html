@@ -4,7 +4,7 @@ nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;
 main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px;line-height:1.2}h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:24px}h3{margin-top:30px;font-size:19px}h1,h2,h3,h4{scroll-margin-top:12px}
 .t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
-@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="Installation%20guide.html">Open Installation guide</a><a class="doc" href="Owner%20guide.html">Open Owner guide</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../drawings/base-3d.html">The base unit in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#shed-signal-requirements">Shed signal requirements</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#priority-requirements">Priority requirements</a><a class="h2" href="#inverter-reading-requirements">Inverter reading requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#switching-module-requirements">Switching module requirements</a><a class="h2" href="#display-and-button-requirements">Display and button requirements</a><a class="h2" href="#firmware-requirements">Firmware requirements</a><a class="h3" href="#structure">Structure</a><a class="h3" href="#home-screen">Home screen</a><a class="h3" href="#buttons">Buttons</a><a class="h3" href="#menus">Menus</a><a class="h3" href="#settings">Settings</a><a class="h3" href="#faults">Faults</a><a class="h3" href="#verification">Verification</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-management-system-lms-prd">Load Management System (LMS): PRD</h1>
+@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="Installation%20guide.html">Open Installation guide</a><a class="doc" href="Owner%20guide.html">Open Owner guide</a><a class="doc" href="My%20SolarEdge.html">Open My SolarEdge</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../drawings/base-3d.html">The base unit in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#shed-signal-requirements">Shed signal requirements</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#priority-requirements">Priority requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#switching-module-requirements">Switching module requirements</a><a class="h2" href="#display-and-button-requirements">Display and button requirements</a><a class="h2" href="#firmware-requirements">Firmware requirements</a><a class="h3" href="#structure">Structure</a><a class="h3" href="#home-screen">Home screen</a><a class="h3" href="#buttons">Buttons</a><a class="h3" href="#menus">Menus</a><a class="h3" href="#settings">Settings</a><a class="h3" href="#faults">Faults</a><a class="h3" href="#verification">Verification</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-management-system-lms-prd">Load Management System (LMS): PRD</h1>
 <p>Dec 31, 2026 · @Michel Kakulphimp</p>
 <p>This document says what the Load Management System (LMS) must do and why. How it is built is in the <a href="Remote%20unit%20design.html">remote unit design</a> and the <a href="Switching%20module%20design.html">switching module design</a>.</p>
 <h2 id="purpose">Purpose</h2>
@@ -233,11 +233,6 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>Outage limit</td>
 <td>How much the LMS circuits may use together in an outage. A person sets it for the house</td>
-<td></td>
-</tr>
-<tr>
-<td>Inverter limit</td>
-<td>How much the inverter may supply to the whole house in an outage before circuits go off. Optional</td>
 <td></td>
 </tr>
 </tbody></table></div>
@@ -572,67 +567,9 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <ul>
 <li><strong>The limit depends on the sizes being right.</strong> It counts what a person entered, not what is measured.</li>
 <li><strong>One motor at a time.</strong> The room kept is for the largest start alone. The LMS cannot stop two motors that are already permitted from starting in the same second.</li>
-<li><strong>The LMS does not see the rest of the house,</strong> unless it <a href="#inverter-reading-requirements">reads the inverter</a>. The limit must leave room for the lights, the fridge and everything else that is not on an LMS circuit.</li>
+<li><strong>The LMS does not see the rest of the house.</strong> The limit must leave room for the lights, the fridge and everything else that is not on an LMS circuit.</li>
 <li><strong>Forcing on more than the limit is possible.</strong> The person at the box has the last word, as in the safety principles.</li>
 </ul>
-<h2 id="inverter-reading-requirements">Inverter reading requirements</h2>
-<p>In an outage the inverter supplies the whole house, so its power shows what the sizes cannot: the loads that are not on an LMS circuit, and sizes that are wrong. Reading it is optional, and the LMS must work without it. The first inverter to support is a SolarEdge, over Modbus TCP.</p>
-<div class="t"><table>
-<thead>
-<tr>
-<th>ID</th>
-<th>Requirement</th>
-<th>Why</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>I1</td>
-<td>The base unit must be able to read the inverter&#39;s power, the charge of the house battery and the grid&#39;s state over the home network, and show them on its page</td>
-<td>One place shows why circuits are off</td>
-</tr>
-<tr>
-<td>I2</td>
-<td>Readings may only turn circuits off or delay their return. They must never replace the shed signal or allow a circuit that the other requirements keep off</td>
-<td>The network is not reliable enough to switch loads on</td>
-</tr>
-<tr>
-<td>I3</td>
-<td>A person must be able to set an inverter limit. When two readings in a row are over it in an outage, the circuit with the lowest priority must go off, then the next one every few seconds until the readings are under it. One that its sensors show to be idle goes last</td>
-<td>The entered sizes may be too low, and the rest of the house changes</td>
-</tr>
-<tr>
-<td>I4</td>
-<td>After I3 has turned a circuit off, none may come back for 15 minutes after the last reading over the limit. A circuit must not come back in an outage if its size and the last reading together are over the limit</td>
-<td>Otherwise a circuit would come back, overload the inverter and go off again, over and over</td>
-</tr>
-<tr>
-<td>I5</td>
-<td>A person must be able to set a charge to keep. Below it in an outage, every circuit that follows the shed signal must go off, until the charge is 10 points higher or the outage ends</td>
-<td>It saves the battery for the lights and the fridge</td>
-</tr>
-<tr>
-<td>I6</td>
-<td>A circuit that a person has forced on must stay on</td>
-<td>Only the person at the box knows what has to run</td>
-</tr>
-<tr>
-<td>I7</td>
-<td>Without a reading for 10 seconds, the other requirements apply as if there were no inverter. A circuit that I3 has turned off stays off for its 15 minutes, and one that I5 has turned off stays off until the outage ends or a reading shows enough charge</td>
-<td>A lost network must not turn loads on</td>
-</tr>
-<tr>
-<td>I8</td>
-<td>The base unit must only read from the inverter and never change a setting in it. A slow or broken network must not delay the shed signal</td>
-<td>G3</td>
-</tr>
-</tbody></table></div>
-<p><strong>What is known about a SolarEdge,</strong> from its maker&#39;s <a href="https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf">technical note</a> unless another source is named:</p>
-<ul>
-<li>Modbus TCP is off until an installer turns it on. It works over the network cable and not over Wi-Fi.</li>
-<li>The inverter takes one connection at a time, so nothing else may read it this way. Home Assistant can take the same readings from the base unit.</li>
-<li>The note does not say how often the values change. It does not list the battery&#39;s charge or the grid&#39;s state. The registers for those two come from <a href="https://github.com/WillCodeForCats/solaredge-modbus-multi">an open-source project</a>, and some inverters refuse them.</li>
-</ul>
-<p>With more than one inverter, only the one at the address entered is read, and its power is then not the whole house&#39;s.</p>
 <h2 id="24-v-supply-requirements">24 V supply requirements</h2>
 <p>The supply has a small battery as backup. In an outage the house can go dark for a while before the inverter takes over. The battery keeps the displays and the history going through that gap. The page also needs the network switch and router to stay on. The battery cannot keep a large load on, because each contactor takes its power from the circuit it switches.</p>
 <div class="t"><table>
@@ -1980,7 +1917,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li><strong>Base unit:</strong> its controller is chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO, with a web page. Still open: a PoE splitter with an approval for Canada, and whether it also needs a screen.</li>
 <li><strong>One CAN bus or one port for each remote unit?</strong> Separate ports keep a damaged cable from stopping every box.</li>
 <li><strong>Province:</strong> it decides who may install this and how the box is approved.</li>
-<li><strong>Turning loads off by what is measured?</strong> With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two. I3 does part of this with the inverter&#39;s own readings, which are slower.</li>
+<li><strong>Turning loads off by what is measured?</strong> With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.</li>
 <li><strong>Highest outdoor temperature.</strong> The air inside must stay under +55 C at full load (X2). By calculation it gets 14 to 32 C warmer than outside, so the box may be too warm on a hot day. A measurement decides between a larger box, a lower load and shade.</li>
 <li><strong>Short-circuit current at the panel (X9).</strong> The electrician or the utility gives it. ABB&#39;s contactors are rated 5 kA as standard, and 100 kA with fuses or breakers that it does not name.</li>
 <li><strong>Each motor&#39;s nameplate:</strong> full-load and locked-rotor amps, and whether it has a restart delay of its own. They set the contactor, the size while starting and the rest time.</li>

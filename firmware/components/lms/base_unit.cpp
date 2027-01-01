@@ -61,28 +61,7 @@ void BaseUnit::record_(uint8_t kind, const uint8_t *d, int n) {
   }
 }
 
-// From the main loop, never from the one that reads the shed signal: a network that hangs cannot delay a shed
-void BaseUnit::read_inverter_() {
-  uint32_t ip;
-  int port;
-  {
-    Lock l(mutex_);
-    ip = base_.inverter_ip;
-    port = base_.inverter_port;
-    link_.inverter.want_charge = base_.reserve > 0;
-  }
-  const uint32_t now = now_ms();
-  link_.step(now, ip, port);
-  if (link_.inverter.readings != readings_) {
-    readings_ = link_.inverter.readings;
-    read_at_ = now;
-    Lock l(mutex_);
-    base_.hear_house(link_.inverter.watts, link_.inverter.charge);
-  }
-}
-
 void BaseUnit::loop() {
-  read_inverter_();
   static uint8_t d[ls::Base::SAVE_MAX];
   int n = 0;
   ls::Event e;
@@ -488,34 +467,9 @@ int BaseUnit::get_limit() {
   return base_.limit * 100;
 }
 
-void BaseUnit::set_inverter(const std::string &s) {
-  const uint32_t a = ls::address(s.c_str());
-  if (!a && !s.empty()) {
-    ESP_LOGW(TAG, "Not an address: %s. Type it like 192.168.1.20", s.c_str());
-    return;
-  }
+void BaseUnit::hear_house(int watts, int charge) {
   GUARD;
-  base_.inverter_ip = a;
-  base_.dirty = true;
-}
-
-std::string BaseUnit::get_inverter() {
-  GUARD;
-  const uint32_t a = base_.inverter_ip;
-  char t[20];
-  snprintf(t, sizeof(t), "%u.%u.%u.%u", (unsigned) (a >> 24), (unsigned) (a >> 16 & 255), (unsigned) (a >> 8 & 255), (unsigned) (a & 255));
-  return a ? t : "";
-}
-
-void BaseUnit::set_inverter_port(int p) {
-  GUARD;
-  base_.inverter_port = ls::clampi(p, 1, 65535);
-  base_.dirty = true;
-}
-
-int BaseUnit::get_inverter_port() {
-  GUARD;
-  return base_.inverter_port;
+  base_.hear_house(watts, charge);
 }
 
 void BaseUnit::set_house_limit(int watts) {
@@ -538,25 +492,6 @@ void BaseUnit::set_reserve(int percent) {
 int BaseUnit::get_reserve() {
   GUARD;
   return base_.reserve;
-}
-
-float BaseUnit::house_watts() {
-  return readings_ && now_ms() - read_at_ < 10000 ? (float) link_.inverter.watts : NAN;
-}
-
-float BaseUnit::house_charge() {
-  return std::isnan(house_watts()) || link_.inverter.charge < 0 ? NAN : (float) link_.inverter.charge;
-}
-
-std::string BaseUnit::house_state() {
-  if (get_inverter().empty()) {
-    return "No inverter set";
-  }
-  if (std::isnan(house_watts())) {
-    return link_.connected() ? "Connected, no readings" : "No connection";
-  }
-  const int g = link_.inverter.grid;
-  return g > 0 ? "Grid on" : !g ? "Grid out" : "Connected, grid not known";
 }
 
 int BaseUnit::counted() {

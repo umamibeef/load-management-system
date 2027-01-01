@@ -3,10 +3,10 @@
 #include <stdlib.h>
 #include <chrono>
 #include <thread>
-#include "../components/lms/lms_tcp.h"
+#include "../../components/solaredge/link.h"
 
 int main(int, char **v) {
-  ls::Link l;
+  solaredge::Link l;
   l.inverter.want_charge = true;
   const int port = atoi(v[1]);
   const auto t0 = std::chrono::steady_clock::now();

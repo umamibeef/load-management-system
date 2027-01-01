@@ -624,11 +624,9 @@ int Base::save(uint8_t *d) const {
   put16(d + n + 4, limit);
   put16(d + n + 6, leg_limit);
   put16(d + n + 8, start_limit);
-  put32(d + n + 10, (int32_t) inverter_ip);
-  put16(d + n + 14, inverter_port);
-  put16(d + n + 16, house_limit);
-  put16(d + n + 18, reserve);
-  n += 20;
+  put16(d + n + 10, house_limit);
+  put16(d + n + 12, reserve);
+  n += 14;
   for (auto &u : box) {
     for (uint8_t s : u.serial) {
       d[n++] = s;
@@ -658,17 +656,15 @@ bool Base::load(const uint8_t *d, int len_) {
   if (len_ != SAVE_MAX || d[0] != 5) {
     return false;
   }
-  int n = 22;
+  int n = 16;
   test_hour = clampi(d[1], 0, 23);
   wait_s = clampi(get16(d + 2), 60, 600);
   stagger_s = clampi(get16(d + 4), 5, 60);
   limit = clampi(get16(d + 6), 0, 500);
   leg_limit = clampi(get16(d + 8), 0, 500);
   start_limit = clampi(get16(d + 10), 0, 1000);
-  inverter_ip = (uint32_t) get32(d + 12);
-  inverter_port = (uint16_t) get16(d + 16);
-  house_limit = clampi(get16(d + 18), 0, 500);
-  reserve = clampi(get16(d + 20), 0, 90);
+  house_limit = clampi(get16(d + 12), 0, 500);
+  reserve = clampi(get16(d + 14), 0, 90);
   for (auto &u : box) {
     for (uint8_t &s : u.serial) {
       s = d[n++];

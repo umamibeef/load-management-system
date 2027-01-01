@@ -1,9 +1,9 @@
 #pragma once
 // Reads a SolarEdge inverter over Modbus TCP. It only ever reads (function 3), and it never writes a register.
-// This part makes the requests and understands the answers. base_unit.cpp moves the bytes.
-#include "lms_util.h"
+// This part makes the requests and understands the answers. link.h moves the bytes.
+#include <stdint.h>
 
-namespace ls {
+namespace solaredge {
 class Inverter {
  public:
   int32_t watts = 0;  // what it supplies now. In an outage this is the load of the whole house
@@ -161,4 +161,4 @@ inline uint32_t address(const char *s) {
   }
   return a;
 }
-}  // namespace ls
+}  // namespace solaredge

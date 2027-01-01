@@ -1,6 +1,6 @@
 #pragma once
 // The network connection to the inverter. Nothing here waits: step() does what it can at once and returns.
-// Plain sockets, so that test/inverter.sh can run it on a computer against a pretend inverter.
+// Plain sockets, so that test/solaredge/test.sh can run it on a computer against a pretend inverter.
 #ifdef ESP_PLATFORM
 #include "lwip/sockets.h"
 #else
@@ -12,9 +12,9 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <unistd.h>
-#include "lms_inverter.h"
+#include "inverter.h"
 
-namespace ls {
+namespace solaredge {
 class Link {
  public:
   Inverter inverter;
@@ -114,4 +114,4 @@ class Link {
   uint32_t ip_ = 0, closed_at_ = 0, opened_at_ = 0;
   bool up_ = false;
 };
-}  // namespace ls
+}  // namespace solaredge

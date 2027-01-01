@@ -1,5 +1,5 @@
 // Runs the real firmware against the pretend house. Build and run with ./test.sh
-#include "../components/lms/lms_inverter.h"
+#include "../components/solaredge/inverter.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -2453,7 +2453,8 @@ TEST(inverter_words, "the inverter's answers are understood, whole or in pieces,
     r[15] = (uint16_t) scale;
     return r;
   };
-  Inverter v;
+  solaredge::Inverter v;
+  using solaredge::address;
   uint8_t q[12];
   uint32_t t = 1000;
   v.want_charge = true;
@@ -2620,13 +2621,11 @@ TEST(inverter_any, "whatever the inverter says, no circuit gets more than withou
     }
   }
   NEW;
-  h.base.inverter_ip = 0xC0A80114;
-  h.base.inverter_port = 60000;
   h.base.house_limit = 95;
   h.base.reserve = 25;
   static uint8_t d[Base::SAVE_MAX];
   Base b;
-  CHECK(b.load(d, h.base.save(d)) && b.inverter_ip == 0xC0A80114 && b.inverter_port == 60000 && b.house_limit == 95 && b.reserve == 25);
+  CHECK(b.load(d, h.base.save(d)) && b.house_limit == 95 && b.reserve == 25);
 }
 
 // "2 8" runs every eighth test from the third on

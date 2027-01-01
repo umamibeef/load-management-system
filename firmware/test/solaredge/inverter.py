@@ -1,4 +1,4 @@
-"""A pretend SolarEdge inverter for inverter.sh. It takes one connection at a time, as the real one does. Its manners change with each connection."""
+"""A pretend SolarEdge inverter for test.sh. It takes one connection at a time, as the real one does. Its manners change with each connection."""
 import socket, struct, sys, time
 s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(("127.0.0.1", 0)); s.listen(1); print(s.getsockname()[1], flush=True)
 def whole(c, n):

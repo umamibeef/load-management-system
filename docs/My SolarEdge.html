@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My SolarEdge</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E"><style>:root{--ink:#1f2933;--soft:#5b6770;--line:#d9e0e4;--bg:#fff;--tint:#f4f7f8;--link:#0b6a8f}@media(prefers-color-scheme:dark){:root{--ink:#e3e8eb;--soft:#a3b0b8;--line:#37434b;--bg:#161c20;--tint:#1f272c;--link:#6cc3e6}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}a{color:var(--link)}
+nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;background:var(--tint);border-right:1px solid var(--line);font-size:14px;line-height:1.35}nav a{display:block;padding:4px 6px;color:var(--ink);text-decoration:none;border-radius:4px}nav a:hover{background:var(--line)}nav .h3{padding-left:20px;color:var(--soft)}nav .doc{color:var(--link)}nav .h2:first-of-type,nav .doc+.h2{margin-top:14px}
+main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px;line-height:1.2}h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:24px}h3{margin-top:30px;font-size:19px}h1,h2,h3,h4{scroll-margin-top:12px}
+.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
+@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="LMS%20PRD.html">Open LMS PRD</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="Installation%20guide.html">Open Installation guide</a><a class="doc" href="Owner%20guide.html">Open Owner guide</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../drawings/base-3d.html">The base unit in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#what-it-does">What it does</a><a class="h2" href="#setting-it-up">Setting it up</a><a class="h2" href="#what-it-reads">What it reads</a><a class="h2" href="#to-check-on-the-inverter">To check on the inverter</a></nav><main><h1 id="my-solaredge">My SolarEdge</h1>
+<p>An add-on for one house. It gives the LMS base unit the readings of a SolarEdge inverter over Modbus TCP. The LMS works without it, and no other installation needs it.</p>
+<p>The shed signal is still the dry contact of the SolarEdge load shedder. It starts and ends every shed, with or without a network.</p>
+<h2 id="what-it-does">What it does</h2>
+<p><strong>All the time:</strong> the base unit&#39;s page and Home Assistant show what the inverter supplies and whether the grid is on. They also show the battery&#39;s charge, once there is a charge to keep.</p>
+<p><strong>In an outage,</strong> two rules can turn circuits off. Each is off until its number is entered on the page.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Number on the page</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inverter limit in an outage</td>
+<td>After two readings in a row over the limit, the circuit with the lowest priority goes off, then the next one after at least 6 seconds, until the readings are under it. One that its sensors show to be idle goes last. No circuit comes back until 15 minutes after the last reading over the limit</td>
+</tr>
+<tr>
+<td>House battery to keep in an outage</td>
+<td>Below this charge, every circuit that follows the shed signal goes off. They may come back when the charge is 10 points higher</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>The readings can only turn circuits off or delay their return. They never allow a circuit that the LMS would keep off without them.</li>
+<li>A circuit must also fit under the inverter limit, with its size added to the last reading, before it comes back.</li>
+<li>A circuit that a person has forced on stays on.</li>
+<li>After 10 seconds without a reading, the LMS works as it does without the inverter. A circuit that is already off for one of these rules stays off until the 15 minutes are over, or until the outage ends or a reading shows enough charge.</li>
+<li>The base unit only reads. It never changes a setting in the inverter.</li>
+</ul>
+<p>The LMS needs at least 2 seconds to notice an overload, and the inverter may trip sooner. The outage limit stays the main protection.</p>
+<h2 id="setting-it-up">Setting it up</h2>
+<ol>
+<li>Connect the inverter to the network by cable. SolarEdge does not offer Modbus TCP over Wi-Fi.</li>
+<li>In the inverter, under Site Communication, turn on Modbus TCP.</li>
+<li>Give the inverter a fixed address in the router, and enter it in <code>secrets.yaml</code> as <code>inverter_address</code>.</li>
+<li>Run <code>esphome run my-base-unit.yaml</code> in place of <code>base-unit.yaml</code>.</li>
+<li>On the base unit&#39;s page, enter the two numbers, or leave them at 0.</li>
+</ol>
+<p>The inverter takes one connection at a time, so nothing else may read it by Modbus TCP. Home Assistant can take the readings from the base unit.</p>
+<h2 id="what-it-reads">What it reads</h2>
+<p>One question at a time, every 2 seconds, always with function 3.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Registers, counted from 0</th>
+<th>Reading</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>40069 to 40108</td>
+<td>Power</td>
+<td>SolarEdge&#39;s <a href="https://knowledge-center.solaredge.com/sites/kc/files/sunspec-implementation-technical-note.pdf">technical note</a></td>
+</tr>
+<tr>
+<td>40113</td>
+<td>Grid on or out. Only shown, never used for a rule</td>
+<td><a href="https://github.com/WillCodeForCats/solaredge-modbus-multi">An open-source project</a>. Not in SolarEdge&#39;s note</td>
+</tr>
+<tr>
+<td>57732</td>
+<td>Battery charge, asked for only when there is a charge to keep</td>
+<td>The same project. Some inverters refuse it</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>If the inverter refuses the grid&#39;s state or the charge, the page shows it as not known. The base unit asks again at the next connection.</li>
+<li>After a wrong answer, or none for 5 seconds, it closes the connection and tries again 10 seconds later.</li>
+</ul>
+<h2 id="to-check-on-the-inverter">To check on the inverter</h2>
+<p>The add-on has not been compiled with ESPHome or tried on an inverter. <code>firmware/test/solaredge/test.sh</code> tests the connection against a pretend one, and <code>firmware/test/test.sh</code> tests the rules.</p>
+<ul>
+<li>How often the readings change. SolarEdge&#39;s note does not say.</li>
+<li>Whether register 40113 changes in an outage.</li>
+<li>Whether the inverter gives the battery&#39;s charge.</li>
+<li>Whether its power in an outage is the load of the whole house. With a second inverter it would not be.</li>
+</ul>
+</main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>

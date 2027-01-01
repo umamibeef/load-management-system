@@ -1,0 +1,17 @@
+# My own base unit: the general one in base-unit.yaml, and my SolarEdge inverter.
+#   esphome run my-base-unit.yaml    (in place of base-unit.yaml)
+# See docs/My SolarEdge.md. The readings can only turn circuits off, and only in an outage. The contact stays the shed signal.
+packages:
+  base_unit: !include base-unit.yaml
+solaredge:
+  id: inverter
+  address: !secret inverter_address
+  port: 1502
+sensor:
+  - { platform: template, name: "Inverter supplies", web_server: { sorting_group_id: g_house, sorting_weight: 2.81 }, unit_of_measurement: W, device_class: power, update_interval: 2s, accuracy_decimals: 0, lambda: "return id(inverter).watts();" }
+  - { platform: template, name: "House battery", web_server: { sorting_group_id: g_house, sorting_weight: 2.82 }, unit_of_measurement: "%", device_class: battery, update_interval: 5s, accuracy_decimals: 0, lambda: "return id(inverter).charge();" }
+text_sensor:
+  - { platform: template, name: "Inverter", web_server: { sorting_group_id: g_house, sorting_weight: 2.8 }, update_interval: 2s, lambda: "return id(inverter).state();" }
+number:
+  - { platform: template, name: "Inverter limit in an outage, 0 is not used", web_server: { sorting_group_id: g_house, sorting_weight: 5.82 }, min_value: 0, max_value: 50000, step: 100, unit_of_measurement: W, update_interval: 10s, lambda: "return id(base).get_house_limit();", set_action: [{ lambda: "id(base).set_house_limit((int) x);" }] }
+  - { platform: template, name: "House battery to keep in an outage, 0 is not used", web_server: { sorting_group_id: g_house, sorting_weight: 5.83 }, min_value: 0, max_value: 90, step: 5, unit_of_measurement: "%", update_interval: 10s, lambda: "return id(base).get_reserve();", set_action: [{ lambda: "id(base).set_reserve((int) x);" }] }

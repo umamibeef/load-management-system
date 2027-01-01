@@ -14,16 +14,6 @@ ns = cg.esphome_ns.namespace("lms")
 RemoteUnit = ns.class_("RemoteUnit", cg.Component, i2c.I2CDevice)
 BaseUnit = ns.class_("BaseUnit", cg.Component)
 
-
-def _count_sockets(config):
-    """The base unit keeps one connection to the inverter."""
-    if config["role"] == "base_unit":
-        from esphome.components import socket
-
-        socket.consume_sockets(1, "lms")(config)
-    return config
-
-
 CONFIG_SCHEMA = cv.All(
     cv.typed_schema(
         {
@@ -45,7 +35,6 @@ CONFIG_SCHEMA = cv.All(
         key="role",
     ),
     only_on_variant(supported=[VARIANT_ESP32S3]),
-    _count_sockets,
 )
 
 
