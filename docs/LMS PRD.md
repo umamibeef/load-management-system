@@ -22,7 +22,7 @@ What each part does when the grid fails and when it returns:
 | --- | --- |
 | Shed signal | A dry contact from other equipment that says when to shed |
 | Base unit, LMS-B | Passes the shed signal on to the circuits, powers the remote units, keeps names and history |
-| 24 V supply | Comes in on the network cable (PoE) and powers everything on the low-voltage side, with a battery as backup |
+| 24 V supply | Comes in on the network cable (PoE) and powers everything on the low-voltage side |
 | Trunk cables | Carry 24 V and CAN from the base unit to the remote units, one to each or on from box to box |
 | CAN network | Carries permits, states and readings |
 | Remote unit, LMS-R | A box that switches 1 to 16 circuits, placed where their cables run |
@@ -46,8 +46,8 @@ What each part does when the grid fails and when it returns:
 | --- | --- |
 | The shed signal: wire broken, or its source without power | Every circuit is shed |
 | The base unit | Every remote unit opens its circuits within 3 seconds |
-| The house power | The LMS carries on from its battery. The contactors open, because their coils are fed by the circuits they switch |
-| The 24 V, battery included | Every contactor opens at once |
+| The house power | The network switch's backup power keeps the LMS running. The contactors open, because their coils are fed by the circuits they switch |
+| The 24 V | Every contactor opens at once |
 | One trunk cable, broken or unplugged | Every remote unit fed through that cable opens its circuits. The others carry on |
 | CAN, shorted anywhere | Every remote unit opens its circuits after 3 seconds |
 | A controller, hung | Its outputs drop within 100 ms, by hardware |
@@ -176,7 +176,7 @@ SolarEdge does not say how quickly the contact opens after the grid fails, what 
 | B4 | Turn circuits back on one at a time, by priority, 5 seconds apart. Each remote unit must keep its own circuits 5 seconds apart too, also after it was without power or messages | Several large loads starting together could overload the source again |
 | B5 | Start with every permit off after a restart, until G4 is met, or until the wait in O2 is over | The safe state is off |
 | B6 | Have four trunk sockets, with 24 V, GND, CAN high, CAN low and shield. Each must take a cable to one remote unit or to several | Each of the four remote units can then have its own cable, or share one |
-| B7 | Protect the 24 V of each socket separately, at about 1 A. It must open for a short at the far end of the longest cable, and a short must not stop the other sockets | A damaged cable must take down only the remote units on its own socket. The cable itself limits a far short to about 2.3 A, which a 2 A fuse may carry for a long time |
+| B7 | Feed the 24 V of all four sockets from the one supply. A shorted trunk cable may turn every circuit off until it is unplugged | The supply is too small to overheat a cable, and off is the safe state |
 | B8 | Meet the CAN network requirements, with the bus resistors where the cables meet | |
 | B9 | Connect the shields and the supply's GND to earth, there and nowhere else | It keeps current out of the shields, and a line wire touching a low-voltage wire then trips a breaker |
 | B10 | Give each new remote unit a number, keep it, and hold it off until a person confirms it | No address switches, and no unknown box switching loads |
@@ -185,7 +185,7 @@ SolarEdge does not say how quickly the contact opens after the grid fails, what 
 | B13 | Show and keep every fault, mode change, switching and energy reading for at least a year | Faults have to reach a person |
 | B14 | Take back the permit of a circuit in automatic that has gone off by itself, and return it like the others: after 30 seconds, one at a time, by priority | After a power dip, circuits in different boxes would otherwise start together |
 | B15 | Sit in one box, indoors, in air from 0 to 30 C, with nothing above 60 V inside | It can then be opened without turning off a breaker |
-| B16 | Take its power and its network connection from one network cable with PoE, from a switch that stays on in an outage. It must be possible to turn the battery off too | No wall socket is needed at the base unit, and no line voltage enters it |
+| B16 | Take its power and its network connection from one network cable with PoE, from a switch that stays on in an outage | No wall socket is needed at the base unit, and no line voltage enters it |
 | B17 | Serve a page on the home network, over the cable, behind a password, to set up the system and to see every circuit. Neither the page nor any other network command may force a circuit on | It has no screen of its own. A person who forces a load on must be at its box |
 
 ## Priority requirements
@@ -213,20 +213,17 @@ In an outage the inverter may have room for some of the large loads, but not for
 
 ## 24 V supply requirements
 
-The supply has a small battery as backup. In an outage the house can go dark for a while before the inverter takes over. The battery keeps the displays and the history going through that gap. The page also needs the network switch and router to stay on. The battery cannot keep a large load on, because each contactor takes its power from the circuit it switches.
+In an outage the house can go dark for a while before the inverter takes over. The network switch has backup power and feeds the base unit through that gap, so the displays and the history keep going. The page also needs the router to stay on. Backup power cannot keep a large load on, because each contactor takes its power from the circuit it switches.
 
 | ID | The supply must | Why |
 | --- | --- | --- |
-| P1 | Be approved for Canada, and limit each 24 V output that leaves the base unit, and the one to its controller, to Class 2, on mains and on battery | Only behind a Class 2 output can the low-voltage side do without an approval of its own |
-| P2 | Give at least 54 W, which includes charging the battery | Four remote units with 16 circuits each take about 34 W on the longest cables. The base unit takes about 8 W and the battery up to 12 W |
+| P1 | Be approved for Canada, with its 24 V output limited to Class 2 | Only behind a Class 2 output can the low-voltage side do without an approval of its own |
+| P2 | Give at least 42 W | Four remote units with 16 circuits each take about 34 W on the longest cables, and the base unit about 8 W |
 | P3 | Be the only source of 24 V. The network cable must carry no power past the splitter | A second source could exceed the Class 2 limit |
-| P4 | Be fed by a switch on the side that stays powered in an outage | The battery is for gaps, not for the whole outage |
+| P4 | Be fed by a network switch with backup power of its own, which also covers the gap until the inverter starts | The LMS has no battery. A restart holds every circuit off and ends every forced-on |
 | P5 | Have its negative connected to the house ground at the base unit | B9 needs it, and a network cable brings no ground |
-| P6 | Keep the 24 V up when one trunk cable is shorted, until that cable's protection opens, on mains and on battery | Otherwise one damaged cable restarts every box |
-| P7 | Run the whole system at full load for at least 30 minutes from a full battery | It covers the gap until the inverter starts |
-| P8 | Change over to the battery and back without restarting the base unit or any remote unit | A restart holds every circuit off and ends every forced-on |
-| P9 | Give 22.8 to 28 V at each trunk socket, on mains and on battery | The boards take up to 28 V (R1), and the cable lengths count on 22.8 V |
-| P10 | Charge the battery by itself and protect it from running too low, and keep working from the mains when the battery is empty, worn out or missing | Nobody looks after it |
+| P6 | Limit its current when a trunk cable is shorted, and come back by itself when the cable is unplugged | Nobody should have to reset it |
+| P7 | Give 22.8 to 28 V at each trunk socket | The boards take up to 28 V (R1), and the cable lengths count on 22.8 V |
 
 ## Trunk cable requirements
 
@@ -240,8 +237,8 @@ The supply has a small battery as backup. In an outage the house can go dark for
 | T6 | Have its shield earthed at the base unit only, and carried on through every box | |
 | T7 | Have no splits. Each box must have one connector for the cable in and one for the cable out, with all five contacts carried through | No wire may branch along its length, and nothing hangs under the box but its own cables |
 | T8 | Let a controller be unplugged without cutting off the boxes after it | One controller can be taken out while the others run |
-| T9 | Feed no more than 20 W of boxes from one socket | It is what 1 A carries at 20 V |
-| T10 | Not form a loop, or join two sockets of the base unit | Two outputs would feed one cable, and its protection would no longer limit the current |
+| T9 | Feed no more than 20 W of boxes from one socket | The cable lengths below are worked out up to 20 W |
+| T10 | Not form a loop, or join two sockets of the base unit | The CAN signal would travel both ways around and arrive twice |
 
 ### Layouts
 
@@ -648,7 +645,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 
 1. Every requirement above verified on the bench, including the tests that insert faults.
 2. One remote unit run on a real circuit indoors for 30 days without a missed or wrong switching.
-3. The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, the network cable unplugged until the battery is empty, and real grid outages. The inverter must not trip.
+3. The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, a shorted trunk cable, the network cable unplugged, and real grid outages. The inverter must not trip.
 4. Field evaluation passed before a box is left in permanent service.
 
 ## Open questions
@@ -664,4 +661,4 @@ Decisions that change the requirements:
 7. **Short-circuit current at the panel (X9).** The electrician or the utility gives it. ABB's contactors are rated 5 kA as standard, and 100 kA with fuses or breakers that it does not name.
 8. **Each motor's nameplate:** full-load and locked-rotor amps, and whether it has a restart delay of its own. They set the contactor, the size while starting and the rest time.
 9. **Coil fuse ratings, wire sizes and the surge protector:** for the electrician.
-10. **Values to confirm:** the surge, static and radio figures (R26, R27), the insulation test (L12), the 0.1 ohm (X7), the base unit's 0 to 30 C (B15), the 1 A for each trunk (B7), the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 54 W supply (P2), the 30 minutes on battery (P7), the 30 day trial, R2's currents, and the CAN message list.
+10. **Values to confirm:** the surge, static and radio figures (R26, R27), the insulation test (L12), the 0.1 ohm (X7), the base unit's 0 to 30 C (B15), the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 42 W supply (P2), the 30 day trial, R2's currents, and the CAN message list.

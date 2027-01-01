@@ -26,7 +26,7 @@ CHARTS = {
     (20000, "The grid is back and the contact closes. The 60 seconds begin."),
     (80020, "The first circuit returns."), (85020, "The next one follows 5 seconds later.")]),
  "power-loss-dark": ("dark", "Outage, and the whole house goes dark first", 2001, "house trunk contact permit0 permit1 load0 load1", [(-1000, 1500, 140, 1000), (7000, 9500, 200, 1000), (22000, 24000, 90, 1000), (81000, 90000, 390, 5000)], [
-    (0, "The contactors open by themselves, because their coils are fed by the circuits they switch. The LMS carries on from its battery, and the contact opens."),
+    (0, "The contactors open by themselves, because their coils are fed by the circuits they switch. The network switch's backup power keeps the LMS running, and the contact opens."),
     (8000, "The inverter starts. The contact is still open, so the large loads stay off."),
     (23000, "The grid is back and the contact closes. The 60 seconds begin."),
     (83020, "The first circuit returns, then the next one 5 seconds later.")]),

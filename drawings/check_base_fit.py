@@ -24,10 +24,10 @@ for (n, _), ws in W.items(): group(n, "wire", [read(w) for w in ws], ws[0]["ends
 def skip(a, b):
     k = {a["key"], b["key"]}; n = a["name"]+"|"+b["name"]
     if k <= {"box2", "box2d", "plate", "gland20", "m12b"} or k in ({"plate", "box2"}, {"m12b", "m12plug"}, {"duct", "ductlid"}): return True  # parts that are screwed through or onto each other
-    if k & {"rail"} and k & {"clip", "wave", "ups", "cbmc", "ptcb", "quad4", "quadend", "split", "screw"}: return True   # clipped or screwed on
+    if k & {"rail"} and k & {"clip", "wave", "quad4", "quadend", "split", "screw"}: return True   # clipped or screwed on
     if k & {"fbs2", "fbs4"} and "quad4" in k or k & {"screw"} and k & {"plate", "duct"}: return True
     if k & {"tie", "tie1"} and ("wire" in k) : return "9." not in n[:3]  # ties hold the bundle
-    if "wire" in k and k & {"box2", "gland20"} and any(s in n for s in ("9. ", "11. ", "8. Shed signal: ")): return True   # through the hole for its gland
+    if "wire" in k and k & {"box2", "gland20"} and any(s in n for s in ("9. ", "3. Ground", "8. Shed signal: ")): return True   # through the hole for its gland
     if n.count("8. Shed signal") == 2 and "8. Shed signal: " in n: return True   # the two conductors inside their own cable
     return k == {"plate", "duct"} or k == {"plate", "stud"} or k in ({"plate", "tie"}, {"plate", "tie1"})
 n = 0

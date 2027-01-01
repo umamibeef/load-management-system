@@ -31,7 +31,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>24 V supply</td>
-<td>Comes in on the network cable (PoE) and powers everything on the low-voltage side, with a battery as backup</td>
+<td>Comes in on the network cable (PoE) and powers everything on the low-voltage side</td>
 </tr>
 <tr>
 <td>Trunk cables</td>
@@ -89,10 +89,10 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>The house power</td>
-<td>The LMS carries on from its battery. The contactors open, because their coils are fed by the circuits they switch</td>
+<td>The network switch&#39;s backup power keeps the LMS running. The contactors open, because their coils are fed by the circuits they switch</td>
 </tr>
 <tr>
-<td>The 24 V, battery included</td>
+<td>The 24 V</td>
 <td>Every contactor opens at once</td>
 </tr>
 <tr>
@@ -444,8 +444,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>B7</td>
-<td>Protect the 24 V of each socket separately, at about 1 A. It must open for a short at the far end of the longest cable, and a short must not stop the other sockets</td>
-<td>A damaged cable must take down only the remote units on its own socket. The cable itself limits a far short to about 2.3 A, which a 2 A fuse may carry for a long time</td>
+<td>Feed the 24 V of all four sockets from the one supply. A shorted trunk cable may turn every circuit off until it is unplugged</td>
+<td>The supply is too small to overheat a cable, and off is the safe state</td>
 </tr>
 <tr>
 <td>B8</td>
@@ -489,7 +489,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>B16</td>
-<td>Take its power and its network connection from one network cable with PoE, from a switch that stays on in an outage. It must be possible to turn the battery off too</td>
+<td>Take its power and its network connection from one network cable with PoE, from a switch that stays on in an outage</td>
 <td>No wall socket is needed at the base unit, and no line voltage enters it</td>
 </tr>
 <tr>
@@ -571,7 +571,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li><strong>Forcing on more than the limit is possible.</strong> The person at the box has the last word, as in the safety principles.</li>
 </ul>
 <h2 id="24-v-supply-requirements">24 V supply requirements</h2>
-<p>The supply has a small battery as backup. In an outage the house can go dark for a while before the inverter takes over. The battery keeps the displays and the history going through that gap. The page also needs the network switch and router to stay on. The battery cannot keep a large load on, because each contactor takes its power from the circuit it switches.</p>
+<p>In an outage the house can go dark for a while before the inverter takes over. The network switch has backup power and feeds the base unit through that gap, so the displays and the history keep going. The page also needs the router to stay on. Backup power cannot keep a large load on, because each contactor takes its power from the circuit it switches.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -582,13 +582,13 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>P1</td>
-<td>Be approved for Canada, and limit each 24 V output that leaves the base unit, and the one to its controller, to Class 2, on mains and on battery</td>
+<td>Be approved for Canada, with its 24 V output limited to Class 2</td>
 <td>Only behind a Class 2 output can the low-voltage side do without an approval of its own</td>
 </tr>
 <tr>
 <td>P2</td>
-<td>Give at least 54 W, which includes charging the battery</td>
-<td>Four remote units with 16 circuits each take about 34 W on the longest cables. The base unit takes about 8 W and the battery up to 12 W</td>
+<td>Give at least 42 W</td>
+<td>Four remote units with 16 circuits each take about 34 W on the longest cables, and the base unit about 8 W</td>
 </tr>
 <tr>
 <td>P3</td>
@@ -597,8 +597,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>P4</td>
-<td>Be fed by a switch on the side that stays powered in an outage</td>
-<td>The battery is for gaps, not for the whole outage</td>
+<td>Be fed by a network switch with backup power of its own, which also covers the gap until the inverter starts</td>
+<td>The LMS has no battery. A restart holds every circuit off and ends every forced-on</td>
 </tr>
 <tr>
 <td>P5</td>
@@ -607,28 +607,13 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>P6</td>
-<td>Keep the 24 V up when one trunk cable is shorted, until that cable&#39;s protection opens, on mains and on battery</td>
-<td>Otherwise one damaged cable restarts every box</td>
+<td>Limit its current when a trunk cable is shorted, and come back by itself when the cable is unplugged</td>
+<td>Nobody should have to reset it</td>
 </tr>
 <tr>
 <td>P7</td>
-<td>Run the whole system at full load for at least 30 minutes from a full battery</td>
-<td>It covers the gap until the inverter starts</td>
-</tr>
-<tr>
-<td>P8</td>
-<td>Change over to the battery and back without restarting the base unit or any remote unit</td>
-<td>A restart holds every circuit off and ends every forced-on</td>
-</tr>
-<tr>
-<td>P9</td>
-<td>Give 22.8 to 28 V at each trunk socket, on mains and on battery</td>
+<td>Give 22.8 to 28 V at each trunk socket</td>
 <td>The boards take up to 28 V (R1), and the cable lengths count on 22.8 V</td>
-</tr>
-<tr>
-<td>P10</td>
-<td>Charge the battery by itself and protect it from running too low, and keep working from the mains when the battery is empty, worn out or missing</td>
-<td>Nobody looks after it</td>
 </tr>
 </tbody></table></div>
 <h2 id="trunk-cable-requirements">Trunk cable requirements</h2>
@@ -683,12 +668,12 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>T9</td>
 <td>Feed no more than 20 W of boxes from one socket</td>
-<td>It is what 1 A carries at 20 V</td>
+<td>The cable lengths below are worked out up to 20 W</td>
 </tr>
 <tr>
 <td>T10</td>
 <td>Not form a loop, or join two sockets of the base unit</td>
-<td>Two outputs would feed one cable, and its protection would no longer limit the current</td>
+<td>The CAN signal would travel both ways around and arrive twice</td>
 </tr>
 </tbody></table></div>
 <h3 id="layouts">Layouts</h3>
@@ -2024,7 +2009,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <ol>
 <li>Every requirement above verified on the bench, including the tests that insert faults.</li>
 <li>One remote unit run on a real circuit indoors for 30 days without a missed or wrong switching.</li>
-<li>The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, the network cable unplugged until the battery is empty, and real grid outages. The inverter must not trip.</li>
+<li>The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, a shorted trunk cable, the network cable unplugged, and real grid outages. The inverter must not trip.</li>
 <li>Field evaluation passed before a box is left in permanent service.</li>
 </ol>
 <h2 id="open-questions">Open questions</h2>
@@ -2039,6 +2024,6 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <li><strong>Short-circuit current at the panel (X9).</strong> The electrician or the utility gives it. ABB&#39;s contactors are rated 5 kA as standard, and 100 kA with fuses or breakers that it does not name.</li>
 <li><strong>Each motor&#39;s nameplate:</strong> full-load and locked-rotor amps, and whether it has a restart delay of its own. They set the contactor, the size while starting and the rest time.</li>
 <li><strong>Coil fuse ratings, wire sizes and the surge protector:</strong> for the electrician.</li>
-<li><strong>Values to confirm:</strong> the surge, static and radio figures (R26, R27), the insulation test (L12), the 0.1 ohm (X7), the base unit&#39;s 0 to 30 C (B15), the 1 A for each trunk (B7), the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 54 W supply (P2), the 30 minutes on battery (P7), the 30 day trial, R2&#39;s currents, and the CAN message list.</li>
+<li><strong>Values to confirm:</strong> the surge, static and radio figures (R26, R27), the insulation test (L12), the 0.1 ohm (X7), the base unit&#39;s 0 to 30 C (B15), the 60 second wait (G4), the 5 seconds between circuits (B4), one year of history (B13), the 42 W supply (P2), the 30 day trial, R2&#39;s currents, and the CAN message list.</li>
 </ol>
 </main><dialog></dialog><script>const d=document.querySelector("dialog");document.querySelectorAll("main img").forEach(i=>i.onclick=()=>{d.replaceChildren(i.cloneNode());d.showModal()});d.onclick=()=>d.close()</script></html>

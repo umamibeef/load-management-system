@@ -74,6 +74,6 @@ def shoot(name, at, eye, dist, lens, size):
 open_door(150); shoot("base-unit", (4, -62, 40), (-.34, .16, 1), 1640, 85, (1800, 1620))
 show("door", False); show("lid", False)
 shoot("base-unit-front", (0, -38, 40), (0, 0, 1), 2150, 125, (1800, 1620))
-shoot("base-unit-power", (98, 12, 55), (.17, .18, 1), 800, 85, (1600, 1300))
+shoot("base-unit-terminals", (128, 8, 50), (-.2, .2, 1), 700, 85, (1600, 1300))
 shoot("base-unit-controller", (-78, 12, 40), (-.22, .22, 1), 900, 85, (1600, 1200))
 shoot("base-unit-sockets", (10, -115, 45), (-.15, -.28, 1), 1050, 85, (1800, 1050))

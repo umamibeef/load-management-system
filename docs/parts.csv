@@ -49,13 +49,13 @@ Rail bus,1,Phoenix 2278173 HBUS-B SET BK cover caps,In the rail,,,,Smallest pack
 Switching module,1 to 16,LMS-S with its own case,See switching/parts.csv,Clips on the rail,,,One for each circuit
 Base unit,1,Waveshare ESP32-S3-POE-ETH-8DI-8DO,DIN rail case 175 x 90 mm,Screw terminals,7 to 36 V; isolated CAN and 8 isolated inputs,,Chosen
 Base unit,1,TRENDnet TI-SG104 PoE splitter,DIN rail 32 mm wide,RJ45 and 4-pin terminal plug,24 V 2.3 A from a 90 W PoE port; -40 to 75 C,Tripp Lite NPOE-SPL-EXT,Chosen; no safety approval for Canada listed
-Base unit,1,Phoenix 1081430 STEP-UPS/24DC/24DC/3/46WH backup battery,DIN rail 108 mm wide,Screw terminals,24 V 3 A; 46 Wh lithium ion; 0 to 40 C,,Chosen; the battery snaps out (STEP-BAT/LI-ION/18.5DC/46WH)
-Base unit,1,Phoenix 2906031 CBMC E4 24DC/1-4A NO protection for the four trunks,DIN rail 36 mm wide,Push-in,Class 2 outputs; set to 1 A; 18 to 30 V; -25 to 60 C,,Chosen; check that it turns back on by itself
-Base unit,1,Phoenix 1135751 PTCB E1 24DC/1A SI-R protection for the controller,DIN rail 6.2 mm wide,Push-in,Class 2 output; 18 to 30 V,,Chosen
-Base unit,9,"Phoenix 3208197 PT 1,5/S-QUATTRO terminal",DIN rail 3.5 mm wide,Push-in,26 to 16 AWG,,Chosen; FBS bridges and end cover to add
-Base unit,2,Phoenix 3022276 CLIPFIX 35-5 end clamp,DIN rail 5.15 mm wide,,,,Chosen
+Base unit,10,"Phoenix 3208197 PT 1,5/S-QUATTRO terminal",DIN rail 3.5 mm wide,Push-in,26 to 16 AWG,,Chosen; with end cover 3208375
+Base unit,1,Phoenix 3213030 FBS 4-3.5 plug-in bridge,Four terminals,,,,Chosen; for GND
+Base unit,3,Phoenix 3213014 FBS 2-3.5 plug-in bridge,Two terminals,,,,"Chosen; for +24 V, CANH and CANL"
+Base unit,4,Phoenix 3022276 CLIPFIX 35-5 end clamp,DIN rail 5.15 mm wide,,,,Chosen
 Base unit,4,Phoenix 1139805 M12 socket,M20 thread,Push-in at the back,5 positions A-coded; IP67; -40 to 85 C,,Chosen; approvals not checked
-Base unit,1,Slotted wire duct 30 x 40 mm with lid,370 mm long,,,,Not picked
-Base unit,3,"Cable gland, M20: signal, ground and PoE",M20 thread,,Clamps the 6 mm network cable and the thinner ground wire,,Not picked
-Base unit,6,Screw-down cable tie mount with tie,About 18 mm square,,Holds the wires above the rail,,Not picked
-Base unit,1,Bud NBF-32428 box with plate NBX-32928,450 x 350 x 163 mm,,Clear door,,Chosen; same as the two-circuit remote unit
+Base unit,1,Phoenix 3240278 slotted wire duct 30 x 40 mm with lid,370 mm long,,,,Chosen
+Base unit,2,"Amphenol AIO-CSM20 cable gland: signal and PoE",M20 thread,,Clamps 6 to 12 mm,,Chosen
+Base unit,1,Heyco M4338 cable gland: ground wire,M20 thread,,Clamps 2.4 to 7.4 mm,,Chosen
+Base unit,6,HellermannTyton MB3A10M4 cable tie mount with tie,19 mm square,,Holds the wires above the rail,,Chosen
+Base unit,1,Bud NBF-32028 box with plate NBX-32928,450 x 350 x 163 mm,,Solid grey door; indoor,,Chosen; same size as the two-circuit remote unit's

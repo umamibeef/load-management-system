@@ -51,15 +51,11 @@ Use cable with two twisted pairs and a shield: one pair for 24 V and GND, and a 
 
 Follow the [base unit's wiring diagram](Remote%20unit%20design.md#base-unit-controller). Nothing inside is above 60 V.
 
-1. Choose a place indoors, dry and between 0 and 30 C, with a network cable from a 90 W PoE switch port. The switch and the router must stay powered in an outage.
+1. Choose a place indoors, dry and between 0 and 30 C, with a network cable from a 90 W PoE switch port. The switch and the router need backup power, so that they stay on in an outage.
 2. Mount the box on the wall. Run a ground wire from the stud at the bottom of its steel plate, through the middle gland, to the house ground.
-3. Turn the dial of the backup battery G1 to ∞. Leave the link between R1 and R2 in.
-4. On F1, set each of the four outputs to 1 A.
-5. Connect the shed signal between the + terminal and input DI1: a dry contact, closed when the circuits may be on and open to shed. Use line-rated wire wherever it shares a box with line voltage.
-6. On the splitter T1, set DIP 1 down and DIP 2 up, for 24 V. Measure 24 V on its output before you connect it.
-7. Pass the network cable through its gland before you put its plug on. Use plugs without boots on both network cables: with a boot, the plug touches the door. Plug the cable into the splitter's PoE port. Run a short cable from its DATA port to the controller. Never plug the PoE cable into the controller itself.
-
-> **⚠ WARNING.** The battery keeps the 24 V on when the network cable is unplugged. To turn everything off, turn the dial of G1 to Service, then unplug the network cable from T1.
+3. Connect the shed signal between the + terminal and input DI1: a dry contact, closed when the circuits may be on and open to shed. Use line-rated wire wherever it shares a box with line voltage.
+4. On the splitter T1, set DIP 1 down and DIP 2 up, for 24 V. Measure 24 V on its output before you connect it.
+5. Pass the network cable through its gland before you put its plug on. Use plugs without boots on both network cables: with a boot, the plug touches the door. Plug the cable into the splitter's PoE port. Run a short cable from its DATA port to the controller. Never plug the PoE cable into the controller itself.
 
 ## Mount the box
 
@@ -84,7 +80,7 @@ Follow the wiring diagram inside the door for that type of load. They are also i
 
 ## Connect the 24 V cable
 
-1. At the base unit, turn the dial of G1 to Service and unplug the network cable from T1.
+1. At the base unit, unplug the network cable from T1.
 2. Wire both ends as in the [drawing of the cable](Remote%20unit%20design.md#can-and-trunk-wiring): +24 V and GND on one twisted pair, CANH and CANL on the other. Connect the shield to pin 1 at both ends. Each cable has a plug at the base unit's end and a socket at the box's end.
 3. Plug one end into the base unit, in any of XS1 to XS4, and the other into the bottom of the box.
 4. To carry the cable on, plug the next cable into the cable-out connector of the box, and its other end into the cable-in connector of the next box. The cable in goes to the connector with pins, and only fits that one.
@@ -94,7 +90,7 @@ Follow the wiring diagram inside the door for that type of load. They are also i
 
 Leave the breakers off for steps 1 to 5.
 
-1. Plug the network cable back into T1 and turn the dial of G1 back to ∞. The display lights up and shows its start screen.
+1. Plug the network cable back into T1. The display lights up and shows its start screen.
 2. Hold the top and bottom buttons together for 2 seconds to open the menu. Under **Set up the box**, choose **Circuits** and set the number of circuits.
 3. Under **Circuits**, open each circuit and set its voltage, its breaker and, with sensors, its sensor rating. For a compressor with no restart delay of its own, set the rest time to 300 s in **Settings**.
 4. On a phone or computer on the same network, open the base unit's page, `http://lms-base-unit.local`. Press **Box 1 accept**, and name the box and its circuits.
@@ -174,15 +170,11 @@ Utilisez un câble blindé à deux paires torsadées : une pour le 24 V et le GN
 
 Suivez le [schéma de câblage de l'unité de base](Remote%20unit%20design.md#base-unit-controller). Rien à l'intérieur ne dépasse 60 V.
 
-1. Choisissez un endroit intérieur et sec, entre 0 et 30 °C, avec un câble réseau venant d'un port PoE de 90 W. Le commutateur et le routeur doivent rester alimentés pendant une panne.
+1. Choisissez un endroit intérieur et sec, entre 0 et 30 °C, avec un câble réseau venant d'un port PoE de 90 W. Le commutateur et le routeur doivent avoir une alimentation de secours, pour rester en marche pendant une panne.
 2. Fixez le boîtier au mur. Reliez le goujon au bas de sa plaque d'acier à la terre de la maison, par le presse-étoupe du milieu.
-3. Tournez le sélecteur de la batterie de secours G1 à ∞. Laissez en place le pont entre R1 et R2.
-4. Sur F1, réglez chacune des quatre sorties à 1 A.
-5. Raccordez le signal de délestage entre la borne + et l'entrée DI1 : un contact sec, fermé quand les circuits peuvent fonctionner et ouvert pour délester. Utilisez des fils isolés pour la tension du secteur partout où ils partagent un boîtier avec celle-ci.
-6. Sur le séparateur T1, placez DIP 1 en bas et DIP 2 en haut, pour 24 V. Mesurez 24 V à sa sortie avant de la raccorder.
-7. Passez le câble réseau dans son presse-étoupe avant de poser sa fiche. Utilisez des fiches sans manchon aux deux câbles réseau : avec un manchon, la fiche touche la porte. Branchez le câble au port PoE du séparateur. Reliez son port DATA au contrôleur avec un câble court. Ne branchez jamais le câble PoE au contrôleur lui-même.
-
-> **⚠ AVERTISSEMENT.** La batterie maintient le 24 V quand le câble réseau est débranché. Pour tout couper, tournez le sélecteur de G1 à Service, puis débranchez le câble réseau de T1.
+3. Raccordez le signal de délestage entre la borne + et l'entrée DI1 : un contact sec, fermé quand les circuits peuvent fonctionner et ouvert pour délester. Utilisez des fils isolés pour la tension du secteur partout où ils partagent un boîtier avec celle-ci.
+4. Sur le séparateur T1, placez DIP 1 en bas et DIP 2 en haut, pour 24 V. Mesurez 24 V à sa sortie avant de la raccorder.
+5. Passez le câble réseau dans son presse-étoupe avant de poser sa fiche. Utilisez des fiches sans manchon aux deux câbles réseau : avec un manchon, la fiche touche la porte. Branchez le câble au port PoE du séparateur. Reliez son port DATA au contrôleur avec un câble court. Ne branchez jamais le câble PoE au contrôleur lui-même.
 
 ## Monter le boîtier
 
@@ -207,7 +199,7 @@ Suivez le schéma de câblage dans la porte pour ce type de charge. Ces schémas
 
 ## Raccorder le câble de 24 V
 
-1. À l'unité de base, tournez le sélecteur de G1 à Service et débranchez le câble réseau de T1.
+1. À l'unité de base, débranchez le câble réseau de T1.
 2. Câblez les deux bouts selon le [schéma du câble](Remote%20unit%20design.md#can-and-trunk-wiring) : +24 V et GND sur une paire torsadée, CANH et CANL sur l'autre. Raccordez le blindage à la broche 1 aux deux bouts. Chaque câble a une fiche du côté de l'unité de base et une prise du côté du boîtier.
 3. Branchez un bout à l'unité de base, à l'une des prises XS1 à XS4, et l'autre sous le boîtier.
 4. Pour prolonger le câble, branchez le câble suivant au connecteur de sortie du boîtier, et son autre bout au connecteur d'entrée du boîtier suivant. Le câble d'entrée va au connecteur à broches, le seul où il entre.
@@ -217,7 +209,7 @@ Suivez le schéma de câblage dans la porte pour ce type de charge. Ces schémas
 
 Laissez les disjoncteurs coupés pour les étapes 1 à 5. Les menus sont en anglais.
 
-1. Rebranchez le câble réseau à T1 et remettez le sélecteur de G1 à ∞. L'afficheur s'allume et montre son écran de démarrage.
+1. Rebranchez le câble réseau à T1. L'afficheur s'allume et montre son écran de démarrage.
 2. Tenez les boutons du haut et du bas ensemble pendant 2 secondes pour ouvrir le menu. Sous **Set up the box**, choisissez **Circuits** et réglez le nombre de circuits.
 3. Sous **Circuits**, ouvrez chaque circuit et réglez sa tension, son disjoncteur et, avec des transformateurs de mesure, leur courant nominal. Pour un compresseur sans temporisation, réglez le temps de repos à 300 s dans **Settings**.
 4. Sur un téléphone ou un ordinateur du même réseau, ouvrez la page de l'unité de base, `http://lms-base-unit.local`. Appuyez sur **Box 1 accept**, puis nommez le boîtier et ses circuits.

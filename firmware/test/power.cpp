@@ -128,7 +128,7 @@ int main() {
     r.run(80000);
   }
   {
-    Run r("dark");  // the house is dark for a while and the LMS runs on its battery, then the inverter, then the grid
+    Run r("dark");  // the house is dark for a while and the network switch's backup power carries the LMS, then the inverter, then the grid
     r.ready();
     r.run(2000);
     r.power = false;
