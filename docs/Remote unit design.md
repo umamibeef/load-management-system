@@ -164,7 +164,7 @@ A tee passes the cable on. It has one M12 plug and two M12 sockets, wired in par
 
 | | |
 | --- | --- |
-| Tee | [Phoenix SAC-5P-M12T/2XM12 VP](https://www.phoenixcontact.com/en-us/products/t-distributor-sac-5p-m12t2xm12-vp-1541186), 1541186: five positions, A-coded, 4 A, 30 V, IP65 and IP67, -25 to +90 C |
+| Tee | [Phoenix SAC-5P-M12T/2XM12 VP](https://www.digikey.ca/en/products/detail/phoenix-contact/1541186/2463190), 1541186: five positions, A-coded, 4 A, 30 V, IP65 and IP67, -25 to +90 C |
 | Last box on a cable | No tee |
 | Tee that does not fit under the box | Put it farther back and run a short cable from it to the box. The branch can have any length within the limits |
 | Shield | On pin 1 at an end that goes into the base unit or a tee, so that it carries on. Left off at an end that goes straight into a box |
@@ -329,9 +329,9 @@ The base unit is one box with no line voltage inside. PoE can reach 57 V, and ev
 | Part | Chosen | Why |
 | --- | --- | --- |
 | PoE splitter | [TRENDnet TI-SG104](https://www.trendnet.com/products/industrial-poe-splitter/TI-SG104), set to 24 V with DIP 1 down and DIP 2 up | 55 W from a 90 W port. Plain gigabit data on its second port. 32 mm wide on the rail, 104 high and 82 deep. -40 to +75 C |
-| Backup battery | [Phoenix STEP-UPS/24DC/24DC/3/46WH](https://www.phoenixcontact.com/us/products/1081430), 1081430, 3 A, 108 x 90 x 71 mm | Charger, changeover and a 46 Wh lithium-ion battery in one unit. It gives 23 to 26.5 V on battery. The battery snaps out for replacement. 0 to 40 C |
-| Protection of the four trunks | [Phoenix CBMC E4 24DC/1-4A NO](https://www.phoenixcontact.com/product/2906031), 2906031, set to 1 A each | Each output is limited to Class 2. It opens within 10 ms above twice its setting, and within 1 second from 1.2 times. A short at the end of a 95 m, 22 AWG cable draws about 2.3 A |
-| Protection of the controller | [Phoenix PTCB E1 24DC/1A SI-R](https://www.phoenixcontact.com/product/1135751), 1135751 | The same for one output, 6.2 mm wide |
+| Backup battery | [Phoenix STEP-UPS/24DC/24DC/3/46WH](https://www.digikey.ca/en/products/detail/phoenix-contact/1081430/15283488), 1081430, 3 A, 108 x 90 x 71 mm | Charger, changeover and a 46 Wh lithium-ion battery in one unit. It gives 23 to 26.5 V on battery. The battery snaps out for replacement. 0 to 40 C |
+| Protection of the four trunks | [Phoenix CBMC E4 24DC/1-4A NO](https://www.digikey.ca/en/products/detail/phoenix-contact/2906031/7558644), 2906031, set to 1 A each | Each output is limited to Class 2. It opens within 10 ms above twice its setting, and within 1 second from 1.2 times. A short at the end of a 95 m, 22 AWG cable draws about 2.3 A |
+| Protection of the controller | [Phoenix PTCB E1 24DC/1A SI-R](https://www.digikey.ca/en/products/result?keywords=1135751), 1135751 | The same for one output, 6.2 mm wide |
 | Terminals | Nine Phoenix PT 1,5/S-QUATTRO, 3208197, with FBS plug-in bridges | 3.5 mm wide, for 26 to 16 AWG. Four wires in each, and none of them shares a hole. The four 24 V feeds need none: they run from the protection straight to their sockets |
 | Trunk sockets | Phoenix 1139805, M12, five positions, A-coded, M20 thread | The wires push into the back, so each runs straight to its terminal. IP67, -40 to +85 C |
 | Box | Bud NBF-32428 with plate NBX-32928, 450 x 350 x 163 mm | The same box as the two-circuit remote unit. Everything sits on one rail: about 401 mm of the plate's 420, with a 5 mm Phoenix CLIPFIX 35-5 clamp, 3022276, at each end |
@@ -1084,10 +1084,10 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [TCAN3414 data sheet, Texas Instruments](https://www.ti.com/lit/ds/symlink/tcan3414.pdf)
 - [Definite purpose contactor catalogue, ABB](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf)
 - [NBF-32422 box, with its steel back plate NBX-32924, Bud](https://www.budind.com/product/nema-ip-rated-boxes/nbf-series-fiberglass-enclosure/nbf-32422/)
-- [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)
+- [PLC-RSC-24DC/21 product page, DigiKey](https://www.digikey.ca/en/products/detail/phoenix-contact/2966171/349700)
 - [TI-SG104 page, TRENDnet](https://www.trendnet.com/products/industrial-poe-splitter/TI-SG104)
 - [STEP-UPS 46WH data sheet, Phoenix Contact](https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1081430.pdf)
-- [CBMC E4 data sheet, Phoenix Contact](https://www.phoenixcontact.com/us/products/2906031/pdf)
+- [CBMC E4 product page, DigiKey](https://www.digikey.ca/en/products/detail/phoenix-contact/2906031/7558644)
 - [DeviceNet M12 receptacle data sheet, Lumberg](https://www.mouser.com/datasheet/2/46/DN0936DMC151-1314797.pdf)
 
 The data sheets for the parts in the “Checked” column, the display and the ABB catalogue were checked directly, except where a row says otherwise. The rest were read as search results and product-page extracts.

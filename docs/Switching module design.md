@@ -262,7 +262,7 @@ All in `switching/`, except where a path is given.
 - [Library for the Dr. Wattson board, Upbeat Labs](https://github.com/upbeatlabs/UpbeatLabs_MCP39F521)
 - [BAV199 data sheet, Nexperia](https://www.nexperia.com/product/BAV199)
 - [BC series case data sheet, Phoenix Contact](https://media.digikey.com/pdf/data%20sheets/phoenix%20contact%20pdfs/bc_series_installation_component_housing.pdf)
-- [MKDSO 2,5/3-L terminal, Phoenix Contact](https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdso-25-3-l-kmgy-2854102)
+- [MKDSO 2,5/3-L terminal, Phoenix Contact data sheet on DigiKey](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/641/2854102.pdf)
 - [SPT-0375 data sheet, Magnelab](https://www.powermeterstore.com/pdfs/cache/www.powermeterstore.com/magnelab/potential_transformer/spt_0375_600/datasheet/magnelab_spt_0375_600_potential_transformer_datasheet.pdf)
 - [TR40VA040 data sheet, Functional Devices](https://hosted.functionaldevices.com/downloads/datasheets/TR40VA040.pdf)
 - [Non-contact voltage measurement errors, IEEE TIM 2018](https://doi.org/10.1109/TIM.2018.2809079) and [2026 comparison](https://www.sciencedirect.com/science/article/abs/pii/S0263224126009358), read as search results
