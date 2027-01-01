@@ -8,7 +8,7 @@ RED, NEU, GRN, LOW, GND, INK, SOFT = "#c62828", "#7a7a7a", "#2e7d32", "#1565c0",
 B_ = dict(w="bold")
 PARTS = [("T1", "PoE splitter, TRENDnet TI-SG104, set to 24 V", "séparateur PoE, réglé à 24 V"), ("G1", "backup battery, Phoenix STEP-UPS 1081430", "batterie de secours"),
     ("F1", "protection of the four cables, Phoenix CBMC E4 2906031", "protection des quatre câbles"), ("F2", "protection of the controller, Phoenix PTCB E1 1135751", "protection du contrôleur"),
-    ("A1", "controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO", "contrôleur"), ("X1", "terminals, Phoenix PT 2,5-QUATTRO", "bornes"),
+    ("A1", "controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO", "contrôleur"), ("X1", "terminals, Phoenix PT 1,5/S-QUATTRO", "bornes"),
     ("PoE", "network cable from a 90 W PoE switch port", "câble réseau, port PoE de 90 W"), ("XS1–XS4", "M12 sockets, one for each remote unit", "prises M12, une par unité")]
 
 def layout():
@@ -18,16 +18,15 @@ def layout():
     t(3, 3, "The base unit", 26, **B_); t(3, 4.7, "Front view with the door open. To scale: one square of the grid is 10 mm. Sizes in mm.", 16, c=SOFT)
     t(3, 7.7, "Box, 450 wide, 350 high, 160 deep", 19, **B_); t(3, 8.6, "Nothing inside is above 60 V", 14, c=SOFT)
     box(3, 9.5, 48, 44.5, "#eceff1", w=3); box(4.5, 11, 46.5, 43, "#fff", "#90a4ae")
-    part(32, 11.5, 42.5, 19.5, "T1", "#fffde7", ("PoE splitter, 104 x 82", "flat on the plate"))
-    rail(5, 46, 27.5); part(7, 23, 24.5, 32, "A1", "#e3f2fd", ("controller, 175 x 90",)); part(24.5, 23, 35.5, 32, "G1", "#fff3e0", ("backup battery", "108 x 90")); part(35.5, 23, 39, 32, "F1", "#bbdefb"); box(39, 22, 39.5, 32.5, "#bbdefb"); t(39.3, 21.2, "F2", 15, "middle", **B_); part(39.5, 24, 44, 31, "X1", "#eceff1", ("terminals",))
-    for x in (6, 44): box(x, 25.5, x+1, 30, "#b0bec5")
-    box(7, 36, 44, 39, "#f5f5f5", "#90a4ae"); t(25.5, 37.8, "wire duct", 14, "middle", SOFT)
+    rail(5, 46, 25); part(6, 20.5, 23.5, 29.5, "A1", "#e3f2fd", ("controller, 175 x 90",)); part(23.5, 20.5, 34.5, 29.5, "G1", "#fff3e0", ("backup battery", "108 x 90")); part(34.5, 20.5, 38, 29.5, "F1", "#bbdefb"); box(38, 19.5, 38.5, 30, "#bbdefb"); t(38.3, 18.7, "F2", 15, "middle", **B_); part(38.5, 22, 42, 28, "X1", "#eceff1"); part(42, 20, 45, 30.5, "T1", "#fffde7")
+    for x in (5.5, 45): box(x, 23, x+.5, 27.5, "#b0bec5")
+    box(7, 34, 44, 37, "#f5f5f5", "#90a4ae"); t(25.5, 35.8, "wire duct", 14, "middle", SOFT)
     for x, n in ((9, "XS1"), (16, "XS2"), (23, "XS3"), (30, "XS4")): box(x-1, 44.5, x+1, 46.5, "#546e7a"); t(x, 47.7, n, 15, "middle", **B_)
-    box(36, 44.5, 38, 46, "#cfd8dc"); t(37, 47.7, "signal", 14, "middle")
-    t(3, 50, "XS1 to XS4: one cable to each remote unit. Signal: the shed contact", 15)
+    box(36, 44.5, 38, 46, "#cfd8dc"); t(37, 47.7, "signal", 14, "middle"); box(42, 44.5, 44, 46.5, "#90a4ae"); t(43, 47.7, "PoE", 15, "middle", **B_)
+    t(3, 50, "XS1 to XS4: one cable to each remote unit. Signal: the shed contact. PoE: the network cable", 15)
     # the network cable
     t(54, 7.7, "At the network switch", 19, **B_); t(54, 8.6, "Switch and router stay powered in an outage", 14, c=SOFT)
-    part(58, 12, 80, 19, "PoE switch", "#eceff1", ("port with 90 W PoE",)); box(48, 14.5, 49, 16.5, "#90a4ae"); g.wire(INK, (58, 15.5), (49, 15.5), w=3); g.wire(INK, (48, 15.5), (42.5, 15.5), w=3); t(53.5, 14.8, "PoE", 15, "middle", **B_)
+    part(58, 12, 80, 19, "PoE switch", "#eceff1", ("port with 90 W PoE",)); g.wire(INK, (58, 15.5), (51, 15.5), (51, 45.5), (44, 45.5), w=3)
     box(54, 27, 89, 43.5, "#f7f9fa", "#b0bec5"); t(55, 28.7, "PARTS", 16, **B_)
     for i, (n, e, _) in enumerate(PARTS): t(55, 30.6+i*1.6, n, 15, **B_); t(59.5, 30.6+i*1.6, e[0].upper()+e[1:], 15)
     return g

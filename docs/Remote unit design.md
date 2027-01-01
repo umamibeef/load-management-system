@@ -308,13 +308,13 @@ The base unit is one box with no line voltage inside. PoE can reach 57 V, and ev
 
 | Part | Chosen | Why |
 | --- | --- | --- |
-| PoE splitter | [TRENDnet TI-SG104](https://www.trendnet.com/products/industrial-poe-splitter/TI-SG104), set to 24 V with DIP 1 down and DIP 2 up | 55 W from a 90 W port. Plain gigabit data on its second port. 104 x 82 x 32 mm, on the plate or the rail. -40 to +75 C |
+| PoE splitter | [TRENDnet TI-SG104](https://www.trendnet.com/products/industrial-poe-splitter/TI-SG104), set to 24 V with DIP 1 down and DIP 2 up | 55 W from a 90 W port. Plain gigabit data on its second port. 32 mm wide on the rail, 104 high and 82 deep. -40 to +75 C |
 | Backup battery | [Phoenix STEP-UPS/24DC/24DC/3/46WH](https://www.phoenixcontact.com/us/products/1081430), 1081430, 3 A, 108 x 90 x 71 mm | Charger, changeover and a 46 Wh lithium-ion battery in one unit. It gives 23 to 26.5 V on battery. The battery snaps out for replacement. 0 to 40 C |
 | Protection of the four trunks | [Phoenix CBMC E4 24DC/1-4A NO](https://www.phoenixcontact.com/product/2906031), 2906031, set to 1 A each | Each output is limited to Class 2. It opens within 10 ms above twice its setting, and within 1 second from 1.2 times. A short at the end of a 95 m, 22 AWG cable draws about 2.3 A |
 | Protection of the controller | [Phoenix PTCB E1 24DC/1A SI-R](https://www.phoenixcontact.com/product/1135751), 1135751 | The same for one output, 6.2 mm wide |
-| Terminals | Nine Phoenix PT 2,5-QUATTRO, 3209578, with FBS plug-in bridges | Four wires in each, and none of them shares a hole. The four 24 V feeds need none: they run from the protection straight to their sockets |
+| Terminals | Nine Phoenix PT 1,5/S-QUATTRO, 3208197, with FBS plug-in bridges | 3.5 mm wide, for 26 to 16 AWG. Four wires in each, and none of them shares a hole. The four 24 V feeds need none: they run from the protection straight to their sockets |
 | Trunk sockets | Phoenix 1139805, M12, five positions, A-coded, M20 thread | The wires push into the back, so each runs straight to its terminal. IP67, -40 to +85 C |
-| Box | Bud NBF-32428 with plate NBX-32928, 450 x 350 x 163 mm | The same box as the two-circuit remote unit. There is one rail, with about 390 mm used of the plate's 420. The splitter would make it 416, so it sits flat on the plate above the rail |
+| Box | Bud NBF-32428 with plate NBX-32928, 450 x 350 x 163 mm | The same box as the two-circuit remote unit. Everything sits on one rail: about 401 mm of the plate's 420, with a 5 mm Phoenix CLIPFIX 35-5 clamp, 3022276, at each end |
 
 **How long the battery lasts:** by calculation from Phoenix's figures for the smaller version, about 50 minutes with four full remote units, 42 W, and about 3 hours with one small one. When it is empty, the LMS stops with every circuit off, and starts again when the socket has power.
 

@@ -196,7 +196,7 @@
 <text x="1312" y="1168" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">A1</text>
 <text x="1412" y="1168" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO / contrôleur</text>
 <text x="1312" y="1194" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">X1</text>
-<text x="1412" y="1194" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">terminals, Phoenix PT 2,5-QUATTRO / bornes</text>
+<text x="1412" y="1194" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">terminals, Phoenix PT 1,5/S-QUATTRO / bornes</text>
 <text x="1312" y="1220" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">PoE</text>
 <text x="1412" y="1220" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">network cable from a 90 W PoE switch port / câble réseau, port PoE de 90 W</text>
 <text x="1312" y="1246" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4</text>
