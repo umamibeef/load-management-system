@@ -17,7 +17,7 @@ if not os.path.exists(LIB+"/node_modules/mermaid"):
 
 ICON = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc915'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-16h-7z' fill='%2317191a'/%3E%3C/svg%3E">"""
 INLINE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else None
-SITE = (("../index.html", "LMS"), ("../firmware/simulator.html", "Try the display"), ("../drawings/box-3d.html", "The box in 3D"), ("../sim/report.html", "Circuit simulations"))
+SITE = (("../index.html", "LMS"), ("../firmware/simulator.html", "Try the display"), ("../drawings/box-3d.html", "The box in 3D"), ("../drawings/base-3d.html", "The base unit in 3D"), ("../sim/report.html", "Circuit simulations"))
 
 def diagram(src):  # kept in the cache, because each one takes seconds to draw
     kept = f"{LIB}/{hashlib.sha256(src.encode()).hexdigest()[:20]}.svg"

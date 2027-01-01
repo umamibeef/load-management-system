@@ -22,8 +22,8 @@ def layout():
     for x in (5.5, 45): box(x, 23, x+.5, 27.5, "#b0bec5")
     box(7, 34, 44, 37, "#f5f5f5", "#90a4ae"); t(25.5, 35.8, "wire duct", 14, "middle", SOFT)
     for x, n in ((9, "XS1"), (16, "XS2"), (23, "XS3"), (30, "XS4")): box(x-1, 44.5, x+1, 46.5, "#546e7a"); t(x, 47.7, n, 15, "middle", **B_)
-    box(36, 44.5, 38, 46, "#cfd8dc"); t(37, 47.7, "signal", 14, "middle"); box(42, 44.5, 44, 46.5, "#90a4ae"); t(43, 47.7, "PoE", 15, "middle", **B_)
-    t(3, 50, "XS1 to XS4: one cable to each remote unit. Signal: the shed contact. PoE: the network cable", 15)
+    box(36, 44.5, 38, 46.5, "#cfd8dc"); t(37, 47.7, "signal", 14, "middle"); box(39, 44.5, 41, 46.5, "#a5d6a7"); t(40, 47.7, "ground", 14, "middle"); box(42, 44.5, 44, 46.5, "#90a4ae"); t(43, 47.7, "PoE", 15, "middle", **B_)
+    t(3, 50, "XS1 to XS4: one cable to each remote unit. Signal: the shed contact. Ground: to the house ground. PoE: the network cable", 15)
     # the network cable
     t(54, 7.7, "At the network switch", 19, **B_); t(54, 8.6, "Switch and router stay powered in an outage", 14, c=SOFT)
     part(58, 12, 80, 19, "PoE switch", "#eceff1", ("port with 90 W PoE",)); g.wire(INK, (58, 15.5), (51, 15.5), (51, 45.5), (44, 45.5), w=3)

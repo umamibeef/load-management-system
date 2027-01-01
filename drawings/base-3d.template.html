@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LMS base unit in 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#dfe4e8;font:14px/1.4 Helvetica,Arial,sans-serif;color:#1d2429}
+canvas{display:block;touch-action:none}
+#p{position:fixed;left:14px;top:14px;width:290px;max-height:calc(100% - 28px);overflow:auto;background:#fffffff0;border:1px solid #b8c2c9;border-radius:6px;padding:14px}
+h1{font-size:17px;margin:0 0 4px}h2{font-size:13px;margin:14px 0 6px}a{color:#0b6a8f}
+button{font:inherit;padding:6px 9px;border:1px solid #9aa6ae;border-radius:4px;background:#fff;color:inherit;cursor:pointer;margin:0 3px 5px 0}button[aria-pressed=true]{background:#1d2429;color:#fff;border-color:#1d2429}
+label{display:block;padding:2px 0;cursor:pointer}
+#w button{display:flex;gap:8px;width:100%;text-align:left;border:0;border-radius:3px;padding:4px 6px;margin:0;font-size:13px}#w b{min-width:20px}#w button:hover{background:#e6ebee}#w button[aria-pressed=true]:hover{background:#1d2429}
+#tip{position:fixed;pointer-events:none;background:#1d2429;color:#fff;padding:5px 9px;border-radius:4px;font-size:13px;max-width:300px;display:none}
+.n{color:#55626b;font-size:12px;margin:10px 0 0}
+@media(max-width:700px){#p{width:auto;right:14px;top:auto;bottom:14px;max-height:38%}}
+</style></head><body>
+<div id="p"><h1>LMS base unit</h1><a href="box-3d.html">See the remote unit</a>
+<h2>View</h2><div id="c"></div>
+<h2>Show</h2><div id="t"></div>
+<h2>Wires (click one to pick it out)</h2><div id="w"></div>
+<p class="n">Drag to turn, scroll or pinch to zoom, right-drag to move. Point at a part or a wire for its name.</p>
+<p class="n">Everything is to scale. Wire paths are ours. The details of the terminals, sockets and clamps are estimates.</p></div>
+<div id="tip"></div>
+<script>/*THREE*/</script><script>/*DATA*/</script><script>/*APP*/</script></body></html>

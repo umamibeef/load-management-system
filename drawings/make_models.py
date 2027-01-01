@@ -149,4 +149,72 @@ row = lambda xs, ys: [(sx*x, sy*y) for x in xs for y in ys for sx in (-1, 1) for
 bud("box1", 350, 250, 150, 356, 120, 30, (325.6, 225.61), (329.63, 229.64), 108.4, 26.7, row([144.4], [94.4]), row([155], [105]), row([12.5, 37.5, 62.5, 87.5, 112.5], [99])+row([149], [12.5, 37.5, 62.5]), 112)
 bud("box2", 450, 350, 163, 457, 130, 33, (418.95, 318.95), (423.35, 323.35), 116.5, 29, row([182.5], [137]), row([201], [151]), row([37.5, 62.5, 87.5, 112.5, 137.5, 162.5], [137])+row([190], [12.5, 37.5, 62.5, 87.5, 112.5]), 150)
 bud("box4", 634, 534, 180, 644.4, 150, 30, (592.48, 492.48), (600, 500), 134.5, 26, row([268.4], [219.1])+[(0, 222.5), (0, -222.5)], row([286.7], [236.8]), row([11, 37, 63, 89, 115, 185.5, 211.5, 237.5], [230])+row([281], [34+26*i for i in range(7)]), 220)
+# ===== the base unit =====
+def slotscrew(x, y, z, r=1.9, ax="z"): return C(x, y, z, r, .8, ax).cut({"z": B(x-r, y-.3, z+.4, 2*r, .6, 1), "y": B(x-r, y-.1, z-.3, 2*r, 1.2, .6)}[ax])
+ORANGE, GREEN = "#f08a1c", "#4fb06c"
+RAILCUT = lambda w: B(-w/2-1, -17.8, -12, w+2, 35.6, 12)
+# --- Waveshare ESP32-S3-POE-ETH-8DI-8DO: 175 x 90 x 40. Outline from the maker's dimension picture, the connectors scaled from it to about 0.5 mm
+b = fuse(B(-87.5, -45, -1, 175, 90, 10), rnd(B(-80.2, -45, 8.9, 161, 90, 30.1), 1.5, lambda c, d: c.z > 38)); b = b.cut([B(-68.7, 36.7, 10.5, 137.6, 20, 40), B(-68.7, -56.2, 10.5, 137.6, 20, 40), RAILCUT(175)]+[C(k*82.4, j*35, -3, 2.3, 14) for k in (-1, 1) for j in (-1, 1)]+[C(k*75.3, j*40.5, 20, 3, 20) for k in (-1, 1) for j in (-1, 1)]+[B(k*80.5-1, -30+4*i, 14, 2, 2, 18) for k in (-1, 1) for i in range(16)]+[B(-68, -34, 12, 136, 68, 24), B(35.2, 33, 12, 16.8, 5, 14)])
+green, scr, holes = [], [], []
+def block(x0, n, k):   # screw terminals, 5.08 mm apart. k: 1 top edge, -1 bottom edge. Wires go in from the edge
+    y = 36.9 if k > 0 else -45.1; q = B(x0-2.54, y, 12.2, n*5.08, 8.2, 19); xs = [x0+5.08*i for i in range(n)]
+    green.append(q.cut([B(x-1.5, 44 if k > 0 else -46, 14, 3, 4, 4) for x in xs]+[C(x, k*41, 28, 2, 4) for x in xs])); scr.extend(slotscrew(x, k*41, 28.6) for x in xs)
+for x0, n, k in ((-62, 3, 1), (-45, 3, 1), (-28, 8, 1), (-59, 10, -1), (-3.9, 10, -1), (53.7, 2, -1)): block(x0, n, k)
+jack = B(35.5, 31, 12.2, 16.2, 15, 13.4).cut([B(37.5, 32, 14.5, 12.2, 15, 8.4), B(41.4, 32, 12.8, 4.4, 15, 3)])
+save("wave", ("#1d2022", b), ("#12324c", B(-68, -44.5, 10.6, 136, 89, 1.6)), (GREEN, Part.makeCompound(green)), (STEEL, Part.makeCompound(scr+[jack, B(26.2, 37, 12.2, 2.8, 9.5, 9)])), (BRASS, fuse(C(57.7, 42, 15.4, 3.1, 11, "y"), B(54.5, 37, 12.2, 6.4, 6.4, 6.4))), ("#d8392b", Part.makeCompound([B(x, 44, -1, 9, 4.2, 4) for x in (-51, 41)])), (BLACK, fuse(B(13, 38, 12.2, 6, 6, 3.5), C(16, 43, 14, 1.6, 4, "y"))))
+# --- Phoenix STEP-UPS 1081430: 108 x 90 x 71. Front view from figure 1 of data sheet 105623, side view from figure 3, where it is a sketch
+b = prism([(-45, -4), (-45, 30), (45, 30), (45, -4)], -54, 108).cut(RAILCUT(108))
+g = prism([(-45, 30), (-44.6, 41), (-41.5, 48.5), (-24, 53.5), (24, 53.5), (41.5, 48.5), (44.6, 41), (45, 30)], -54, 108)
+top = [-48.4, -43.3, 33.2, 38.2, 43.3, 48.3]; bot = [22.9, 28, 33.2, 38.2, 43.2, 48.3]; cut = [B(-39+3.3*i, 29, 36, 2, 20, 22) for i in range(20)]+[B(-49+3.3*i, -49, 36, 2, 20, 22) for i in range(20)]
+for xs, k in ((top, 1), (bot, -1)):
+    for x in xs: cut += [C(x, k*37.4, 46, 2.1, 12), B(x-1.7, 38 if k > 0 else -48, 37.6, 3.4, 10, 4)]
+nose = lambda x, w: rnd(prism([(-23, 53.4), (-21.8, 65), (-19.8, 67), (19.8, 67), (21.8, 65), (23, 53.4)], x, w), .8, lambda c, d: abs(d.x) < .5 and abs(d.y) < .5 or c.z > 66.9)
+dial = C(44.9, -12.3, 66.9, 3.7, 1.4).cut(B(42, -12.8, 67.6, 5.8, 1, 2))
+save("ups", ("#2b2f33", b), ("#dfe3e2", g.cut(cut)), ("#e6e9e8", nose(-54, 87.9)), ("#dfe3e1", nose(34.2, 19.8)), (STEEL, Part.makeCompound([slotscrew(x, k*37.4, 46.4, 2) for xs, k in ((top, 1), (bot, -1)) for x in xs])), (ORANGE, Part.makeCompound([B(-4, 44.5, -2, 12, 3, 4)])), ("#8f979b", dial), ("#3b4145", Part.makeCompound([C(44.9, y, 66.9, 1.4, .5) for y in (13.5, 6, -1.6)])))
+# --- Phoenix CBMC E4 2906031: 36 x 90 x 98 with the rail. Side view and front view from the product drawings in its data sheet
+b = prism([(-45, 6), (-45, 79), (45, 79), (45, 6), (39, -1), (-39, -1)], -18, 36).cut([RAILCUT(36)]+[B(-19, k*45-.8, 8+4*i, 38, 1.6, 1.8) for k in (-1, 1) for i in range(17)]); front = rnd(prism([(-45, 79), (-45, 86), (-41.5, 90.5), (41.5, 90.5), (45, 86), (45, 79)], -18, 36), .7, lambda c, d: c.z > 88)
+Yc = lambda v: 45-v; rows = [9.9+4.95*i for i in range(8)]; inp = [68.8, 76.3]; lab = [B(-18.2, Yc(v+13), 90, 11, 8, 1) for v in (7.5, 22.6, 37.7, 52.8)]
+blk = fuse(B(-3.6, Yc(48.7), 80, 9.6, 42.2, 10.3), B(-4, Yc(82.2), 80, 15.6, 17.6, 10.3)).cut([C(-.6, Yc(v), 82, 1.5, 9) for v in rows]+[B(2, Yc(v)-1.6, 86, 3, 3.2, 5) for v in rows]+[C(1.4, Yc(v), 82, 2.6, 9) for v in inp]+[B(6.6, Yc(v)-2, 86, 3.8, 4, 5) for v in inp])
+save("cbmc", ("#c9cecd", b), ("#e6e9e8", front.cut(lab+[B(-3.7, Yc(48.8), 78, 9.8, 42.4, 14), B(-4.1, Yc(82.3), 78, 15.8, 17.8, 14)])), ("#1f2326", blk), ("#34c26a", Part.makeCompound([rnd(B(-14.9, Yc(v)-2, 90.3, 3.4, 4, .6), .8, up) for v in (10.3, 25.3, 40.4, 55.5)])))
+# --- Phoenix PTCB E1: 6.2 x 105.8 x 55.6 with the rail. Outline traced from the dimension drawing of 1441496, the same case as 1135751
+T_ = lambda q: ((1290-q[0])/3.157, (530-q[1])/3.157)
+o = [(1246, 550), (1218, 550), (1147, 533), (1142, 520), (1141, 495), (1148, 470), (1169, 465), (1170, 440), (1175, 427), (1196, 422), (1200, 388), (1206, 384), (1235, 383), (1236, 393), (1262, 393), (1264, 384), (1278, 384), (1281, 458), (1326, 458), (1330, 384), (1413, 384), (1417, 422), (1441, 427), (1446, 440), (1447, 465), (1468, 470), (1476, 495), (1474, 540), (1475, 552), (1344, 552), (1342, 530), (1242, 530)]
+s = prism([T_(q) for q in o], -3.1, 6.2); wells = [C(0, k*y, z, 1.45, 12, "z") for k, y, z in ((1, 42.6, 8), (1, 33.6, 21), (1, 24.9, 33), (-1, 54.6, 8), (-1, 45.6, 21), (-1, 37, 33))]
+save("ptcb", ("#9aa0a3", s.cut(wells)), (ORANGE, Part.makeCompound([B(-1.3, k*y-1.7, z, 2.6, 3.4, 1.4) for k, y, z in ((1, 38.9, 19.6), (1, 30.4, 33), (1, 21.2, 45.4), (-1, 50.4, 19.6), (-1, 41.9, 33), (-1, 33, 45.4))])), ("#34c26a", C(0, -20, 46, 1.1, .6)))
+# --- Phoenix PT 1,5/S-QUATTRO: 3.5 x 63.2, 32 deep with the rail (data sheet). No outline is published there, so the steps are approximate
+p = [(-31.6, 1), (-31.6, 14.5), (-29.8, 16.5), (-23.2, 17.5), (-22.6, 21.3), (-13, 22.4), (-11.5, 24.5), (11.5, 24.5), (13, 22.4), (22.6, 21.3), (23.2, 17.5), (29.8, 16.5), (31.6, 14.5), (31.6, 1), (21, -6), (18.5, -6), (17.8, 0), (-17.8, 0), (-18.5, -6), (-21, -6)]
+save("quad4", ("#a9aeb0", prism(p, -1.7, 3.4).cut([C(0, k*y, 8, 1.3, 20) for k in (-1, 1) for y in (28.4, 19.8)]+[B(-.9, k*4-1.3, 16, 1.8, 2.6, 10) for k in (-1, 1)])), (ORANGE, Part.makeCompound([B(-1.1, k*y-1.4, z, 2.2, 2.8, 1.3) for k in (-1, 1) for y, z in ((24.9, 16.9), (16.1, 21.7))])))
+save("quadend", ("#a9aeb0", prism(p, -1.1, 2.2)))
+for n in (2, 4): save(f"fbs{n}", ("#d8342c", rnd(B(-n*1.75+.35, -1.2, 22, n*3.5-.7, 2.4, 6), .5, lambda c, d: c.z > 27)))
+# --- Phoenix CLIPFIX 35-5: 5.15 x 48.6, 36.5 deep with the rail (data sheet). Outline from the photo
+p = [(-24.3, -2), (-24.3, 9), (-20, 14), (-20, 25), (-16, 29), (-8.5, 29), (-8.5, 22), (-5, 20), (-5, 26), (5, 26), (5, 20), (8.5, 22), (8.5, 29), (16, 29), (20, 25), (20, 14), (24.3, 9), (24.3, -2), (21, -6.3), (18.5, -6), (17.8, 0), (-17.8, 0), (-18.5, -6), (-21, -6.3)]
+save("clip", ("#a5abad", prism(p, -2.55, 5.1).cut([B(1.2, -17, 6, 3, 12, 16), B(1.2, 5, 6, 3, 12, 16)])))
+# --- TRENDnet TI-SG104: 32 x 104 x 82. Its near twin Digitus DN-651111 has a dimension drawing, which gives the places of the jacks, switch, screw and terminal
+b = rnd(B(-16, -52, 2.5, 32, 104, 82), .8, lambda c, d: True); Yt = lambda v: 52-v; jacks = (54.2, 88.5)
+hole = [B(-8.3, Yt(v)-8, 70, 13.8, 16, 20) for v in jacks]+[B(-3.4, Yt(23.9), 80, 6.2, 5.1, 9)]+[C(-12.6+6.3*i, -53, 10+5.1*j, 1.3, 4, "y") for i in range(5) for j in range(14)]
+shell = b.cut(hole+[B(-14.5, -50.5, 4, 29, 101, 78)]); panel = B(-12.2, -47, 84.4, 22.6, 95, .25).cut(hole)
+js = [B(-8.3, Yt(v)-8, 70, 13.8, 16, 15).cut([B(-5.7, Yt(v)-6.1, 72, 8.4, 12.2, 15), B(-7.5, Yt(v)-2.2, 72, 3, 4.4, 15)]) for v in jacks]
+plug = rnd(B(-12, 53, 20.4, 15.4, 11.4, 20.8), .5, lambda c, d: abs(d.y) > .99); zs = [24.2+5.08*i for i in range(4)]; plug = plug.cut([B(-6, 60, z-1.5, 3.2, 6, 3) for z in zs]+[C(2, 57.2, z, 1.9, 3, "x") for z in zs])
+save("split", ("#1b1e21", shell), ("#101214", panel), (STEEL, Part.makeCompound(js+[C(-3.1, 52, 73, 3.4, 2.2, "y"), C(-3.1, 51, 73, 1.9, 2, "y")]+[C(2.6, 57.2, z, 1.7, .5, "x") for z in zs]+[C(k*15.6-.3, y, 73, 2.6, .8, "x") for k in (-1, 1) for y in (29, -29)])), (GREEN, fuse(plug, B(-9.2, 51.8, 20.7, 9.6, 1.6, 22.7))), ("#c0392b", B(-3.3, Yt(23.8), 81, 6, 4.9, 2.6)), ("#f4f6f7", Part.makeCompound([B(-1, Yt(21.2)+.2, 83.6, 3, 1.6, .9), B(-3, Yt(23.5), 83.6, 3, 1.6, .9)])), ("#15181a", Part.makeCompound([B(-11, -19.5, -1, 22, 8, 4), B(-11, 11.5, -1, 22, 8, 4), B(-11, 17.6, -4.5, 22, 3, 5), B(-11, -20.6, -4.5, 22, 3, 5)])))
+# --- network plug without a boot, 21.5 long, 10 mm of it outside the jack. Origin: the jack's face, the cable leaves along +z
+save("rj45", ("#dfeaf0", rnd(B(-5.85, -4, -11.3, 11.7, 8, 21.3), .5, lambda c, d: abs(d.z) > .99).cut(C(0, 0, 4, 2.9, 8)), .55), ("#dfeaf0", prism([(4, -9), (5.7, 2), (5.1, 2.4), (4, -6)], -2, 4), .55), (BRASS, Part.makeCompound([B(-3.9+1.02*i, -4.05, -10.5, .5, 1.2, 5) for i in range(8)])))
+# --- Phoenix M12 socket 1139805: M20 thread, 19.2 mm behind the wall (data sheet). Flange, nut and details approximate. Outside of the wall at y = 0, pointing down
+save("m12b", (STEEL, fuse(hexa(-3, 24, 3), C(0, -11.5, 0, 6, 9, "y"), C(0, 0, 0, 10, 12, "y"), hexa(3.6, 27, 4)).cut(C(0, -12.5, 0, 4.4, 9, "y"))), (BLACK, fuse(C(0, 11.9, 0, 8.6, 7.3, "y"), C(0, -9, 0, 4.4, 9, "y")).cut([C(3.9*math.cos(a), 15, 3.9*math.sin(a), 1.15, 6, "y") for a in (.3, 1.557, 2.813, 4.07, 5.33)])), (BRASS, Part.makeCompound([C(2.7*math.cos(a), -9.3, 2.7*math.sin(a), .6, 2, "y") for a in (.8, 2.36, 3.93, 5.5)]+[C(0, -9.3, 0, .6, 2, "y")])))
+kn = C(0, -25, 0, 7.4, 21, "y").cut([C(7.6*math.cos(math.pi/8*i), -26, 7.6*math.sin(math.pi/8*i), .7, 24, "y") for i in range(16)])
+save("m12plug", (STEEL, kn), (BLACK, fuse(C(0, -50, 0, 7, 25.1, "y"), hexa(-62, 13, 12)).cut(C(0, -63, 0, 3.8, 4, "y"))))
+# --- small cable gland, M20 or 1/2 in, for cables of 5 to 9 mm. Outside of the wall at y = 0, pointing up
+save("gland20", ("#33383c", fuse(hexa(0, 24, 6), C(0, 6, 0, 10.8, 4, "y"), hexa(10, 24, 9), C(0, 19, 0, 10, 5, "y"), C(0, -12, 0, 10, 12, "y")).cut(C(0, -13, 0, 3.6, 40, "y"))), ("#4a5156", hexa(-9.3, 26, 5).cut(C(0, -13, 0, 10.05, 12, "y"))))
+# --- slotted wiring duct, 370 x 30 x 40, a slot every 10 mm. Origin: middle of its back
+d = B(-185, -15, 0, 370, 30, 38).cut([B(-186, -13.4, 1.6, 372, 26.8, 40)]+[B(-177.5+10*i, -16, 4, 5, 32, 40) for i in range(36)])
+save("duct", ("#c5cacc", d)); save("ductlid", ("#ccd1d3", B(-185, -15.6, 38, 370, 31.2, 1.6).fuse([B(-185, k*15.1-.5, 34.5, 370, 1, 4) for k in (-1, 1)])))
+# --- cable tie on a screwed base. Origin: middle of the base on the plate
+for n, L in (("tie", 37.6), ("tie1", 11.5)): save(n, ("#eceae2", rnd(B(-9, -9, 0, 18, 18, 4.4), 1, up).cut(B(-10, -2.6, 2, 20, 5.2, 1.6))), ("#f4f2ea", rnd(B(-1.8, -6.4, 3.6, 3.6, 12.8, L), 2, lambda c, d: abs(d.x) > .99).cut(rnd(B(-3, -5.4, 4.7, 6, 10.8, L-2.2), 1.5, lambda c, d: abs(d.x) > .99)).fuse(B(-2.6, 1, 3.4+L, 5.2, 5, 3.2))))
+# --- ground stud: M5 screw, washer, nut and ring lug. The lug's barrel points up
+save("stud", (STEEL, fuse(C(0, 0, 0, 5, 1), C(0, 0, 0, 2.5, 11), C(0, 0, 2.4, 4.6, .8), C(0, 0, 3.2, 4.3, 3.4).common(B(-4, -6, 0, 8, 12, 9)))), (COPPER, fuse(C(0, 0, 1, 4.8, 1.3).cut(C(0, 0, 0, 2.6, 4)), B(-2, 3, 1, 4, 5, 1.3), C(0, 7, 2.6, 2.3, 8, "y"))))
+# --- the steel plate NBX-32928 (420.1 x 307.1 x 1.5, its front at z = 0) and a 410 mm rail with slots 15 x 5.2 every 25 mm, EN 60715
+save("plate", ("#b9c2c7", rnd(B(-210.05, -153.55, -1.5, 420.1, 307.1, 1.5), 9, up)))
+r = fuse(B(-205, -12.5, -7.5, 410, 25, 1), *[B(-205, k*13-.5, -7.5, 410, 1, 7.5) for k in (-1, 1)], *[B(-205, k*15-2.5, -1, 410, 5, 1) for k in (-1, 1)])
+save("rail", (STEEL, r.cut([fuse(B(x-4.9, -2.6, -9, 9.8, 5.2, 4), C(x-4.9, 0, -9, 2.6, 4), C(x+4.9, 0, -9, 2.6, 4)) for x in range(-187, 200, 25)])))
+save("screw", (STEEL, C(0, 0, 0, 3.6, 2.4).cut([B(-2.4, -.45, 1.4, 4.8, .9, 2), B(-.45, -2.4, 1.4, .9, 4.8, 2)])))
+save("resistor", ("#4f9fc0", fuse(C(0, 0, 0, 1.25, 6.3), C(0, 0, .2, 1.45, 1.5), C(0, 0, 4.6, 1.45, 1.5))), ("#7a4a22", C(0, 0, 1.9, 1.3, .5)), ("#c62828", C(0, 0, 2.8, 1.3, .5)), ("#2a2a2a", C(0, 0, 3.7, 1.3, .5)))
 json.dump(M, open(f"{HERE}/part-models.json", "w"), separators=(",", ":")); print("part-models.json", os.path.getsize(f"{HERE}/part-models.json")//1000, "kB")

@@ -295,12 +295,14 @@ Check these on the board before relying on it:
 - **That closing the shed contact lights DI1.** The diagram joins COM to GND and puts 24 V on DI1 through the contact. Waveshare's text does not describe this, only its picture. If the input worked the other way round, an open contact would allow the circuits on.
 - **The current through the contact.** Requirement G2 asks for at least 10 mA.
 - **The CAN resistor.** The board has one 120 ohm resistor behind a jumper, which is off when new. The bus needs two at this end, so fit the jumper and add one across the terminals.
-- **CAN ground.** The CAN side is isolated from the supply. Find out whether it has a ground terminal to join to the trunk's GND.
+- **CAN ground.** The CAN side is isolated from the supply. Waveshare's drawing shows a ground terminal beside H and L, and the trunk's GND joins it there. Check its marking on the board.
 - **Ethernet.** The board can also take its power from the network cable. PRD P3 forbids a second source of 24 V, so its cable comes from the splitter's DATA port. Measure that no power comes out of that port.
 
 **Supply, battery and box.** None of it is bought or tested.
 
 The base unit is one box with no line voltage inside. PoE can reach 57 V, and everything after the splitter is at 24 V. One network cable brings power and data from a PoE switch. A splitter makes 24 V from the power and passes the data to the controller. A small battery unit on the rail carries the LMS when the switch is off.
+
+![The base unit with its door open](images/base-unit.jpg)
 
 ![The base unit to scale: the controller, the backup battery, the protection, the terminals and the PoE splitter in one box, fed by a PoE switch](images/base-box.png)
 
@@ -315,6 +317,30 @@ The base unit is one box with no line voltage inside. PoE can reach 57 V, and ev
 | Terminals | Nine Phoenix PT 1,5/S-QUATTRO, 3208197, with FBS plug-in bridges | 3.5 mm wide, for 26 to 16 AWG. Four wires in each, and none of them shares a hole. The four 24 V feeds need none: they run from the protection straight to their sockets |
 | Trunk sockets | Phoenix 1139805, M12, five positions, A-coded, M20 thread | The wires push into the back, so each runs straight to its terminal. IP67, -40 to +85 C |
 | Box | Bud NBF-32428 with plate NBX-32928, 450 x 350 x 163 mm | The same box as the two-circuit remote unit. Everything sits on one rail: about 401 mm of the plate's 420, with a 5 mm Phoenix CLIPFIX 35-5 clamp, 3022276, at each end |
+
+Open `drawings/base-3d.html` in a browser to turn the base unit around, close the door and pick out wires.
+
+![The protection, terminals and splitter, with the lid off the wire duct](images/base-unit-power.jpg)
+
+![The whole box from the front, with the lid off the wire duct](images/base-unit-front.jpg)
+
+![The controller and the backup battery](images/base-unit-controller.jpg)
+
+![The trunk sockets and the three glands, from below](images/base-unit-sockets.jpg)
+
+| Where the shape comes from | Parts |
+|---|---|
+| Built from the maker's dimension drawing | Controller, backup battery, protection F1, box and plate |
+| Built from the drawing of a similar model and the maker's photos | Splitter, protection F2 |
+| Outline only, details guessed | Terminals, end clamps, M12 sockets and plugs, glands, wire duct, cable ties, ground studs |
+
+Wire paths are ours. `drawings/check_base_fit.py` looks for parts or wires that run into each other, and finds none. What the 3D view showed:
+
+- **Network plugs:** the splitter's two ports face the door, with about 50 mm between them and the door. A plug with a boot does not fit. A plug without one does, with its cable bent at once to a radius of about 24 mm. That leaves about 11 mm to the door.
+- **PoE cable:** it enters through a gland, so its plug goes on after the cable is through.
+- **Ground wire:** it has its own gland, between the signal and the PoE cable.
+- **Ground studs:** there are two on the plate. GND from X1 goes to the one near the terminals, and the house ground wire to the one at the bottom. The steel plate joins them.
+- **Wires:** those above the rail run in one bundle, held by six cable ties. Those below run in the wire duct.
 
 **How long the battery lasts:** by calculation from Phoenix's figures for the smaller version, about 50 minutes with four full remote units, 42 W, and about 3 hours with one small one. When it is empty, the LMS stops with every circuit off, and starts again when the network cable has power.
 
@@ -333,7 +359,7 @@ Check these on the bench:
 - **The changeover:** measure the 24 V while the network cable is unplugged. Below 17.8 V the protection turns its outputs off, and every box restarts.
 - **After an empty battery:** see whether the four outputs come back by themselves. Phoenix's data sheet does not say.
 - **The voltage at the sockets:** TRENDnet gives no tolerance for the 24 V. The battery unit takes 0.3 V and needs at least 22.5 V. PRD P9 asks for 22.8 V at the sockets, so the splitter must give about 23.3 V or more at full load.
-- **The PTCB's GND terminal.** It was not found in the listings.
+- **The PTCB's GND terminal.** A smaller version in the same case has one, marked IN−. Look for it on this one.
 - **The splitter's approval.** TRENDnet lists CE and FCC, and no safety approval for Canada. PRD P1 asks for one. Tripp Lite's NPOE-SPL-EXT, 65 W at 24 V, is the one to check next.
 
 Waveshare gives no temperature range for its controller, so B15 needs an answer from them.

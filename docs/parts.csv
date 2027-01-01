@@ -55,4 +55,7 @@ Base unit,1,Phoenix 1135751 PTCB E1 24DC/1A SI-R protection for the controller,D
 Base unit,9,"Phoenix 3208197 PT 1,5/S-QUATTRO terminal",DIN rail 3.5 mm wide,Push-in,26 to 16 AWG,,Chosen; FBS bridges and end cover to add
 Base unit,2,Phoenix 3022276 CLIPFIX 35-5 end clamp,DIN rail 5.15 mm wide,,,,Chosen
 Base unit,4,Phoenix 1139805 M12 socket,M20 thread,Push-in at the back,5 positions A-coded; IP67; -40 to 85 C,,Chosen; approvals not checked
+Base unit,1,Slotted wire duct 30 x 40 mm with lid,370 mm long,,,,Not picked
+Base unit,3,"Cable gland, M20: signal, ground and PoE",M20 thread,,Clamps the 6 mm network cable and the thinner ground wire,,Not picked
+Base unit,6,Screw-down cable tie mount with tie,About 18 mm square,,Holds the wires above the rail,,Not picked
 Base unit,1,Bud NBF-32428 box with plate NBX-32928,450 x 350 x 163 mm,,Clear door,,Chosen; same as the two-circuit remote unit

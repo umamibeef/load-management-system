@@ -25,7 +25,8 @@ Each box has one controller and one switching module for each circuit. The modul
 GitHub shows these pages as they are. The website adds the parts that move. Go to the [website](https://umamibeef.github.io/load-management-system/), or open `index.html` in a browser:
 
 - `firmware/simulator.html`: the display and the base unit, running the real firmware
-- `drawings/box-3d.html`: the box in 3D, with every wire
+- `drawings/box-3d.html`: the remote unit's box in 3D, with every wire
+- `drawings/base-3d.html`: the base unit in 3D, with every wire
 - `sim/report.html`: the circuit simulations
 
 ## The website
@@ -50,7 +51,7 @@ The repository is the website: GitHub Pages serves its files as they are, with n
 | A document or `index.html` | `python3 docs/make_html.py`. Add a folder name to get single files to send, with their pictures inside |
 | The firmware | `firmware/test/test.sh`, then `python3 firmware/simulator/build.py` and `python3 drawings/make_power.py` for the timing charts |
 | A wiring diagram | `python3 drawings/make_diagrams.py`, then make the PNG next to each SVG again |
-| The base unit's box or wiring | `python3 drawings/make_base.py`, then make the PNG next to each SVG again |
+| The base unit's box or wiring | `python3 drawings/make_base.py`, then make the PNG next to each SVG again. For the 3D view, `make_base_3d.py` in `drawings/`, then `check_base_fit.py` and `make_base_pictures.sh` |
 | A box or its wiring | `make_box.py`, `make_box2.py`, `make_box4.py` and `make_box_3d.py` in `drawings/`, then `check_fit.py` and `make_pictures.sh` |
 | Heat in a box | `python3 sim/heat.py` |
 | A circuit | `python3 sim/report.py`, with the makers' files below |
@@ -61,6 +62,7 @@ The repository is the website: GitHub Pages serves its files as they are, with n
 The 3D view, its pictures and the simulation results are in the repository. Some of the files they were made from belong to other companies, so those are left out. You need them only to run these scripts again:
 
 - **Rail pictures:** `drawings/make_pictures.sh` needs Google Chrome and Blender 5.
+- **Base unit pictures:** `drawings/make_base_pictures.sh` needs the same two.
 - **House pictures:** `drawings/make_house.sh` needs Google Chrome and Blender 5.
-- **3D view:** run `drawings/get_models.sh`, then `drawings/make_models.py` with FreeCAD. They write `drawings/part-models.json`, which `make_box_3d.py` reads.
+- **3D views:** run `drawings/get_models.sh`, then `drawings/make_models.py` with FreeCAD. They write `drawings/part-models.json`, which `make_box_3d.py` and `make_base_3d.py` read.
 - **Transistor simulations:** download the SPICE models of BCX5316, MMBT5551 and MMBT5401 from diodes.com and save each one in `sim/models/` as a `.txt` file.

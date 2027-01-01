@@ -34,12 +34,12 @@ Use cable with two twisted pairs and a shield: one pair for 24 V and GND, and a 
 Follow the [base unit's wiring diagram](Remote%20unit%20design.md#base-unit-controller). Nothing inside is above 60 V.
 
 1. Choose a place indoors, dry and between 0 and 30 C, with a network cable from a 90 W PoE switch port. The switch and the router must stay powered in an outage.
-2. Mount the box on the wall. Run a ground wire from its steel plate to the house ground.
+2. Mount the box on the wall. Run a ground wire from the stud at the bottom of its steel plate, through the middle gland, to the house ground.
 3. Turn the dial of the backup battery G1 to ∞. Leave the link between R1 and R2 in.
 4. On F1, set each of the four outputs to 1 A.
 5. Connect the shed signal between the + terminal and input DI1: a dry contact, closed when the circuits may be on and open to shed. Use line-rated wire wherever it shares a box with line voltage.
 6. On the splitter T1, set DIP 1 down and DIP 2 up, for 24 V. Measure 24 V on its output before you connect it.
-7. Plug the network cable into the splitter's PoE port. Run a short cable from its DATA port to the controller. Never plug the PoE cable into the controller itself.
+7. Pass the network cable through its gland before you put its plug on. Use plugs without boots on both network cables: with a boot, the plug touches the door. Plug the cable into the splitter's PoE port. Run a short cable from its DATA port to the controller. Never plug the PoE cable into the controller itself.
 
 > **⚠ WARNING.** The battery keeps the 24 V on when the network cable is unplugged. To turn everything off, turn the dial of G1 to Service, then unplug the network cable from T1.
 
@@ -137,12 +137,12 @@ Utilisez un câble blindé à deux paires torsadées : une pour le 24 V et le GN
 Suivez le [schéma de câblage de l'unité de base](Remote%20unit%20design.md#base-unit-controller). Rien à l'intérieur ne dépasse 60 V.
 
 1. Choisissez un endroit intérieur et sec, entre 0 et 30 °C, avec un câble réseau venant d'un port PoE de 90 W. Le commutateur et le routeur doivent rester alimentés pendant une panne.
-2. Fixez le boîtier au mur. Reliez sa plaque d'acier à la terre de la maison.
+2. Fixez le boîtier au mur. Reliez le goujon au bas de sa plaque d'acier à la terre de la maison, par le presse-étoupe du milieu.
 3. Tournez le sélecteur de la batterie de secours G1 à ∞. Laissez en place le pont entre R1 et R2.
 4. Sur F1, réglez chacune des quatre sorties à 1 A.
 5. Raccordez le signal de délestage entre la borne + et l'entrée DI1 : un contact sec, fermé quand les circuits peuvent fonctionner et ouvert pour délester. Utilisez des fils isolés pour la tension du secteur partout où ils partagent un boîtier avec celle-ci.
 6. Sur le séparateur T1, placez DIP 1 en bas et DIP 2 en haut, pour 24 V. Mesurez 24 V à sa sortie avant de la raccorder.
-7. Branchez le câble réseau au port PoE du séparateur. Reliez son port DATA au contrôleur avec un câble court. Ne branchez jamais le câble PoE au contrôleur lui-même.
+7. Passez le câble réseau dans son presse-étoupe avant de poser sa fiche. Utilisez des fiches sans manchon aux deux câbles réseau : avec un manchon, la fiche touche la porte. Branchez le câble au port PoE du séparateur. Reliez son port DATA au contrôleur avec un câble court. Ne branchez jamais le câble PoE au contrôleur lui-même.
 
 > **⚠ AVERTISSEMENT.** La batterie maintient le 24 V quand le câble réseau est débranché. Pour tout couper, tournez le sélecteur de G1 à Service, puis débranchez le câble réseau de T1.
 
