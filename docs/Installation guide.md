@@ -2,7 +2,7 @@
 
 **[English](#before-you-start)** · **[Français](#avant-de-commencer)**
 
-> **Draft / Ébauche.** No box has been built yet, so none of these steps has been tried. The base unit's own mounting and wiring will be added once it is designed. / Aucun boîtier n'a encore été construit : ces étapes n'ont pas été essayées. Le montage et le câblage de l'unité de base seront ajoutés quand elle sera conçue.
+> **Draft / Ébauche.** No box has been built yet, so none of these steps has been tried. / Aucun boîtier n'a encore été construit : ces étapes n'ont pas été essayées.
 
 ## Before you start
 
@@ -29,6 +29,20 @@
 
 Use cable with two twisted pairs and a shield: one pair for 24 V and GND, and a 120 ohm pair for CAN. It must be rated for where it runs.
 
+## Install the base unit
+
+Follow the [base unit's wiring diagram](Remote%20unit%20design.md#base-unit-controller). Nothing inside is above 30 V.
+
+1. Choose a place indoors, dry and between 0 and 30 C, near a 120 V wall socket that stays powered in an outage. Test the socket's ground.
+2. Mount the box on the wall.
+3. Turn the dial of the backup battery G1 to ∞. Leave the link between R1 and R2 in.
+4. On F1, set each of the four outputs to 1 A.
+5. Connect the shed signal between the + terminal and input DI1: a dry contact, closed when the circuits may be on and open to shed. Use line-rated wire wherever it shares a box with line voltage.
+6. Do not use powered Ethernet (PoE). The LMS must take its 24 V from its own supply only.
+7. Plug the supply into the box, then into the wall socket. Use its own cord with the ground pin.
+
+> **⚠ WARNING.** The battery keeps the 24 V on when the supply is unplugged. To turn everything off, turn the dial of G1 to Service, then unplug the supply.
+
 ## Mount the box
 
 1. Turn off and lock the breaker. Test for voltage.
@@ -52,17 +66,15 @@ Follow the wiring diagram inside the door for that type of load. They are also i
 
 ## Connect the 24 V cable
 
-1. Turn off the 24 V supply at the base unit.
-2. At the base unit, connect the shield to earth. At the box, leave it off.
-3. Plug the M12 connector into the bottom of the box.
-4. Connect the shed signal to input DI1 of the base unit: a dry contact, closed when the circuits may be on and open to shed. Use line-rated wire wherever it shares a box with line voltage.
-5. Do not use powered Ethernet (PoE) on the base unit. The LMS must have only one source of 24 V.
+1. At the base unit, turn the dial of G1 to Service and unplug the supply.
+2. Wire both ends as in the [drawing of the cable](Remote%20unit%20design.md#can-and-trunk-wiring): +24 V and GND on one twisted pair, CANH and CANL on the other. Connect the shield to pin 1 at the base unit's end of the cable. At the other end, leave it off.
+3. Plug one end into the base unit, in any of XS1 to XS4, and the other into the bottom of the box.
 
 ## First start
 
 Leave the breakers off for steps 1 to 5.
 
-1. Turn on the 24 V supply. The display lights up and shows its start screen.
+1. Plug in the base unit's supply and turn the dial of G1 back to ∞. The display lights up and shows its start screen.
 2. Hold the top and bottom buttons together for 2 seconds to open the menu. Under **Set up the box**, choose **Circuits** and set the number of circuits.
 3. Under **Circuits**, open each circuit and set its voltage, its breaker and, with sensors, its sensor rating. For a compressor with no restart delay of its own, set the rest time to 300 s in **Settings**.
 4. On a phone or computer on the same network, open the base unit's page, `http://lms-base-unit.local`. Press **Box 1 accept**, and name the box and its circuits.
@@ -85,6 +97,7 @@ Then check the whole system:
 3. Wait two minutes. Only the circuits that fit under the outage limit may come back, one at a time.
 4. Close the contact. After 60 seconds, the others must come back one at a time.
 5. Unplug the 24 V cable at the box. Every circuit in that box must turn off within 3 seconds. Plug it back in.
+6. Unplug the base unit's supply. Every display must stay on. Plug it back in.
 
 ## Hand over
 
@@ -119,6 +132,20 @@ Then check the whole system:
 
 Utilisez un câble blindé à deux paires torsadées : une pour le 24 V et le GND, et une de 120 ohms pour le CAN. Il doit convenir à l'endroit où il passe.
 
+## Installer l'unité de base
+
+Suivez le [schéma de câblage de l'unité de base](Remote%20unit%20design.md#base-unit-controller). Rien à l'intérieur ne dépasse 30 V.
+
+1. Choisissez un endroit intérieur et sec, entre 0 et 30 °C, près d'une prise murale de 120 V qui reste alimentée pendant une panne. Vérifiez la mise à la terre de la prise.
+2. Fixez le boîtier au mur.
+3. Tournez le sélecteur de la batterie de secours G1 à ∞. Laissez en place le pont entre R1 et R2.
+4. Sur F1, réglez chacune des quatre sorties à 1 A.
+5. Raccordez le signal de délestage entre la borne + et l'entrée DI1 : un contact sec, fermé quand les circuits peuvent fonctionner et ouvert pour délester. Utilisez des fils isolés pour la tension du secteur partout où ils partagent un boîtier avec celle-ci.
+6. N'utilisez pas l'alimentation par Ethernet (PoE). Le LMS doit recevoir son 24 V uniquement de son propre bloc d'alimentation.
+7. Branchez le bloc d'alimentation au boîtier, puis à la prise murale. Utilisez son propre cordon, avec la broche de terre.
+
+> **⚠ AVERTISSEMENT.** La batterie maintient le 24 V quand le bloc d'alimentation est débranché. Pour tout couper, tournez le sélecteur de G1 à Service, puis débranchez le bloc d'alimentation.
+
 ## Monter le boîtier
 
 1. Coupez et cadenassez le disjoncteur. Vérifiez l'absence de tension.
@@ -142,17 +169,15 @@ Suivez le schéma de câblage dans la porte pour ce type de charge. Ces schémas
 
 ## Raccorder le câble de 24 V
 
-1. Coupez l'alimentation de 24 V à l'unité de base.
-2. À l'unité de base, reliez le blindage à la terre. Au boîtier, ne le raccordez pas.
-3. Branchez le connecteur M12 sous le boîtier.
-4. Raccordez le signal de délestage à l'entrée DI1 de l'unité de base : un contact sec, fermé quand les circuits peuvent fonctionner et ouvert pour délester. Utilisez des fils isolés pour la tension du secteur partout où ils partagent un boîtier avec celle-ci.
-5. N'utilisez pas l'alimentation par Ethernet (PoE) sur l'unité de base. Le LMS ne doit avoir qu'une seule source de 24 V.
+1. À l'unité de base, tournez le sélecteur de G1 à Service et débranchez le bloc d'alimentation.
+2. Câblez les deux bouts selon le [schéma du câble](Remote%20unit%20design.md#can-and-trunk-wiring) : +24 V et GND sur une paire torsadée, CANH et CANL sur l'autre. Raccordez le blindage à la broche 1 du côté de l'unité de base. À l'autre bout, ne le raccordez pas.
+3. Branchez un bout à l'unité de base, à l'une des prises XS1 à XS4, et l'autre sous le boîtier.
 
 ## Première mise en marche
 
 Laissez les disjoncteurs coupés pour les étapes 1 à 5. Les menus sont en anglais.
 
-1. Mettez l'alimentation de 24 V en marche. L'afficheur s'allume et montre son écran de démarrage.
+1. Branchez le bloc d'alimentation de l'unité de base et remettez le sélecteur de G1 à ∞. L'afficheur s'allume et montre son écran de démarrage.
 2. Tenez les boutons du haut et du bas ensemble pendant 2 secondes pour ouvrir le menu. Sous **Set up the box**, choisissez **Circuits** et réglez le nombre de circuits.
 3. Sous **Circuits**, ouvrez chaque circuit et réglez sa tension, son disjoncteur et, avec des transformateurs de mesure, leur courant nominal. Pour un compresseur sans temporisation, réglez le temps de repos à 300 s dans **Settings**.
 4. Sur un téléphone ou un ordinateur du même réseau, ouvrez la page de l'unité de base, `http://lms-base-unit.local`. Appuyez sur **Box 1 accept**, puis nommez le boîtier et ses circuits.
@@ -175,6 +200,7 @@ Vérifiez ensuite l'ensemble :
 3. Attendez deux minutes. Seuls les circuits qui respectent la limite peuvent revenir, un à la fois.
 4. Fermez le contact. Après 60 secondes, les autres doivent revenir un à la fois.
 5. Débranchez le câble de 24 V au boîtier. Tous ses circuits doivent s'éteindre en 3 secondes ou moins. Rebranchez-le.
+6. Débranchez le bloc d'alimentation de l'unité de base. Tous les afficheurs doivent rester allumés. Rebranchez-le.
 
 ## Remettre au propriétaire
 

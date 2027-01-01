@@ -10,8 +10,8 @@ How the remote unit is built, what has been checked and what is still open. What
 | Boxes | Drawn in 3D in nine versions, for one, two and four circuits. No parts collide. Heat calculated from estimates: it may be too warm on a hot day. Nothing drawn for more than four circuits |
 | CAN and power cabling | Simulated and calculated, not measured |
 | Display board | Not designed |
-| Base unit | Controller chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO. Supply and trunk protection proposed. Sockets and box not designed |
-| 24 V supply, trunk cable, buttons | Exact parts not picked |
+| Base unit | Parts chosen: plug-in supply, backup battery, protection, controller and box. Laid out and wired on paper. Nothing bought |
+| Trunk cable, buttons | Exact parts not picked |
 | Firmware | Written, and compiles for both units. 78 tests pass on a computer. Not run on a board |
 
 Next steps: order prototype boards, bring them up against the PRD's requirements, then fit one in an indoor box.
@@ -154,6 +154,10 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 
 ## CAN and trunk wiring
 
+![One trunk cable from the base unit to a remote unit, with every pin, the two 120 ohm resistors and the shield](images/diagram-trunk.png)
+
+Each remote unit has its own cable, with 24 V on one twisted pair and CAN on the other. The CAN wires of all the cables meet on the base unit's terminals.
+
 R1 (120 ohm) and C32 (4.7 nF) at J1 are the echo absorber that the PRD asks for. `sim/can_star.py` ran 14 layouts with it: up to eight boxes on 100 m each, uneven lengths, and one cable that splits into four. All pass at 50 kbit/s, and up to four boxes settle within about 3 µs. Without the absorbers, 9 of the 14 fail. `sim/can_star.py ways` makes the comparison of topologies in the PRD.
 
 At 95 m on 22 AWG and full load, GND at the box sits about 1.4 V above GND at the base unit. The CAN chip reads correctly with the wires up to 30 V away from its own GND, per TI.
@@ -288,20 +292,46 @@ A Waveshare ESP32-S3-POE-ETH-8DI-8DO, from 7 to 36 V, in a DIN rail case. The pi
 
 Check these on the board before relying on it:
 
-- **Which terminals a dry contact goes between,** and that closing it lights DI1. Waveshare's text does not say, only its picture. If it were the wrong way round, an open contact would allow the circuits on.
+- **That closing the shed contact lights DI1.** The diagram joins COM to GND and puts 24 V on DI1 through the contact. Waveshare's text does not describe this, only its picture. If the input worked the other way round, an open contact would allow the circuits on.
 - **The current through the contact.** Requirement G2 asks for at least 10 mA.
 - **The CAN resistor.** The board has one 120 ohm resistor behind a jumper, which is off when new. The bus needs two at this end, so fit the jumper and add one across the terminals.
 - **CAN ground.** The CAN side is isolated from the supply. Find out whether it has a ground terminal to join to the trunk's GND.
 - **Powered Ethernet.** The board can also take its power from the network cable. PRD P3 forbids a second source, so never plug in a powered one. The firmware uses Wi-Fi only.
 
-**Supply, trunk protection and box.** These are proposals. None is bought or tested.
+**Supply, battery and box.** None of it is bought or tested.
 
-| Part | Proposed | Why |
+The base unit is one box with nothing above 30 V inside. Its supply plugs into a wall socket nearby. A small battery unit on the rail carries the LMS when that socket is dead.
+
+![The base unit to scale: the controller, the backup battery, the protection and the terminals in one box, and the plug-in supply at a wall socket](images/base-box.png)
+
+![Wiring diagram of the base unit, from the plug-in supply to the four trunk sockets](images/diagram-base.png)
+
+| Part | Chosen | Why |
 | --- | --- | --- |
-| 24 V supply | [PULS ML60.242](https://www.digikey.ca/en/products/detail/puls-lp/ML60-242/6580582), 60 W, Class 2, 45 mm wide | PULS rates it from -40 C, with full power up to +60 C. It keeps running for 24 ms without input. DigiKey lists -10 C, so confirm it, and ask PULS whether the negative may be earthed |
-| Protection for each trunk | [E-T-A ESX10-TB, 1 A](https://global.e-t-a.com/fileadmin/user_upload/Ordnerstruktur/pdf-Data/Products/Elek_Ueberstromschutz/DC/2_en/D_ESX10-T_DC24V_en.pdf), an electronic breaker, 12.5 mm wide each | A short at the end of a 95 m, 22 AWG cable draws only about 2.3 A. A slow 1 A fuse could take long to open, and a 2 A one may never. This one limits the current to about 1.8 A and opens within about 3 seconds, so the supply should stay up for the other boxes. Certified from 0 to 50 C |
-| Mains feed | Its own 15 A breaker on the side that stays on in an outage, a ground wire, and a surge protector in the panel | PRD B16 and L13 |
-| Box | Indoors, with a partition between the mains terminals and the rest | Not chosen |
+| Plug-in supply | [Mean Well GST120A24-P1M](https://www.meanwell.com/Upload/PDF/GST120A/GST120A-SPEC.PDF), 24 V, 5 A | Approved for Canada and the United States. Its negative is joined to the ground pin of the plug, which gives the earth connection of PRD B9. The 60 and 90 W versions do not have that. -30 to +70 C |
+| Backup battery | [Phoenix STEP-UPS/24DC/24DC/3/46WH](https://www.phoenixcontact.com/us/products/1081430), 1081430, 3 A, 108 x 90 x 71 mm | Charger, changeover and a 46 Wh lithium-ion battery in one unit. It gives 23 to 26.5 V on battery. The battery snaps out for replacement. 0 to 40 C |
+| Protection of the four trunks | [Phoenix CBMC E4 24DC/1-4A NO](https://www.phoenixcontact.com/product/2906031), 2906031, set to 1 A each | Each output is limited to Class 2. It opens within 10 ms above twice its setting, and within 1 second from 1.2 times. A short at the end of a 95 m, 22 AWG cable draws about 2.3 A |
+| Protection of the controller | [Phoenix PTCB E1 24DC/1A SI-R](https://www.phoenixcontact.com/product/1135751), 1135751 | The same for one output, 6.2 mm wide |
+| Terminals | Nine Phoenix PT 2,5-QUATTRO, 3209578, with FBS plug-in bridges | Four wires in each, and none of them shares a hole. The four 24 V feeds need none: they run from the protection straight to their sockets |
+| Trunk sockets | Phoenix 1139805, M12, five positions, A-coded, M20 thread | The wires push into the back, so each runs straight to its terminal. IP67, -40 to +85 C |
+| Box | Bud NBF-32428 with plate NBX-32928, 450 x 350 x 163 mm | The same box as the two-circuit remote unit. Everything sits on one rail, about 390 mm of the plate's 420 |
+
+**How long the battery lasts:** by calculation from Phoenix's figures for the smaller version, about 50 minutes with four full remote units, 42 W, and about 3 hours with one small one. When it is empty, the LMS stops with every circuit off, and starts again when the socket has power.
+
+**Setting:** turn the dial of the battery unit to ∞, so that it runs until it is empty. The link between R1 and R2 stays in. To turn everything off, turn the dial to Service, then unplug the supply.
+
+**No reports:** the battery unit shows its state with its own lights. Nothing from it goes to the controller.
+
+**Heat:** by `sim/heat.py`, the air in the box gets about 6 C warmer than the room with everything on. The battery unit may run in air up to 40 C, and above 35 C it gives less current, so the room should stay under 30 C.
+
+Check these on the bench:
+
+- **The changeover:** measure the 24 V while the supply is unplugged. Below 17.8 V the protection turns its outputs off, and every box restarts.
+- **After an empty battery:** see whether the four outputs come back by themselves. Phoenix's data sheet does not say.
+- **The voltage at the sockets:** the supply may be 3 percent low and the battery unit takes 0.3 V, which leaves 23.0 V before the protection. PRD P9 asks for 22.8 V.
+- **The earth connection:** it runs through the wall socket's ground pin and ends when the supply is unplugged. Test the socket's ground first.
+- **The PTCB's GND terminal.** It was not found in the listings.
+- **The socket for the supply's plug,** 5.5 x 2.5 mm and 5 A. It is not picked. It should hold the plug, so that it cannot fall out.
 
 Waveshare gives no temperature range for its controller, so B15 needs an answer from them.
 
@@ -558,9 +588,9 @@ The pretend house leaves out the time the hardware takes to start: the 3.3 V sup
 | What loses power | What opens the circuits | When they return, once power is back |
 | --- | --- | --- |
 | Nothing: the inverter takes over at once | The shed signal, within 0.1 second | 60 seconds after the contact closes, one every 5 seconds |
-| The whole house | The contactors, because their coils have no supply | 60 seconds after the contact closes, one every 5 seconds |
-| The whole house, for a moment, while the 24 V supply stays on | The contactors, because their coils have no supply | After 30 seconds, one every 5 seconds |
-| The 24 V supply | The box, because its outputs have no supply | 60 seconds after the base unit starts, one every 5 seconds |
+| The whole house, until the inverter starts | The contactors, because their coils have no supply. The LMS runs on its battery | 60 seconds after the contact closes, one every 5 seconds |
+| The whole house, for a moment | The contactors, because their coils have no supply | After 30 seconds, one every 5 seconds |
+| The 24 V supply and its battery | The box, because its outputs have no supply | 60 seconds after the base unit starts, one every 5 seconds |
 | One trunk cable | That box, because its outputs have no supply | After 30 seconds, one every 5 seconds |
 | Only the data wires | The box, 3 seconds after the last permit | After 30 seconds, one every 5 seconds |
 | The controller, because its program hangs | The watchdog, within 0.1 second | 30 seconds after it restarts, one every 5 seconds |
@@ -579,7 +609,7 @@ The pretend house leaves out the time the hardware takes to start: the 3.3 V sup
 
 ![Timing chart of an outage where the inverter takes over at once: the shed contact opens the circuits, and they return 60 seconds after it closes](images/power-loss-outage.svg)
 
-![Timing chart of an outage where the whole house goes dark, then runs on the inverter, then gets the grid back](images/power-loss-dark.svg)
+![Timing chart of an outage where the whole house goes dark while the LMS runs on its battery, then the inverter starts, then the grid returns](images/power-loss-dark.svg)
 
 ![Timing chart of the house power gone for a moment while the 24 V stays on: both circuits open, rest for 30 seconds and return one at a time](images/power-loss-flicker.svg)
 
@@ -940,7 +970,7 @@ The schematic is a KiCad 10 project in `controller/`: open `LMS-C.kicad_pro`. [`
 
 The boards stay certifiable by never touching line voltage. The two sides meet only at the Phoenix interface relays, the auxiliary contacts on the contactors, and the voltage and current sensors.
 
-- **Class 2 only:** Every net on the controller and the modules is fed from the trunk's 24 V Class 2 supply. Ontario's safety authority states that equipment on the load side of an approved Class 2 supply needs no approval of its own. As parts of the finished box, the boards are still looked at when the box is evaluated. Technical Safety BC's position is still unconfirmed.
+- **Class 2 only:** Every net on the controller and the modules is fed from a Class 2 output of the base unit. Ontario's safety authority states that equipment on the load side of an approved Class 2 supply needs no approval of its own. As parts of the finished box, the boards are still looked at when the box is evaluated. Technical Safety BC's position is still unconfirmed.
 - **Isolation:** The PLC-RSC-24DC/21 is tested at 4 kV between coil and contact. The module only ever drives its 24 V coil.
 - **Feedback wires:** They run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk cable. Bond the 24 V supply's GND to earth at the base unit so that such a fault trips the breaker; whether the supply chosen there allows this is still to check. On the module, the feedback wire keeps 5 mm from every other circuit, except its own supply and the far side of its optocoupler, which is 4.3 mm away because of the part's size. The 5 mm is our design target, not a code figure. The button wires never enter the line-voltage compartment, so the rule does not cover them.
 - **Markings on the boards:** Name and revision, “24 V DC Class 2”, maximum current, the fuse's type and rating beside it, and the name of every terminal.
@@ -991,6 +1021,8 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [x] **Input clearance:** The 5 mm rule applies between the feedback wire and other circuits on the module. The exceptions are listed under safety and certification.
 - [x] **Mounting:** Phoenix Contact BC cases on one upright DIN rail, joined by the HBUS connector in the rail.
 - [x] **Daisy-chaining the boxes on CAN:** No. The boxes sit where the appliance cables are, so each has its own cable from the base unit.
+- [x] **Backup for the 24 V:** A small battery unit in the base unit's box. It keeps the displays, the page and the history going while the house is dark.
+- [x] **Supply of the base unit:** It plugs into a wall socket, so no line voltage enters the box.
 - [ ] **Minimum cost of the case parts:** Phoenix sells most of them in packs of 10 or 50. Check the smallest quantity.
 
 ## Sources
@@ -1006,6 +1038,9 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [Definite purpose contactor catalogue, ABB](https://library.e.abb.com/public/790af83132a143be97b838939fa15958/1SXU100114C0201_Definite%20Purpose%20Contactors_DGT.pdf)
 - [NBF-32422 box, with its steel back plate NBX-32924, Bud](https://www.budind.com/product/nema-ip-rated-boxes/nbf-series-fiberglass-enclosure/nbf-32422/)
 - [PLC-RSC-24DC/21 product page, Phoenix Contact](https://www.phoenixcontact.com/product/2966171)
+- [GST120A data sheet, Mean Well](https://www.meanwell.com/Upload/PDF/GST120A/GST120A-SPEC.PDF)
+- [STEP-UPS 46WH data sheet, Phoenix Contact](https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1081430.pdf)
+- [CBMC E4 data sheet, Phoenix Contact](https://www.phoenixcontact.com/us/products/2906031/pdf)
 - [DeviceNet M12 receptacle data sheet, Lumberg](https://www.mouser.com/datasheet/2/46/DN0936DMC151-1314797.pdf)
 
 The data sheets for the parts in the “Checked” column, the display and the ABB catalogue were checked directly, except where a row says otherwise. The rest were read as search results and product-page extracts.

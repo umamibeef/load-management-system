@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2240 1420" width="2240" height="1420" font-family="Helvetica, Arial, sans-serif">
+<rect width="2240" height="1420" fill="#fff"/><rect x="20" y="20" width="2200" height="1380" fill="#fff" stroke="#1f2933" stroke-width="3"/>
+<rect x="20" y="20" width="2200" height="80" fill="#eef2f4" stroke="#1f2933" stroke-width="3"/>
+<text x="40" y="54" font-size="26" text-anchor="start" fill="#1f2933" font-weight="bold">WIRING DIAGRAM / SCHÉMA DE CÂBLAGE</text>
+<text x="40" y="84" font-size="17" text-anchor="start" fill="#1f2933" font-weight="normal">LMS-B</text>
+<text x="2200" y="54" font-size="26" text-anchor="end" fill="#1f2933" font-weight="bold">Base unit / Unité de base</text>
+<text x="2200" y="84" font-size="17" text-anchor="end" fill="#1f2933" font-weight="normal">24 V DC, 5 A</text>
+<rect x="180" y="180" width="1700" height="870.0" fill="#f7fafd" stroke="#1f2933" stroke-width="2.5"/>
+<text x="180" y="160" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">Inside the box / Dans le boîtier</text>
+<polyline points="80,220 820,220 820,300 880,300" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="80,360 280,360" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
+<rect x="73" y="279" width="14" height="22" fill="#fff"/>
+<polyline points="61,279 99,279" fill="none" stroke="#1565c0" stroke-width="3.5" stroke-linejoin="miter"/>
+<polyline points="61,301 99,301" fill="none" stroke="#1565c0" stroke-width="3.5" stroke-linejoin="miter"/>
+<polyline points="80,220 80,280" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="80,300 80,360" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
+<circle cx="80" cy="220" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="80" cy="360" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="40" y="420" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">Shed signal</text>
+<text x="40" y="440" font-size="13" text-anchor="start" fill="#5b6770" font-weight="normal">Signal de</text>
+<text x="40" y="458" font-size="13" text-anchor="start" fill="#5b6770" font-weight="normal">délestage</text>
+<text x="40" y="490" font-size="12" text-anchor="start" fill="#1f2933" font-weight="normal">closed: may run</text>
+<text x="40" y="506" font-size="12" text-anchor="start" fill="#5b6770" font-weight="normal">fermé : marche</text>
+<text x="40" y="532" font-size="12" text-anchor="start" fill="#1f2933" font-weight="normal">open: shed</text>
+<text x="40" y="548" font-size="12" text-anchor="start" fill="#5b6770" font-weight="normal">ouvert : délestage</text>
+<polyline points="680,340 880,340" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="960,320 1200,320" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="1100,400 1200,400" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="1090" y="406" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">XS1: 2</text>
+<polyline points="1100,440 1200,440" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="1090" y="446" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">XS2: 2</text>
+<polyline points="1100,480 1200,480" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="1090" y="486" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">XS3: 2</text>
+<polyline points="1100,520 1200,520" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<text x="1090" y="526" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">XS4: 2</text>
+<polyline points="1360,280 1520,280" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="1360,420 1520,420" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="1800,400 1980,400" fill="none" stroke="#c62828" stroke-width="4" stroke-linejoin="miter"/>
+<polyline points="680,580 880,580" fill="none" stroke="#37474f" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="680,620 880,620" fill="none" stroke="#37474f" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="680,660 880,660" fill="none" stroke="#37474f" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="1360,620 1380,620 1380,710.0 1140,710.0 1140,580 960,580" fill="none" stroke="#37474f" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="1360,320 1410.0,320 1410.0,740 1120,740 1120,620 960,620" fill="none" stroke="#37474f" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="1520,680 1440,680 1440,770.0 1100,770.0 1100,660 960,660" fill="none" stroke="#37474f" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="1800,480 1980,480" fill="none" stroke="#37474f" stroke-width="4" stroke-linejoin="miter"/>
+<polyline points="960,780 1000,780 1000,790.0" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
+<polyline points="986,790 1014,790" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
+<polyline points="991,796 1009,796" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
+<polyline points="996,802 1004,802" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="miter"/>
+<text x="1020" y="810" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">plate / plaque</text>
+<polyline points="680,700 780,700 780,840 880,840" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="680,740 740,740 740,960 880,960" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
+<polyline points="880,880 840,880 840,920 880,920" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
+<rect x="830.0" y="890.0" width="20.0" height="20.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="820" y="906" font-size="14" text-anchor="end" fill="#1f2933" font-weight="normal">120 Ω</text>
+<rect x="280" y="260" width="400" height="500" fill="#fffdf2" stroke="#1f2933" stroke-width="2.5"/>
+<text x="460" y="430" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">A1</text>
+<text x="460" y="456" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="normal">controller / contrôleur</text>
+<text x="460" y="510" font-size="14" text-anchor="middle" fill="#c62828" font-weight="normal">No powered Ethernet (PoE)</text>
+<text x="460" y="528" font-size="14" text-anchor="middle" fill="#c62828" font-weight="normal">Pas d'alimentation par Ethernet</text>
+<circle cx="680" cy="340" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="668" y="346" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">24 V +</text>
+<circle cx="680" cy="580" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="668" y="586" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">24 V −</text>
+<circle cx="680" cy="620" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="668" y="626" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">COM</text>
+<circle cx="680" cy="660" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="668" y="666" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">CAN GND</text>
+<circle cx="680" cy="700" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="668" y="706" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">CANH</text>
+<circle cx="680" cy="740" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="668" y="746" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">CANL</text>
+<circle cx="280" cy="360" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="292" y="366" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">DI1</text>
+<rect x="880" y="260" width="80" height="120" fill="#eceff1" stroke="#1f2933" stroke-width="2.5"/>
+<rect x="880" y="540" width="80" height="460" fill="#eceff1" stroke="#1f2933" stroke-width="2.5"/>
+<text x="920" y="246" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">X1</text>
+<rect x="890.0" y="280" width="60.0" height="80" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+<rect x="890.0" y="560" width="60.0" height="240" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+<rect x="890.0" y="820" width="60.0" height="80" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+<rect x="890.0" y="900" width="60.0" height="80" fill="#fff" stroke="#90a4ae" stroke-width="1.5"/>
+<text x="920" y="326" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">+</text>
+<text x="920" y="686" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">GND</text>
+<text x="920" y="866" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">H</text>
+<text x="920" y="946" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">L</text>
+<circle cx="960" cy="700" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="972" y="706" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">XS1–XS4: 3</text>
+<circle cx="960" cy="740" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="972" y="746" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">XS1–XS4: 1</text>
+<circle cx="960" cy="860" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="972" y="866" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">XS1–XS4: 4</text>
+<circle cx="960" cy="940" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="972" y="946" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">XS1–XS4: 5</text>
+<circle cx="880" cy="300" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="880" cy="340" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="960" cy="320" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="880" cy="580" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="880" cy="620" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="880" cy="660" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="960" cy="580" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="960" cy="620" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="960" cy="660" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="960" cy="780" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="880" cy="840" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="880" cy="880" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="880" cy="920" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="880" cy="960" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<rect x="1200" y="240" width="160" height="100" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1280" y="286" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">F2</text>
+<text x="1280" y="308" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">1 A</text>
+<circle cx="1200" cy="320" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="1360" cy="280" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="1360" cy="320" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1212" y="326" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">OUT</text>
+<text x="1348" y="286" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">IN</text>
+<text x="1348" y="326" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">GND</text>
+<rect x="1200" y="370.0" width="160" height="290.0" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1280" y="510" font-size="17" text-anchor="middle" fill="#1f2933" font-weight="bold">F1</text>
+<text x="1280" y="534" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">4 × 1 A</text>
+<circle cx="1360" cy="420" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="1360" cy="620" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1348" y="426" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">IN+</text>
+<text x="1348" y="626" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">IN−</text>
+<circle cx="1200" cy="400" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1212" y="406" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">1</text>
+<circle cx="1200" cy="440" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1212" y="446" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">2</text>
+<circle cx="1200" cy="480" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1212" y="486" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">3</text>
+<circle cx="1200" cy="520" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1212" y="526" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">4</text>
+<rect x="1520" y="240" width="280" height="560" fill="#fff3e0" stroke="#1f2933" stroke-width="2.5"/>
+<text x="1660" y="490" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">G1</text>
+<text x="1660" y="516" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="normal">backup battery</text>
+<text x="1660" y="536" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">batterie de secours</text>
+<text x="1660" y="590" font-size="13" text-anchor="middle" fill="#5b6770" font-weight="normal">Set the dial to ∞</text>
+<text x="1660" y="608" font-size="13" text-anchor="middle" fill="#5b6770" font-weight="normal">Régler le sélecteur à ∞</text>
+<polyline points="1600,240 1600,280 1720,280 1720,240" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="miter"/>
+<circle cx="1600" cy="240" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="1720" cy="240" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1600" y="226" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">R1</text>
+<text x="1720" y="226" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">R2</text>
+<text x="1660" y="304" font-size="12" text-anchor="middle" fill="#5b6770" font-weight="normal">link stays in / garder le pont</text>
+<circle cx="1520" cy="280" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1532" y="286" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">+</text>
+<circle cx="1520" cy="420" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1532" y="426" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">+</text>
+<circle cx="1520" cy="680" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1532" y="686" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">−</text>
+<text x="1532" y="390" font-size="13" text-anchor="start" fill="#1f2933" font-weight="normal">OUT</text>
+<text x="1788" y="370" font-size="13" text-anchor="end" fill="#1f2933" font-weight="normal">IN</text>
+<circle cx="1800" cy="400" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1788" y="406" font-size="15" text-anchor="end" fill="#1f2933" font-weight="normal">+</text>
+<circle cx="1880" cy="400" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="1800" cy="480" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1788" y="486" font-size="15" text-anchor="end" fill="#1f2933" font-weight="normal">−</text>
+<circle cx="1880" cy="480" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1868" y="378" font-size="14" text-anchor="end" fill="#1f2933" font-weight="bold">XS0</text>
+<rect x="1980" y="320" width="220" height="240" fill="#fffde7" stroke="#1f2933" stroke-width="2.5"/>
+<text x="2096" y="380" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">T1</text>
+<text x="2096" y="430" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">supply, 24 V</text>
+<text x="2096" y="450" font-size="13" text-anchor="middle" fill="#1f2933" font-weight="normal">alimentation</text>
+<text x="2096" y="500" font-size="12" text-anchor="middle" fill="#5b6770" font-weight="normal">− joined to ground</text>
+<text x="2096" y="518" font-size="12" text-anchor="middle" fill="#5b6770" font-weight="normal">− relié à la terre</text>
+<circle cx="1980" cy="400" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1992" y="406" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">+</text>
+<circle cx="1980" cy="480" r="6" fill="#fff" stroke="#1f2933" stroke-width="2"/>
+<text x="1992" y="486" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">−</text>
+<polyline points="2090.0,560 2090.0,680" fill="none" stroke="#1f2933" stroke-width="6" stroke-linejoin="miter"/>
+<rect x="1980" y="680" width="220" height="140" fill="#fff" stroke="#1f2933" stroke-width="2.5"/>
+<text x="2090" y="716" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">120 V wall socket</text>
+<text x="2090" y="736" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="bold">with ground</text>
+<text x="2090" y="768" font-size="13" text-anchor="middle" fill="#5b6770" font-weight="normal">Prise murale de 120 V</text>
+<text x="2090" y="786" font-size="13" text-anchor="middle" fill="#5b6770" font-weight="normal">avec terre</text>
+<rect x="1140" y="820" width="420" height="180" fill="#fff" stroke="#5b6770" stroke-width="2"/>
+<text x="1156" y="850" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4, M12, pins / broches</text>
+<text x="1156" y="880" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">1 shield / blindage</text>
+<text x="1156" y="904" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">2 &#160;+24 V</text>
+<text x="1156" y="928" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">3 GND</text>
+<text x="1156" y="952" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">4 CANH</text>
+<text x="1156" y="976" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">5 CANL</text>
+<rect x="40" y="1090.0" width="2160" height="40.0" fill="#eef2f4" stroke="#1f2933" stroke-width="2"/>
+<text x="52" y="1116" font-size="16" text-anchor="start" fill="#1f2933" font-weight="bold">PARTS / PIÈCES</text>
+<text x="52" y="1158" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">T1</text>
+<text x="152" y="1158" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">plug-in supply, Mean Well GST120A24-P1M / bloc d'alimentation</text>
+<text x="52" y="1184" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">G1</text>
+<text x="152" y="1184" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">backup battery, Phoenix STEP-UPS 1081430 / batterie de secours</text>
+<text x="52" y="1210" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">F1</text>
+<text x="152" y="1210" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">protection of the four cables, Phoenix CBMC E4 2906031 / protection des quatre câbles</text>
+<text x="52" y="1236" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">F2</text>
+<text x="152" y="1236" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">protection of the controller, Phoenix PTCB E1 1135751 / protection du contrôleur</text>
+<text x="1172" y="1158" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">A1</text>
+<text x="1272" y="1158" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO / contrôleur</text>
+<text x="1172" y="1184" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">X1</text>
+<text x="1272" y="1184" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">terminals, Phoenix PT 2,5-QUATTRO / bornes</text>
+<text x="1172" y="1210" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS0</text>
+<text x="1272" y="1210" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">socket for the supply's plug / prise de l'alimentation</text>
+<text x="1172" y="1236" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4</text>
+<text x="1272" y="1236" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets, one for each remote unit / prises M12, une par unité</text>
+<rect x="40" y="1270.0" width="2160" height="100.0" fill="#fff" stroke="#d98200" stroke-width="3"/>
+<text x="56" y="1296" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">⚠ WARNING / AVERTISSEMENT</text>
+<text x="56" y="1324" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">The battery keeps the 24 V on when the supply is unplugged. To turn everything off: turn the dial of G1 to Service, then unplug T1.</text>
+<text x="56" y="1350" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">La batterie maintient le 24 V quand l'alimentation est débranchée. Pour tout couper : tournez le sélecteur de G1 à Service, puis débranchez T1.</text></svg>

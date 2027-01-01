@@ -128,17 +128,13 @@ int main() {
     r.run(80000);
   }
   {
-    Run r("dark");  // no power at all for a while, then the inverter, then the grid
+    Run r("dark");  // the house is dark for a while and the LMS runs on its battery, then the inverter, then the grid
     r.ready();
     r.run(2000);
     r.power = false;
     r.h->base.contact = false;
-    r.trunk(false);
-    r.base(false);
     r.run(8000);
     r.power = true;
-    r.trunk(true);
-    r.base(true);
     r.run(15000);
     r.h->base.contact = true;
     r.run(80000);
