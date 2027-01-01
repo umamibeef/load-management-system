@@ -138,7 +138,7 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 {table(("Case", "Calculated", ""), [(l.split(": ", 2)[1], l.split(": ", 2)[2], '<span class="ok">Pass</span>' if l.startswith("pass") else '<span class="bad">FAIL</span>') for l in jf.result().stdout.strip().splitlines()])}
 <h2>A module's contactor wires in the wrong order</h2>
 <p>The relay's two wires and the feedback contact's two wires were tried in all 24 orders. The last column is what the firmware's wiring check says.</p>
-<p><b>{xs.capitalize()}.</b> In two of the orders the relay sits between COM and GND, so the load turns on with the output off.</p>
+<p><b>{xs[:1].upper()+xs[1:]}.</b> In two of the orders the relay sits between COM and GND, so the load turns on with the output off.</p>
 <details><summary>All 24 orders</summary>{table(("OUT, GND, COM, FB", "Output off", "Output on", "Wiring check"), [(", ".join(re.split(r"  +", a)), b_, c_, d_) for a, b_, c_, d_ in XR])}</details>
 <h2>Voltage and current inputs of a module</h2>
 <p>Both sensor inputs were run in normal use, with a grounded sensor, a 6 kV surge on the mains, 8 kV static, 28 V DC on the sensor terminals, wires swapped, and each part failing one at a time. {mok} cases were judged. {'All pass' if mgood else 'NOT all pass'}. The two inputs match in timing to {mt[0]} degrees at worst, which is {mt[1]} % in watts at a power factor of 0.5, before calibration.</p>
@@ -146,10 +146,10 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 <h2>The chain to the switching modules</h2>
 <p>Commands go down from module to module, and each module's state comes back up, about once a millisecond. This simulation broke one thing at a time in boxes of {sizes} modules: loose contacts, shorts, stuck pins, missed clock pulses, a dead module and a wrong number of modules. ALL OFF is the wire that turns every module off at once. <b>{nc} cases, {'none' if nu.returncode == 0 else 'SOME'} missed.</b></p>
 <p>"Harmless" means that the fault changed nothing in that box, so there was nothing to see. No wrong command lasted as long as the 4 ms that an output needs before it follows.</p>
-{table(("What goes wrong", "Cases", "Caught", "Harmless", "Missed", "Longest wrong command, ms"), [(a.capitalize().replace("all off", "ALL OFF"), *q) for a, *q in NR])}
+{table(("What goes wrong", "Cases", "Caught", "Harmless", "Missed", "Longest wrong command, ms"), [(a[:1].upper()+a[1:], *q) for a, *q in NR])}
 <h2>From the chain to the output</h2>
 <p>Each output has two command bits, on for 1 and 0 only. The same transistor models were run at every combination of the bits.</p>
-{table(("Check", ""), [(esc(l[7:]).capitalize(), OK if "PASS" in l else BAD) for l in OU])}
+{table(("Check", ""), [(esc(l[7:])[:1].upper()+esc(l[7:])[1:], OK if "PASS" in l else BAD) for l in OU])}
 <h2>CAN with a cable to each box</h2>
 <p>The boxes sit where the appliance cables are, so each one gets its own cable from the base unit. Echoes come back from the ends of such cables. In every box, R1 and C32 absorb them. The table shows how long the line takes to settle after each bit, for the worst sender. At 50 kbit/s about 15 µs are available.</p>
 {table(("Cables", "Settles within, µs", "Lowest signal, V", "20 kbit/s", "50 kbit/s", "125 kbit/s", "250 kbit/s"), CR)}

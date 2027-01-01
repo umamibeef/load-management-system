@@ -62,10 +62,10 @@ Follow the wiring diagram inside the door for that type of load. They are also i
 
 Leave the breakers off for steps 1 to 5.
 
-1. Turn on the 24 V supply. The display lights up and shows the box's name and number.
+1. Turn on the 24 V supply. The display lights up and shows its start screen.
 2. Hold the top and bottom buttons together for 2 seconds to open the menu. Under **Set up the box**, choose **Circuits** and set the number of circuits.
 3. Under **Circuits**, open each circuit and set its voltage, its breaker and, with sensors, its sensor rating. For a compressor with no restart delay of its own, set the rest time to 300 s in **Settings**.
-4. On a phone or computer on the same network, open the base unit's page, `http://lms-base-unit.local`. Turn on **Box 1 accept**, and name the box and its circuits.
+4. On a phone or computer on the same network, open the base unit's page, `http://lms-base-unit.local`. Press **Box 1 accept**, and name the box and its circuits.
 5. On the same page, enter for each circuit whether it follows the shed signal, its priority, its size and its leg. For a motor, also enter the size while it starts. Then enter the outage limit. At 0, everything that follows the signal stays off in an outage.
 6. Close the box and turn on the breakers.
 
@@ -152,10 +152,10 @@ Suivez le schéma de câblage dans la porte pour ce type de charge. Ces schémas
 
 Laissez les disjoncteurs coupés pour les étapes 1 à 5. Les menus sont en anglais.
 
-1. Mettez l'alimentation de 24 V en marche. L'afficheur s'allume et montre le nom et le numéro du boîtier.
+1. Mettez l'alimentation de 24 V en marche. L'afficheur s'allume et montre son écran de démarrage.
 2. Tenez les boutons du haut et du bas ensemble pendant 2 secondes pour ouvrir le menu. Sous **Set up the box**, choisissez **Circuits** et réglez le nombre de circuits.
 3. Sous **Circuits**, ouvrez chaque circuit et réglez sa tension, son disjoncteur et, avec des transformateurs de mesure, leur courant nominal. Pour un compresseur sans temporisation, réglez le temps de repos à 300 s dans **Settings**.
-4. Sur un téléphone ou un ordinateur du même réseau, ouvrez la page de l'unité de base, `http://lms-base-unit.local`. Activez **Box 1 accept**, puis nommez le boîtier et ses circuits.
+4. Sur un téléphone ou un ordinateur du même réseau, ouvrez la page de l'unité de base, `http://lms-base-unit.local`. Appuyez sur **Box 1 accept**, puis nommez le boîtier et ses circuits.
 5. Sur la même page, indiquez pour chaque circuit s'il suit le signal de délestage, sa priorité, sa puissance et sa phase. Pour un moteur, indiquez aussi la puissance au démarrage. Entrez ensuite la limite en cas de panne. À 0, tout ce qui suit le signal reste coupé pendant une panne.
 6. Fermez le boîtier et remettez les disjoncteurs en marche.
 

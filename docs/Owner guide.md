@@ -44,6 +44,8 @@ Each button works on the circuit written beside it.
 | **WAIT** | Resting before it starts again |
 | **BASE?** | No word from the base unit, so it stays off |
 | **SETUP** | Not set up yet |
+| **NEW** | The box has not been accepted at the base unit yet |
+| **SHORT** | A wire inside the box is shorted. It tries again each minute. Call the electrician |
 | **F-ON**, **F-OFF** | Someone forced it on or off |
 | **--** | A reading is missing |
 
@@ -117,6 +119,8 @@ Chaque bouton commande le circuit écrit à côté de lui.
 | **WAIT** | Au repos avant de repartir |
 | **BASE?** | Aucune nouvelle de l'unité de base : il reste éteint |
 | **SETUP** | Pas encore configuré |
+| **NEW** | Le boîtier n'a pas encore été accepté à l'unité de base |
+| **SHORT** | Un fil est en court-circuit dans le boîtier. Il réessaie chaque minute. Appelez l'électricien |
 | **F-ON**, **F-OFF** | Quelqu'un l'a forcé en marche ou à l'arrêt |
 | **--** | Une mesure manque |
 

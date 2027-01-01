@@ -214,7 +214,7 @@ In an outage the inverter may have room for some of the large loads, but not for
 
 | ID | The supply must | Why |
 | --- | --- | --- |
-| P1 | Be approved for Canada and marked Class 2, 24 V DC, within 5 percent | The low-voltage side needs no approval of its own only behind a Class 2 supply |
+| P1 | Be approved for Canada and marked Class 2, 24 V DC, within 5 percent | Only behind a Class 2 supply can the low-voltage side do without an approval of its own |
 | P2 | Give at least 60 W and no more than Class 2 allows | Four remote units with 16 circuits each take about 34 W on the longest cables. The rest is for the base unit and start-up |
 | P3 | Be the only source of 24 V. The base unit's network cable must carry no power | Two in parallel could exceed the Class 2 limit |
 | P4 | Be fed from the side that stays powered in an outage | If it stops, every contactor opens |
@@ -294,7 +294,7 @@ A message carries up to 8 bytes. A lower ID wins when two units start together, 
 | 0x280 + N | Remote unit | State of the circuits: the command, feedback and mode of each | Once a second, and on a change |
 | 0x300 + 16N + C | Remote unit | Volts, amps and watts of one circuit | Once a second. Every 2 seconds in a box with more than 8 circuits |
 | 0x400 + 16N + C | Remote unit | Energy of one circuit, and its power factor | The same |
-| 0x500 + N | Base unit | Requests: master switch test, wiring check, number of circuits, restart, circuit mode, and reading or changing any setting | When needed |
+| 0x500 + N | Base unit | Requests: master switch test, wiring check, number of circuits, restart, circuit mode (automatic or forced off), and reading or changing any setting | When needed |
 | 0x580 + N | Remote unit | Answer to a request: done or refused, and the value | In answer |
 | 0x600 + N | Base unit | Names, in three parts | When changed, at start-up, and one every 2 seconds in turn |
 | 0x680 + N | Remote unit | A name changed at the remote unit, in three parts | When changed |
@@ -461,7 +461,7 @@ A fault of a circuit must alternate with its line. A fault of the whole box must
 
 ### Settings
 
-Every setting must be changeable at the remote unit and from the base unit, and each must keep to its limits wherever it is changed. A setting that affects safety must only go in the safe direction.
+Every setting must be changeable at the remote unit and from the base unit, except that only the remote unit may force a circuit on, and each must keep to its limits wherever it is changed. A setting that affects safety must only go in the safe direction.
 
 | Setting | Range | At first | Notes |
 | --- | --- | --- | --- |
@@ -603,7 +603,7 @@ Every rule above must have an automatic test that runs the firmware against a si
 
 1. Every requirement above verified on the bench, including the tests that insert faults.
 2. One remote unit run on a real circuit indoors for 30 days without a missed or wrong switching.
-3. The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, and real grid outages with the SolarEdge system. The inverter must not trip.
+3. The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, and real grid outages. The inverter must not trip.
 4. Field evaluation passed before a box is left in permanent service.
 
 ## Open questions

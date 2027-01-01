@@ -36,7 +36,7 @@ The repository is the website: GitHub Pages serves its files as they are, with n
 
 | Folder | What is in it |
 | --- | --- |
-| `docs/` | The three documents, their pictures, and the parts list for the whole system |
+| `docs/` | The five documents, their pictures, and the parts list for the 24 V side |
 | `controller/` | The remote unit's main board. Open `LMS-C.kicad_pro` in KiCad 10 |
 | `switching/` | The switching module, which can also meter its circuit. Open `LMS-S.kicad_pro` |
 | `firmware/` | The programs for the remote unit and the base unit, their tests and the simulator |

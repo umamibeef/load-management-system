@@ -578,7 +578,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tbody><tr>
 <td>P1</td>
 <td>Be approved for Canada and marked Class 2, 24 V DC, within 5 percent</td>
-<td>The low-voltage side needs no approval of its own only behind a Class 2 supply</td>
+<td>Only behind a Class 2 supply can the low-voltage side do without an approval of its own</td>
 </tr>
 <tr>
 <td>P2</td>
@@ -824,7 +824,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <tr>
 <td>0x500 + N</td>
 <td>Base unit</td>
-<td>Requests: master switch test, wiring check, number of circuits, restart, circuit mode, and reading or changing any setting</td>
+<td>Requests: master switch test, wiring check, number of circuits, restart, circuit mode (automatic or forced off), and reading or changing any setting</td>
 <td>When needed</td>
 </tr>
 <tr>
@@ -1378,7 +1378,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <h3 id="settings">Settings</h3>
-<p>Every setting must be changeable at the remote unit and from the base unit, and each must keep to its limits wherever it is changed. A setting that affects safety must only go in the safe direction.</p>
+<p>Every setting must be changeable at the remote unit and from the base unit, except that only the remote unit may force a circuit on, and each must keep to its limits wherever it is changed. A setting that affects safety must only go in the safe direction.</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -1882,7 +1882,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <ol>
 <li>Every requirement above verified on the bench, including the tests that insert faults.</li>
 <li>One remote unit run on a real circuit indoors for 30 days without a missed or wrong switching.</li>
-<li>The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, and real grid outages with the SolarEdge system. The inverter must not trip.</li>
+<li>The whole system run with every cable at its real length, including a cut trunk cable, a cut signal wire, and real grid outages. The inverter must not trip.</li>
 <li>Field evaluation passed before a box is left in permanent service.</li>
 </ol>
 <h2 id="open-questions">Open questions</h2>

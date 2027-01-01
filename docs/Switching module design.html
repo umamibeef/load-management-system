@@ -15,62 +15,68 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <div class="t"><table>
 <thead>
 <tr>
-<th>#</th>
+<th>PRD</th>
 <th>Requirement</th>
 <th>How it is met</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1</td>
-<td>One module per circuit, up to 16</td>
-<td>The connector in the rail joins them. Each takes its channel number, 0 to 15, from its place on the rail</td>
+<td>M1</td>
+<td>One circuit per module, clipped on below the controller</td>
+<td>The connector in the rail joins them</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Switches one interface relay</td>
+<td>M2</td>
+<td>Its channel number comes from its place</td>
+<td>The order of the modules in the chain. See <a href="#the-chain">The chain</a></td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Drives one interface relay, under the master switch</td>
 <td>A 24 V output with a current limit. It needs two command bits that agree, and ALL OFF overrides them. The controller&#39;s watchdog can cut the 24 V</td>
 </tr>
 <tr>
-<td>3</td>
+<td>M4</td>
 <td>Reads the contactor&#39;s feedback contact</td>
 <td>An isolated input, sent back with the module&#39;s state</td>
 </tr>
 <tr>
-<td>4</td>
-<td>Current and voltage for each circuit, on any line</td>
-<td>Each module has its own current sensor input and its own voltage input</td>
+<td>M5</td>
+<td>Measures its circuit, isolated from line voltage</td>
+<td>Each module has its own voltage input and current sensor input. See <a href="#isolation">Isolation</a></td>
 </tr>
 <tr>
-<td>5</td>
-<td>The board never touches line voltage, so it stays on the Class 2 side</td>
-<td>See Isolation</td>
-</tr>
-<tr>
-<td>6</td>
+<td>M6</td>
 <td>A metering fault cannot turn an output on or hold one on</td>
 <td>The command does not go through the metering chip or I2C</td>
 </tr>
 <tr>
-<td>7</td>
-<td>Based on proven circuits</td>
-<td>See Circuit</td>
+<td>M7</td>
+<td>Survives 24 V on a sensor terminal, and any order of the contactor wires</td>
+<td>Simulated. See <a href="#wiring-and-setup-mistakes">Wiring and setup mistakes</a></td>
 </tr>
 <tr>
-<td>8</td>
+<td>M8</td>
+<td>Lights, and room for a label</td>
+<td>ON, OUT and FB show through the clear lid. The label is not designed</td>
+</tr>
+<tr>
+<td>M9</td>
 <td>Repairable</td>
-<td>0805 parts, through-hole terminals. A case clips off the rail and opens without tools. The metering chip has no legs and a pad underneath, so replacing it takes hot air. The other chips have legs 1.27 mm apart</td>
+<td>0805 parts, through-hole terminals. A case clips off the rail and opens without tools. The metering chip has no legs and a pad underneath, so replacing it takes hot air. The other chips have legs 1.27 mm apart or more</td>
 </tr>
 <tr>
-<td>9</td>
-<td>Works from -25 to +55 C in the box</td>
-<td>The metering chip is rated -40 to +125 C. No temperature rating was found for the case, which is polycarbonate, UL 94 V-0</td>
+<td>M10</td>
+<td>Switches without sensors or metering parts</td>
+<td>The firmware finds out what is there by itself</td>
 </tr>
 <tr>
-<td>10</td>
-<td>A wiring or setup mistake does no damage, and shows</td>
-<td>See Wiring and setup mistakes</td>
+<td>M11</td>
+<td>Stays off at the start, on ALL OFF and on a wrong command</td>
+<td>R12 and R19 hold the command bits at off, and R18 holds the output off</td>
 </tr>
 </tbody></table></div>
+<p>The PRD&#39;s -25 to +55 C (R13) also applies. The metering chip is rated -40 to +125 C. No temperature rating was found for the case, which is polycarbonate, UL 94 V-0.</p>
 <h2 id="isolation">Isolation</h2>
 <ul>
 <li><strong>Voltage:</strong> each circuit has its own voltage sensor in the line-voltage compartment, a sealed transformer that gives 0.333 V for 230 V. Its input side connects to that circuit through a fuse. Only the 0.333 V output comes to the board.</li>
@@ -180,7 +186,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <p><code>sim/chain.py</code> breaks one thing at a time in boxes of 1 to 16 modules: every contact, clock pulse, chip pin and count. Of 7,506 cases none is missed, and no wrong command lasts long enough to switch an output.</p>
 <h2 id="circuit">Circuit</h2>
 <ul>
-<li><strong>Output:</strong> the same circuit that was simulated for the controller before the channels moved here. Q1 (BCX53-16) switches the 24 V, R14 and Q2 limit the current to 15 to 23 mA, and Q3 drives it. Q3&#39;s base comes from ON_A through R17, and its emitter goes to ON_B, so it conducts only when the two bits differ in the right direction. The relay needs about 10 mA. R18 holds the output off when no command arrives. LED2, OUT, lights when it is on.</li>
+<li><strong>Output:</strong> Q1 (BCX53-16) switches the 24 V, R14 and Q2 limit the current to 15 to 23 mA, and Q3 drives it. Q3&#39;s base comes from ON_A through R17, and its emitter goes to ON_B, so it conducts only when the two bits differ in the right direction. The relay needs about 10 mA. R18 holds the output off when no command arrives. LED2, OUT, lights when it is on.</li>
 <li><strong>Output check:</strong> R27, R28 and R29 feed the output&#39;s voltage to U4, so the firmware sees an output that is on when it should not be, or off when it should be on. It needs no metering parts.</li>
 <li><strong>Feedback:</strong> the contact switches about 7 mA at 24 V through R23 and the optocoupler U2. LED3, FB, lights when the contact is closed, which means the contactor is open. The firmware ignores bounce of up to 15 ms.</li>
 <li><strong>Meter switch:</strong> every metering chip has the same address, 0x74. Q4 and Q5 (BSS138) join one module&#39;s chip at a time to the I2C wires, on its METER_ON bit.</li>

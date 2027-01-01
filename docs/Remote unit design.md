@@ -127,7 +127,7 @@ The shield is connected to earth at the base unit only, so J1 pin 1 is just a sa
 
 ## Circuit blocks and candidate parts
 
-The full parts list, with alternates and what is still unchecked, is in `docs/parts.csv`.
+The parts list for the 24 V side, with alternates and what is still unchecked, is in `docs/parts.csv`. The line-voltage parts are under [Line-voltage parts](#line-voltage-parts).
 
 Ratings in the “Checked” column come from the maker’s page or data sheet, linked under Sources. Anything else still has to be checked against the data sheet before boards are ordered.
 
@@ -241,7 +241,7 @@ Top and bottom, 2 s
 
 ### Changing settings from the base unit
 
-The base unit's page has the names, modes, priorities, sizes, legs, starting sizes, shed signal choice, box actions and its own settings, the three outage limits among them. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`.
+The base unit's page has the names, a switch that keeps a circuit off, priorities, sizes, legs, starting sizes, shed signal choice, box actions and its own settings, the three outage limits among them. Its part "Any setting of any box" changes everything else: pick a box, a circuit and a setting, and the page shows the value and what is allowed. Type the new value as the display shows it, such as `19.5 V`, `yes` or `none`. The page lists circuits 0 to 3 of each box. For a larger box, add a line for each further circuit in `base-unit.yaml`.
 
 The Home Assistant action `change_setting` does the same with these numbers. The box refuses a value outside its limits.
 
@@ -252,9 +252,11 @@ The Home Assistant action `change_setting` does the same with these numbers. The
 
 Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring check. Volts sensor and Amps sensor say what the box has found, so they can be read but not set to yes.
 
+**History:** the base unit keeps faults, switching and hourly energy in 2 MB of flash, enough for over a year at up to about 40 events a day. Its page shows that history ten lines at a time, newest first or from a chosen day. A button writes the last 30 days to the log. Home Assistant keeps its own history.
+
 ### What the tests cover
 
-`firmware/test/test.sh` runs 78 tests against the pretend house in about 20 seconds. All pass. They cover:
+`firmware/test/test.sh` runs 78 tests against the pretend house in about half a minute. All pass. They cover:
 
 - start, permits, the 60 second wait, turning on one at a time, and a permit whose counter stands still
 - taps, holds, bounce, stuck buttons, two buttons together, and 20,000 random presses
@@ -264,11 +266,11 @@ Low 24 V is in tenths of a volt. Wiring checked can only be set by the wiring ch
 - a dead meter, reverse power, overload, low 24 V
 - the wiring check, with six kinds of mistake
 - circuits with both sensors, one or none, a sensor plugged in later, and one that is lost
-- priorities in an outage: what fits in total and on each leg, room for a motor to start, making room for a forced circuit, missing sizes, and 400 random presses that never leave the limit exceeded for 0.1 second
+- priorities in an outage: what fits in total and on each leg, room for a motor to start, making room for a forced circuit or one that will not turn off, missing sizes, and 400 random presses that never leave the limit exceeded for 0.1 second
 - every setting changed from its menu to both limits, names from both ends, the menu code
 - the display: every screen reaches the glass unchanged and no text is cut off or written over, it follows a button within half a second, and it comes back after a loose plug or static
 - the base unit's page: every setting read and changed by name, and the history pages in both directions
-- a new box, a replacement, the monthly test, and requests over CAN
+- a new box, a replacement, the monthly test, and requests over CAN, forcing a circuit on among them, which the box refuses
 - a power cut at each of the 512 bytes of a save
 - circuits that return 5 seconds apart after a power cut, lost messages or a hang, also when they are on four different boxes
 - contactors that let go for 40 ms to 400 seconds, and a circuit whose breaker stays off for an hour
@@ -290,6 +292,7 @@ Check these on the board before relying on it:
 - **The current through the contact.** Requirement G2 asks for at least 10 mA.
 - **The CAN resistor.** The board has one 120 ohm resistor behind a jumper, which is off when new. The bus needs two at this end, so fit the jumper and add one across the terminals.
 - **CAN ground.** The CAN side is isolated from the supply. Find out whether it has a ground terminal to join to the trunk's GND.
+- **Powered Ethernet.** The board can also take its power from the network cable. PRD P3 forbids a second source, so never plug in a powered one. The firmware uses Wi-Fi only.
 
 **Supply, trunk protection and box.** These are proposals. None is bought or tested.
 
@@ -312,7 +315,6 @@ Waveshare gives no temperature range for its controller, so B15 needs an answer 
 ### Still open in the firmware
 
 - The base unit's controller has not been tried. See [its wiring](#base-unit-controller) for what to check first.
-- The base unit keeps faults, switching and hourly energy in 2 MB of flash, enough for over a year at up to about 40 events a day. Its web page shows that history ten lines at a time, newest first or from a chosen day. A button writes the last 30 days to the log. Home Assistant keeps its own history.
 - The firmware cannot tell when two modules' wires are swapped. A person has to find that, by switching each circuit when the box is set up.
 
 ## Firmware behaviour in detail
@@ -326,7 +328,7 @@ How the firmware meets the PRD's required behaviours with this hardware.
 5. **Buttons:** each button works on the line beside it. A tap switches between automatic and forced off, and returns a forced-on circuit to automatic. Holding for 3 seconds forces the circuit on. Forced on overrides a shed command, but still needs a permit message from the base unit within the last 3 seconds. A forced-on mode can time out back to automatic, and ends at a restart. Forced off is remembered through a restart. It is saved in the processor’s own flash. Erasing flash can stop the program long enough to drop every output, so the firmware erases only while every output is off. Saving a button press is then two short writes of about 1 ms each. If the saved setting cannot be read, every circuit starts forced off and the fault is reported.
 6. **Numbers, names and channels:**
    - **Number:** A new box sends its ESP32 serial number on CAN, with part of that number as the message ID and a random delay, so several new boxes do not collide. The base unit answers with a free number. Both ends store it, and it never changes by itself.
-   - **Which box is where:** The boxes share one CAN bus, so the base unit cannot tell where a box is. A person confirms each new box once, by plugging boxes in one at a time or by pressing a button on the box. Outputs stay off until then.
+   - **Which box is where:** The boxes share one CAN bus, so the base unit cannot tell where a box is. Plug new boxes in one at a time. A person accepts each one once, on the base unit's page. Outputs stay off until then.
    - **Name:** The base unit keeps the names and sends them to the box, which stores a copy for its display.
    - **Replacement:** The base unit reports one box missing and one new. A person confirms the swap, and the new board takes over the number and the names.
    - **Channels:** The order on the rail gives the channel numbers. When the box is confirmed, a person confirms how many circuits it has, and that is stored. At every start, exactly that many modules must answer. If not, every output stays off, and the display and the base unit say how many were found. It starts by itself once the right number is there. If a module stops answering while the box is running, every output turns off and stays off until a restart, because every module below it is lost too. A metering chip that stops answering only loses its readings. The wiring check below has to pass before a channel is accepted.
@@ -494,7 +496,7 @@ stateDiagram-v2
 
 - Circuits that do not follow the shed signal keep their permits in all three states.
 - With an outage limit set, some circuits get permits while shedding, after 60 seconds, one every 5 seconds. Those that are on when the contact closes stay on through the wait.
-- **What fits:** the base unit starts with the circuits that are forced on or do not follow the signal. It then goes down the list by priority and adds each circuit that still fits. A smaller one further down may fit where a larger one did not.
+- **What fits:** the base unit starts with the circuits that are forced on, do not follow the signal, or have stayed on without a command for 3 seconds. If a forced or stuck one has no size, nothing else fits. It then goes down the list by priority and adds each circuit that still fits. A smaller one further down may fit where a larger one did not.
 - **Four checks for "fits":** the sizes together stay under the outage limit, and the sizes on each leg under the leg's limit. With the largest motor start added, both must also stay under the starting limit. A 240 V circuit counts half on each leg, and a circuit without a leg counts in full on both.
 - **An example:** with a limit of 8 kW, each leg has 4 kW. Two 120 V circuits of 3 kW and 2 kW on L1 do not fit together, although 5 kW is under the total.
 - **A circuit that went off by itself** loses its permit. It gets one again after 30 seconds, when its turn comes. The base unit does this for all boxes, so circuits on different boxes do not return together after a power dip or lost messages.
@@ -679,7 +681,7 @@ The CAN chip's standby and shutdown pins are tied low.
 
 **What the display shows and the buttons do**
 
-- **Display:** four lines of 20 characters, one line for each circuit: its name, on or off, mode, and amps or watts. With more than four circuits, they come in pages of three. A fault takes over a line and stays until it is cleared. The box's name and number show for a few seconds at start-up and while a button is held.
+- **Display:** four lines of 20 characters, one line for each circuit: its name, on or off, mode, and amps or watts. With more than four circuits, they come in pages of three. A fault takes over a line and stays until it is cleared. The box's name and number show for a few seconds at start-up.
 - **Four buttons,** each beside its line. With pages, the bottom one turns the page. Tap for automatic or forced off, hold for 3 seconds for forced on. The full rules are in the PRD.
 - **Cold:** the display may go blank below -20 C. Buttons and switching keep working.
 
@@ -938,11 +940,11 @@ The schematic is a KiCad 10 project in `controller/`: open `LMS-C.kicad_pro`. [`
 
 The boards stay certifiable by never touching line voltage. The two sides meet only at the Phoenix interface relays, the auxiliary contacts on the contactors, and the voltage and current sensors.
 
-- **Class 2 only:** Every net on the controller and the modules is fed from the trunk's 24 V Class 2 supply. Ontario's safety authority states that equipment on the load side of an approved Class 2 supply needs no approval of its own. Technical Safety BC's position is still unconfirmed.
+- **Class 2 only:** Every net on the controller and the modules is fed from the trunk's 24 V Class 2 supply. Ontario's safety authority states that equipment on the load side of an approved Class 2 supply needs no approval of its own. As parts of the finished box, the boards are still looked at when the box is evaluated. Technical Safety BC's position is still unconfirmed.
 - **Isolation:** The PLC-RSC-24DC/21 is tested at 4 kV between coil and contact. The module only ever drives its 24 V coil.
-- **Feedback wires:** They run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk cable. Bond the 24 V supply's GND to earth at the base unit so that such a fault trips the breaker; whether the supply chosen there allows this is still to check. On the module, the feedback wire keeps 5 mm from every other circuit, except its own supply and the far side of its optocoupler, which is 4.3 mm away because of the part's size. The 5 mm is my design target, not a code figure. The button wires never enter the line-voltage compartment, so the rule does not cover them.
+- **Feedback wires:** They run through the line-voltage compartment, so use line-rated insulation on them and keep them away from the line conductors. If a line conductor did touch one, line voltage would reach the trunk cable. Bond the 24 V supply's GND to earth at the base unit so that such a fault trips the breaker; whether the supply chosen there allows this is still to check. On the module, the feedback wire keeps 5 mm from every other circuit, except its own supply and the far side of its optocoupler, which is 4.3 mm away because of the part's size. The 5 mm is our design target, not a code figure. The button wires never enter the line-voltage compartment, so the rule does not cover them.
 - **Markings on the boards:** Name and revision, “24 V DC Class 2”, maximum current, the fuse's type and rating beside it, and the name of every terminal.
-- **Board material:** Order FR-4 rated UL 94 V-0 with the fabricator's UL mark on the board. A field evaluator is likely to look for it; this is from memory, not from the evaluation code.
+- **Board material:** Order FR-4 rated UL 94 V-0 with the fabricator's UL mark on the board. A field evaluator is likely to look for it, but the evaluation code was not read.
 
 ## Risks
 
@@ -953,8 +955,8 @@ The boards stay certifiable by never touching line voltage. The two sides meet o
 | The trunk voltage at the far box falls below the relay’s 18.5 V | The contactor drops under load | Size the wire from the PRD's trunk cable requirements. The firmware reports the master rail voltage and warns below 19.0 V. |
 | The inside of the box passes +55 C on a hot day | Parts age faster, and the current sensor is above its rating | The box warns at +55 C. Measure the first box at full load, then choose its size |
 | CAN echoes are worse on the real cables than in the simulation | Lost messages, and boxes that open their circuits | 50 kbit/s leaves about five times the time needed. If errors still show, 20 kbit/s is the next step |
-| A surge exceeds the output switch’s rating | Dead output | The output transistors are rated 80 V and the clamp holds surges to 45.4 V |
-| The first boards have an error | Weeks lost to a second order | Order spares, bring up against the verification column, keep bought modules as the fallback |
+| A surge exceeds the output switch’s rating | Dead output | The output transistors are rated 80 V. By calculation, the clamp holds the surge in R26 to about 54 V |
+| The first boards have an error | Weeks lost to a second order | Order spares, and test the first boards against the verification column of the PRD |
 | A field evaluator does not accept an unmarked board | Rework or a certified substitute | Keep the board Class 2 only, order boards with the fabricator’s UL mark, ask the evaluator early |
 | A capacitor loses value in the cold | Unstable supply | Use ceramic capacitors where the values allow |
 | A chosen part is out of stock at the assembler | Delay or a late substitution | Name an alternate for every active part before ordering. For the display board's PCF8574, NXP makes the same chip. |
@@ -970,7 +972,7 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 
 ## Design decisions and open points
 
-- [x] **Output switches against the surge clamp:** R1 is narrowed to 28 V. An SMBJ28CA suppressor clamps at 45.4 V at its 13.3 A peak rating. The output transistors, input diode and 3.3 V converter are all rated 65 V or more, so the margin is wide.
+- [x] **Output switches against the surge clamp:** PRD R1 is narrowed to 28 V. An SMBJ28CA suppressor clamps at 45.4 V at its 13.3 A peak rating, and at about 54 V in the surge of R26. The output transistors, input diode and 3.3 V converter are all rated 65 V or more.
 - [x] **Master switch and module switches:** One BCX53 transistor as the master, on the controller, and one on each module with its own current limit.
 - [x] **How many circuits:** 16. The first design had one command wire and one feedback wire for each circuit, which used up the rail's contacts at four. The chain needs four wires for any number. 16 is a limit set in the firmware and by the 3.3 V supply, the CAN messages and the trunk cable.
 - [x] **Isolated buttons:** No. The optocouplers were dropped, and the PRD's R8 changed, to fit the smaller case.

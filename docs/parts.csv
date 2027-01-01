@@ -18,24 +18,24 @@ Master switch and ALL OFF,2,onsemi MMBT5551LT1G,SOT-23,No,160 V; -55 to 150 C,MM
 Watchdog,1,Nexperia 74HC123D,SOIC-16,No,-40 to 125 C,TI CD74HC123M96,About 15000 at LCSC
 Watchdog,2,Samsung CL31B105KBHNNNE 1 uF 50 V X7R 10 percent,1206,No,-55 to 125 C for X7R,Any,About 828000 at LCSC
 Button inputs and master switch,5,Yageo RC1210FR-073K3L 3.3 k 0.5 W,1210,No,-55 to 155 C,Any 0.5 W,About 1700 at LCSC
-Expander,1,TI PCF8574DW (on the display board),SOIC-16 wide,No,2.5 to 6 V; -40 to 85 C,NXP PCF8574T,Rating from search results; stock not checked
+Display board,1,TI PCF8574DW (on the display board),SOIC-16 wide,No,2.5 to 6 V; -40 to 85 C,NXP PCF8574T,Rating from search results; stock not checked
 Status LED,1,GL5050RGB01-A,5 x 5 mm RGB common cathode,No,-40 to 85 C,Any 5050 with separate pins,LCSC C51933351; pin numbering is not standard so it has its own footprint
-Lid,1,Newhaven NHD-0420AZ-FSW-GBW-33V3 20x4 LCD,2.54 mm pin row,Soldered to adapter,3.3 V; -20 to 70 C,NHD-0420H1Z-FSW-GBW-33V3,Active; about 1600 at DigiKey on an undated listing
+Display,1,Newhaven NHD-0420AZ-FSW-GBW-33V3 20x4 LCD,2.54 mm pin row,Soldered to adapter,3.3 V; -20 to 70 C,NHD-0420H1Z-FSW-GBW-33V3,Active; about 1600 at DigiKey on an undated listing
 USB,1,G-Switch GT-USB-7051A upright socket,USB-C surface mount with through-hole tabs,No,-40 to 85 C,,LCSC C2843970; footprint is KiCad's own; height not confirmed
 J1,1,Phoenix 1803455 vertical header with 1803604 plug,3.81 mm 5-way,Plugs,30 to 14 AWG; 8 A,Any 3.81 mm MCV type,Sold by several distributors; stock not checked
 J3,1,Molex 22-23-2051 5-way locking header (buttons),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
 Supply selection,1,SS16 (USB),SMA; two large end pads,No,60 V; 1 A,Any,In stock at LCSC
 Resettable fuses,1,Littelfuse 1206L020YR (F4: 3.3 V to the display),1206,No,24 V; 0.2 A hold,Any 1206 with the same ratings,Stock not checked
 Resettable fuses,1,Littelfuse 1206L050/15YR (F5: 3.3 V to the switching modules),1206,No,15 V; 0.5 A hold,Not the 6 V version 1206L050YR,Stock not checked
-Lid,1,AO3400A (backlight switch on the display board),SOT-23,No,30 V; logic level; -55 to 150 C,Any logic-level N MOSFET,Rating from memory; stock not checked
+Display board,1,AO3400A (backlight switch on the display board),SOT-23,No,30 V; logic level; -55 to 150 C,Any logic-level N MOSFET,Rating from memory; stock not checked
 J4,1,Molex 22-23-2041 4-way locking header (display),2.54 mm,Plug,80 C maximum,Any KK 254,Stock not confirmed; matching plug and crimps still to pick
 Buttons,2,C&K PTS810 SJM 250 SMTR LFS (BOOT and RESET),4.2 x 3.2 mm,No,-40 to 85 C,Any PTS810,Stock not checked
 CAN protection,2,SMBJ33CA suppressor,SMB; two large end pads,No,33 V standoff; 53.3 V clamp at 11.3 A,SMBJ33CA from others,Over 200000 at LCSC across makers
 Indicator LEDs,2,XL-2012SYGC yellow-green (power and CAN),0805,No,-40 to 85 C,SZYY0805YG,About 230000 at LCSC
 Small parts,1,Set of 1 percent resistors 0.125 W and 100 nF and 10 uF 50 V X7R capacitors,0805 (10 uF is 1210),No,,Any,Values set in the schematic; hottest 0805 resistor is 72 mW
-Lid,1,Display board,Our own small board,Crimped plug,,,NOT DESIGNED YET; all its parts are chosen
-Lid,1,Bourns 3362P-1-103LF 10 k trimmer (contrast),Through hole,No,,Any 10 k,Stock not checked
-Lid,4,APEM IR series 16 mm IP67 momentary button,Panel mount,Wires,-40 to 85 C; gold-plated contacts,APEM IP series,EXACT PART NOT PICKED
+Display board,1,Display board,Our own small board,Crimped plug,,,NOT DESIGNED YET; all its parts are chosen
+Display board,1,Bourns 3362P-1-103LF 10 k trimmer (contrast),Through hole,No,,Any 10 k,Stock not checked
+Buttons in the door,4,APEM IR series 16 mm IP67 momentary button,Panel mount,Wires,-40 to 85 C; gold-plated contacts,APEM IP series,EXACT PART NOT PICKED
 Test header J7,0,PZ254V-11-06P 6-pin header (not fitted),2.54 mm,No,To confirm,Any 2.54 mm 1x6 header,Optional; solder in if needed
 CAN echo absorber,1,120 ohm 1 percent 0.25 W resistor (R1),1206,No,-55 to 155 C,Any,Common part
 CAN echo absorber,1,KEMET C315C472K1R5TA 4.7 nF 100 V X7R (C32),Radial 2.5 mm pitch,No,100 V,Any 4.7 nF 100 V X7R or C0G with 2.5 mm pitch,Stock not checked
@@ -47,4 +47,6 @@ Rail bus,1,Phoenix 2896458 HBUS 53.6-16P-1S BK connector for the controller,In t
 Rail bus,1 to 6,Phoenix 2896319 HBUS 35.6-16P-2S BK (two modules) or 2896322 HBUS 53.6-16P-3S BK (three modules),In the rail,,3 A per contact,,Combine them to the number of circuits
 Rail bus,1,Phoenix 2278173 HBUS-B SET BK cover caps,In the rail,,,,Smallest pack not checked
 Switching module,1 to 16,LMS-S with its own case,See switching/parts.csv,Clips on the rail,,,One for each circuit
-Base unit,1,Waveshare ESP32-S3-POE-ETH-8DI-8DO,DIN rail case 175 x 90 mm,Screw terminals,7 to 36 V; isolated CAN and 8 isolated inputs,,Chosen. Sockets and fuses not picked
+Base unit,1,Waveshare ESP32-S3-POE-ETH-8DI-8DO,DIN rail case 175 x 90 mm,Screw terminals,7 to 36 V; isolated CAN and 8 isolated inputs,,Chosen. Trunk sockets not picked
+Base unit,1,PULS ML60.242 24 V supply,DIN rail 45 mm wide,Terminals,60 W; Class 2,,PROPOSED; ask PULS whether the negative may be earthed
+Base unit,1 to 4,E-T-A ESX10-TB 1 A electronic breaker,DIN rail 12.5 mm wide,Terminals,24 V DC; certified 0 to 50 C,,PROPOSED; one for each trunk cable

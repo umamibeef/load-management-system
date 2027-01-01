@@ -14,18 +14,21 @@ The metering parts can also be left off the board when it is made. Such a module
 
 ## How it meets its requirements
 
-| # | Requirement | How it is met |
+| PRD | Requirement | How it is met |
 | --- | --- | --- |
-| 1 | One module per circuit, up to 16 | The connector in the rail joins them. Each takes its channel number, 0 to 15, from its place on the rail |
-| 2 | Switches one interface relay | A 24 V output with a current limit. It needs two command bits that agree, and ALL OFF overrides them. The controller's watchdog can cut the 24 V |
-| 3 | Reads the contactor's feedback contact | An isolated input, sent back with the module's state |
-| 4 | Current and voltage for each circuit, on any line | Each module has its own current sensor input and its own voltage input |
-| 5 | The board never touches line voltage, so it stays on the Class 2 side | See Isolation |
-| 6 | A metering fault cannot turn an output on or hold one on | The command does not go through the metering chip or I2C |
-| 7 | Based on proven circuits | See Circuit |
-| 8 | Repairable | 0805 parts, through-hole terminals. A case clips off the rail and opens without tools. The metering chip has no legs and a pad underneath, so replacing it takes hot air. The other chips have legs 1.27 mm apart |
-| 9 | Works from -25 to +55 C in the box | The metering chip is rated -40 to +125 C. No temperature rating was found for the case, which is polycarbonate, UL 94 V-0 |
-| 10 | A wiring or setup mistake does no damage, and shows | See Wiring and setup mistakes |
+| M1 | One circuit per module, clipped on below the controller | The connector in the rail joins them |
+| M2 | Its channel number comes from its place | The order of the modules in the chain. See [The chain](#the-chain) |
+| M3 | Drives one interface relay, under the master switch | A 24 V output with a current limit. It needs two command bits that agree, and ALL OFF overrides them. The controller's watchdog can cut the 24 V |
+| M4 | Reads the contactor's feedback contact | An isolated input, sent back with the module's state |
+| M5 | Measures its circuit, isolated from line voltage | Each module has its own voltage input and current sensor input. See [Isolation](#isolation) |
+| M6 | A metering fault cannot turn an output on or hold one on | The command does not go through the metering chip or I2C |
+| M7 | Survives 24 V on a sensor terminal, and any order of the contactor wires | Simulated. See [Wiring and setup mistakes](#wiring-and-setup-mistakes) |
+| M8 | Lights, and room for a label | ON, OUT and FB show through the clear lid. The label is not designed |
+| M9 | Repairable | 0805 parts, through-hole terminals. A case clips off the rail and opens without tools. The metering chip has no legs and a pad underneath, so replacing it takes hot air. The other chips have legs 1.27 mm apart or more |
+| M10 | Switches without sensors or metering parts | The firmware finds out what is there by itself |
+| M11 | Stays off at the start, on ALL OFF and on a wrong command | R12 and R19 hold the command bits at off, and R18 holds the output off |
+
+The PRD's -25 to +55 C (R13) also applies. The metering chip is rated -40 to +125 C. No temperature rating was found for the case, which is polycarbonate, UL 94 V-0.
 
 ## Isolation
 
@@ -89,7 +92,7 @@ The fixed bits tell a module from an empty slot, from a dead wire and from a stu
 
 ## Circuit
 
-- **Output:** the same circuit that was simulated for the controller before the channels moved here. Q1 (BCX53-16) switches the 24 V, R14 and Q2 limit the current to 15 to 23 mA, and Q3 drives it. Q3's base comes from ON_A through R17, and its emitter goes to ON_B, so it conducts only when the two bits differ in the right direction. The relay needs about 10 mA. R18 holds the output off when no command arrives. LED2, OUT, lights when it is on.
+- **Output:** Q1 (BCX53-16) switches the 24 V, R14 and Q2 limit the current to 15 to 23 mA, and Q3 drives it. Q3's base comes from ON_A through R17, and its emitter goes to ON_B, so it conducts only when the two bits differ in the right direction. The relay needs about 10 mA. R18 holds the output off when no command arrives. LED2, OUT, lights when it is on.
 - **Output check:** R27, R28 and R29 feed the output's voltage to U4, so the firmware sees an output that is on when it should not be, or off when it should be on. It needs no metering parts.
 - **Feedback:** the contact switches about 7 mA at 24 V through R23 and the optocoupler U2. LED3, FB, lights when the contact is closed, which means the contactor is open. The firmware ignores bounce of up to 15 ms.
 - **Meter switch:** every metering chip has the same address, 0x74. Q4 and Q5 (BSS138) join one module's chip at a time to the I2C wires, on its METER_ON bit.
