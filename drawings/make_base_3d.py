@@ -69,8 +69,8 @@ put("box2d", 0, 0, HANG, "Clear door", "door")
 # ----- the bottom edge
 XS = (-165, -95, -25, 45); SIG, GRD, POE = 115, 145, 175; ZB = 55; UP = rot("x", 180); blue, lblue, red, black, green, grey = "#1565c0", "#7fb4e6", "#c62828", "#22282c", "#2e7d32", "#d5d9da"
 for i, q in enumerate(XS):
-    put("m12b", q, WALL, ZB, f"XS{i+1}, socket for remote unit {i+1}: Phoenix 1139805, M12"); put("m12plug", q, WALL, ZB, f"Plug of trunk cable {i+1}", "out")
-    tube("7", f"Trunk cable {i+1}, to remote unit {i+1}: 24 V and CAN", "#2b3135", 3.4, [(q, WALL-59.5, ZB), (q, WALL-120, ZB)], layer="out", ends=(0, 0), sides=18)
+    put("m12b", q, WALL, ZB, f"XS{i+1}, socket for trunk cable {i+1}: Phoenix 1139805, M12"); put("m12plug", q, WALL, ZB, f"Plug of trunk cable {i+1}", "out")
+    tube("7", f"Trunk cable {i+1}, to the remote units: 24 V and CAN", "#2b3135", 3.4, [(q, WALL-59.5, ZB), (q, WALL-120, ZB)], layer="out", ends=(0, 0), sides=18)
 for q, s in ((SIG, "Gland for the shed signal"), (GRD, "Gland for the ground wire"), (POE, "Gland for the network cable")): put("gland20", q, WALL, ZB, s, r=UP)
 NAMES = {"1": "24 V from the splitter to the backup battery", "2": "24 V from the battery to F1, F2 and the terminals", "3": "24 V for the controller, through F2", "4": "GND", "5": "CAN between the controller and the terminals, with a 120 ohm resistor", "6": "Trunk cables: 24 V from F1, GND, shield, CANH and CANL to each socket", "7": "Trunk cables outside the box", "8": "Shed signal", "9": "Network cable with PoE, from the switch", "10": "Network data, from the splitter to the controller", "11": "Ground wire, from the plate to the house ground"}
 # ----- where wires end. hole(): a terminal of X1. top: upper or lower side, outer: the hole nearer the edge

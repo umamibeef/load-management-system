@@ -2,7 +2,7 @@
 <rect width="2240" height="1300" fill="#fff"/><rect x="20" y="20" width="2200" height="1260" fill="#fff" stroke="#1f2933" stroke-width="3"/>
 <rect x="20" y="20" width="2200" height="80" fill="#eef2f4" stroke="#1f2933" stroke-width="3"/>
 <text x="40" y="54" font-size="26" text-anchor="start" fill="#1f2933" font-weight="bold">ONE TRUNK CABLE, END TO END / UN CÂBLE, D'UN BOUT À L'AUTRE</text>
-<text x="40" y="84" font-size="17" text-anchor="start" fill="#1f2933" font-weight="normal">24 V and CAN. The other three are the same / 24 V et CAN. Les trois autres sont identiques</text>
+<text x="40" y="84" font-size="17" text-anchor="start" fill="#1f2933" font-weight="normal">24 V and CAN. Every trunk cable is wired like this / 24 V et CAN. Tous les câbles sont faits ainsi</text>
 <rect x="60" y="180" width="860" height="800" fill="#f7fafd" stroke="#1f2933" stroke-width="2.5"/>
 <text x="60" y="160" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">Base unit / Unité de base</text>
 <rect x="1680" y="180" width="500" height="800" fill="#f7fafd" stroke="#1f2933" stroke-width="2.5"/>
@@ -155,8 +155,8 @@
 <text x="100" y="1044" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">CAN ends at the base unit: two 120 Ω across H and L, one in A1 and one on the terminals. Add no resistor in a remote unit.</text>
 <text x="100" y="1066" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Le CAN se termine à l'unité de base : deux 120 Ω entre H et L, une dans A1 et une sur les bornes. N'ajoutez aucune résistance dans une unité à distance.</text>
 <text x="60" y="1120" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">2</text>
-<text x="100" y="1114" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">The shield joins GND at the base unit only. Keep +24 V and GND on one pair, and CANH and CANL on the other.</text>
-<text x="100" y="1136" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Le blindage est relié au GND à l'unité de base seulement. Gardez le +24 V et le GND sur une paire, CANH et CANL sur l'autre.</text>
+<text x="100" y="1114" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">The shield joins GND at the base unit only. At an end that goes into a tee, connect it to pin 1. Keep +24 V and GND on one pair, and CANH and CANL on the other.</text>
+<text x="100" y="1136" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Le blindage est relié au GND à l'unité de base seulement. Au bout qui va à un raccord en T, reliez-le à la broche 1. Gardez le +24 V et le GND sur une paire, CANH et CANL sur l'autre.</text>
 <text x="60" y="1190" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">3</text>
-<text x="100" y="1184" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">One cable for each remote unit. Never continue a cable from one remote unit to the next.</text>
-<text x="100" y="1206" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Un câble par unité à distance. Ne prolongez jamais un câble d'une unité à la suivante.</text></svg>
+<text x="100" y="1184" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">To go on to the next remote unit, use an M12 tee. Never join wires along the cable, and never form a loop.</text>
+<text x="100" y="1206" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Pour continuer vers l'unité suivante, utilisez un raccord M12 en T. Ne raccordez jamais de fils en chemin et ne formez jamais de boucle.</text></svg>

@@ -156,9 +156,25 @@ Ratings in the “Checked” column come from the maker’s page or data sheet, 
 
 ![One trunk cable from the base unit to a remote unit, with every pin, the two 120 ohm resistors and the shield](images/diagram-trunk.png)
 
-Each remote unit has its own cable, with 24 V on one twisted pair and CAN on the other. The CAN wires of all the cables meet on the base unit's terminals.
+Each cable has 24 V on one twisted pair and CAN on the other. It feeds one remote unit, or goes on to the next one through a tee. The CAN wires of all four sockets meet on the base unit's terminals.
 
-R1 (120 ohm) and C32 (4.7 nF) at J1 are the echo absorber that the PRD asks for. `sim/can_star.py` ran 14 layouts with it: up to eight boxes on 100 m each, uneven lengths, and one cable that splits into four. All pass at 50 kbit/s, and up to four boxes settle within about 3 µs. Without the absorbers, 9 of the 14 fail. `sim/can_star.py ways` makes the comparison of topologies in the PRD.
+![Three ways to run the trunk cables: a star, a chain and a mix, with a tee at each box that passes the cable on](images/cable-layouts.svg)
+
+A tee passes the cable on. It has one M12 plug and two M12 sockets, wired in parallel, and every cable has a plug at one end and a socket at the other. The cable from the base unit goes into the tee's plug. One of its sockets goes onto the connector under the box, and the other takes the next cable. The box and the controller are the same in every layout, and the other boxes keep running when one is unplugged from its tee.
+
+| | |
+| --- | --- |
+| Tee | [Phoenix SAC-5P-M12T/2XM12 VP](https://www.phoenixcontact.com/en-us/products/t-distributor-sac-5p-m12t2xm12-vp-1541186), 1541186: five positions, A-coded, 4 A, 30 V, IP65 and IP67, -25 to +90 C |
+| Last box on a cable | No tee |
+| Tee that does not fit under the box | Put it farther back and run a short cable from it to the box. The branch can have any length within the limits |
+| Shield | On pin 1 at an end that goes into the base unit or a tee, so that it carries on. Left off at an end that goes straight into a box |
+| Unused sockets, on a tee or on the base unit | Close them with an M12 cap |
+
+Phoenix calls it a parallel distributor. Check on the part that each pin goes to the same pin of both sockets, and that it clears the glands beside it. Nothing is bought yet.
+
+One socket of the base unit gives 1 A, which is 20 W at 20 V, so power limits how many boxes one cable can feed. The PRD has the table of lengths.
+
+R1 (120 ohm) and C32 (4.7 nF) at J1 are the echo absorber that the PRD asks for. `sim/can_star.py` ran 14 layouts with it: up to eight boxes on 100 m each, uneven lengths, and one cable that splits into four. All pass at 50 kbit/s, and up to four boxes settle within about 3 µs. Without the absorbers, 9 of the 14 fail. `sim/can_layouts.py` runs chains, splits, 40 random mixes and cables with a box unplugged. All of them pass, and its results are within 0.33 µs and 0.004 V of ngspice in the 20 runs compared. `sim/can_star.py ways` makes the comparison of topologies in the PRD.
 
 At 95 m on 22 AWG and full load, GND at the box sits about 1.4 V above GND at the base unit. The CAN chip reads correctly with the wires up to 30 V away from its own GND, per TI.
 
@@ -622,7 +638,7 @@ The pretend house leaves out the time the hardware takes to start: the 3.3 V sup
 | The whole house, until the inverter starts | The contactors, because their coils have no supply. The LMS runs on its battery | 60 seconds after the contact closes, one every 5 seconds |
 | The whole house, for a moment | The contactors, because their coils have no supply | After 30 seconds, one every 5 seconds |
 | The 24 V supply and its battery | The box, because its outputs have no supply | 60 seconds after the base unit starts, one every 5 seconds |
-| One trunk cable | That box, because its outputs have no supply | After 30 seconds, one every 5 seconds |
+| One trunk cable | Every box it feeds, because their outputs have no supply | After 30 seconds, one every 5 seconds |
 | Only the data wires | The box, 3 seconds after the last permit | After 30 seconds, one every 5 seconds |
 | The controller, because its program hangs | The watchdog, within 0.1 second | 30 seconds after it restarts, one every 5 seconds |
 | One circuit, at its breaker | Its contactor, because its coil has no supply | After 30 seconds, or at the next try, at most 5 minutes later |
@@ -1051,7 +1067,7 @@ One controller runs up to 16 circuits, so its failure opens all of them at once.
 - [x] **RS-485 footprint:** Left out.
 - [x] **Input clearance:** The 5 mm rule applies between the feedback wire and other circuits on the module. The exceptions are listed under safety and certification.
 - [x] **Mounting:** Phoenix Contact BC cases on one upright DIN rail, joined by the HBUS connector in the rail.
-- [x] **Daisy-chaining the boxes on CAN:** No. The boxes sit where the appliance cables are, so each has its own cable from the base unit.
+- [x] **Daisy-chaining the boxes on CAN:** Yes, through a tee at each box, or a cable to each box, or a mix. Power limits how many boxes one cable can feed.
 - [x] **Backup for the 24 V:** A small battery unit in the base unit's box. It keeps the displays, the page and the history going while the house is dark.
 - [x] **Supply of the base unit:** PoE. One network cable brings power and data, and no line voltage enters the box.
 - [ ] **Minimum cost of the case parts:** Phoenix sells most of them in packs of 10 or 50. Check the smallest quantity.

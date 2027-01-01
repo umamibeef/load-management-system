@@ -23,7 +23,7 @@ What each part does when the grid fails and when it returns:
 | Shed signal | A dry contact from other equipment that says when to shed |
 | Base unit, LMS-B | Passes the shed signal on to the circuits, powers the remote units, keeps names and history |
 | 24 V supply | Comes in on the network cable (PoE) and powers everything on the low-voltage side, with a battery as backup |
-| Trunk cables | One to each remote unit, with 24 V and CAN |
+| Trunk cables | Carry 24 V and CAN from the base unit to the remote units, one to each or on from box to box |
 | CAN network | Carries permits, states and readings |
 | Remote unit, LMS-R | A box that switches 1 to 16 circuits, placed where their cables run |
 | Controller, LMS-C | Runs one remote unit |
@@ -48,7 +48,7 @@ What each part does when the grid fails and when it returns:
 | The base unit | Every remote unit opens its circuits within 3 seconds |
 | The house power | The LMS carries on from its battery. The contactors open, because their coils are fed by the circuits they switch |
 | The 24 V, battery included | Every contactor opens at once |
-| One trunk cable, broken or unplugged | That remote unit opens its circuits. The others carry on |
+| One trunk cable, broken or unplugged | Every remote unit fed through that cable opens its circuits. The others carry on |
 | CAN, shorted anywhere | Every remote unit opens its circuits after 3 seconds |
 | A controller, hung | Its outputs drop within 100 ms, by hardware |
 | One part of a switching module | It cannot hold its circuit on when both the command and the master switch are off |
@@ -69,7 +69,7 @@ Each thing must have one name, used the same way on the boards, in the drawings 
 | Switching module | The plug-in board that switches one circuit and can also meter it, 1 to 16 in each remote unit | LMS-S |
 | Display board | The small board behind the display | LMS-D |
 | Rail bus | The connection in the DIN rail that joins the controller to the switching modules |  |
-| Trunk cable | The cable that carries 24 V and CAN from the base unit to one remote unit. Each remote unit has its own. |  |
+| Trunk cable | A cable that carries 24 V and CAN from the base unit to a remote unit, or on from one remote unit to the next. |  |
 | Channel 0 to 15 | Everything that belongs to one circuit in a remote unit. The module next to the controller is channel 0, the one below it is channel 1, and so on. |  |
 | ALL OFF | The wire in the rail bus that turns every module off at once |  |
 | Circuit 0 to 15 | The household circuit that the channel with the same number switches |  |
@@ -175,8 +175,8 @@ SolarEdge does not say how quickly the contact opens after the grid fails, what 
 | B3 | Let a person choose which circuits follow the shed signal, and give each circuit a priority. By default every circuit follows it | A circuit may be in a box for metering or control only |
 | B4 | Turn circuits back on one at a time, by priority, 5 seconds apart. Each remote unit must keep its own circuits 5 seconds apart too, also after it was without power or messages | Several large loads starting together could overload the source again |
 | B5 | Start with every permit off after a restart, until G4 is met, or until the wait in O2 is over | The safe state is off |
-| B6 | Have a socket for each of four remote units, with 24 V, GND, CAN high, CAN low and shield | Each remote unit has its own cable |
-| B7 | Protect the 24 V of each socket separately, at about 1 A. It must open for a short at the far end of the longest cable, and a short must not stop the other sockets | A damaged cable must take down one remote unit, not all. The cable itself limits a far short to about 2.3 A, which a 2 A fuse may carry for a long time |
+| B6 | Have four trunk sockets, with 24 V, GND, CAN high, CAN low and shield. Each must take a cable to one remote unit or to several | Each of the four remote units can then have its own cable, or share one |
+| B7 | Protect the 24 V of each socket separately, at about 1 A. It must open for a short at the far end of the longest cable, and a short must not stop the other sockets | A damaged cable must take down only the remote units on its own socket. The cable itself limits a far short to about 2.3 A, which a 2 A fuse may carry for a long time |
 | B8 | Meet the CAN network requirements, with the bus resistors where the cables meet | |
 | B9 | Connect the shields and the supply's GND to earth, there and nowhere else | It keeps current out of the shields, and a line wire touching a low-voltage wire then trips a breaker |
 | B10 | Give each new remote unit a number, keep it, and hold it off until a person confirms it | No address switches, and no unknown box switching loads |
@@ -232,14 +232,28 @@ The supply has a small battery as backup. In an outage the house can go dark for
 
 | ID | Each cable must | Why |
 | --- | --- | --- |
-| T1 | Run from the base unit to one remote unit | There is no route for a cable from one box to the next |
-| T2 | Be no longer than the table below allows | At least 20 V must reach the box, and CAN is simulated up to 100 m |
+| T1 | Feed one remote unit or several, as a star, a chain or a mix of the two | Each house has its own routes. Boxes side by side can share one long cable |
+| T2 | Keep every box within the length that the tables below allow | At least 20 V must reach the box, and CAN is simulated up to 100 m |
 | T3 | Have two twisted pairs, one for power and one for CAN, and a shield. The CAN pair must be 120 ohm | The wrong pair picks up noise and echoes |
 | T4 | Be rated for where it runs: outdoors, or in the ground | |
 | T5 | End in an M12 connector at the box | A box must unplug without tools |
-| T6 | Have its shield earthed at the base unit only | |
+| T6 | Have its shield earthed at the base unit only, and carried on through every tee | |
+| T7 | Split only at a tee with M12 connectors, with all five contacts carried through to both outlets | No wire may branch along its length |
+| T8 | Let any box unplug without cutting off the boxes after it | One controller can be taken out while the others run |
+| T9 | Feed no more than 20 W of boxes from one socket | It is what 1 A carries at 20 V |
+| T10 | Not form a loop, or join two sockets of the base unit | Two outputs would feed one cable, and its protection would no longer limit the current |
 
-Longest cable, by the number of circuits in the box:
+### Layouts
+
+![Three ways to run the trunk cables: a star, a chain and a mix, with a tee at each box that passes the cable on](images/cable-layouts.svg)
+
+- **Star:** each box has its own cable from the base unit. A damaged 24 V wire stops one box only, and each box can have the full length.
+- **Chain:** the cable goes on from box to box through a tee at each one. It takes less cable when boxes are close together. A break turns off every box after it, and a short turns off the whole chain.
+- **Mix:** any combination of these, with branches of any length, as long as every box is within the limits.
+
+### Longest cable
+
+With one box on the cable, by the number of circuits in the box:
 
 | Circuits | Power at the box | 22 AWG | 20 AWG | 18 AWG or thicker |
 | --- | --- | --- | --- | --- |
@@ -248,7 +262,19 @@ Longest cable, by the number of circuits in the box:
 | 9 to 12 | 7.3 W | 60 m | 100 m | 100 m |
 | 13 to 16 | 8.5 W | 50 m | 85 m | 100 m |
 
-Worst case: 22.8 V at the supply, every circuit on, copper at 50 C. If a cable splits, the shared part carries both boxes, so allow half the length.
+Worst case: 22.8 V at the supply, every circuit on, copper at 50 C.
+
+With several boxes on the same socket, add up their power from the table above. The length is from the base unit to the farthest box, along the cable:
+
+| Power of all boxes on the socket | 22 AWG | 20 AWG | 18 AWG |
+| --- | --- | --- | --- |
+| Up to 10 W | 45 m | 70 m | 100 m |
+| Up to 12 W | 35 m | 60 m | 95 m |
+| Up to 15 W | 30 m | 45 m | 75 m |
+| Up to 17 W | 25 m | 40 m | 65 m |
+| Up to 20 W | 20 m | 35 m | 55 m |
+
+This counts all the boxes as if they were at the far end, which is the worst case. For example, two boxes with up to 4 circuits each take 9.6 W, so 22 AWG reaches 45 m. Four of them take 19.2 W and still fit on one socket. Four boxes with 16 circuits each take 34 W and need at least two sockets.
 
 ## CAN network requirements
 
@@ -260,34 +286,48 @@ CAN lets every unit share one pair of wires. Each message has a priority and is 
 
 ### Topology
 
-Each remote unit must connect to the base unit by its own cable, a star. Each box is cut into the cable of the appliance it switches, so the appliances decide where the boxes go. There is no route for a cable from one box to the next, only from the base unit to each box. The bus must also work if a cable splits on the way.
+The bus must work in any layout the trunk cables can have: a star, a chain or a mix of the two. Each box is cut into the cable of the appliance it switches, so the appliances decide where the boxes go, and the routes differ from house to house. Nobody should have to set or move a resistor to suit the layout.
 
-A signal runs down a cable at about 5 ns per metre and bounces off any end that is not absorbed. CAN normally avoids this with one line and a 120 ohm resistor at each end. A star has more than two ends, so it needs another way to absorb the echoes. The table compares layouts for four boxes. A layout is usable if every unit reads every bit correctly in time, and if the signal is strong enough (1.5 V).
+A signal runs down a cable at about 5 ns per metre and bounces off any end that is not absorbed. CAN normally avoids this with one line and a 120 ohm resistor at each end. A star or a mix has more than two ends, so it needs another way to absorb the echoes. The table compares layouts for four boxes. A layout is usable if every unit reads every bit correctly in time, and if the signal is strong enough (1.5 V).
 
 ![Five ways to wire CAN to four boxes](images/can-topologies.svg)
 
 | Layout | Echoes gone after | Signal | 50 kbit/s | 125 kbit/s | For this project |
 | --- | --- | --- | --- | --- | --- |
-| Line from box to box, 50 m each | 1.2 µs | 1.64 V | Works | Works | Rejected: it needs a cable from each box to the next, and there is no route between them |
+| Line from box to box, 50 m each | 1.2 µs | 1.64 V | Works | Works | Rejected: someone must fit a resistor in the last box, and move it when a box is added |
 | Line with 2 m branches | 1.5 µs | 1.64 V | Works | Works | Rejected: one cable would have to pass within 2 m of every box |
 | Line with 30 m branches | 25.7 µs | 1.59 V | **Fails** | **Fails** | Long branches echo |
 | Star, resistors at the base unit only, 100 m each | More than 39 µs | 1.64 V | **Fails** | **Fails** | Every cable end echoes |
 | Star, 120 ohm in every box | 3.0 µs | 1.09 V | **Fails** | **Fails** | No echoes, but five or six resistors load the signal down |
-| **Star with an echo absorber in every box** | 3.2 µs | 1.64 V | Works | Works | **Required** |
+| **Star with an echo absorber in every box** | 3.2 µs | 1.64 V | Works | Works | **Required in every layout** |
 | Out and back: the line goes to each box and returns in the same cable | 3.7 µs | 1.62 V | Works | Works | Works, but needs two more wires in each cable, and one unplugged box cuts the line for all |
 
 Simulated with `sim/can_star.py ways`, for ideal cables without loss, which is the worst case for echoes.
 
+With an absorber in every box, the other layouts work as well as the star:
+
+| Layout, with an echo absorber in every box | Echoes gone after | Signal | 50 kbit/s |
+| --- | --- | --- | --- |
+| Chain of four boxes, 25 m between them | 2.3 µs | 1.65 V | Works |
+| Chain of four boxes close together, 97 m away | 2.7 µs | 1.65 V | Works |
+| Two chains of two boxes, 50 m and 50 m | 3.2 µs | 1.65 V | Works |
+| Chain of three boxes and one box alone, each end 100 m away | 3.3 µs | 1.65 V | Works |
+| One cable that splits into four, 50 m and 50 m | 2.8 µs | 1.65 V | Works |
+| Tees 20 m apart with 30 m branches | 2.5 µs | 1.65 V | Works |
+| The worst of 40 random mixes of two to four boxes, all within 100 m | 3.2 µs | 1.65 V | Works |
+| Star, 100 m each, with one box unplugged | 3.1 µs | 1.65 V | Works |
+
+Simulated with `sim/can_layouts.py`. The five other cases with boxes unplugged settle in 2.4 µs or less.
+
 ### Termination and speed
 
-- **At the base unit:** there must be two 120 ohm resistors side by side across the pair, 60 ohm together, where the cables meet.
+- **At the base unit:** there must be two 120 ohm resistors side by side across the pair, 60 ohm together, at the four sockets.
 - **In every box:** there must be 120 ohm in series with 4.7 nF across the pair, where the cable enters the controller. While the signal changes, the capacitor passes it and the resistor absorbs the echo. Once the signal is steady, the capacitor blocks it, so the absorbers do not load the bus. They must always be fitted, with no jumper to set.
 - **Speed:** every unit must run at 50 kbit/s. A bit lasts 20 µs and is read after about 16 µs. For up to four boxes everything has settled after about 3 µs.
-- **Range:** it must work with one to four boxes on cables of any length up to 100 m each.
-- **Splitting a cable** on the way is allowed for CAN. For power, the shared part carries both boxes, so allow half the length.
+- **Range:** it must work with one to four boxes in any layout without loops, each within 100 m of cable from the base unit.
 - **Nothing else on the pair:** a laptop adapter with its own 120 ohm resistor loads the bus. Switch its resistor off.
 
-**Limit of a shared bus:** a short in any one cable stops CAN for every box, and all circuits must open after 3 seconds. A separate CAN port for each socket in the base unit would keep the fault to one box, with the same remote units. See Open questions.
+**Limit of a shared bus:** a short in any one cable stops CAN for every box, and all circuits must open after 3 seconds. A separate CAN port for each socket in the base unit would keep the fault to the boxes on that socket, with the same remote units. See Open questions.
 
 ### Messages
 
@@ -619,7 +659,7 @@ Decisions that change the requirements:
 
 1. **One shed signal for the whole system, or several?** One is assumed. A SolarEdge site can have up to ten load controllers, so circuits could be shed in groups.
 2. **Base unit:** its controller is chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO, with a web page. Still open: a PoE splitter with an approval for Canada, and whether it also needs a screen.
-3. **One CAN bus or one port for each remote unit?** Separate ports keep a damaged cable from stopping every box.
+3. **One CAN bus or one port for each socket?** Separate ports keep a damaged cable from stopping every box.
 4. **Province:** it decides who may install this and how the box is approved.
 5. **Turning loads off by what is measured?** With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.
 6. **Highest outdoor temperature.** The air inside must stay under +55 C at full load (X2). By calculation it gets 14 to 32 C warmer than outside, so the box may be too warm on a hot day. A measurement decides between a larger box, a lower load and shade.

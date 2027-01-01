@@ -152,7 +152,7 @@ s.pw("+3V3", 27, 13); s.wire((27, 13), (45, 13)); s.wire((27, 13), (27, 21)); s.
 s.place("U4", "TCAN3414DR", 27, 25, {"1": "CAN_TX", "4": "CAN_RX", "8": "GND", "5": "GND", "3": "+3V3", "2": "GND", "7": "CANH", "6": "CANL"}, tpos=((-11, -4.4), (-11, -3.6)))
 s.wire((23, 26), (20, 26), (20, 29)); s.wire((23, 27), (20, 27)); s.pw("GND", 20, 29); s.note("Pins 5 and 8 low:|always awake", 6, 27.5)
 s.wire((31, 24), (36, 24), (36, 20), (141, 20)); s.wire((31, 26), (36, 26), (36, 32), (141, 32))
-s.section(54, 2, 36, 44, "ECHO ABSORBER", "Every box has its own cable from the base unit, so signals echo from the far ends. C32 and R1 absorb the echoes without loading the bus at rest.", True)
+s.section(54, 2, 36, 44, "ECHO ABSORBER", "The cables can branch in any way, so signals echo from the far ends. C32 and R1 absorb the echoes without loading the bus at rest.", True)
 s.V("C32", "C_4n7_TH", 70, 20, "CANH", "TERM"); s.wire((70, 23), (70, 29)); s.V("R1", "R_1206", 70, 29, "TERM", "CANL", "120 0.25W")
 s.section(92, 2, 34, 44, "SURGE CLAMPS", "One from each wire to GND, next to the connector.")
 s.V("D5", "SMBJ33CA", 101, 20, "CANH", "GND"); s.V("D9", "SMBJ33CA", 112, 32, "CANL", "GND")
@@ -161,7 +161,7 @@ s.label("CANH", 141, 20); s.label("CANL", 141, 32); s.note("One twisted pair,|50
 s.section(2, 48, 74, 46, "CAN LIGHT", "The firmware blinks it for each message that arrives.")
 s.label("CAN_LIGHT", 26, 66, 180); s.wire((26, 66), (32, 66)); s.V("R14", "R_0805", 32, 66, "CAN_LIGHT", "CANLED_A", "1k"); s.wire((32, 69), (32, 72)); s.V("LED3", "LED_YG", 32, 72, "CANLED_A", "GND", "CAN", first="2"); s.note("Dark means a quiet bus:|check the cable and the base unit", 42, 65)
 s.section(78, 48, 78, 46, "HOW THE CAN NETWORK IS WIRED", "", True)
-s.para(["Star: each remote unit has its own cable to the base unit. Nothing is chained from box to box.", "CAN is normally one line with a 120 ohm resistor at each end. A star has more ends than that, so it needs a slow speed and an echo absorber in every box.", "50 kbit/s gives echoes time to die out before each bit is read.", "The numbers and the longest cable are in the remote unit design document, and sim/can_star.py simulates them."], 80, 52, 74)
+s.para(["A star, a chain or a mix: each remote unit has its own cable to the base unit, or the cable goes on through a tee.", "CAN is normally one line with a 120 ohm resistor at each end. A star has more ends than that, so it needs a slow speed and an echo absorber in every box.", "50 kbit/s gives echoes time to die out before each bit is read.", "The numbers and the longest cable are in the remote unit design document, and sim/can_layouts.py simulates them."], 80, 52, 74)
 
 # ================================================================ watchdog and master switch
 s = Sheet(pr, "safety", "Watchdog and master switch")

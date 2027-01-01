@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""The ways to run the trunk cables, and how a tee fits at a box. Writes docs/images/cable-layouts.svg. Run: python3 drawings/make_layouts.py"""
+import os
+from grid import Page, INK
+BLUE, GREY = "#0b6a8f", "#5f6b76"
+p = Page(66, 38); OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../docs/images/cable-layouts.svg")
+def base(x): p.box(x, 6, x+4, 18, INK); p.text(x+2, 11.7, "Base unit", 14, "middle", "#fff", "bold"); p.text(x+2, 12.8, "Unité de base", 11, "middle", "#fff")
+def sockets(x):
+    for y in (7.5, 10.5, 13.5, 16.5): p.term(x+4, y)
+def unit(x, y, n): p.box(x, y, x+2, y+2); p.text(x+1, y+1.35, str(n), 18, "middle", w="bold")
+def head(x, en, fr, a, b): p.text(x, 2, en, 20, w="bold"); p.text(x, 3.2, fr, 15, c=GREY); p.text(x, 20, a, 14); p.text(x, 21, b, 14, c=GREY)
+head(1, "Star", "Étoile", "One cable to each box", "Un câble pour chaque boîtier")
+base(1)
+for n, y in enumerate((7.5, 10.5, 13.5, 16.5), 1): p.wire(BLUE, (5, y), (15, y), w=4); unit(15, y-1, n)
+sockets(1)
+head(22, "Chain", "Chaîne", "The cable goes on from box to box", "Le câble continue d'un boîtier à l'autre")
+base(22); p.wire(BLUE, (26, 7.5), (40, 7.5), (40, 11), w=4)
+for n, x in enumerate((29, 32.5, 36), 1): p.wire(BLUE, (x, 7.5), (x, 11), w=4)
+for n, x in enumerate((29, 32.5, 36, 40), 1): unit(x-1, 11, n)
+for x in (29, 32.5, 36): p.connector(x, 7.5)
+sockets(22)
+head(45, "Mixed", "Mixte", "Any combination of the two", "Toute combinaison des deux")
+base(45); p.wire(BLUE, (49, 7.5), (62, 7.5), w=4); unit(62, 6.5, 1)
+p.wire(BLUE, (49, 13.5), (62, 13.5), w=4); p.wire(BLUE, (53, 13.5), (53, 16), w=4); p.wire(BLUE, (58, 13.5), (58, 11), w=4)
+unit(52, 16, 2); unit(57, 9, 3)
+unit(62, 12.5, 4)
+p.connector(53, 13.5); p.connector(58, 13.5); sockets(45)
+# ---- a tee at a box
+p.raw('<path d="M20 450H1300" stroke="#c9d1d8" stroke-width="2"/>')
+p.text(1, 24.7, "A tee at a box", 20, w="bold"); p.text(1, 25.9, "Un raccord en T à un boîtier", 15, c=GREY)
+p.wire(BLUE, (9, 33.5), (45, 33.5), w=6); p.wire(BLUE, (27, 33.5), (27, 30), w=6)
+p.box(21, 24, 33, 30, "#eef1f4"); p.text(27, 26.7, "Remote unit", 17, "middle", w="bold"); p.text(27, 27.9, "Unité à distance", 14, "middle", GREY)
+p.box(25.5, 32.5, 28.5, 34.5, "#ffe0b2"); p.text(27, 33.8, "T", 20, "middle", w="bold")
+p.term(27, 30, 8)
+p.text(9, 32.5, "From the base unit", 15); p.text(9, 35.2, "De l'unité de base", 14, c=GREY)
+p.text(45, 32.5, "To the next box", 15, "end"); p.text(45, 35.2, "Vers le boîtier suivant", 14, "end", GREY)
+p.text(47, 28, "To take a controller out, unplug the", 15); p.text(47, 29, "box from the tee. The others stay on.", 15)
+p.text(47, 31, "Pour retirer un contrôleur, débranchez", 14, c=GREY); p.text(47, 32, "le boîtier du raccord. Les autres", 14, c=GREY); p.text(47, 33, "restent sous tension.", 14, c=GREY)
+p.connector(2, 36.5); p.text(3, 36.8, "M12 tee / Raccord M12 en T", 14); p.term(19, 36.5); p.text(20, 36.8, "M12 connector / Connecteur M12", 14)
+p.save(OUT)

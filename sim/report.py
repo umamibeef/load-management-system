@@ -151,7 +151,7 @@ details {{ margin:12px 0 }} summary {{ cursor:pointer; font-weight:600 }} code {
 <p>Each output has two command bits, on for 1 and 0 only. The same transistor models were run at every combination of the bits.</p>
 {table(("Check", ""), [(esc(l[7:])[:1].upper()+esc(l[7:])[1:], OK if "PASS" in l else BAD) for l in OU])}
 <h2>CAN with a cable to each box</h2>
-<p>The boxes sit where the appliance cables are, so each one gets its own cable from the base unit. Echoes come back from the ends of such cables. In every box, R1 and C32 absorb them. The table shows how long the line takes to settle after each bit, for the worst sender. At 50 kbit/s about 15 µs are available.</p>
+<p>The boxes sit where the appliance cables are, so the cables from the base unit can form a star, a chain or a mix of the two. Echoes come back from the ends of such cables. In every box, R1 and C32 absorb them. The table shows how long the line takes to settle after each bit, for the worst sender. At 50 kbit/s about 15 µs are available.</p>
 {table(("Cables", "Settles within, µs", "Lowest signal, V", "20 kbit/s", "50 kbit/s", "125 kbit/s", "250 kbit/s"), CR)}
 <h2>To measure on the first board</h2>
 <ul><li>How long the outputs take to drop with the heartbeat stuck high, then stuck low</li><li>That the outputs stay off through power-up, reset and programming</li><li>Current and temperature of a shorted output, and that it recovers</li><li>The current the relay draws, and the voltage at which it drops out</li><li>CAN errors with the real cables, all boxes connected</li></ul>

@@ -39,7 +39,7 @@
 <text x="800" y="954" font-size="14" text-anchor="middle" fill="#1f2933" font-weight="normal">ground</text>
 <rect x="840" y="890.0" width="40" height="40.0" fill="#90a4ae" stroke="#1f2933" stroke-width="2"/>
 <text x="860" y="954" font-size="15" text-anchor="middle" fill="#1f2933" font-weight="bold">PoE</text>
-<text x="60" y="1000" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">XS1 to XS4: one cable to each remote unit. Signal: the shed contact. Ground: to the house ground. PoE: the network cable</text>
+<text x="60" y="1000" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">XS1 to XS4: cables to the remote units. Signal: the shed contact. Ground: to the house ground. PoE: the network cable</text>
 <text x="1080" y="154" font-size="19" text-anchor="start" fill="#1f2933" font-weight="bold">At the network switch</text>
 <text x="1080" y="172" font-size="14" text-anchor="start" fill="#5b6770" font-weight="normal">Switch and router stay powered in an outage</text>
 <rect x="1160" y="240" width="440" height="140" fill="#eceff1" stroke="#1f2933" stroke-width="2"/>
@@ -63,4 +63,4 @@
 <text x="1100" y="804" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">PoE</text>
 <text x="1190" y="804" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">Network cable from a 90 W PoE switch port</text>
 <text x="1100" y="836" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4</text>
-<text x="1190" y="836" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets, one for each remote unit</text></svg>
+<text x="1190" y="836" font-size="15" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets for the trunk cables</text></svg>

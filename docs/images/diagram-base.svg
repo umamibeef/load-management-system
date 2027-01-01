@@ -200,7 +200,7 @@
 <text x="1312" y="1220" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">PoE</text>
 <text x="1412" y="1220" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">network cable from a 90 W PoE switch port / câble réseau, port PoE de 90 W</text>
 <text x="1312" y="1246" font-size="15" text-anchor="start" fill="#1f2933" font-weight="bold">XS1–XS4</text>
-<text x="1412" y="1246" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets, one for each remote unit / prises M12, une par unité</text>
+<text x="1412" y="1246" font-size="14" text-anchor="start" fill="#1f2933" font-weight="normal">M12 sockets for the trunk cables / prises M12 des câbles de 24 V</text>
 <rect x="40" y="1280" width="2440" height="100" fill="#fff" stroke="#d98200" stroke-width="3"/>
 <text x="56" y="1306" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">⚠ WARNING / AVERTISSEMENT</text>
 <text x="56" y="1334" font-size="15.5" text-anchor="start" fill="#1f2933" font-weight="normal">The battery keeps the 24 V on when the network cable is unplugged. To turn everything off: turn the dial of G1 to Service, then unplug the network cable from T1.</text>

@@ -6,11 +6,11 @@ ASSUMED: cable 120 ohm, 5 ns/m and no loss, which makes echoes last longer than 
 Driver: 2.2 V behind 20 ohm when dominant, off when recessive, 50 ns edges. A receiver reads dominant above 0.9 V and recessive below 0.5 V (ISO 11898-2)."""
 import itertools, os, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
-def settle(cables, talker, rt=60, cap=4.7e-9, rs=120, plain=()):
-    """cables: (from node, to node, metres). Node 0 is the base unit. plain: nodes with an ordinary 120 ohm resistor. Returns the time in us until every unit reads each edge right, and the lowest dominant level"""
+def settle(cables, talker, rt=60, cap=4.7e-9, rs=120, plain=(), boxes=None):
+    """cables: (from node, to node, metres). Node 0 is the base unit. plain: nodes with an ordinary 120 ohm resistor. boxes: nodes with a box, if they are not simply the cable ends. Returns the time in us until every unit reads each edge right, and the lowest dominant level"""
     n = max(max(a, b) for a, b, _ in cables)+1; T = 40e-6; far = sum(l for *_, l in cables)*5e-9
     s = "* CAN\n"+"".join(f"T{i} n{a} 0 n{b} 0 Z0=120 TD={l*5e-9:.4g}\n" for i, (a, b, l) in enumerate(cables))+f"Rt n0 0 {rt}\n"+"".join(f"C{i} n{i} 0 300p\nRl{i} n{i} 0 30k\n" for i in range(n))
-    if cap: s += "".join(f"Ra{i} n{i} a{i} {rs}\nCa{i} a{i} 0 {cap}\n" for i in range(1, n) if sum(i in q[:2] for q in cables) == 1)   # in each box, at the end of its cable
+    if cap: s += "".join(f"Ra{i} n{i} a{i} {rs}\nCa{i} a{i} 0 {cap}\n" for i in (boxes or [i for i in range(1, n) if sum(i in q[:2] for q in cables) == 1]))   # in each box, at the end of its cable
     s += "".join(f"Rp{i} n{i} 0 120\n" for i in plain)
     s += f"Vd d 0 2.2\nS1 d e c 0 sw\nRd e n{talker} 20\nVc c 0 PULSE(0 1 1u 50n 50n {T:g} 1)\n.model sw SW(VT=.5 VH=.3 RON=.1 ROFF=1e7)\n"
     with tempfile.TemporaryDirectory() as d:

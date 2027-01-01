@@ -18,7 +18,15 @@
 - Over the cable you will cut, with the breaker side coming in at the top and the load side leaving at the bottom.
 - Out of direct sun, with free air around the box.
 - Where a person can read the display and reach the buttons.
-- Within reach of a 24 V cable from the base unit. Each box has its own cable.
+- Within reach of a 24 V cable, from the base unit or from another box.
+
+### Plan the 24 V cables
+
+![Three ways to run the trunk cables: a star, a chain and a mix, with a tee at each box that passes the cable on](images/cable-layouts.svg)
+
+Give each box its own cable, or carry one cable on from box to box with an M12 tee, or do both. A break in a shared cable turns off every box after it. Never join the cables into a loop.
+
+Longest cable with one box on it:
 
 | Circuits in the box | 22 AWG | 20 AWG | 18 AWG or thicker |
 | --- | --- | --- | --- |
@@ -26,6 +34,16 @@
 | 5 to 8 | 75 m | 100 m | 100 m |
 | 9 to 12 | 60 m | 100 m | 100 m |
 | 13 to 16 | 50 m | 85 m | 100 m |
+
+With several boxes on one cable, add up their power: 4.8 W for a box with up to 4 circuits, 6.0 W for 5 to 8, 7.3 W for 9 to 12 and 8.5 W for 13 to 16. Measure the length from the base unit to the farthest box, along the cable. One socket of the base unit can feed up to 20 W.
+
+| Power of all the boxes | 22 AWG | 20 AWG | 18 AWG |
+| --- | --- | --- | --- |
+| Up to 10 W | 45 m | 70 m | 100 m |
+| Up to 12 W | 35 m | 60 m | 95 m |
+| Up to 15 W | 30 m | 45 m | 75 m |
+| Up to 17 W | 25 m | 40 m | 65 m |
+| Up to 20 W | 20 m | 35 m | 55 m |
 
 Use cable with two twisted pairs and a shield: one pair for 24 V and GND, and a 120 ohm pair for CAN. It must be rated for where it runs.
 
@@ -67,8 +85,10 @@ Follow the wiring diagram inside the door for that type of load. They are also i
 ## Connect the 24 V cable
 
 1. At the base unit, turn the dial of G1 to Service and unplug the network cable from T1.
-2. Wire both ends as in the [drawing of the cable](Remote%20unit%20design.md#can-and-trunk-wiring): +24 V and GND on one twisted pair, CANH and CANL on the other. Connect the shield to pin 1 at the base unit's end of the cable. At the other end, leave it off.
+2. Wire both ends as in the [drawing of the cable](Remote%20unit%20design.md#can-and-trunk-wiring): +24 V and GND on one twisted pair, CANH and CANL on the other. Connect the shield to pin 1 at an end that goes into the base unit or a tee. Leave it off at an end that goes straight into a box.
 3. Plug one end into the base unit, in any of XS1 to XS4, and the other into the bottom of the box.
+4. To carry the cable on, plug it into a tee instead. Plug the tee onto the connector under the box, and the next cable into the tee. The last box needs no tee.
+5. Close every unused socket with an M12 cap.
 
 ## First start
 
@@ -121,7 +141,15 @@ Then check the whole system:
 - Sur le câble à couper, le côté disjoncteur entrant par le haut et le côté charge sortant par le bas.
 - À l'abri du soleil direct, avec de l'air libre autour du boîtier.
 - Là où une personne peut lire l'afficheur et atteindre les boutons.
-- À portée d'un câble de 24 V venant de l'unité de base. Chaque boîtier a son propre câble.
+- À portée d'un câble de 24 V, venant de l'unité de base ou d'un autre boîtier.
+
+### Prévoir les câbles de 24 V
+
+![Trois façons de poser les câbles : en étoile, en chaîne ou les deux, avec un raccord en T à chaque boîtier où le câble continue](images/cable-layouts.svg)
+
+Donnez à chaque boîtier son propre câble, ou prolongez un câble d'un boîtier à l'autre avec un raccord M12 en T, ou combinez les deux. Une coupure dans un câble partagé éteint tous les boîtiers qui suivent. Ne formez jamais une boucle avec les câbles.
+
+Longueur maximale avec un seul boîtier sur le câble :
 
 | Circuits dans le boîtier | 22 AWG | 20 AWG | 18 AWG ou plus gros |
 | --- | --- | --- | --- |
@@ -129,6 +157,16 @@ Then check the whole system:
 | 5 à 8 | 75 m | 100 m | 100 m |
 | 9 à 12 | 60 m | 100 m | 100 m |
 | 13 à 16 | 50 m | 85 m | 100 m |
+
+Avec plusieurs boîtiers sur un câble, additionnez leur puissance : 4,8 W pour un boîtier de 4 circuits ou moins, 6,0 W pour 5 à 8, 7,3 W pour 9 à 12 et 8,5 W pour 13 à 16. Mesurez la longueur de l'unité de base au boîtier le plus éloigné, le long du câble. Une prise de l'unité de base peut alimenter jusqu'à 20 W.
+
+| Puissance de tous les boîtiers | 22 AWG | 20 AWG | 18 AWG |
+| --- | --- | --- | --- |
+| Jusqu'à 10 W | 45 m | 70 m | 100 m |
+| Jusqu'à 12 W | 35 m | 60 m | 95 m |
+| Jusqu'à 15 W | 30 m | 45 m | 75 m |
+| Jusqu'à 17 W | 25 m | 40 m | 65 m |
+| Jusqu'à 20 W | 20 m | 35 m | 55 m |
 
 Utilisez un câble blindé à deux paires torsadées : une pour le 24 V et le GND, et une de 120 ohms pour le CAN. Il doit convenir à l'endroit où il passe.
 
@@ -170,8 +208,10 @@ Suivez le schéma de câblage dans la porte pour ce type de charge. Ces schémas
 ## Raccorder le câble de 24 V
 
 1. À l'unité de base, tournez le sélecteur de G1 à Service et débranchez le câble réseau de T1.
-2. Câblez les deux bouts selon le [schéma du câble](Remote%20unit%20design.md#can-and-trunk-wiring) : +24 V et GND sur une paire torsadée, CANH et CANL sur l'autre. Raccordez le blindage à la broche 1 du côté de l'unité de base. À l'autre bout, ne le raccordez pas.
+2. Câblez les deux bouts selon le [schéma du câble](Remote%20unit%20design.md#can-and-trunk-wiring) : +24 V et GND sur une paire torsadée, CANH et CANL sur l'autre. Raccordez le blindage à la broche 1 à un bout qui va à l'unité de base ou à un raccord en T. Ne le raccordez pas à un bout qui va directement à un boîtier.
 3. Branchez un bout à l'unité de base, à l'une des prises XS1 à XS4, et l'autre sous le boîtier.
+4. Pour prolonger le câble, branchez-le plutôt à un raccord en T. Branchez le raccord sous le boîtier, et le câble suivant au raccord. Le dernier boîtier n'en a pas besoin.
+5. Fermez chaque prise inutilisée avec un capuchon M12.
 
 ## Première mise en marche
 

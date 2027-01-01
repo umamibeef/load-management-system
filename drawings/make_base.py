@@ -9,7 +9,7 @@ B_ = dict(w="bold")
 PARTS = [("T1", "PoE splitter, TRENDnet TI-SG104, set to 24 V", "séparateur PoE, réglé à 24 V"), ("G1", "backup battery, Phoenix STEP-UPS 1081430", "batterie de secours"),
     ("F1", "protection of the four cables, Phoenix CBMC E4 2906031", "protection des quatre câbles"), ("F2", "protection of the controller, Phoenix PTCB E1 1135751", "protection du contrôleur"),
     ("A1", "controller, Waveshare ESP32-S3-POE-ETH-8DI-8DO", "contrôleur"), ("X1", "terminals, Phoenix PT 1,5/S-QUATTRO", "bornes"),
-    ("PoE", "network cable from a 90 W PoE switch port", "câble réseau, port PoE de 90 W"), ("XS1–XS4", "M12 sockets, one for each remote unit", "prises M12, une par unité")]
+    ("PoE", "network cable from a 90 W PoE switch port", "câble réseau, port PoE de 90 W"), ("XS1–XS4", "M12 sockets for the trunk cables", "prises M12 des câbles de 24 V")]
 
 def layout():
     g = Page(91, 54); t, box = g.text, g.box
@@ -23,7 +23,7 @@ def layout():
     box(7, 34, 44, 37, "#f5f5f5", "#90a4ae"); t(25.5, 35.8, "wire duct", 14, "middle", SOFT)
     for x, n in ((9, "XS1"), (16, "XS2"), (23, "XS3"), (30, "XS4")): box(x-1, 44.5, x+1, 46.5, "#546e7a"); t(x, 47.7, n, 15, "middle", **B_)
     box(36, 44.5, 38, 46.5, "#cfd8dc"); t(37, 47.7, "signal", 14, "middle"); box(39, 44.5, 41, 46.5, "#a5d6a7"); t(40, 47.7, "ground", 14, "middle"); box(42, 44.5, 44, 46.5, "#90a4ae"); t(43, 47.7, "PoE", 15, "middle", **B_)
-    t(3, 50, "XS1 to XS4: one cable to each remote unit. Signal: the shed contact. Ground: to the house ground. PoE: the network cable", 15)
+    t(3, 50, "XS1 to XS4: cables to the remote units. Signal: the shed contact. Ground: to the house ground. PoE: the network cable", 15)
     # the network cable
     t(54, 7.7, "At the network switch", 19, **B_); t(54, 8.6, "Switch and router stay powered in an outage", 14, c=SOFT)
     part(58, 12, 80, 19, "PoE switch", "#eceff1", ("port with 90 W PoE",)); g.wire(INK, (58, 15.5), (51, 15.5), (51, 45.5), (44, 45.5), w=3)
@@ -88,7 +88,7 @@ def wiring():
 def trunk():
     g = Page(112, 65); t, p, box, term = g.text, g.wire, g.box, g.term; Y = (14, 25, 29, 35, 40); C = (RED, GND, GRN, LOW, LOW)
     box(1, 1, 111, 64, w=3); box(1, 1, 111, 5, "#eef2f4", w=3)
-    t(2, 2.7, "ONE TRUNK CABLE, END TO END / UN CÂBLE, D'UN BOUT À L'AUTRE", 26, **B_); t(2, 4.2, "24 V and CAN. The other three are the same / 24 V et CAN. Les trois autres sont identiques", 17)
+    t(2, 2.7, "ONE TRUNK CABLE, END TO END / UN CÂBLE, D'UN BOUT À L'AUTRE", 26, **B_); t(2, 4.2, "24 V and CAN. Every trunk cable is wired like this / 24 V et CAN. Tous les câbles sont faits ainsi", 17)
     box(3, 9, 46, 49, "#f7fafd", INK, 2.5); t(3, 8, "Base unit / Unité de base", 18, **B_); box(84, 9, 109, 49, "#f7fafd", INK, 2.5); t(84, 8, "Remote unit / Unité à distance", 18, **B_)
     for y, c in zip(Y, C): p(c, (34, y), (44, y)); p(c, (86, y), (94, y))
     # into the blocks
@@ -117,8 +117,8 @@ def trunk():
     for y, s in zip(Y, ("2 24V", "3 GND", "1 SHLD", "4 CANH", "5 CANL")): term(94, y); t(94.6, y+.3, s, 14)
     t(100.5, 43, "echo absorber on the board", 13, "middle"); t(100.5, 43.9, "120 Ω + 4.7 nF", 13, "middle"); t(100.5, 44.8, "absorbeur sur la carte", 13, "middle", SOFT)
     for i, (e, f) in enumerate((("CAN ends at the base unit: two 120 Ω across H and L, one in A1 and one on the terminals. Add no resistor in a remote unit.", "Le CAN se termine à l'unité de base : deux 120 Ω entre H et L, une dans A1 et une sur les bornes. N'ajoutez aucune résistance dans une unité à distance."),
-        ("The shield joins GND at the base unit only. Keep +24 V and GND on one pair, and CANH and CANL on the other.", "Le blindage est relié au GND à l'unité de base seulement. Gardez le +24 V et le GND sur une paire, CANH et CANL sur l'autre."),
-        ("One cable for each remote unit. Never continue a cable from one remote unit to the next.", "Un câble par unité à distance. Ne prolongez jamais un câble d'une unité à la suivante."))):
+        ("The shield joins GND at the base unit only. At an end that goes into a tee, connect it to pin 1. Keep +24 V and GND on one pair, and CANH and CANL on the other.", "Le blindage est relié au GND à l'unité de base seulement. Au bout qui va à un raccord en T, reliez-le à la broche 1. Gardez le +24 V et le GND sur une paire, CANH et CANL sur l'autre."),
+        ("To go on to the next remote unit, use an M12 tee. Never join wires along the cable, and never form a loop.", "Pour continuer vers l'unité suivante, utilisez un raccord M12 en T. Ne raccordez jamais de fils en chemin et ne formez jamais de boucle."))):
         y = 52.5+i*3.5; t(3, y, f"{i+1}", 18, **B_); t(5, y-.3, e, 15.5); t(5, y+.8, f, 14, c=SOFT)
     return g
 

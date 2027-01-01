@@ -26,7 +26,7 @@
 <rect x="650" y="188" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>
 <circle cx="510" cy="128" r="6" fill="#d32f2f"/>
 <circle cx="524" cy="128" r="6" fill="#d32f2f"/>
-<text x="734" y="34" font-weight="bold" font-size="15">Star with absorbers</text><text x="734" y="54">chosen</text><text x="734" y="262" font-weight="bold" fill="#2e7d32">Works</text>
+<text x="734" y="34" font-weight="bold" font-size="15">Star with absorbers</text><text x="734" y="54">chosen for every layout</text><text x="734" y="262" font-weight="bold" fill="#2e7d32">Works</text>
 <path d="M754 150L824 100H894M754 150L824 133H894M754 150L824 166H894M754 150L824 199H894" fill="none" stroke="#0b6a8f" stroke-width="3.5"/>
 <rect x="737" y="137" width="34" height="26" fill="#1f2933"/><text x="754" y="155" fill="#fff" text-anchor="middle" font-size="12">Base</text>
 <rect x="888" y="89" width="22" height="22" fill="#fff" stroke="#1f2933" stroke-width="2"/>

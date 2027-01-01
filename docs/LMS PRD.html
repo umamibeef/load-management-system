@@ -4,7 +4,7 @@ nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:22px 18px;
 main{margin-left:290px;padding:30px 44px 90px;max-width:1240px}h1{font-size:30px;line-height:1.2}h2{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:24px}h3{margin-top:30px;font-size:19px}h1,h2,h3,h4{scroll-margin-top:12px}
 .t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:14.5px;line-height:1.45}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--tint)}img,svg{max-width:100%;height:auto;background:#fff;border-radius:4px}img{cursor:zoom-in}li{margin:5px 0}li:has(>input){list-style:none;margin-left:-22px}code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.92em}
 dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:auto;background:#fff}dialog img{max-width:none;cursor:zoom-out}
-@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="Installation%20guide.html">Open Installation guide</a><a class="doc" href="Owner%20guide.html">Open Owner guide</a><a class="doc" href="My%20SolarEdge.html">Open My SolarEdge</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../drawings/base-3d.html">The base unit in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#shed-signal-requirements">Shed signal requirements</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#priority-requirements">Priority requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#switching-module-requirements">Switching module requirements</a><a class="h2" href="#display-and-button-requirements">Display and button requirements</a><a class="h2" href="#firmware-requirements">Firmware requirements</a><a class="h3" href="#structure">Structure</a><a class="h3" href="#home-screen">Home screen</a><a class="h3" href="#buttons">Buttons</a><a class="h3" href="#menus">Menus</a><a class="h3" href="#settings">Settings</a><a class="h3" href="#faults">Faults</a><a class="h3" href="#verification">Verification</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-management-system-lms-prd">Load Management System (LMS): PRD</h1>
+@media(max-width:900px){nav{position:static;width:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:18px}}@media print{nav{display:none}main{margin:0;max-width:none}img,tr{break-inside:avoid}}</style><nav><a class="doc" href="../index.html">LMS</a><a class="doc" href="Remote%20unit%20design.html">Open Remote unit design</a><a class="doc" href="Switching%20module%20design.html">Open Switching module design</a><a class="doc" href="Installation%20guide.html">Open Installation guide</a><a class="doc" href="Owner%20guide.html">Open Owner guide</a><a class="doc" href="My%20SolarEdge.html">Open My SolarEdge</a><a class="doc" href="../firmware/simulator.html">Try the display</a><a class="doc" href="../drawings/box-3d.html">The box in 3D</a><a class="doc" href="../drawings/base-3d.html">The base unit in 3D</a><a class="doc" href="../sim/report.html">Circuit simulations</a><a class="h2" href="#purpose">Purpose</a><a class="h2" href="#the-system">The system</a><a class="h2" href="#names">Names</a><a class="h2" href="#safety-principles">Safety principles</a><a class="h2" href="#scope">Scope</a><a class="h2" href="#use-cases">Use cases</a><a class="h2" href="#shed-signal-requirements">Shed signal requirements</a><a class="h2" href="#base-unit-requirements">Base unit requirements</a><a class="h2" href="#priority-requirements">Priority requirements</a><a class="h2" href="#24-v-supply-requirements">24 V supply requirements</a><a class="h2" href="#trunk-cable-requirements">Trunk cable requirements</a><a class="h3" href="#layouts">Layouts</a><a class="h3" href="#longest-cable">Longest cable</a><a class="h2" href="#can-network-requirements">CAN network requirements</a><a class="h3" href="#bus">Bus</a><a class="h3" href="#topology">Topology</a><a class="h3" href="#termination-and-speed">Termination and speed</a><a class="h3" href="#messages">Messages</a><a class="h3" href="#when-can-fails">When CAN fails</a><a class="h2" href="#remote-unit-requirements">Remote unit requirements</a><a class="h2" href="#switching-module-requirements">Switching module requirements</a><a class="h2" href="#display-and-button-requirements">Display and button requirements</a><a class="h2" href="#firmware-requirements">Firmware requirements</a><a class="h3" href="#structure">Structure</a><a class="h3" href="#home-screen">Home screen</a><a class="h3" href="#buttons">Buttons</a><a class="h3" href="#menus">Menus</a><a class="h3" href="#settings">Settings</a><a class="h3" href="#faults">Faults</a><a class="h3" href="#verification">Verification</a><a class="h2" href="#line-voltage-requirements">Line-voltage requirements</a><a class="h2" href="#box-requirements">Box requirements</a><a class="h2" href="#safety-and-certification-requirements">Safety and certification requirements</a><a class="h2" href="#required-behaviours">Required behaviours</a><a class="h2" href="#acceptance">Acceptance</a><a class="h2" href="#open-questions">Open questions</a></nav><main><h1 id="load-management-system-lms-prd">Load Management System (LMS): PRD</h1>
 <p>Dec 31, 2026 · @Michel Kakulphimp</p>
 <p>This document says what the Load Management System (LMS) must do and why. How it is built is in the <a href="Remote%20unit%20design.html">remote unit design</a> and the <a href="Switching%20module%20design.html">switching module design</a>.</p>
 <h2 id="purpose">Purpose</h2>
@@ -35,7 +35,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Trunk cables</td>
-<td>One to each remote unit, with 24 V and CAN</td>
+<td>Carry 24 V and CAN from the base unit to the remote units, one to each or on from box to box</td>
 </tr>
 <tr>
 <td>CAN network</td>
@@ -97,7 +97,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>One trunk cable, broken or unplugged</td>
-<td>That remote unit opens its circuits. The others carry on</td>
+<td>Every remote unit fed through that cable opens its circuits. The others carry on</td>
 </tr>
 <tr>
 <td>CAN, shorted anywhere</td>
@@ -172,7 +172,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>Trunk cable</td>
-<td>The cable that carries 24 V and CAN from the base unit to one remote unit. Each remote unit has its own.</td>
+<td>A cable that carries 24 V and CAN from the base unit to a remote unit, or on from one remote unit to the next.</td>
 <td></td>
 </tr>
 <tr>
@@ -439,13 +439,13 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>B6</td>
-<td>Have a socket for each of four remote units, with 24 V, GND, CAN high, CAN low and shield</td>
-<td>Each remote unit has its own cable</td>
+<td>Have four trunk sockets, with 24 V, GND, CAN high, CAN low and shield. Each must take a cable to one remote unit or to several</td>
+<td>Each of the four remote units can then have its own cable, or share one</td>
 </tr>
 <tr>
 <td>B7</td>
 <td>Protect the 24 V of each socket separately, at about 1 A. It must open for a short at the far end of the longest cable, and a short must not stop the other sockets</td>
-<td>A damaged cable must take down one remote unit, not all. The cable itself limits a far short to about 2.3 A, which a 2 A fuse may carry for a long time</td>
+<td>A damaged cable must take down only the remote units on its own socket. The cable itself limits a far short to about 2.3 A, which a 2 A fuse may carry for a long time</td>
 </tr>
 <tr>
 <td>B8</td>
@@ -642,12 +642,12 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </thead>
 <tbody><tr>
 <td>T1</td>
-<td>Run from the base unit to one remote unit</td>
-<td>There is no route for a cable from one box to the next</td>
+<td>Feed one remote unit or several, as a star, a chain or a mix of the two</td>
+<td>Each house has its own routes. Boxes side by side can share one long cable</td>
 </tr>
 <tr>
 <td>T2</td>
-<td>Be no longer than the table below allows</td>
+<td>Keep every box within the length that the tables below allow</td>
 <td>At least 20 V must reach the box, and CAN is simulated up to 100 m</td>
 </tr>
 <tr>
@@ -667,11 +667,39 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 <tr>
 <td>T6</td>
-<td>Have its shield earthed at the base unit only</td>
+<td>Have its shield earthed at the base unit only, and carried on through every tee</td>
 <td></td>
 </tr>
+<tr>
+<td>T7</td>
+<td>Split only at a tee with M12 connectors, with all five contacts carried through to both outlets</td>
+<td>No wire may branch along its length</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Let any box unplug without cutting off the boxes after it</td>
+<td>One controller can be taken out while the others run</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>Feed no more than 20 W of boxes from one socket</td>
+<td>It is what 1 A carries at 20 V</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Not form a loop, or join two sockets of the base unit</td>
+<td>Two outputs would feed one cable, and its protection would no longer limit the current</td>
+</tr>
 </tbody></table></div>
-<p>Longest cable, by the number of circuits in the box:</p>
+<h3 id="layouts">Layouts</h3>
+<p><img src="images/cable-layouts.svg" loading="lazy" alt="Three ways to run the trunk cables: a star, a chain and a mix, with a tee at each box that passes the cable on"></p>
+<ul>
+<li><strong>Star:</strong> each box has its own cable from the base unit. A damaged 24 V wire stops one box only, and each box can have the full length.</li>
+<li><strong>Chain:</strong> the cable goes on from box to box through a tee at each one. It takes less cable when boxes are close together. A break turns off every box after it, and a short turns off the whole chain.</li>
+<li><strong>Mix:</strong> any combination of these, with branches of any length, as long as every box is within the limits.</li>
+</ul>
+<h3 id="longest-cable">Longest cable</h3>
+<p>With one box on the cable, by the number of circuits in the box:</p>
 <div class="t"><table>
 <thead>
 <tr>
@@ -711,14 +739,56 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>100 m</td>
 </tr>
 </tbody></table></div>
-<p>Worst case: 22.8 V at the supply, every circuit on, copper at 50 C. If a cable splits, the shared part carries both boxes, so allow half the length.</p>
+<p>Worst case: 22.8 V at the supply, every circuit on, copper at 50 C.</p>
+<p>With several boxes on the same socket, add up their power from the table above. The length is from the base unit to the farthest box, along the cable:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Power of all boxes on the socket</th>
+<th>22 AWG</th>
+<th>20 AWG</th>
+<th>18 AWG</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Up to 10 W</td>
+<td>45 m</td>
+<td>70 m</td>
+<td>100 m</td>
+</tr>
+<tr>
+<td>Up to 12 W</td>
+<td>35 m</td>
+<td>60 m</td>
+<td>95 m</td>
+</tr>
+<tr>
+<td>Up to 15 W</td>
+<td>30 m</td>
+<td>45 m</td>
+<td>75 m</td>
+</tr>
+<tr>
+<td>Up to 17 W</td>
+<td>25 m</td>
+<td>40 m</td>
+<td>65 m</td>
+</tr>
+<tr>
+<td>Up to 20 W</td>
+<td>20 m</td>
+<td>35 m</td>
+<td>55 m</td>
+</tr>
+</tbody></table></div>
+<p>This counts all the boxes as if they were at the far end, which is the worst case. For example, two boxes with up to 4 circuits each take 9.6 W, so 22 AWG reaches 45 m. Four of them take 19.2 W and still fit on one socket. Four boxes with 16 circuits each take 34 W and need at least two sockets.</p>
 <h2 id="can-network-requirements">CAN network requirements</h2>
 <h3 id="bus">Bus</h3>
 <p>The base unit and all remote units must share one CAN bus: classic CAN, 11-bit and 29-bit IDs, 50 kbit/s.</p>
 <p>CAN lets every unit share one pair of wires. Each message has a priority and is checked, and the sender repeats it if anyone reports an error. It works over long cables and in electrical noise, and a unit that keeps failing takes itself off the bus. The ESP32-S3 has it built in. RS-485 would need one unit to ask each of the others in turn, and those checks would have to be written by hand.</p>
 <h3 id="topology">Topology</h3>
-<p>Each remote unit must connect to the base unit by its own cable, a star. Each box is cut into the cable of the appliance it switches, so the appliances decide where the boxes go. There is no route for a cable from one box to the next, only from the base unit to each box. The bus must also work if a cable splits on the way.</p>
-<p>A signal runs down a cable at about 5 ns per metre and bounces off any end that is not absorbed. CAN normally avoids this with one line and a 120 ohm resistor at each end. A star has more than two ends, so it needs another way to absorb the echoes. The table compares layouts for four boxes. A layout is usable if every unit reads every bit correctly in time, and if the signal is strong enough (1.5 V).</p>
+<p>The bus must work in any layout the trunk cables can have: a star, a chain or a mix of the two. Each box is cut into the cable of the appliance it switches, so the appliances decide where the boxes go, and the routes differ from house to house. Nobody should have to set or move a resistor to suit the layout.</p>
+<p>A signal runs down a cable at about 5 ns per metre and bounces off any end that is not absorbed. CAN normally avoids this with one line and a 120 ohm resistor at each end. A star or a mix has more than two ends, so it needs another way to absorb the echoes. The table compares layouts for four boxes. A layout is usable if every unit reads every bit correctly in time, and if the signal is strong enough (1.5 V).</p>
 <p><img src="images/can-topologies.svg" loading="lazy" alt="Five ways to wire CAN to four boxes"></p>
 <div class="t"><table>
 <thead>
@@ -737,7 +807,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>1.64 V</td>
 <td>Works</td>
 <td>Works</td>
-<td>Rejected: it needs a cable from each box to the next, and there is no route between them</td>
+<td>Rejected: someone must fit a resistor in the last box, and move it when a box is added</td>
 </tr>
 <tr>
 <td>Line with 2 m branches</td>
@@ -777,7 +847,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <td>1.64 V</td>
 <td>Works</td>
 <td>Works</td>
-<td><strong>Required</strong></td>
+<td><strong>Required in every layout</strong></td>
 </tr>
 <tr>
 <td>Out and back: the line goes to each box and returns in the same cable</td>
@@ -789,16 +859,75 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 </tr>
 </tbody></table></div>
 <p>Simulated with <code>sim/can_star.py ways</code>, for ideal cables without loss, which is the worst case for echoes.</p>
+<p>With an absorber in every box, the other layouts work as well as the star:</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Layout, with an echo absorber in every box</th>
+<th>Echoes gone after</th>
+<th>Signal</th>
+<th>50 kbit/s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chain of four boxes, 25 m between them</td>
+<td>2.3 µs</td>
+<td>1.65 V</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>Chain of four boxes close together, 97 m away</td>
+<td>2.7 µs</td>
+<td>1.65 V</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>Two chains of two boxes, 50 m and 50 m</td>
+<td>3.2 µs</td>
+<td>1.65 V</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>Chain of three boxes and one box alone, each end 100 m away</td>
+<td>3.3 µs</td>
+<td>1.65 V</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>One cable that splits into four, 50 m and 50 m</td>
+<td>2.8 µs</td>
+<td>1.65 V</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>Tees 20 m apart with 30 m branches</td>
+<td>2.5 µs</td>
+<td>1.65 V</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>The worst of 40 random mixes of two to four boxes, all within 100 m</td>
+<td>3.2 µs</td>
+<td>1.65 V</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>Star, 100 m each, with one box unplugged</td>
+<td>3.1 µs</td>
+<td>1.65 V</td>
+<td>Works</td>
+</tr>
+</tbody></table></div>
+<p>Simulated with <code>sim/can_layouts.py</code>. The five other cases with boxes unplugged settle in 2.4 µs or less.</p>
 <h3 id="termination-and-speed">Termination and speed</h3>
 <ul>
-<li><strong>At the base unit:</strong> there must be two 120 ohm resistors side by side across the pair, 60 ohm together, where the cables meet.</li>
+<li><strong>At the base unit:</strong> there must be two 120 ohm resistors side by side across the pair, 60 ohm together, at the four sockets.</li>
 <li><strong>In every box:</strong> there must be 120 ohm in series with 4.7 nF across the pair, where the cable enters the controller. While the signal changes, the capacitor passes it and the resistor absorbs the echo. Once the signal is steady, the capacitor blocks it, so the absorbers do not load the bus. They must always be fitted, with no jumper to set.</li>
 <li><strong>Speed:</strong> every unit must run at 50 kbit/s. A bit lasts 20 µs and is read after about 16 µs. For up to four boxes everything has settled after about 3 µs.</li>
-<li><strong>Range:</strong> it must work with one to four boxes on cables of any length up to 100 m each.</li>
-<li><strong>Splitting a cable</strong> on the way is allowed for CAN. For power, the shared part carries both boxes, so allow half the length.</li>
+<li><strong>Range:</strong> it must work with one to four boxes in any layout without loops, each within 100 m of cable from the base unit.</li>
 <li><strong>Nothing else on the pair:</strong> a laptop adapter with its own 120 ohm resistor loads the bus. Switch its resistor off.</li>
 </ul>
-<p><strong>Limit of a shared bus:</strong> a short in any one cable stops CAN for every box, and all circuits must open after 3 seconds. A separate CAN port for each socket in the base unit would keep the fault to one box, with the same remote units. See Open questions.</p>
+<p><strong>Limit of a shared bus:</strong> a short in any one cable stops CAN for every box, and all circuits must open after 3 seconds. A separate CAN port for each socket in the base unit would keep the fault to the boxes on that socket, with the same remote units. See Open questions.</p>
 <h3 id="messages">Messages</h3>
 <p>A message carries up to 8 bytes. A lower ID wins when two units start together, so the permit always goes first. N is the remote unit&#39;s number, 1 to 4, and C the channel, 0 to 15.</p>
 <div class="t"><table>
@@ -1915,7 +2044,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100v
 <ol>
 <li><strong>One shed signal for the whole system, or several?</strong> One is assumed. A SolarEdge site can have up to ten load controllers, so circuits could be shed in groups.</li>
 <li><strong>Base unit:</strong> its controller is chosen, a Waveshare ESP32-S3-POE-ETH-8DI-8DO, with a web page. Still open: a PoE splitter with an approval for Canada, and whether it also needs a screen.</li>
-<li><strong>One CAN bus or one port for each remote unit?</strong> Separate ports keep a damaged cable from stopping every box.</li>
+<li><strong>One CAN bus or one port for each socket?</strong> Separate ports keep a damaged cable from stopping every box.</li>
 <li><strong>Province:</strong> it decides who may install this and how the box is approved.</li>
 <li><strong>Turning loads off by what is measured?</strong> With sensors, the base unit could also make room by itself when a load such as the range starts to draw power. It would react only after the inverter has been over the limit for a second or two.</li>
 <li><strong>Highest outdoor temperature.</strong> The air inside must stay under +55 C at full load (X2). By calculation it gets 14 to 32 C warmer than outside, so the box may be too warm on a hot day. A measurement decides between a larger box, a lower load and shade.</li>
